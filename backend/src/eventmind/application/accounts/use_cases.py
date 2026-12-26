@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from datetime import timedelta
 
 from eventmind.application.accounts.config import AccountsConfig
+from eventmind.application.ports.cache import Cache
 from eventmind.application.ports.oauth import GoogleTokenVerifier
 from eventmind.application.ports.queue import TaskQueue
 from eventmind.application.ports.security import (
@@ -19,6 +20,7 @@ from eventmind.application.ports.security import (
     SecretTokenGenerator,
 )
 from eventmind.application.ports.uow import UnitOfWorkFactory
+from eventmind.application.recommender.use_cases import recommendation_cache_key
 from eventmind.domain.accounts.entities import (
     NotificationPreference,
     OneTimeToken,
@@ -407,7 +409,8 @@ class RegisterViaTelegram:
 class UpdateProfile:
     """Обновить профиль (город/формат) — влияет на rule-скоринг рекомендера."""
 
-    def __init__(self, uow_factory: UnitOfWorkFactory) -> None:
+    def __init__(self, uow_factory: UnitOfWorkFactory, cache: Cache) -> None:
+        self._cache = cache
         self._uow_factory = uow_factory
 
     async def execute(
@@ -423,6 +426,7 @@ class UpdateProfile:
                 user.preferred_format = preferred_format or None
             await uow.users.update(user)
             await uow.commit()
+        await self._cache.delete(recommendation_cache_key(user_id))
         return user
 
 

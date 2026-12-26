@@ -9,12 +9,13 @@ from __future__ import annotations
 import json
 import uuid
 from collections.abc import Callable
+from contextlib import AbstractAsyncContextManager
 from dataclasses import dataclass, field
 from typing import Any
 
 import structlog
 
-from eventmind.application.ports.cache import Cache
+from eventmind.application.ports.cache import SessionCache
 from eventmind.application.ports.llm import LLMMessage, ToolCall
 
 _logger = structlog.get_logger("eventmind.agent")
@@ -127,7 +128,7 @@ def new_id() -> str:
 class AgentSessionStore:
     def __init__(
         self,
-        cache: Cache,
+        cache: SessionCache,
         *,
         ttl_seconds: int,
         history_limit: int,
@@ -137,6 +138,9 @@ class AgentSessionStore:
         self._ttl = ttl_seconds
         self._history_limit = history_limit
         self._new_id = id_factory
+
+    def exclusive(self, user_id: int) -> AbstractAsyncContextManager[None]:
+        return self._cache.exclusive(f"agent:lock:{user_id}")
 
     async def load(self, user_id: int) -> AgentSession:
         raw = await self._cache.get(_session_key(user_id))
@@ -152,4 +156,5 @@ class AgentSessionStore:
         await self._cache.set(_session_key(user_id), dump_session(session), ttl_seconds=self._ttl)
 
     async def reset(self, user_id: int) -> None:
-        await self._cache.delete(_session_key(user_id))
+        async with self.exclusive(user_id):
+            await self._cache.delete(_session_key(user_id))

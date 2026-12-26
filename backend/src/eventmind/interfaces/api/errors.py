@@ -16,6 +16,7 @@ from starlette.status import (
     HTTP_422_UNPROCESSABLE_ENTITY,
 )
 
+from eventmind.application.ports.cache import SessionBusy
 from eventmind.domain.accounts.errors import (
     AccountInactive,
     ChannelAlreadyLinked,
@@ -55,6 +56,13 @@ def _error_body(code: str, message: str) -> dict[str, dict[str, str]]:
 
 
 def install_error_handlers(app: FastAPI) -> None:
+    @app.exception_handler(SessionBusy)
+    async def _handle_busy(_: Request, exc: SessionBusy) -> JSONResponse:
+        return JSONResponse(
+            status_code=HTTP_409_CONFLICT,
+            content=_error_body("session_busy", "Дождитесь завершения предыдущего запроса."),
+        )
+
     @app.exception_handler(ApiError)
     async def _handle_api_error(_: Request, exc: ApiError) -> JSONResponse:
         return JSONResponse(

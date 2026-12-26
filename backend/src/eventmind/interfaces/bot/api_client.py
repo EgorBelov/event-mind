@@ -156,8 +156,10 @@ class BotApiClient:
                 json={"chat_id": chat_id, "message": message},
                 slow=True,
             )
+            if r.status_code == 409 and r.json().get("error", {}).get("code") == "session_busy":
+                return {"stop_reason": "busy", "text": _error_message(r, "Повторите позже.")}
             return _json_or_none(r)
-        except httpx.HTTPError:
+        except (httpx.HTTPError, ValueError, AttributeError):
             return None
 
     async def agent_confirm(
@@ -170,8 +172,10 @@ class BotApiClient:
                 json={"chat_id": chat_id, "action_id": action_id, "approve": approve},
                 slow=True,
             )
+            if r.status_code == 409 and r.json().get("error", {}).get("code") == "session_busy":
+                return {"stop_reason": "busy", "text": _error_message(r, "Повторите позже.")}
             return _json_or_none(r)
-        except httpx.HTTPError:
+        except (httpx.HTTPError, ValueError, AttributeError):
             return None
 
     async def agent_reset(self, chat_id: str) -> bool:
@@ -197,14 +201,15 @@ class BotApiClient:
             return True, r.json().get("detail", "Аккаунт привязан.")
         return False, _error_message(r, "Токен недействителен или истёк.")
 
-    async def status(self, chat_id: str) -> bool:
+    async def status(self, chat_id: str) -> bool | None:
         """Привязан ли chat_id к аккаунту."""
         try:
             r = await self._get("/api/v1/bot/status", {"chat_id": chat_id})
             r.raise_for_status()
-            return bool(r.json().get("linked"))
-        except httpx.HTTPError:
-            return False
+            linked = r.json().get("linked")
+            return linked if isinstance(linked, bool) else None
+        except (httpx.HTTPError, ValueError, AttributeError):
+            return None
 
     # ── лента и feedback ──────────────────────────────────────────────────────
     async def recommendations(self, chat_id: str) -> list[dict[str, Any]]:

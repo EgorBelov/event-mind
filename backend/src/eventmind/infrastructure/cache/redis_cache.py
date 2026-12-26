@@ -1,6 +1,11 @@
 """Redis-реализация порта `Cache`."""
 from __future__ import annotations
 
+import asyncio
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
+from eventmind.application.ports.cache import SessionBusy
 from eventmind.infrastructure.redis import RedisClient
 
 
@@ -17,3 +22,16 @@ class RedisCache:
 
     async def delete(self, key: str) -> None:
         await self._client.delete(key)
+
+    @asynccontextmanager
+    async def exclusive(self, key: str) -> AsyncIterator[None]:
+        # У каждого запроса свой token. Освобождение проверяет владельца в Redis.
+        lock = self._client.lock(key, timeout=600, blocking_timeout=2, thread_local=False)
+        if not await lock.acquire():
+            raise SessionBusy
+        try:
+            # Прервать зависший ход до истечения аренды даже при нескольких LLM-вызовах.
+            async with asyncio.timeout(570):
+                yield
+        finally:
+            await lock.release()

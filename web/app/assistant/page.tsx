@@ -27,7 +27,7 @@ const SUGGESTIONS = [
 export default function AssistantPage() {
   const [items, setItems] = useState<ChatItem[]>([]);
   const [input, setInput] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [disabled, setDisabled] = useState(false);
   const bottom = useRef<HTMLDivElement>(null);
@@ -44,7 +44,8 @@ export default function AssistantPage() {
       })
       .catch((e) => {
         if (e instanceof ApiError && e.code === "agent_disabled") setDisabled(true);
-      });
+      })
+      .finally(() => setBusy(false));
   }, []);
 
   useEffect(() => {
@@ -62,10 +63,10 @@ export default function AssistantPage() {
     setInput("");
     setError(null);
     setBusy(true);
-    // новое сообщение отменяет неподтверждённое предложение — убираем кнопки
-    setItems((s) => [...s.map((i) => ({ ...i, pending: null })), { role: "user", text: message }]);
+    setItems((s) => [...s, { role: "user", text: message }]);
     try {
       const reply = await api.agentSend(message);
+      setItems((s) => s.map((i) => ({ ...i, pending: null })));
       if (reply.degraded) {
         setError("Помощник сейчас недоступен — воспользуйтесь поиском или лентой.");
         return;
@@ -75,6 +76,8 @@ export default function AssistantPage() {
         { role: "assistant", text: reply.text, events: reply.events, pending: reply.pending },
       ]);
     } catch (e) {
+      setItems((s) => s.slice(0, -1));
+      setInput((value) => value || message);
       fail(e);
     } finally {
       setBusy(false);
@@ -83,10 +86,13 @@ export default function AssistantPage() {
 
   async function confirm(pending: AgentPending, approve: boolean) {
     setBusy(true);
-    setItems((s) => s.map((i) => (i.pending?.id === pending.id ? { ...i, pending: null } : i)));
+    setError(null);
     try {
       const reply = await api.agentConfirm(pending.id, approve);
-      setItems((s) => [...s, { role: "assistant", text: reply.text }]);
+      setItems((s) => [
+        ...s.map((i) => (i.pending?.id === pending.id ? { ...i, pending: null } : i)),
+        { role: "assistant", text: reply.text },
+      ]);
     } catch (e) {
       fail(e);
     } finally {
@@ -95,9 +101,16 @@ export default function AssistantPage() {
   }
 
   async function reset() {
-    await api.agentReset().catch(() => undefined);
-    setItems([]);
-    setError(null);
+    setBusy(true);
+    try {
+      await api.agentReset();
+      setItems([]);
+      setError(null);
+    } catch (e) {
+      fail(e);
+    } finally {
+      setBusy(false);
+    }
   }
 
   if (disabled) {

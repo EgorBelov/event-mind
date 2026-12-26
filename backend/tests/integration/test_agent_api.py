@@ -175,3 +175,18 @@ def test_bot_agent_flow(settings: Settings) -> None:
             "/api/v1/bot/agent/session", params={"chat_id": CHAT_ID}, headers=key
         )
         assert reset.status_code == 200
+
+
+async def test_session_lock_across_clients(settings: Settings) -> None:
+    from eventmind.application.ports.cache import SessionBusy
+    from eventmind.infrastructure.cache.redis_cache import RedisCache
+    from eventmind.infrastructure.redis import create_redis
+
+    async with create_redis(settings) as first, create_redis(settings) as second:
+        web, bot = RedisCache(first), RedisCache(second)
+        async with web.exclusive("agent:lock:1"), bot.exclusive("agent:lock:2"):
+            with pytest.raises(SessionBusy):
+                async with bot.exclusive("agent:lock:1"):
+                    pytest.fail("Одновременная запись сессии")
+        async with bot.exclusive("agent:lock:1"):
+            assert await second.exists("agent:lock:1")

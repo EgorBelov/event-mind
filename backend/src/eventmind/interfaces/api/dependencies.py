@@ -150,7 +150,7 @@ def get_authenticate_with_google(container: ContainerDep) -> AuthenticateWithGoo
 
 
 def get_update_profile(container: ContainerDep) -> UpdateProfile:
-    return UpdateProfile(container.uow_factory)
+    return UpdateProfile(container.uow_factory, container.cache)
 
 
 def get_update_preferences(container: ContainerDep) -> UpdatePreferences:
@@ -307,7 +307,7 @@ def _agent_toolbox(container: Container) -> AgentToolbox:
             GetProfileTool(get_user_profile_uc(container), container.recommendation_uow_factory),
             RecordFeedbackTool(get_record_interaction_uc(container)),
             UpdateProfileTool(get_apply_profile_changes(container)),
-            UpdateSettingsTool(get_update_profile(container), container.cache),
+            UpdateSettingsTool(get_update_profile(container)),
         ],
         allowed=container.agent_config.allowed_tools,
     )

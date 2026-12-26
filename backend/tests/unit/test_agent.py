@@ -2,6 +2,7 @@
 подтверждение изменений, сессия (фейковая LLM, без БД/Redis)."""
 from __future__ import annotations
 
+import asyncio
 import json
 from collections.abc import Sequence
 from datetime import UTC, datetime
@@ -106,6 +107,10 @@ def _call(name: str, tokens: int = 10, call_id: str = "c1", **args: Any) -> Tool
 class MemoryCache:
     def __init__(self) -> None:
         self.data: dict[str, str] = {}
+        self.locks: dict[str, asyncio.Lock] = {}
+
+    def exclusive(self, key: str) -> asyncio.Lock:
+        return self.locks.setdefault(key, asyncio.Lock())
 
     async def get(self, key: str) -> str | None:
         return self.data.get(key)
@@ -220,7 +225,7 @@ class Harness:
                 GetEventTool(FakeEvents()),  # type: ignore[arg-type]
                 RecordFeedbackTool(self.record),  # type: ignore[arg-type]
                 UpdateProfileTool(self.apply),  # type: ignore[arg-type]
-                UpdateSettingsTool(self.update_settings, self.cache),  # type: ignore[arg-type]
+                UpdateSettingsTool(self.update_settings),  # type: ignore[arg-type]
             ],
             allowed=self.config.allowed_tools,
         )
@@ -527,3 +532,42 @@ def test_tool_schemas_are_provider_friendly() -> None:
 def test_system_prompt_without_profile() -> None:
     prompt = build_system_prompt(NOW, profile={}, topics=[])
     assert "пока пустая" in prompt and "Темы каталога" not in prompt
+
+
+async def test_simultaneous_web_and_bot_confirmation_apply_once() -> None:
+    h = Harness([_call("update_profile", add_interests=["ai_ml"])])
+    proposal = await h.turn.execute(1, "хочу в ML")
+    assert proposal.pending
+    entered, resume = asyncio.Event(), asyncio.Event()
+
+    class SlowApply(FakeApply):
+        async def execute(self, user_id: int, changes: ProfileChanges) -> UserProfile:
+            entered.set()
+            await resume.wait()
+            return await super().execute(user_id, changes)
+
+    apply = SlowApply()
+    h.toolbox = AgentToolbox([UpdateProfileTool(apply)])  # type: ignore[arg-type]
+    web = asyncio.create_task(h.confirm.execute(1, proposal.pending.id, approve=True))
+    await asyncio.wait_for(entered.wait(), 2)
+    assert (await h.sessions.load(1)).pending is None
+    bot = asyncio.create_task(
+        h.confirm.execute(1, proposal.pending.id, approve=True, channel="bot")
+    )
+    await asyncio.sleep(0)
+    assert not bot.done()
+    resume.set()
+    first, second = await asyncio.gather(web, bot)
+    assert first.tool_calls[0].status == "confirmed" and not second.tool_calls
+    assert len(apply.calls) == 1
+
+
+async def test_reset_waits_for_writes_and_does_not_block_another_user() -> None:
+    h = Harness([])
+    async with h.sessions.exclusive(1):
+        reset = asyncio.create_task(h.sessions.reset(1))
+        await asyncio.wait_for(h.sessions.reset(2), 1)
+        assert not reset.done()
+        await h.sessions.save(1, AgentSession(session_id="previous"))
+    await reset
+    assert (await h.sessions.load(1)).session_id != "previous"

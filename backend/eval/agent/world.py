@@ -10,6 +10,7 @@ RecordInteraction, ApplyProfileChanges, ExplainEvent):
 """
 from __future__ import annotations
 
+import asyncio
 from collections import Counter
 from collections.abc import Awaitable, Callable, Sequence
 from dataclasses import dataclass, field
@@ -49,6 +50,7 @@ from eventmind.application.recommender.ranker import HybridRanker
 from eventmind.application.recommender.use_cases import (
     GetRecommendations,
     RecordInteraction,
+    recommendation_cache_key,
 )
 from eventmind.application.search.use_cases import NlSearch
 from eventmind.domain.events.entities import Event
@@ -111,6 +113,7 @@ class World:
         self.events = {e.id: e for e in events if e.id is not None}
         self.now = now
         self.user = UserState()
+        self.cache = MemoryCache()
 
     # ── SearchRepository ─────────────────────────────────────────────────
     def _upcoming(self, event: Event) -> bool:
@@ -212,6 +215,7 @@ class World:
             self.user.city = canonicalize_city(city) or None
         if preferred_format is not None:
             self.user.preferred_format = preferred_format or None
+        await self.cache.delete(recommendation_cache_key(user_id))
         return self.user
 
     def uow(self) -> WorldUow:
@@ -320,6 +324,10 @@ class WorldUow:
 class MemoryCache:
     def __init__(self) -> None:
         self.data: dict[str, str] = {}
+        self.locks: dict[str, asyncio.Lock] = {}
+
+    def exclusive(self, key: str) -> asyncio.Lock:
+        return self.locks.setdefault(key, asyncio.Lock())
 
     async def get(self, key: str) -> str | None:
         return self.data.get(key)
@@ -390,7 +398,7 @@ def build_stack(
 ) -> Stack:
     """Те же классы, что в `interfaces/api/dependencies.py`, но поверх мира в памяти."""
     cfg = config or AgentConfig()
-    cache = MemoryCache()
+    cache = world.cache
     clock = FixedClock(world.now)
     weights = ScoringWeights()
     uow = world.uow
@@ -417,7 +425,7 @@ def build_stack(
             GetProfileTool(GetUserProfile(uow), uow),
             RecordFeedbackTool(record),
             UpdateProfileTool(apply),
-            UpdateSettingsTool(world, cache),  # type: ignore[arg-type]  # аналог accounts UpdateProfile
+            UpdateSettingsTool(world),  # type: ignore[arg-type]  # аналог accounts UpdateProfile
         ],
         allowed=cfg.allowed_tools,
     )

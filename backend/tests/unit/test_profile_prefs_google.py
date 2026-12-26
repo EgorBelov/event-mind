@@ -5,6 +5,8 @@
 """
 from __future__ import annotations
 
+from unittest.mock import AsyncMock
+
 import pytest
 
 from eventmind.application.accounts.config import AccountsConfig
@@ -60,8 +62,10 @@ async def _register(store: FakeStore, email: str = "user@ex.com") -> int:
 # ── UpdateProfile ────────────────────────────────────────────────────────────
 async def test_update_profile_canonicalizes_city(store: FakeStore) -> None:
     uid = await _register(store)
-    uc = UpdateProfile(uow_factory(store))
+    cache = AsyncMock()
+    uc = UpdateProfile(uow_factory(store), cache)
     user = await uc.execute(uid, city="Piter", preferred_format="online")
+    cache.delete.assert_awaited_once_with(f"reco:{uid}")
     assert user.city == "spb"
     assert user.preferred_format == "online"
     assert store.users[uid].city == "spb"
@@ -69,7 +73,7 @@ async def test_update_profile_canonicalizes_city(store: FakeStore) -> None:
 
 async def test_update_profile_empty_strings_clear_fields(store: FakeStore) -> None:
     uid = await _register(store)
-    uc = UpdateProfile(uow_factory(store))
+    uc = UpdateProfile(uow_factory(store), AsyncMock())
     user = await uc.execute(uid, city="", preferred_format="")
     assert user.city is None
     assert user.preferred_format is None
@@ -77,10 +81,10 @@ async def test_update_profile_empty_strings_clear_fields(store: FakeStore) -> No
 
 async def test_update_profile_none_leaves_unchanged(store: FakeStore) -> None:
     uid = await _register(store)
-    await UpdateProfile(uow_factory(store)).execute(
+    await UpdateProfile(uow_factory(store), AsyncMock()).execute(
         uid, city="moscow", preferred_format="offline"
     )
-    user = await UpdateProfile(uow_factory(store)).execute(
+    user = await UpdateProfile(uow_factory(store), AsyncMock()).execute(
         uid, city=None, preferred_format=None
     )
     assert user.city == "moscow"
@@ -89,7 +93,8 @@ async def test_update_profile_none_leaves_unchanged(store: FakeStore) -> None:
 
 async def test_update_profile_unknown_user(store: FakeStore) -> None:
     with pytest.raises(UserNotFound):
-        await UpdateProfile(uow_factory(store)).execute(999, city="x", preferred_format=None)
+        uc = UpdateProfile(uow_factory(store), AsyncMock())
+        await uc.execute(999, city="x", preferred_format=None)
 
 
 # ── UpdatePreferences ────────────────────────────────────────────────────────

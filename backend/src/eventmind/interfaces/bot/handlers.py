@@ -103,7 +103,9 @@ def _chat_id(event: Message | CallbackQuery) -> str | None:
 
 
 async def _ensure_account(api: BotApiClient, chat_id: str) -> bool:
-    """Гарантировать аккаунт для chat_id (идемпотентно). False — сервис недоступен."""
+    """Регистрировать только при явном ответе API об отсутствии привязки."""
+    if await api.status(chat_id) is not False:
+        return False
     return await api.register(chat_id) is not None
 
 
@@ -260,7 +262,7 @@ async def _show_feed(
         return
     items = await api.recommendations(chat_id)
     # аккаунта ещё нет (оценки/лента до /start) — создаём и пробуем снова
-    if not items and not await api.status(chat_id) and await _ensure_account(api, chat_id):
+    if not items and await _ensure_account(api, chat_id):
         items = await api.recommendations(chat_id)
     data = await state.get_data()
     shown: set[int] = set() if reset else set(data.get(_FEED_SHOWN_KEY, []))
@@ -495,8 +497,10 @@ async def reset_cmd(message: Message, api: BotApiClient, state: FSMContext) -> N
     chat_id = _chat_id(message)
     if chat_id is None:
         return
+    if not await api.agent_reset(chat_id):
+        await send(message, _SERVICE_DOWN)
+        return
     await state.clear()
-    await api.agent_reset(chat_id)
     await send(message, "Начнём заново. Что ищете — тема, город, даты?")
 
 
@@ -508,7 +512,7 @@ async def freeform(message: Message, api: BotApiClient) -> None:
         return
     await _typing(message)
     reply = await api.agent_message(chat_id, text)
-    if reply is None and not await api.status(chat_id) and await _ensure_account(api, chat_id):
+    if reply is None and await _ensure_account(api, chat_id):
         # аккаунта ещё нет — создаём на лету и повторяем
         reply = await api.agent_message(chat_id, text)
     if reply is None or reply.get("degraded"):
@@ -524,12 +528,12 @@ async def on_agent_confirm(callback: CallbackQuery, api: BotApiClient) -> None:
         return
     _, decision, action_id = (callback.data or "").split(":", 2)
     await callback.answer()
-    if isinstance(callback.message, Message):
-        await callback.message.edit_reply_markup(reply_markup=None)
     reply = await api.agent_confirm(chat_id, action_id, approve=decision == "yes")
     if reply is None:
         await send(callback, _SERVICE_DOWN)
         return
+    if reply.get("stop_reason") != "busy" and isinstance(callback.message, Message):
+        await callback.message.edit_reply_markup(reply_markup=None)
     await _show_agent_reply(callback, reply)
 
 

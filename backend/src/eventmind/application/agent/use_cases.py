@@ -180,6 +180,9 @@ class _AgentBase:
         «awaiting_confirmation», так что история остаётся валидной для провайдеров."""
         session = ctx.session
         session.pending = None
+        # Снять предложение до записи в БД. При обрыве после commit повторная
+        # доставка кнопки не должна заново выполнить уже применённую команду.
+        await self._sessions.save(ctx.user_id, session)
         tool = self._toolbox.get(pending.tool)
         record = ToolCallRecord(
             tool=pending.tool, arguments=pending.arguments, status="declined", step=0
@@ -207,6 +210,10 @@ class _AgentBase:
 
 class AgentTurn(_AgentBase):
     async def execute(self, user_id: int, message: str, *, channel: str = "web") -> AgentReply:
+        async with self._sessions.exclusive(user_id):
+            return await self._execute(user_id, message, channel=channel)
+
+    async def _execute(self, user_id: int, message: str, channel: str) -> AgentReply:
         started = time.perf_counter()
         text = clean_text(message, self._config.message_max_chars)
         if not text:
@@ -355,6 +362,12 @@ class ConfirmAgentAction(_AgentBase):
 
     async def execute(
         self, user_id: int, action_id: str, *, approve: bool, channel: str = "web"
+    ) -> AgentReply:
+        async with self._sessions.exclusive(user_id):
+            return await self._execute(user_id, action_id, approve=approve, channel=channel)
+
+    async def _execute(
+        self, user_id: int, action_id: str, *, approve: bool, channel: str
     ) -> AgentReply:
         started = time.perf_counter()
         session = await self._sessions.load(user_id)

@@ -2,6 +2,7 @@
 
 Проверяем маппинг эндпоинтов, проброс X-API-Key и деградацию на ошибках.
 """
+
 from __future__ import annotations
 
 import json
@@ -116,13 +117,18 @@ async def test_http_error_degrades(monkeypatch: pytest.MonkeyPatch) -> None:
 
     client, _ = _client_with(monkeypatch, boom)
     assert await client.recommendations("555") == []
-    assert await client.status("555") is False
+    assert await client.status("555") is None
 
 
 # ── A4: диалоговый агент ──────────────────────────────────────────────────────
 async def test_agent_message_posts_chat_and_text(monkeypatch: pytest.MonkeyPatch) -> None:
-    reply = {"text": "Нашёл", "events": [], "pending": None, "stop_reason": "answer",
-             "degraded": False}
+    reply = {
+        "text": "Нашёл",
+        "events": [],
+        "pending": None,
+        "stop_reason": "answer",
+        "degraded": False,
+    }
     client, rec = _client_with(monkeypatch, lambda req: httpx.Response(200, json=reply))
     assert await client.agent_message("555", "Go в Перми") == reply
     req = rec.requests[0]
@@ -150,7 +156,6 @@ async def test_agent_confirm_and_reset(monkeypatch: pytest.MonkeyPatch) -> None:
     assert reset.method == "DELETE" and reset.url.params["chat_id"] == "555"
 
 
-
 async def test_similar_maps_endpoint_and_degrades(monkeypatch: pytest.MonkeyPatch) -> None:
     client, rec = _client_with(monkeypatch, lambda req: httpx.Response(200, json=[{"id": 2}]))
     assert await client.similar(1) == [{"id": 2}]
@@ -161,3 +166,30 @@ async def test_similar_maps_endpoint_and_degrades(monkeypatch: pytest.MonkeyPatc
 async def test_similar_missing_event_is_empty(monkeypatch: pytest.MonkeyPatch) -> None:
     client, _ = _client_with(monkeypatch, lambda req: httpx.Response(404, json={}))
     assert await client.similar(1) == []
+
+
+async def test_busy_agent_is_not_a_search_or_registration_request(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    body = {"error": {"code": "session_busy", "message": "Дождитесь ответа"}}
+    client, _ = _client_with(monkeypatch, lambda req: httpx.Response(409, json=body))
+    expected = {"stop_reason": "busy", "text": "Дождитесь ответа"}
+    assert await client.agent_message("555", "да") == expected
+    assert await client.agent_confirm("555", "abc", approve=True) == expected
+    assert not await client.agent_reset("555")
+
+
+@pytest.mark.parametrize("linked", [None, False, True])
+async def test_register_only_when_explicitly_unlinked(
+    monkeypatch: pytest.MonkeyPatch, linked: bool | None
+) -> None:
+    from eventmind.interfaces.bot.handlers import _ensure_account
+
+    def respond(req: httpx.Request) -> httpx.Response:
+        if req.url.path.endswith("/status"):
+            return httpx.Response(200, json={"linked": linked})
+        return httpx.Response(200, json={"created": True})
+
+    client, rec = _client_with(monkeypatch, respond)
+    assert await _ensure_account(client, "555") is (linked is False)
+    assert len(rec.requests) == (2 if linked is False else 1)

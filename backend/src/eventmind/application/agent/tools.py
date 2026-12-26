@@ -23,7 +23,6 @@ from pydantic import BaseModel, Field, model_validator
 
 from eventmind.application.accounts.use_cases import UpdateProfile
 from eventmind.application.agent.session import AgentSession
-from eventmind.application.ports.cache import Cache
 from eventmind.application.ports.llm import ToolSpec
 from eventmind.application.ports.recommender import RecommendationUnitOfWorkFactory, UserPrefs
 from eventmind.application.ports.search import SearchRepository
@@ -32,7 +31,6 @@ from eventmind.application.recommender.profile import ApplyProfileChanges, GetUs
 from eventmind.application.recommender.use_cases import (
     GetRecommendations,
     RecordInteraction,
-    recommendation_cache_key,
 )
 from eventmind.application.search.schemas import SearchFilters
 from eventmind.application.search.use_cases import NlSearch
@@ -440,9 +438,8 @@ class UpdateSettingsTool(AgentTool):
     args_model = SettingsArgs
     requires_confirmation = True
 
-    def __init__(self, update: UpdateProfile, cache: Cache) -> None:
+    def __init__(self, update: UpdateProfile) -> None:
         self._update = update
-        self._cache = cache
 
     def describe(self, args: BaseModel) -> str:
         assert isinstance(args, SettingsArgs)
@@ -460,7 +457,6 @@ class UpdateSettingsTool(AgentTool):
         user = await self._update.execute(
             ctx.user_id, city=_setting(args.city), preferred_format=_setting(args.format)
         )
-        await self._cache.delete(recommendation_cache_key(ctx.user_id))
         return ToolOutput(
             data={"ok": True, "city": user.city, "preferred_format": user.preferred_format}
         )
