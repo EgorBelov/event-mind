@@ -1,8 +1,7 @@
 """Leave-one-out прогон HybridRanker по абляциям + агрегация метрик.
 
-Каждая абляция — вариант `ScoringWeights` (rule-only / content-only /
-bayesian-only / full / full-no-MMR). rng сидируется детерминированно на
-(вариант, пользователь), поэтому Thompson-sampling воспроизводим.
+Варианты получают одинаковых кандидатов и seed для каждого пользователя.
+Перестановка MMR включена только в rule_mmr и full.
 """
 from __future__ import annotations
 
@@ -25,16 +24,20 @@ from eventmind.domain.recommender.weights import ScoringWeights
 KS = (1, 3, 5, 10)
 NOW = datetime(2026, 7, 10, tzinfo=UTC)
 
-_ZERO = {"cosine": 0.0, "bayesian": 0.0, "rule": 0.0, "quality": 0.0, "hype": 0.0, "freshness": 0.0}
-
 
 def default_variants() -> dict[str, ScoringWeights]:
-    """Именованные абляции весов (для сравнения вклада компонентов)."""
+    """Чистые компоненты, парные контроли MMR и полная модель."""
     base = ScoringWeights()
+    zero = ScoringWeights(
+        rule=0, cosine=0, bayesian=0, quality=0, hype=0, freshness=0, skill_gap=0, mmr_lambda=1
+    )
+    rules = dataclasses.replace(zero, rule=base.rule)
     return {
-        "rule_only": ScoringWeights(**{**_ZERO, "rule": base.rule}),
-        "content_only": ScoringWeights(**{**_ZERO, "cosine": base.cosine}),
-        "bayesian_only": ScoringWeights(**{**_ZERO, "bayesian": base.bayesian}),
+        "rule_only": rules,
+        "rule_mmr": dataclasses.replace(rules, mmr_lambda=base.mmr_lambda),
+        "rule_cosine": dataclasses.replace(rules, cosine=base.cosine),
+        "content_only": dataclasses.replace(zero, cosine=base.cosine),
+        "bayesian_only": dataclasses.replace(zero, bayesian=base.bayesian),
         "full": base,
         "full_no_mmr": dataclasses.replace(base, mmr_lambda=1.0),
     }
@@ -47,6 +50,7 @@ class VariantResult:
     ndcg: dict[int, float] = field(default_factory=dict)
     map: float = 0.0
     coverage_at_10: float = 0.0
+    diversity_at_5: float = 0.0
     diversity_at_10: float = 0.0
 
 
@@ -80,6 +84,7 @@ def evaluate_variant(
     ndcg_acc = {k: 0.0 for k in KS}
     ap_acc = 0.0
     recommended: set[int] = set()
+    diversity_5 = 0.0
     diversity_acc = 0.0
     n = len(dataset.users)
 
@@ -91,12 +96,14 @@ def evaluate_variant(
             ndcg_acc[k] += ndcg_at_k(ranked_ids, target, k)
         ap_acc += average_precision(ranked_ids, target)
         recommended.update(ranked_ids[:10])
+        diversity_5 += intra_list_diversity(ranked_ids[:5], dataset.event_embeddings)
         diversity_acc += intra_list_diversity(ranked_ids[:10], dataset.event_embeddings)
 
     res.recall = {k: recall_acc[k] / n for k in KS}
     res.ndcg = {k: ndcg_acc[k] / n for k in KS}
     res.map = ap_acc / n
     res.coverage_at_10 = catalog_coverage(recommended, len(dataset.events))
+    res.diversity_at_5 = diversity_5 / n
     res.diversity_at_10 = diversity_acc / n
     return res
 

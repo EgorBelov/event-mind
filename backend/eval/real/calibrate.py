@@ -207,12 +207,16 @@ def fit(pools: Sequence[Pool], method: str) -> Weights:
 def cross_validate(
     pools: Sequence[Pool], *, method: str = "coord", folds: int = 3, seed: int = 42
 ) -> CalibrationReport:
+    if not 2 <= folds <= len(pools):
+        raise ValueError(f"Нужно 2 ≤ folds ≤ число персон ({len(pools)}), получено {folds}")
+    if len({pool.persona_id for pool in pools}) != len(pools):
+        raise ValueError("Для кросс-валидации нужен один пул на persona_id")
     order = list(pools)
     random.Random(seed).shuffle(order)
-    parts = [order[i::folds] for i in range(folds)] if len(order) >= folds else [order]
+    parts = [order[i::folds] for i in range(folds)]
     results: list[FoldResult] = []
     for i, test in enumerate(parts):
-        train = [p for j, part in enumerate(parts) if j != i for p in part] or test
+        train = [p for j, part in enumerate(parts) if j != i for p in part]
         weights = fit(train, method)
         results.append(
             FoldResult(

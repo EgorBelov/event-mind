@@ -55,3 +55,32 @@ def test_metric_helpers_edge_cases() -> None:
     assert recall_at_k([3, 1, 2], target_id=9, k=2) == 0.0
     assert ndcg_at_k([5, 7], target_id=5, k=2) == 1.0  # rank 1 → 1/log2(2)=1
     assert average_precision([9, 8, 4], target_id=4) == 1.0 / 3
+
+
+def test_pure_ablation_weights_and_separate_mmr_control() -> None:
+    from eval.harness import default_variants
+
+    variants = default_variants()
+    for name in ("rule", "content", "bayesian"):
+        weights = variants[f"{name}_only"]
+        assert weights.mmr_lambda == 1
+        assert weights.skill_gap == 0
+    assert variants["rule_mmr"].mmr_lambda == variants["full"].mmr_lambda < 1
+    assert variants["rule_cosine"].cosine == variants["full"].cosine > 0
+
+
+def test_diversity_at_five_uses_only_first_five() -> None:
+    from eval.harness import default_variants, evaluate_variant
+    from eval.metrics import intra_list_diversity
+
+    dataset = build_dataset()
+    dataset.users = dataset.users[:1]
+    user = dataset.users[0]
+    user.candidate_ids = user.candidate_ids[:10]
+    # Одинаковые баллы сохраняют исходный порядок при отключённом MMR.
+    weights = default_variants()["rule_only"].with_overrides({"rule": 0})
+    result = evaluate_variant(dataset, "ties", weights, seed=42)
+    assert result.diversity_at_5 == intra_list_diversity(
+        user.candidate_ids[:5], dataset.event_embeddings
+    )
+    assert result.diversity_at_5 != result.diversity_at_10

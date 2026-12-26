@@ -69,3 +69,14 @@ def test_scoring_weights_overrides_and_validation() -> None:
                         scoring_weights='{"cosine": "много"}')
     with pytest.raises(ConfigError, match="SCORING_WEIGHTS"):
         validate_config(settings, "api")
+
+
+@pytest.mark.parametrize(("size", "folds"), [(0, 3), (1, 1), (2, 3), (6, 1), (6, 0), (6, -1)])
+def test_cross_validation_requires_independent_folds(size: int, folds: int) -> None:
+    with pytest.raises(ValueError, match="folds"):
+        cross_validate(POOLS[:size], folds=folds)
+
+
+def test_cross_validation_rejects_repeated_persona() -> None:
+    with pytest.raises(ValueError, match="persona_id"):
+        cross_validate([*POOLS, _pool("p0")])

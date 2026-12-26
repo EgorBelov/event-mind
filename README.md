@@ -239,11 +239,12 @@ make eval                                     # печать таблицы ме
 cd backend && uv run python -m eval.run --json /tmp/eval.json
 ```
 
-Метрики **Recall@k / nDCG@k / MAP** + catalog-coverage + intra-list diversity по
-абляциям весов (`rule-only` / `content-only` / `bayesian-only` / `full` /
-`full-no-MMR`) — видно вклад компонентов и trade-off MMR (точность ↔
-разнообразие). В штатном `rule_only` остаётся MMR. Для сравнения с чистыми
-правилами см. [проверку на 30 синтетических наборах](docs/RECOMMENDER.md).
+Метрики Recall@k, nDCG@k, MAP, покрытие каталога@10 и разнообразие ILD@5 и ILD@10.
+`rule_only`, `content_only` и `bayesian_only` изолируют один компонент без MMR.
+`rule_mmr` воспроизводит прежний контроль на синтетике, `rule_cosine` добавляет
+семантическую близость к правилам. Сравнение `full` и `full_no_mmr` показывает
+эффект MMR для гибрида. Исторические результаты относятся к [срезу 328fc6d](docs/RECOMMENDER.md).
+Текущие проверки собраны в [журнале рекомендателя](docs/RECOMMENDER_TESTS.md).
 
 ### Проверка агента и моделей
 

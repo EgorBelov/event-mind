@@ -21,15 +21,16 @@ def format_table(report: EvalReport) -> str:
         "",
         f"{'variant':14} " + " ".join(f"R@{k:<3}" for k in KS) + " "
         + " ".join(f"nDCG@{k:<2}" for k in KS)
-        + f" {'MAP':>6} {'cover':>6} {'divers':>6}",
-        "-" * 96,
+        + f" {'MAP':>6} {'cov@10':>6} {'ILD@5':>6} {'ILD@10':>6}",
+        "-" * 103,
     ]
     for r in report.results:
         recalls = " ".join(f"{r.recall[k]:<4.2f}" for k in KS)
         ndcgs = " ".join(f"{r.ndcg[k]:<6.3f}" for k in KS)
         lines.append(
             f"{r.variant:14} {recalls} {ndcgs} "
-            f"{r.map:>6.3f} {r.coverage_at_10:>6.2f} {r.diversity_at_10:>6.3f}"
+            f"{r.map:>6.3f} {r.coverage_at_10:>6.2f}"
+            f" {r.diversity_at_5:>6.3f} {r.diversity_at_10:>6.3f}"
         )
     return "\n".join(lines)
 
