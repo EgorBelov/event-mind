@@ -1,55 +1,12 @@
 # EventMind
 
-**EventMind** — production-grade, **аккаунт-центричная мультиканальная** система
-агрегации IT-мероприятий и персональных рекомендаций. Пользователь заводит
-**аккаунт**, к которому привязаны каналы доставки (email, Telegram, in-app);
-система собирает события из разных источников, нормализует их LLM'ом, строит
-персональную ленту two-stage-рекомендером и доставляет дайджест по включённым
-каналам. Интерфейсы — адаптивный веб (Next.js) и Telegram-бот, оба поверх
-единого REST API.
+Сервис собирает IT-мероприятия, подбирает события по интересам и целям пользователя и доставляет дайджесты. Сайт и Telegram-бот работают через общий API. Помощник умеет искать события, объяснять рекомендации и предлагать изменения профиля.
 
-Архитектура — **гексагональная** (ports & adapters), async сверху донизу,
-границы слоёв проверяются `import-linter` в CI.
-
-> **v2.** Проект перестроен с нуля. Из v1 (Telegram-центричный, sync-FastAPI +
-> APScheduler) портирована только доменная логика (математика рекомендера,
-> LLM-промпты, парсеры источников, канонизация, фильтры, eval). Архитектура v1
-> **не** наследуется.
->
-> 📋 Аудит текущего состояния и план доработок под тему ВКР —
-> [`docs/PROJECT_REVIEW.md`](docs/PROJECT_REVIEW.md).
->
-> Живой архитектурный документ — [`ARCHITECTURE.md`](ARCHITECTURE.md).
-
----
-
-## Содержание
-
-1. [Возможности](#возможности)
-2. [Архитектура](#архитектура)
-   - [Гексагональные слои](#гексагональные-слои)
-   - [Процессы и хранилища](#процессы-и-хранилища)
-   - [Поток данных: регистрация](#поток-данных-регистрация-транзакционный-outbox)
-3. [Структура монорепо](#структура-монорепо)
-4. [Стек](#стек)
-5. [Модель данных](#модель-данных)
-6. [Рекомендер](#рекомендер-two-stage)
-7. [REST API](#rest-api-обзор)
-8. [Быстрый старт](#быстрый-старт-docker-compose)
-9. [Локальная разработка](#локальная-разработка)
-10. [Проверки и тесты](#проверки-и-тесты)
-11. [Offline-eval](#offline-eval-рекомендера)
-12. [Деплой (k8s/Helm)](#деплой-k8shelm)
-13. [Наблюдаемость и безопасность](#наблюдаемость-и-безопасность)
-14. [Статус milestone'ов](#статус-milestoneов)
-
----
+[Быстрый старт](#быстрый-старт-docker-compose) · [Выбор LLM](#выбор-llm) · [Подробный запуск](docs/LAUNCH.md) · [Архитектура](ARCHITECTURE.md) · [Аудит и план](docs/AUDIT.md) · [Правила разработки](AGENTS.md)
 
 ## Возможности
 
-- **Аккаунт-центричная модель.** Идентичность — аккаунт (email); Telegram —
-  привязанный канал, а не первичный ключ. Развязка от Telegram — ключевое отличие
-  от v1.
+- **Аккаунт-центричная модель.** Начать можно через сайт или бота. История связана с идентификатором аккаунта.
 - **Аутентификация.** Email+пароль (argon2, JWT в httpOnly-cookie, верификация
   email и сброс пароля через транзакционный outbox), **Google OAuth**
   (`POST /auth/google`), привязка Telegram deep-link-токеном.
@@ -68,97 +25,6 @@
 - **Клиенты.** Next.js-веб (лента · NL-поиск · карточка · инбокс · настройки) и
   Telegram-бот (лента · feedback · поиск) — оба тонкие клиенты поверх API.
 
-## Архитектура
-
-### Гексагональные слои
-
-Правило зависимостей: `interfaces → application → domain`; `infrastructure`
-реализует порты `application`; `domain` наружу не импортирует ничего
-(фреймворки/I-O). Каждый источник / скорер / провайдер / канал — за интерфейсом,
-регистрируется в реестре.
-
-```
-                          ВХОДНЫЕ АДАПТЕРЫ (interfaces)
-        ┌──────────────┬───────────────┬──────────────┬──────────────┐
-        │  api         │  bot          │  worker      │  cli         │
-        │  (FastAPI)   │  (aiogram 3)  │  (arq)       │  (seed)      │
-        └──────┬───────┴───────┬───────┴──────┬───────┴──────────────┘
-               │  вызывают use-cases           │
-               ▼                               ▼
-     ╔══════════════════════════════════════════════════════════════╗
-     ║                     application                                ║
-     ║   use-cases (RegisterUser, GetRecommendations, SendUserDigest, ║
-     ║   NlSearch, LoadSource, NormalizeRawEvents, …)                 ║
-     ║   + ПОРТЫ (Protocol): repositories, UnitOfWork, Cache,         ║
-     ║     TaskQueue, LLMGateway, EmbeddingProvider, EventSource,     ║
-     ║     NotificationChannel, GoogleTokenVerifier, …                ║
-     ╚════════════════════════════╤═════════════════════╤════════════╝
-              реализуют порты      │                     │  использует
-                                   ▼                     ▼
-     ┌──────────────────────────────────────┐  ╔═══════════════════════╗
-     │           infrastructure             │  ║        domain         ║
-     │  async-SQLAlchemy-репозитории + UoW  │  ║  чистые сущности/VO   ║
-     │  + transactional outbox              │  ║  доменные сервисы:    ║
-     │  LLM (GigaChat/DeepSeek, breaker)  │  ║  • математика         ║
-     │  EmbeddingProvider (MiniLM-384)      │  ║    рекомендера        ║
-     │  arq TaskQueue · Redis Cache         │  ║  • таксономия/города  ║
-     │  NotificationChannel: SMTP/TG/in-app │  ║  • series_slug        ║
-     │  HTTP-парсеры источников · телеметрия │  ║  Без I/O, без ORM.    ║
-     └──────────────────┬───────────────────┘  ╚═══════════════════════╝
-                        ▼
-          PostgreSQL + pgvector (HNSW)   ·   Redis   ·   SMTP   ·   LLM API
-```
-
-### Процессы и хранилища
-
-Каждый процесс — отдельный контейнер, stateless, реплицируемый. Единый
-backend-образ обслуживает `api`/`worker`/`bot` (команда различает роль).
-
-```
-   Web (Next.js)                         Telegram-бот (aiogram)
-      │  /bff/[...] прокси                    │  BotApiClient
-      │  httpOnly-cookie same-site            │  X-API-Key (внутренний)
-      ▼                                       ▼
-  ┌───────────────────────── api (FastAPI, async) ─────────────────────────┐
-  │  /api/v1  ·  JWT-cookie  ·  CORS  ·  /health /ready  ·  /metrics        │
-  └───────┬───────────────────────────────────────────────────┬───────────┘
-          │ читает/пишет                     enqueue │          │ pub метрики
-          ▼                                          ▼          ▼
-   ┌──────────────┐   transactional outbox    ┌───────────┐   Prometheus
-   │ PostgreSQL   │◀────────────────────────▶ │  Redis    │   → Grafana
-   │  + pgvector  │                           │  очередь  │   + alerts
-   │  (HNSW-kNN)  │                           │  + кэш    │
-   └──────▲───────┘                           └─────┬─────┘
-          │ читает/пишет                            │ потребляет очередь + cron
-          │                                         ▼
-          │                          ┌──────────────────────────────┐
-          └──────────────────────────│  worker (arq)                │
-                                     │  process_outbox · ingest ·   │
-                                     │  normalize · send_digest ·   │
-                                     │  cron: schedule_digests      │
-                                     └──────────────────────────────┘
-```
-
-Планировщик отдельным процессом не нужен — arq **cron встроен в worker** и
-дедуплицируется между репликами через Redis-lock.
-
-### Поток данных: регистрация (транзакционный outbox)
-
-Надёжная публикация доменных событий: агрегат и событие пишутся в БД **одной
-транзакцией**, релей в очередь — отдельно, поэтому письмо не теряется при сбоях.
-
-```
-POST /api/v1/auth/register  →  RegisterUser (application)
-  └─ UnitOfWork (ОДНА транзакция):
-        users.add + channels.add(email) + preferences.add + tokens.add
-        add_event(UserRegistered{verification_token})  ──► строка в outbox
-        commit                          (агрегаты + событие атомарно)
-  └─ TaskQueue.enqueue("process_outbox")  ──► Redis/arq
-worker: process_outbox → OutboxProcessor
-  └─ handler(user.registered) → Jinja2EmailRenderer → SmtpEmailChannel → письмо
-     (dev: перехват Mailhog;  prod: Yandex/Mail.ru SMTP)
-```
-
 ## Структура монорепо
 
 ```
@@ -167,7 +33,7 @@ backend/                       Python 3.12 · uv · гексагон
     domain/                    чистые сущности/VO/доменные сервисы (без I/O)
       accounts/  events/  recommender/  notifications/
     application/               use-cases + порты (Protocol)
-      accounts/ ingestion/ recommender/ notifications/ search/ ports/ outbox/
+      accounts/ agent/ ingestion/ recommender/ notifications/ search/ ports/ outbox/
     infrastructure/            адаптеры портов
       db/ (репо+UoW+outbox)  llm/  embedding/  sources/  notifications/
       cache/  queue/  security/  telemetry/
@@ -175,16 +41,16 @@ backend/                       Python 3.12 · uv · гексагон
       api/ (роутеры+DI)  bot/ (aiogram)  worker/ (arq)  cli/ (seed)
     config.py                  pydantic-settings + fail-fast validate (exit 78)
   eval/                        offline-eval harness (вне src/ — tooling)
-  alembic/                     async-миграции 0001–0005 (pgvector + HNSW)
-  tests/  unit/ (160)  integration/ (31, testcontainers)
+  alembic/                     async-миграции Alembic (pgvector + HNSW)
+  tests/  unit/  integration/ (testcontainers)
 web/                           Next.js 14 (App Router, standalone) + BFF-прокси
 deploy/
   docker-compose.yml           dev-стек
   helm/eventmind/              prod: Deployments + HPA + PDB + Ingress + hooks
   prometheus/ (alerts)  grafana/ (дашборды)  loadtest/ (k6)
-docs/PROJECT_REVIEW.md         аудит проекта и план доработок под тему ВКР
-docs/LAUNCH.md                 запуск с нуля (Windows 11 / macOS) + промпт для Claude Code
-ARCHITECTURE.md   CLAUDE.md   Makefile   .env.example
+docs/AUDIT.md                  оценка, измерения и план работ
+docs/LAUNCH.md                 запуск с нуля (Windows 11 / macOS)
+ARCHITECTURE.md   AGENTS.md   Makefile   .env.example
 ```
 
 ## Стек
@@ -206,8 +72,7 @@ ARCHITECTURE.md   CLAUDE.md   Makefile   .env.example
 
 ## Модель данных
 
-Единая консистентная схема, `vector(384)` + HNSW-индексы под hot-path с день 1
-(миграции `0001`–`0005`):
+Схема версионируется миграциями [Alembic](backend/alembic/versions).
 
 - **`users`** — аккаунт: email (unique), `password_hash` (argon2, nullable для
   OAuth), `email_verified`, `is_active`, `oauth_provider/sub`, `city`,
@@ -222,6 +87,8 @@ ARCHITECTURE.md   CLAUDE.md   Makefile   .env.example
   `series_slug` (индекс), `quality_score`/`hype_score`.
 - **`interactions` · `user_topic_stats`** — фидбек и Bayesian-статистики
   (α/β по темам) для online-обучения.
+- **`user_profiles`** — интересы, цели и недостающие навыки.
+- **`agent_tool_calls`** — журнал работы агента.
 - **`notifications`** — in-app инбокс + лог доставки.
 
 ## Рекомендер (two-stage)
@@ -242,7 +109,7 @@ try/except (сбой одного не рушит выдачу):
 | quality | LLM-оценка 1–10 | 0.5 | `events.quality_score` |
 | hype | LLM-оценка 1–10 | 0.3 | `events.hype_score` |
 | freshness | exp-decay по дате | 2.0 | `scoring.py` |
-| skill_gap / bandit / gnn | заделы под флагами | 3.0 / 2.0 / 3.0 | `weights.py` |
+| skill_gap | соответствие недостающим навыкам | 3.0 | `scoring.py` |
 
 Поверх — **MMR-rerank** (λ=0.7) + **series anti-flood** (из одинаковых
 `series_slug` остаётся ближайший к now). Cold-start bayesian=0 (без стат не льём
@@ -262,12 +129,13 @@ Bayesian-стат + прогрев user-эмбеддинга + инвалида�
 | auth | `POST /auth/{register,login,logout,refresh,verify-email,password-reset,password-reset/confirm,google}` |
 | users | `GET/PATCH /users/me` · `GET/PUT /users/me/profile` (текст «о себе» → модель интересов) · `GET/PATCH /users/me/preferences` |
 | channels | `POST /channels/telegram/{link-token,confirm}` |
-| events | `GET /events/nl-search` · `GET /events/{id}` |
+| events | `GET /events/nl-search` · `GET /events/{id}` · `GET /events/{id}/{similar,explain}` |
 | recommendations | `GET /recommendations` · `POST /interactions` |
 | notifications | `GET /notifications` · `POST /notifications/{id}/read` · `GET /notifications/unsubscribe` |
 | ingestion | `POST /ingestion/{load-source,load-all,normalize,retry-failed,backfill-embeddings}` · `GET /ingestion/status` |
 | bot (internal) | `GET /bot/{status,recommendations}` · `POST /bot/interactions` (X-API-Key) |
-| ops | `/health` · `/ready` · `/metrics` · `POST /admin/llm/{status,reprobe}` |
+| agent | `POST /agent/{messages,confirm}` · `GET/DELETE /agent/session` |
+| ops | `/health` · `/ready` · `/metrics` · `GET /admin/llm/status` · `POST /admin/llm/reprobe` |
 
 ## Быстрый старт (docker compose)
 
@@ -279,10 +147,10 @@ make up                   # pg + redis + api + web + worker + prometheus + grafa
 ```
 
 > 📖 **Запуск с нуля** (что скачать, ключи, переменные `.env`, порядок, Windows 11,
-> траблшутинг, готовый промпт для Claude Code) — [`docs/LAUNCH.md`](docs/LAUNCH.md).
+> диагностика ошибок) — [`docs/LAUNCH.md`](docs/LAUNCH.md).
 >
 > Образ backend включает эмбеддинги: torch (CPU-сборка) + MiniLM-384. Модель
-> (~470 МБ) скачивается при первой нормализации в volume `hf-cache`. Лёгкий
+> скачивается при первой нормализации в volume `hf-cache`. Лёгкий
 > образ без ML: `docker build --build-arg EXTRAS="--extra bot" backend`.
 
 | Сервис | URL |
@@ -337,7 +205,7 @@ uv run uvicorn eventmind.interfaces.api.main:app --reload
 **Web** (Node 20+):
 
 ```bash
-cd web && npm install && npm run dev    # http://localhost:3000
+cd web && npm ci && npm run dev    # http://localhost:3000
 ```
 
 Переменные окружения — в [`.env.example`](.env.example) с комментариями. Каждый
@@ -350,8 +218,8 @@ cd web && npm install && npm run dev    # http://localhost:3000
 make lint          # ruff
 make typecheck     # mypy (strict) по src + eval
 make imports       # import-linter — границы гексагональных слоёв
-make test-unit     # 155 unit-тестов (чистый домен/use-cases/скореры на фейках)
-make test-integration   # 31 integration через testcontainers (нужен Docker)
+make test-unit     # unit-тесты (чистый домен/use-cases/скореры на фейках)
+make test-integration   # integration через testcontainers (нужен Docker)
 ```
 
 CI (GitHub Actions) прогоняет то же на `pgvector/pgvector:pg16`, плюс web
@@ -374,7 +242,21 @@ cd backend && uv run python -m eval.run --json /tmp/eval.json
 `full-no-MMR`) — видно вклад компонентов и trade-off MMR (точность ↔
 разнообразие).
 
+### Проверка агента и моделей
+
+Внешние проверки расходуют квоту. Из `backend` с ключами в корневом `.env`:
+
+```bash
+uv run --env-file ../.env --extra dev pytest eval/test_gigachat_live.py
+uv run --env-file ../.env python -m eval.agent toolcalls
+```
+
+Первый тест принудительно использует GigaChat. Второй оценивает выбор инструмента и аргументы активного провайдера на 38 репликах. Для симуляции диалога нужны корпус и разметка, см. [план оценки](docs/AUDIT.md).
+
 ## Деплой (k8s/Helm)
+
+Для staging и prod задайте непустой `API_SHARED_SECRET` в API и боте и общий `JWT_SECRET` в API и worker. При отсутствии обязательных секретов соответствующий процесс завершается с кодом 78.
+
 
 Чарт — [`deploy/helm/eventmind`](deploy/helm/eventmind):
 
@@ -382,7 +264,7 @@ cd backend && uv run python -m eval.run --json /tmp/eval.json
 helm upgrade --install eventmind deploy/helm/eventmind -f values.prod.yaml
 ```
 
-Deployment'ы `api`/`worker`/`web` (+opt `bot`) из единого backend-образа,
+Deployment'ы `api`/`worker`/`web` (+opt `bot`) из образов backend и web,
 ConfigMap + Secret, liveness/readiness-probes, **HPA** (api/web по CPU; worker по
 CPU + опц. external-metric длины очереди arq), **PDB** для api, миграции —
 **Helm-hook Job** (`alembic upgrade head` pre-install/pre-upgrade), Ingress
@@ -412,21 +294,3 @@ make load-test BASE_URL=http://localhost:8000   # deploy/loadtest/k6-smoke.js
   (`hmac.compare_digest`), prompt-safety (sanitize + границы user-text перед LLM),
   верификация email/каналов перед рассылкой, unsubscribe-ссылки, whitelisted
   health/docs, секреты вне репозитория.
-
-## Статус milestone'ов
-
-Все milestone'ы контракта закрыты (M0–M8):
-
-| | Milestone | Суть |
-|---|---|---|
-| M0 | Скелет + инфра | гексагон, compose, CI, OTel, первая миграция (pgvector) |
-| M1 | Аккаунты + auth | JWT httpOnly, UoW + транзакционный outbox, SMTP |
-| M2 | LLM Gateway | GigaChat или DeepSeek (breaker/cooldown) + EmbeddingProvider |
-| M3 | Ingestion | habr/rss/kudago, LLM-нормализация, идемпотентность/DLQ |
-| M4 | Рекомендер | two-stage, чистая математика, online-обучение, кэш |
-| M5 | Мультиканальность | email/telegram/in-app за портом, дайджест cron→queue |
-| M6 | Веб-клиент | Next.js + BFF-прокси, NL-поиск, профиль, Google OAuth |
-| M7 | Telegram-бот | aiogram поверх API (чистый HTTP-клиент) |
-| M8 | Прод + eval | k8s/Helm+HPA, дашборды/алерты, load-test, offline-eval |
-
-Подробности каждого — в [`ARCHITECTURE.md`](ARCHITECTURE.md).

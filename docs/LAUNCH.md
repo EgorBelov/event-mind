@@ -1,8 +1,7 @@
 # EventMind — запуск с нуля
 
 Пошаговая инструкция: что скачать, какие ключи получить, какие переменные
-прописать и в каком порядке всё запускать. В конце — готовый **промпт для
-Claude Code**, который проходит те же шаги сам.
+прописать и в каком порядке всё запускать.
 
 Основная машина — **Windows 11, обычный PowerShell**. WSL как рабочая среда
 **не нужен**: Docker Desktop использует WSL2 только внутри себя как движок, а
@@ -30,7 +29,6 @@ Claude Code**, который проходит те же шаги сам.
 | **Docker Desktop** | контейнеры | A, B | `winget install -e --id Docker.DockerDesktop` |
 | **uv** | Python-зависимости backend; сам ставит Python 3.12 | B | `winget install -e --id astral-sh.uv` |
 | **Node.js LTS** (22+) | web вне Docker | B | `winget install -e --id OpenJS.NodeJS.LTS` |
-| **Claude Code** | разработка с помощником | по желанию | `irm https://claude.ai/install.ps1 \| iex` |
 | k6 | нагрузочный смоук | по желанию | `winget install -e --id k6.k6` |
 
 После установки Docker Desktop:
@@ -55,8 +53,8 @@ node --version          # режим B
 
 ```powershell
 cd $HOME
-git clone https://github.com/EgorBelov/event_mind.git
-cd event_mind
+git clone https://github.com/EgorBelov/event-mind.git
+cd event-mind
 ```
 
 Окончания строк: в репозитории лежит `.gitattributes` (`eol=lf`), поэтому Git
@@ -110,12 +108,14 @@ uv run --no-project python -c "import secrets; print(secrets.token_hex(32))"
 | `LOG_JSON` | `false` — читаемые логи в dev | по желанию |
 | `INGEST_SCHEDULE_HOURS` | часы UTC загрузки источников по расписанию, по умолчанию `0,6,12,18`; пусто — выключено (каждый прогон — LLM-вызовы на новые события) | по желанию |
 | `DATABASE_URL`, `REDIS_URL`, `SMTP_*`, `CORS_ORIGINS`, `PUBLIC_WEB_URL`, `API_INTERNAL_URL` | **оставить как в примере** — рассчитаны на Docker | не трогать |
-| `GOOGLE_MODEL`, `NORMALIZE_BATCH_SIZE`, `MAX_NORMALIZE_RETRIES`, `OTEL_*` | тонкая настройка | не трогать |
+| `NORMALIZE_BATCH_SIZE`, `MAX_NORMALIZE_RETRIES`, `OTEL_*` | тонкая настройка | не трогать |
 
 `DATABASE_URL`, `REDIS_URL` и `API_INTERNAL_URL` для контейнеров compose всё
 равно подставляет сам; для режима B их переопределяют в оболочке (п. 6).
 
 ---
+
+При смене модели или ключа пересоздайте процессы API и worker. Для staging и prod обязательны общий JWT_SECRET у API и worker и API_SHARED_SECRET у API и бота. Секреты задаются через окружение.
 
 ## 4. Запустить стек (режим A)
 
@@ -211,7 +211,7 @@ dc exec postgres psql -U eventmind -c "SELECT count(*) AS events, count(embeddin
 берётся из кэша. Если часть событий осталась без вектора — их досчитает
 hourly-backfill или ручной `backfill-embeddings`.
 
-**Состояние LLM-цепочки** (какие звенья включены, cooldown):
+**Статус провайдера и автоматического выключателя**:
 
 ```powershell
 Invoke-RestMethod -Uri "http://localhost:8000/api/v1/admin/llm/status" -Headers $h
@@ -264,7 +264,7 @@ uv run --env-file ../.env arq eventmind.interfaces.worker.main.WorkerSettings
 uv run --env-file ../.env python -m eventmind.interfaces.bot.main
 ```
 
-Первый вызов эмбеддингов скачает модель MiniLM (~120 МБ) в кэш HuggingFace.
+Первый вызов эмбеддингов скачает модель MiniLM в кэш HuggingFace.
 Предупреждение про симлинки на Windows безвредно; убрать:
 `setx HF_HUB_DISABLE_SYMLINKS_WARNING 1`.
 
@@ -272,7 +272,7 @@ uv run --env-file ../.env python -m eventmind.interfaces.bot.main
 
 ```powershell
 cd web
-npm install
+npm ci
 $env:API_BASE_URL = "http://localhost:8000"
 npm run dev            # http://localhost:3000
 ```
@@ -306,8 +306,7 @@ dc logs -f bot
 **Привязка аккаунта:** веб → **Настройки → Привязка Telegram** → открыть
 выданную ссылку `t.me/<бот>?start=<токен>` → в боте `/feed`.
 
-Сейчас бот работает только с привязанным веб-аккаунтом; регистрация прямо в
-боте — задача B1 в `docs/PROJECT_REVIEW.md`.
+Если аккаунт уже есть на сайте, используйте ссылку привязки до отдельной регистрации в боте.
 
 ---
 
@@ -371,53 +370,3 @@ dc up --build -d # пересобрать после изменений кода
 | Бот молчит | Нет `BOT_TOKEN` / `API_SHARED_SECRET`, не запущен профиль `bot`, или аккаунт не привязан (`/start <токен>`) |
 | Веб не видит API в режиме B | Не задан `API_BASE_URL=http://localhost:8000` перед `npm run dev` |
 | В режиме B `connection refused` к БД | Не выполнен п. 6.3 в этом окне PowerShell или не запущены `postgres` / `redis` |
-
----
-
-## 12. Промпт для Claude Code
-
-Открыть терминал в папке репозитория, запустить `claude` и вставить текст
-ниже целиком. (Claude Code на Windows выполняет команды через Git Bash —
-`docker`, `uv`, `curl` там работают так же.)
-
-```text
-Задача: поднять EventMind локально с нуля и проверить, что он работает.
-Инструкция — docs/LAUNCH.md, выполняй её по шагам. Контекст проекта — CLAUDE.md
-и docs/PROJECT_REVIEW.md.
-
-Окружение: Windows 11 (или macOS — уточни по `uname`/`ver`), Docker Desktop,
-работа в обычной Windows, без WSL как рабочей среды.
-
-Правила:
-- Никогда не печатай значения секретов из .env и не коммить .env. Проверяй
-  только, заполнена ли переменная (например, через grep -c '^GIGACHAT_API_KEY=.\+').
-- После каждого шага проверяй результат. При ошибке остановись, покажи вывод
-  и предложи исправление; не обходи проблему молча.
-- Ничего не удаляй (в том числе docker-тома) без моего подтверждения.
-- Не меняй код проекта; если для запуска нужен фикс — сначала спроси.
-
-Шаги:
-1. Проверь установленные инструменты (п. 0): git, docker (Client и Server),
-   docker compose, uv, node. Чего не хватает — скажи, какой командой поставить.
-2. Проверь .env (п. 3): есть ли файл; заполнены ли GIGACHAT_API_KEY (или другой
-   LLM-ключ), JWT_SECRET, API_SHARED_SECRET; для бота — BOT_TOKEN и
-   TELEGRAM_BOT_USERNAME. Если .env нет — создай из .env.example и попроси меня
-   вписать ключи; пустые JWT_SECRET и API_SHARED_SECRET можешь сгенерировать сам.
-3. Режим A (п. 4): docker compose -f deploy/docker-compose.yml up --build -d;
-   дождись healthy; проверь /health, /ready, веб :3000, Mailhog :8025.
-4. Демо-аккаунт (п. 5): seed через `docker compose run --rm api ...`.
-5. События (п. 5): load-all?limit=50 с заголовком X-API-Key из
-   API_SHARED_SECRET; дальше нормализует worker — жди, повторяя
-   ingestion/status, пока raw не станет 0 (при зависании — normalize?limit=100
-   вручную). Покажи итоговый status и events / with_embedding из psql.
-6. Убедись, что with_embedding = events (events_without_embedding = 0). Если
-   нет — вызови backfill-embeddings; не помогло — найди причину в логах api /
-   worker (event_embedding_failed, embedding_backfill_failed) и покажи мне.
-7. Бот (п. 7): если задан BOT_TOKEN — подними его и подскажи, как привязать
-   аккаунт через веб.
-8. Прогони проверки (п. 9): ruff, mypy, lint-imports, pytest tests/unit.
-
-Итоговый отчёт: какие сервисы подняты и на каких адресах; сколько событий и
-сколько с эмбеддингами; какие звенья LLM-цепочки активны
-(/api/v1/admin/llm/status); результаты тестов; что не удалось и почему.
-```

@@ -11,7 +11,7 @@ src/eventmind/
 ├─ domain/          # чистые сущности/VO/доменные сервисы, без I/O
 ├─ application/     # use-case'ы + порты (репозитории, шины, gateway'и, каналы)
 ├─ infrastructure/  # адаптеры портов: async-SQLAlchemy, Redis, LLM, каналы, телеметрия
-└─ interfaces/      # входные адаптеры: FastAPI (api), aiogram (bot), arq (worker), scheduler
+└─ interfaces/      # входные адаптеры: FastAPI (api), aiogram (bot), arq (worker)
 ```
 
 Правило зависимостей: `interfaces → application → domain`; `infrastructure`
@@ -22,7 +22,7 @@ import-linter).
 
 ```bash
 uv sync --extra dev          # установить зависимости в .venv
-uv run pytest                # unit-тесты (integration требуют Docker)
+uv run pytest tests/unit     # отдельно tests/integration с Docker
 uv run ruff check .          # линт
 uv run mypy src              # строгая типизация
 uv run lint-imports          # границы слоёв
