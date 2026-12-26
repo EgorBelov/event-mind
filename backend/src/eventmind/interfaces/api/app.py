@@ -14,7 +14,7 @@ from fastapi import FastAPI
 from starlette.middleware.cors import CORSMiddleware
 
 from eventmind import __version__
-from eventmind.config import Settings, get_settings
+from eventmind.config import Settings, get_settings, validate_or_exit
 from eventmind.infrastructure.logging import configure_logging
 from eventmind.infrastructure.telemetry.tracing import setup_tracing
 from eventmind.interfaces.api.container import build_container
@@ -62,6 +62,7 @@ def _build_lifespan(settings: Settings) -> Lifespan:
 def create_app(settings: Settings | None = None) -> FastAPI:
     """Собрать FastAPI-приложение. Точка сборки (composition root) API-процесса."""
     settings = settings or get_settings()
+    validate_or_exit(settings, "api")
     configure_logging(level=settings.log_level, json_output=settings.log_json)
 
     app = FastAPI(

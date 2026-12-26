@@ -5,10 +5,6 @@ Fail-fast: до сборки приложения валидируем конф�
 """
 from __future__ import annotations
 
-from eventmind.config import get_settings, validate_or_exit
 from eventmind.interfaces.api.app import create_app
 
-_settings = get_settings()
-validate_or_exit(_settings, "api")
-
-app = create_app(_settings)
+app = create_app()

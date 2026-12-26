@@ -198,9 +198,15 @@ def validate_config(settings: Settings, context: Context) -> list[str]:
     Пустой список — конфиг валиден. Побочно поднимает `ConfigError`, если
     что-то критичное пусто (см. `validate_or_exit`).
     """
+    required = _REQUIRED[context]
+    if settings.environment != "dev":
+        if context in ("api", "worker"):
+            required += ("jwt_secret",)
+        if context == "api":
+            required += ("api_shared_secret",)
     missing = [
         _HUMAN_NAMES.get(key, key.upper())
-        for key in _REQUIRED[context]
+        for key in required
         if not _is_set(getattr(settings, key, None))
     ]
     if missing:
@@ -225,18 +231,6 @@ def validate_or_exit(settings: Settings, context: Context) -> None:
     except ConfigError as exc:
         sys.stderr.write(f"[config] {exc}\n")
         raise SystemExit(78) from exc
-
-    # На проде пустой JWT/секрет — не падаем, но это опасно: пусть будет видно.
-    if settings.environment == "prod":
-        prod_secrets = (
-            ("api_shared_secret", "API_SHARED_SECRET"),
-            ("jwt_secret", "JWT_SECRET"),
-        )
-        for attr, human in prod_secrets:
-            if not _is_set(getattr(settings, attr)):
-                sys.stderr.write(
-                    f"[config] ВНИМАНИЕ: {human} пуст в prod — это небезопасно.\n"
-                )
 
 
 @lru_cache

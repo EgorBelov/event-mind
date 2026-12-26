@@ -1,4 +1,5 @@
 """Unit: fail-fast валидация конфига под контексты + выход с кодом 78."""
+
 from __future__ import annotations
 
 import pytest
@@ -48,3 +49,26 @@ def test_validate_or_exit_passes_on_good_config() -> None:
 def test_cors_origin_list_parsing() -> None:
     s = _settings(cors_origins="http://a.com, http://b.com ,")
     assert s.cors_origin_list == ["http://a.com", "http://b.com"]
+
+
+@pytest.mark.parametrize("env", ["staging", "prod"])
+def test_deployed_api_requires_both_secrets(env: str) -> None:
+    from eventmind.interfaces.api.app import create_app
+
+    settings = _settings(environment=env, api_shared_secret=" ", jwt_secret="")
+    with pytest.raises(ConfigError) as exc:
+        validate_config(settings, "api")
+    assert "API_SHARED_SECRET" in str(exc.value) and "JWT_SECRET" in str(exc.value)
+    with pytest.raises(SystemExit) as exit_info:
+        create_app(settings)
+    assert exit_info.value.code == 78
+    assert validate_config(_settings(environment=env, jwt_secret="configured"), "api") == []
+
+
+def test_worker_signs_with_configured_secret_outside_dev() -> None:
+    with pytest.raises(ConfigError, match="JWT_SECRET"):
+        validate_config(_settings(environment="prod", jwt_secret=""), "worker")
+    assert (
+        validate_config(_settings(environment="dev", jwt_secret="", api_shared_secret=""), "api")
+        == []
+    )
