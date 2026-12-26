@@ -47,6 +47,8 @@ _SYSTEM_PROMPT = """
 
 
 class SkillGapsSchema(BaseModel):
+    """Определи навыки, которых не хватает для достижения целей пользователя."""
+
     skill_gaps: list[str] = Field(
         default_factory=list, description="Недостающие для целей темы/технологии (slug'и)"
     )

@@ -239,7 +239,6 @@ class NlSearch:
                     LLMMessage(role="user", content=f"<query>{query}</query>"),
                 ],
                 temperature=0.3,
-                max_tokens=200,
             )
         except Exception as exc:
             _logger.warning("hyde_failed", error=str(exc))

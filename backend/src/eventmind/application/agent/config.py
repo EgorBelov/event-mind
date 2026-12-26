@@ -8,7 +8,7 @@ from dataclasses import dataclass
 class AgentConfig:
     max_steps: int = 5  # вызовов LLM на один ход
     max_tool_calls_per_step: int = 4
-    max_tokens_per_turn: int = 24_000
+    max_tokens_per_turn: int = 0
     history_limit: int = 24  # сообщений истории, которые видит модель
     session_ttl_seconds: int = 3600
     message_max_chars: int = 2000

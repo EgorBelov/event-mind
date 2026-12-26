@@ -320,6 +320,12 @@ async def test_step_limit_stops_the_loop() -> None:
     assert reply.events  # найденное всё равно показываем
 
 
+async def test_default_turn_has_no_token_cap() -> None:
+    h = Harness([_call("search_events", tokens=30000), _answer("Готово")])
+    reply = await h.turn.execute(1, "ищи")
+    assert reply.stop_reason != "token_limit" and len(h.llm.calls) == 2
+
+
 async def test_token_limit_stops_the_loop() -> None:
     config = AgentConfig(max_tokens_per_turn=100)
     h = Harness([_call("search_events", tokens=150), _answer("не дойдём")], config=config)

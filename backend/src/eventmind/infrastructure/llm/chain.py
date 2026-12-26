@@ -2,9 +2,10 @@
 
 invoke идёт по включённым звеньям до первого успеха; звенья на cooldown
 пропускаются; открытый circuit-breaker отсекает всё сразу. Совместимо и с
-langchain-моделями (Gemini/Groq), и с фейками в тестах — звено типизировано
+langchain-моделями (GigaChat, DeepSeek), и с фейками в тестах — звено типизировано
 структурным протоколом `ChatModel`.
 """
+
 from __future__ import annotations
 
 import asyncio
@@ -62,9 +63,6 @@ class ProviderLink:
     name: str
     factory: Callable[[], ChatModel]
     enabled: bool = True
-    # Поле лимита длины ответа у модели: max_tokens (DeepSeek/Groq) или
-    # max_output_tokens (Gemini).
-    max_tokens_field: str = "max_tokens"
     _model: ChatModel | None = None
 
     def model(self) -> ChatModel:
@@ -75,6 +73,7 @@ class ProviderLink:
 
 def _to_lc(messages: Sequence[LLMMessage]) -> list[BaseMessage]:
     out: list[BaseMessage] = []
+    names = {call.id: call.name for msg in messages for call in msg.tool_calls}
     for m in messages:
         if m.role == "system":
             out.append(SystemMessage(content=m.content))
@@ -89,7 +88,13 @@ def _to_lc(messages: Sequence[LLMMessage]) -> list[BaseMessage]:
                 )
             )
         elif m.role == "tool":
-            out.append(ToolMessage(content=m.content, tool_call_id=m.tool_call_id or ""))
+            out.append(
+                ToolMessage(
+                    content=m.content,
+                    tool_call_id=m.tool_call_id or "",
+                    name=names.get(m.tool_call_id or ""),
+                )
+            )
         else:
             out.append(HumanMessage(content=m.content))
     return out
@@ -146,9 +151,7 @@ def _tool_calls(message: Any) -> tuple[ToolCall, ...]:
     return tuple(calls)
 
 
-def _tuned(
-    model: ChatModel, link: ProviderLink, temperature: float | None, max_tokens: int | None
-) -> ChatModel:
+def _tuned(model: ChatModel, temperature: float | None, max_tokens: int | None) -> ChatModel:
     """Модель с параметрами конкретного вызова.
 
     langchain-модели — pydantic-объекты: `model_copy(update=...)` даёт копию с
@@ -159,7 +162,7 @@ def _tuned(
     if temperature is not None:
         update["temperature"] = temperature
     if max_tokens is not None:
-        update[link.max_tokens_field] = max_tokens
+        update["max_tokens"] = max_tokens
     copy = getattr(model, "model_copy", None)
     if not update or copy is None:
         return model
@@ -186,13 +189,11 @@ class LLMChain:
         breaker: CircuitBreaker,
         cooldown: ProviderCooldown,
         timeout_seconds: float = 45.0,
-        default_temperature: float = 0.3,
     ) -> None:
         self._links = links
         self._breaker = breaker
         self._cooldown = cooldown
         self._timeout = timeout_seconds
-        self._default_temperature = default_temperature
 
     # ── публичный контракт LLMGateway ────────────────────────────────────
     async def complete(
@@ -226,9 +227,7 @@ class LLMChain:
         async def call(model: ChatModel) -> Any:
             return await model.bind_tools(schemas).ainvoke(lc)
 
-        provider, message = await self._run(
-            call, temperature=temperature, max_tokens=max_tokens
-        )
+        provider, message = await self._run(call, temperature=temperature, max_tokens=max_tokens)
         usage = _count_tokens(provider, message)
         return ToolStep(
             text=_content_text(message),
@@ -257,7 +256,7 @@ class LLMChain:
         lc = _to_lc(messages)
 
         async def call(model: ChatModel) -> Any:
-            return await model.with_structured_output(schema).ainvoke(lc)
+            return await model.with_structured_output(schema, method="function_calling").ainvoke(lc)
 
         provider, result = await self._run(call, temperature=temperature)
         return StructuredResult(value=result, provider=provider)
@@ -276,9 +275,7 @@ class LLMChain:
 
         enabled = [link for link in self._links if link.enabled]
         if not enabled:
-            raise LLMUnavailable(
-                "Нет настроенных LLM-провайдеров (задай GOOGLE_API_KEY или GROQ_API_KEY)"
-            )
+            raise LLMUnavailable("Не задан ключ выбранного LLM-провайдера")
 
         last_exc: Exception | None = None
         for link in enabled:
@@ -287,17 +284,15 @@ class LLMChain:
                 continue
             started = time.perf_counter()
             try:
-                model = _tuned(link.model(), link, temperature, max_tokens)
+                model = _tuned(link.model(), temperature, max_tokens)
                 result = await asyncio.wait_for(call(model), timeout=self._timeout)
             except Exception as exc:  # любой сбой звена — пробуем следующее
                 last_exc = exc
                 self._cooldown.record_failure(link.name)
                 LLM_REQUESTS_TOTAL.labels(link.name, "error").inc()
-                _logger.warning("llm_provider_failed", provider=link.name, error=str(exc))
+                _logger.warning("llm_provider_failed", provider=link.name, error=type(exc).__name__)
                 continue
-            LLM_REQUEST_DURATION_SECONDS.labels(link.name).observe(
-                time.perf_counter() - started
-            )
+            LLM_REQUEST_DURATION_SECONDS.labels(link.name).observe(time.perf_counter() - started)
             self._cooldown.record_success(link.name)
             self._breaker.record_success()
             LLM_REQUESTS_TOTAL.labels(link.name, "success").inc()
@@ -311,11 +306,12 @@ class LLMChain:
     def status(self) -> dict[str, Any]:
         return {
             "breaker_open": self._breaker.is_open(),
-            "providers": [
-                {"name": link.name, "enabled": link.enabled} for link in self._links
-            ],
+            "providers": [{"name": link.name, "enabled": link.enabled} for link in self._links],
         }
 
     def set_links(self, links: list[ProviderLink]) -> None:
-        """Заменить звенья (после reprobe Gemini-модели)."""
+        """Заменить звенья (после reprobe модели)."""
         self._links = links
+        self._breaker.record_success()
+        for link in links:
+            self._cooldown.record_success(link.name)

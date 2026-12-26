@@ -1,6 +1,6 @@
 """Порт `LLMGateway` — единая точка доступа к LLM (цепочка провайдеров за адаптером).
 
-Внутри инфраструктурной реализации: DeepSeek → Gemini → Groq70b → Groq8b, per-provider
+Внутри инфраструктурной реализации: GigaChat или DeepSeek, per-provider
 cooldown, circuit-breaker, retry/timeout, учёт токенов, метрики. Прикладной код
 и агент (`ToolCallingLLM`) ходят в LLM только через эти порты — никаких прямых
 вызовов провайдеров.

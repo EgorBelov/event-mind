@@ -41,7 +41,7 @@ production-grade, **account-центричная** (не Telegram-bound) и
 
 Почему гексагон: тезис-ядро (рекомендер, LLM-нормализация) должно тестироваться
 детерминированно и переживать смену транспортов (веб/бот/worker) и провайдеров
-(DeepSeek/Gemini/Groq, SMTP/Resend, arq/Celery) без переписывания бизнес-логики.
+(GigaChat, SMTP/Resend, arq/Celery) без переписывания бизнес-логики.
 
 ## Процессы (каждый — отдельный контейнер, stateless, реплицируемый)
 
@@ -123,13 +123,11 @@ pg+redis+api+web+worker+prometheus+grafana+mailhog). Из v1 портирова�
 
 **M2** — LLM Gateway + Embedding:
 - Порт `LLMGateway` (`complete`, `structured_output(schema)`) + `LLMChain`:
-  цепочка DeepSeek (модели из `DEEPSEEK_MODELS`, по звену на модель)→
-  Gemini(REST)→Groq70b→Groq8b с fallback, **circuit-breaker** (5 подряд фейлов цепочки → cooldown 120с) и **per-provider cooldown** (2 фейла звена →
-  skip 10 мин); async-автопроба Gemini-модели; учёт токенов и Prometheus-метрики.
+  GigaChat (Cloud.ru) или DeepSeek через langchain-openai, circuit breaker, cooldown, метрики Prometheus. Админская проверка выполняет короткую генерацию.
 - Порт `EmbeddingProvider` + `SentenceTransformerEmbeddingProvider` (MiniLM-384,
   ленивый импорт torch через extra `ml`, батчинг, LRU-кэш, версия модели,
   encode в отдельном потоке).
-- Admin `/api/v1/admin/llm/{status,reprobe}` (внутренний API-key). Оба провайдера
+- Admin `/api/v1/admin/llm/{status,reprobe}` (внутренний API-key). Провайдер
   и embedding подключены в DI-контейнер.
 
 **M3** — Ingestion pipeline:
@@ -261,8 +259,7 @@ worker: process_outbox → OutboxProcessor
 
 ## Статус
 
-Все milestone'ы перестройки закрыты: **M0–M8**. После M8 LLM-цепочка
-начинается с DeepSeek (`DEEPSEEK_MODELS`).
+Все milestone’ы перестройки закрыты **M0–M8**. Провайдера выбирает `LLM_PROVIDER`, модель задают `GIGACHAT_MODEL` или `DEEPSEEK_MODEL`.
 
 Дальнейшая работа ведётся по плану из [`docs/PROJECT_REVIEW.md`](docs/PROJECT_REVIEW.md)
 (аудит от 19.10.2026): P0 — эмбеддинги в образе + backfill, фиксы decay и

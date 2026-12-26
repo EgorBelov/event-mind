@@ -30,10 +30,9 @@ dependencies = [
     # --- email-канал (M1): async SMTP + шаблоны ---
     "aiosmtplib>=3.0,<4",
     "jinja2>=3.1",
-    # --- LLM Gateway (M2): цепочка Gemini→Groq70b→Groq8b за портом ---
+    # --- LLM Gateway (M2): GigaChat за портом ---
     "langchain-core>=0.3,<0.4",
-    "langchain-google-genai>=2.0,<3",
-    "langchain-groq>=0.2,<0.3",
+    "langchain-openai>=0.3,<0.4",
     # --- ingestion (M3): парсеры источников ---
     "beautifulsoup4>=4.12",
     "lxml>=5.2",
@@ -47,7 +46,6 @@ dependencies = [
     "opentelemetry-instrumentation-sqlalchemy>=0.48b0",
     "opentelemetry-instrumentation-httpx>=0.48b0",
     "opentelemetry-exporter-otlp-proto-http>=1.27",
-    "langchain-deepseek>=0.1,<0.2",
 ]
 
 [project.optional-dependencies]
@@ -128,8 +126,6 @@ module = [
     "testcontainers.*",
     "pgvector.*",
     "sentence_transformers.*",
-    "langchain_groq.*",
-    "langchain_google_genai.*",
     "feedparser.*",
 ]
 ignore_missing_imports = true

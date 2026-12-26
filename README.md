@@ -99,7 +99,7 @@
      │           infrastructure             │  ║        domain         ║
      │  async-SQLAlchemy-репозитории + UoW  │  ║  чистые сущности/VO   ║
      │  + transactional outbox              │  ║  доменные сервисы:    ║
-     │  LLM (DeepSeek→Gemini→Groq, breaker) │  ║  • математика         ║
+     │  LLM (GigaChat/DeepSeek, breaker)  │  ║  • математика         ║
      │  EmbeddingProvider (MiniLM-384)      │  ║    рекомендера        ║
      │  arq TaskQueue · Redis Cache         │  ║  • таксономия/города  ║
      │  NotificationChannel: SMTP/TG/in-app │  ║  • series_slug        ║
@@ -195,7 +195,7 @@ ARCHITECTURE.md   CLAUDE.md   Makefile   .env.example
 | БД | PostgreSQL 16 + **pgvector** (HNSW), SQLAlchemy 2.0 async + asyncpg, Alembic |
 | Очередь/кэш | **arq** + Redis (очередь, кэш, локи, rate-limit) |
 | Auth | argon2-cffi, PyJWT (httpOnly-cookie), Google OAuth (tokeninfo) |
-| LLM | LLM Gateway: langchain-core/-deepseek/-google-genai/-groq (DeepSeek→Gemini→Groq70b→Groq8b) |
+| LLM | GigaChat (Cloud.ru) или DeepSeek через langchain-openai |
 | Эмбеддинги | sentence-transformers MiniLM-384 (extra `ml`, ленивый импорт) |
 | Email | aiosmtplib + Jinja2 (Mailhog dev / Yandex·Mail.ru prod) |
 | Источники | beautifulsoup4 / lxml / feedparser |
@@ -274,7 +274,7 @@ Bayesian-стат + прогрев user-эмбеддинга + инвалида�
 Нужен Docker. Из корня:
 
 ```bash
-cp .env.example .env      # опц.: DEEPSEEK_API_KEY/GOOGLE_API_KEY/GROQ_API_KEY, BOT_TOKEN, SMTP, ...
+cp .env.example .env      # опц.: LLM_PROVIDER и ключи, BOT_TOKEN, SMTP, ...
 make up                   # pg + redis + api + web + worker + prometheus + grafana + mailhog
 ```
 
@@ -296,6 +296,32 @@ make up                   # pg + redis + api + web + worker + prometheus + grafa
 Telegram-бот поднимается вместе со стеком, если в `.env` задан `BOT_TOKEN`
 (без токена контейнер `bot` штатно завершается). `make down` — остановить
 (данные в volume'ах сохраняются).
+
+### Выбор LLM
+
+В корневом `.env` для Compose можно хранить оба ключа. Файл игнорируется Git.
+При запуске Python напрямую Settings ищет `.env` в рабочем каталоге.
+Переменные окружения процесса имеют приоритет.
+
+```dotenv
+LLM_PROVIDER=gigachat
+GIGACHAT_API_KEY=
+GIGACHAT_MODEL=GigaChat/GigaChat-4-708B-A41
+DEEPSEEK_API_KEY=
+DEEPSEEK_MODEL=deepseek-v4-flash
+```
+
+Укажите ключ Cloud.ru для GigaChat и ключ официального API DeepSeek для DeepSeek.
+Для смены сервиса измените только `LLM_PROVIDER` на `deepseek` или `gigachat`.
+После изменения из корня выполните
+`docker compose -f deploy/docker-compose.yml up -d --force-recreate api worker`.
+При первом переходе на новую версию добавьте `--build`.
+По умолчанию выбран GigaChat. При пустом ключе выбранного сервиса LLM отключена,
+при неизвестном провайдере настройки не пройдут валидацию.
+Автоматической передачи запросов второму сервису нет. Для DeepSeek V4
+режим рассуждений отключён для совместимости истории вызовов инструментов.
+Клиент не задаёт лимит генерации. Для отключения прежнего лимита на ход
+установите `AGENT_MAX_TOKENS_PER_TURN=0`.
 
 ## Локальная разработка
 
@@ -395,7 +421,7 @@ make load-test BASE_URL=http://localhost:8000   # deploy/loadtest/k6-smoke.js
 |---|---|---|
 | M0 | Скелет + инфра | гексагон, compose, CI, OTel, первая миграция (pgvector) |
 | M1 | Аккаунты + auth | JWT httpOnly, UoW + транзакционный outbox, SMTP |
-| M2 | LLM Gateway | цепочка Gemini→Groq (breaker/cooldown) + EmbeddingProvider |
+| M2 | LLM Gateway | GigaChat или DeepSeek (breaker/cooldown) + EmbeddingProvider |
 | M3 | Ingestion | habr/rss/kudago, LLM-нормализация, идемпотентность/DLQ |
 | M4 | Рекомендер | two-stage, чистая математика, online-обучение, кэш |
 | M5 | Мультиканальность | email/telegram/in-app за портом, дайджест cron→queue |

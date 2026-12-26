@@ -42,8 +42,12 @@ helm.sh/chart: {{ .Chart.Name }}-{{ .Chart.Version }}
   valueFrom: { configMapKeyRef: { name: {{ include "eventmind.fullname" . }}-config, key: SMTP_USE_SSL } }
 - name: EMAIL_FROM
   valueFrom: { configMapKeyRef: { name: {{ include "eventmind.fullname" . }}-config, key: EMAIL_FROM } }
-- name: DEEPSEEK_MODELS
-  valueFrom: { configMapKeyRef: { name: {{ include "eventmind.fullname" . }}-config, key: DEEPSEEK_MODELS } }
+- name: LLM_PROVIDER
+  valueFrom: { configMapKeyRef: { name: {{ include "eventmind.fullname" . }}-config, key: LLM_PROVIDER } }
+- name: DEEPSEEK_MODEL
+  valueFrom: { configMapKeyRef: { name: {{ include "eventmind.fullname" . }}-config, key: DEEPSEEK_MODEL } }
+- name: GIGACHAT_MODEL
+  valueFrom: { configMapKeyRef: { name: {{ include "eventmind.fullname" . }}-config, key: GIGACHAT_MODEL } }
 - name: INGEST_SCHEDULE_HOURS
   valueFrom: { configMapKeyRef: { name: {{ include "eventmind.fullname" . }}-config, key: INGEST_SCHEDULE_HOURS } }
 - name: TELEGRAM_BOT_USERNAME
@@ -58,10 +62,8 @@ helm.sh/chart: {{ .Chart.Name }}-{{ .Chart.Version }}
   valueFrom: { secretKeyRef: { name: {{ include "eventmind.fullname" . }}-secrets, key: API_SHARED_SECRET } }
 - name: DEEPSEEK_API_KEY
   valueFrom: { secretKeyRef: { name: {{ include "eventmind.fullname" . }}-secrets, key: DEEPSEEK_API_KEY } }
-- name: GOOGLE_API_KEY
-  valueFrom: { secretKeyRef: { name: {{ include "eventmind.fullname" . }}-secrets, key: GOOGLE_API_KEY } }
-- name: GROQ_API_KEY
-  valueFrom: { secretKeyRef: { name: {{ include "eventmind.fullname" . }}-secrets, key: GROQ_API_KEY } }
+- name: GIGACHAT_API_KEY
+  valueFrom: { secretKeyRef: { name: {{ include "eventmind.fullname" . }}-secrets, key: GIGACHAT_API_KEY } }
 - name: GOOGLE_OAUTH_CLIENT_ID
   valueFrom: { secretKeyRef: { name: {{ include "eventmind.fullname" . }}-secrets, key: GOOGLE_OAUTH_CLIENT_ID } }
 - name: SMTP_USER

@@ -69,9 +69,8 @@ cd event_mind
 
 | Ключ | Где взять | Нужен? |
 |---|---|---|
-| `DEEPSEEK_API_KEY` | [platform.deepseek.com](https://platform.deepseek.com/api_keys) → API Keys → Create; пополнить баланс | **Да** (основная LLM) |
-| `GOOGLE_API_KEY` | [aistudio.google.com/apikey](https://aistudio.google.com/apikey) | Нет — запасное звено цепочки |
-| `GROQ_API_KEY` | [console.groq.com/keys](https://console.groq.com/keys) | Нет — запасное звено цепочки |
+| `GIGACHAT_API_KEY` | API-ключ Cloud.ru без префикса (не OAuth Basic) | При выборе gigachat |
+| `DEEPSEEK_API_KEY` | [Ключ DeepSeek](https://platform.deepseek.com/api_keys) | При выборе deepseek |
 | `BOT_TOKEN`, `TELEGRAM_BOT_USERNAME` | [@BotFather](https://t.me/BotFather) → `/newbot` → токен и имя бота (без `@`) | Для бота |
 | `GOOGLE_OAUTH_CLIENT_ID` | [Google Cloud Console → Credentials](https://console.cloud.google.com/apis/credentials) → OAuth client ID (Web), origin `http://localhost:3000` | Нет — вход через Google |
 | SMTP Yandex / Mail.ru | пароль приложения в настройках почты | Нет — в dev письма ловит Mailhog |
@@ -99,13 +98,14 @@ uv run --no-project python -c "import secrets; print(secrets.token_hex(32))"
 
 | Переменная | Значение для dev | Статус |
 |---|---|---|
-| `DEEPSEEK_API_KEY` | ключ из п. 2 | **обязательно** (хотя бы один LLM-ключ) |
-| `DEEPSEEK_MODELS` | пусто → `deepseek-flash`; или `deepseek-flash,deepseek-v4-pro` | по желанию |
+| `LLM_PROVIDER` | `gigachat` (по умолчанию) или `deepseek` | Выбор для API и worker |
+| `GIGACHAT_API_KEY`, `DEEPSEEK_API_KEY` | ключи из п. 2 | нужен ключ выбранного сервиса |
+| `DEEPSEEK_MODEL` | по умолчанию `deepseek-v4-flash` | по желанию |
+| `GIGACHAT_MODEL` | по умолчанию `GigaChat/GigaChat-4-708B-A41` | по желанию |
 | `JWT_SECRET` | сгенерированный секрет | рекомендуется (пустой допустим только в dev) |
 | `API_SHARED_SECRET` | сгенерированный секрет | **обязательно для бота**; пустой = внутренние эндпоинты открыты (только dev) |
 | `BOT_TOKEN`, `TELEGRAM_BOT_USERNAME` | из @BotFather | для бота |
 | `RSS_FEEDS` | URL RSS/Atom-лент через запятую; пусто — источник rss выключен (habr и kudago работают всегда) | по желанию |
-| `GOOGLE_API_KEY`, `GROQ_API_KEY` | запасные LLM | по желанию |
 | `GOOGLE_OAUTH_CLIENT_ID` | для входа через Google | по желанию |
 | `LOG_JSON` | `false` — читаемые логи в dev | по желанию |
 | `INGEST_SCHEDULE_HOURS` | часы UTC загрузки источников по расписанию, по умолчанию `0,6,12,18`; пусто — выключено (каждый прогон — LLM-вызовы на новые события) | по желанию |
@@ -366,7 +366,7 @@ dc up --build -d # пересобрать после изменений кода
 | Сервис падает с кодом 78 | Не заполнены обязательные переменные — сообщение в логах называет какие (`dc logs <сервис>`) |
 | Странные значения переменных / ошибки парсинга `.env` | `.env` сохранён с `CRLF` или в кодировке не UTF-8 — пересохранить в `LF` / UTF-8 |
 | `with_embedding` меньше `events` | Вызвать `backfill-embeddings` (п. 5). Если не помогает — смотреть `dc logs api` / `dc logs worker` на `event_embedding_failed` / `embedding_backfill_failed`: нет сети для скачивания модели, нехватка памяти Docker (дать ≥ 4 ГБ в Settings → Resources) или образ собран без ML (`EXTRAS` без `--extra ml`) |
-| Нормализация падает / `failed` в статусе | LLM недоступна: проверить ключ, баланс DeepSeek и `/api/v1/admin/llm/status`; повторить `retry-failed` |
+| Нормализация падает / `failed` в статусе | LLM недоступна: проверить ключ, баланс выбранного сервиса и `/api/v1/admin/llm/status`; повторить `retry-failed` |
 | `403 forbidden` на ingestion | Не передан или не совпадает `X-API-Key` с `API_SHARED_SECRET` |
 | Бот молчит | Нет `BOT_TOKEN` / `API_SHARED_SECRET`, не запущен профиль `bot`, или аккаунт не привязан (`/start <токен>`) |
 | Веб не видит API в режиме B | Не задан `API_BASE_URL=http://localhost:8000` перед `npm run dev` |
@@ -390,7 +390,7 @@ dc up --build -d # пересобрать после изменений кода
 
 Правила:
 - Никогда не печатай значения секретов из .env и не коммить .env. Проверяй
-  только, заполнена ли переменная (например, через grep -c '^DEEPSEEK_API_KEY=.\+').
+  только, заполнена ли переменная (например, через grep -c '^GIGACHAT_API_KEY=.\+').
 - После каждого шага проверяй результат. При ошибке остановись, покажи вывод
   и предложи исправление; не обходи проблему молча.
 - Ничего не удаляй (в том числе docker-тома) без моего подтверждения.
@@ -399,7 +399,7 @@ dc up --build -d # пересобрать после изменений кода
 Шаги:
 1. Проверь установленные инструменты (п. 0): git, docker (Client и Server),
    docker compose, uv, node. Чего не хватает — скажи, какой командой поставить.
-2. Проверь .env (п. 3): есть ли файл; заполнены ли DEEPSEEK_API_KEY (или другой
+2. Проверь .env (п. 3): есть ли файл; заполнены ли GIGACHAT_API_KEY (или другой
    LLM-ключ), JWT_SECRET, API_SHARED_SECRET; для бота — BOT_TOKEN и
    TELEGRAM_BOT_USERNAME. Если .env нет — создай из .env.example и попроси меня
    вписать ключи; пустые JWT_SECRET и API_SHARED_SECRET можешь сгенерировать сам.

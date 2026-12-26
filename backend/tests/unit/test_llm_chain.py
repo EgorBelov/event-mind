@@ -216,9 +216,10 @@ async def test_tool_history_is_converted_to_langchain_messages() -> None:
     assert isinstance(ai, AIMessage) and ai.tool_calls[0]["id"] == "c1"
     assert ai.tool_calls[0]["args"] == {"city": "perm"}
     assert isinstance(tool, ToolMessage) and tool.tool_call_id == "c1"
+    assert tool.name == "search_events"
 
 
-async def test_list_content_from_gemini_is_joined() -> None:
+async def test_list_content_is_joined() -> None:
     parts = [{"type": "text", "text": "При"}, {"type": "text", "text": "вет"}]
     model = FakeChatModel(content=parts)
     step = await _chain(model).complete_with_tools(MSGS, [SPEC])
@@ -246,14 +247,6 @@ async def test_call_temperature_and_max_tokens_reach_the_model() -> None:
     model = _TunableModel(content="ok")
     await _chain(model).complete(MSGS, temperature=0.0, max_tokens=50)
     assert model.updates == [{"temperature": 0.0, "max_tokens": 50}]
-
-
-async def test_gemini_uses_its_own_max_tokens_field() -> None:
-    model = _TunableModel(content="ok")
-    link = ProviderLink(name="gemini", factory=lambda: model, max_tokens_field="max_output_tokens")
-    chain = LLMChain([link], breaker=CircuitBreaker(), cooldown=ProviderCooldown())
-    await chain.complete(MSGS, max_tokens=10)
-    assert model.updates == [{"max_output_tokens": 10}]
 
 
 async def test_no_call_params_keeps_model_and_structured_reports_provider() -> None:

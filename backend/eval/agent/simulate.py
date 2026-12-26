@@ -74,7 +74,6 @@ class UserSimulator:
         result = await self._llm.complete(
             [LLMMessage(role="system", content=self._system), *self.history],
             temperature=self._temperature,
-            max_tokens=200,
         )
         text = result.text.strip() or "Подбери что-нибудь."
         self.history.append(LLMMessage(role="assistant", content=text))

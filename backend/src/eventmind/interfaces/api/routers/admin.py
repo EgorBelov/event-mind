@@ -1,8 +1,7 @@
 """Админ-роутер: интроспекция и управление LLM-цепочкой (внутренний API-key).
 
 - `GET  /api/v1/admin/llm/status`  — состояние breaker'а и звеньев цепочки.
-- `POST /api/v1/admin/llm/reprobe` — пере-пробить рабочую Gemini-модель
-  (free-tier меняет квоты моделей без предупреждения) и пересобрать звенья.
+- POST /api/v1/admin/llm/reprobe — проверить выбранного провайдера реальным запросом.
 """
 from __future__ import annotations
 
@@ -28,4 +27,10 @@ async def llm_status(container: ContainerDep) -> dict[str, Any]:
 @router.post("/llm/reprobe")
 async def llm_reprobe(container: ContainerDep) -> dict[str, Any]:
     model = await reprobe_chain(container.llm, container.settings)
-    return {"selected_gemini_model": model, "status": container.llm.status()}
+    provider = container.settings.llm_provider
+    return {
+        "provider": provider,
+        "selected_model": model,
+        "selected_gigachat_model": model if provider == "gigachat" else None,
+        "status": container.llm.status(),
+    }

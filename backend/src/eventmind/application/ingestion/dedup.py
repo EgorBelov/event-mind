@@ -31,6 +31,8 @@ _SYSTEM_PROMPT = """
 
 
 class SameEventSchema(BaseModel):
+    """Определи, описывают ли две записи одно мероприятие."""
+
     same: bool = Field(description="true — это одно и то же мероприятие")
     reason: str = Field(default="", description="одна короткая фраза")
 

@@ -15,6 +15,7 @@ import sys
 from functools import lru_cache
 from typing import Literal
 
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 Context = Literal["api", "worker", "scheduler", "bot"]
@@ -62,17 +63,12 @@ class Settings(BaseSettings):
     # ── Google OAuth (M6): вход через Google ─────────────────────────────
     google_oauth_client_id: str = ""
 
-    # ── LLM (M2): цепочка DeepSeek → Gemini → Groq70b → Groq8b за LLMGateway ─
-    deepseek_api_key: str = ""
-    # Модели DeepSeek через запятую — порядок перебора в цепочке (каждая — своё
-    # звено). Пусто — deepseek-flash.
-    deepseek_models: str = ""
-    google_api_key: str = ""
-    google_model: str = ""  # пусто — берём первый кандидат/автопроба
-    groq_api_key: str = ""
-    groq_model: str = "llama-3.3-70b-versatile"
-    groq_fallback_model: str = "llama-3.1-8b-instant"
-    llm_temperature: float = 0.3
+    llm_provider: Literal["gigachat", "deepseek"] = "gigachat"
+    deepseek_api_key: SecretStr = SecretStr("")
+    deepseek_model: str = "deepseek-v4-flash"
+    gigachat_api_key: SecretStr = SecretStr("")
+    gigachat_model: str = "GigaChat/GigaChat-4-708B-A41"
+    llm_temperature: float = 0.5
     llm_timeout_seconds: float = 45.0
     # circuit-breaker + per-provider cooldown (см. infrastructure/llm)
     llm_breaker_threshold: int = 5
@@ -125,7 +121,7 @@ class Settings(BaseSettings):
     # false — свободный текст в боте уходит в NL-поиск, веб-чат отключён.
     agent_enabled: bool = True
     agent_max_steps: int = 5
-    agent_max_tokens_per_turn: int = 24000
+    agent_max_tokens_per_turn: int = 0
     agent_session_ttl_seconds: int = 3600
     agent_history_limit: int = 24
 
@@ -157,11 +153,6 @@ class Settings(BaseSettings):
         if invalid:
             raise ValueError(f"INGEST_SCHEDULE_HOURS: часы вне 0..23: {invalid}")
         return hours
-
-    @property
-    def deepseek_model_list(self) -> list[str]:
-        models = [m.strip() for m in self.deepseek_models.split(",") if m.strip()]
-        return models or ["deepseek-flash"]
 
 
 # Обязательные поля под каждый контекст (имена атрибутов Settings).

@@ -292,7 +292,7 @@ class AgentTurn(_AgentBase):
                     reply.pending.description
                 )
                 break
-            if reply.tokens >= cfg.max_tokens_per_turn:
+            if 0 < cfg.max_tokens_per_turn <= reply.tokens:
                 reply.stop_reason = "token_limit"
                 reply.text = _TOKEN_LIMIT_REPLY
                 break

@@ -115,7 +115,7 @@ class ExplainEvent:
             ),
         ]
         try:
-            result = await self._llm.complete(messages, temperature=0.2, max_tokens=400)
+            result = await self._llm.complete(messages, temperature=0.2)
         except Exception as exc:
             _logger.warning("explain_summary_failed", event_id=event.id, error=str(exc))
             return _fallback(event), "description"
