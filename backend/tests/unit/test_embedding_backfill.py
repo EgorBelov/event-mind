@@ -164,7 +164,7 @@ async def test_refresh_users_recomputes_and_invalidates_cache() -> None:
     )
     assert await use_case.execute([1, 2]) == 2
     assert log == [("query", [1, 2]), ("recompute", 7), ("recompute", 9), "commit"]
-    assert cache.deleted == ["reco:7", "reco:9"]
+    assert cache.deleted == ["reco:v2:7", "reco:v2:9"]
 
 
 async def test_refresh_users_noop_without_backfilled_events() -> None:

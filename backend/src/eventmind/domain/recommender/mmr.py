@@ -31,7 +31,7 @@ def mmr_rerank(
     Хвост (за top_n) возвращается как есть — он всё равно низкого качества.
     Без эмбеддингов MMR деградирует до исходного порядка.
     """
-    if not items:
+    if not items or lambda_ == 1.0:
         return items
     limit = min(DEFAULT_MMR_TOP_N, len(items)) if top_n is None else min(top_n, len(items))
     head, tail = items[:limit], items[limit:]

@@ -17,6 +17,7 @@ from datetime import datetime
 from eventmind.domain.events.taxonomy import city_label, topic_title
 from eventmind.domain.recommender.scoring import (
     EventFeatures,
+    RankingStrategy,
     UserContext,
     cosine_similarity,
     skill_gap_matches,
@@ -34,7 +35,9 @@ def _titles(codes: set[str]) -> str:
     return ", ".join(topic_title(c) for c in sorted(codes))
 
 
-def explain_match(user: UserContext, event: EventFeatures, *, now: datetime) -> list[str]:
+def explain_match(
+    user: UserContext, event: EventFeatures, *, now: datetime, strategy: RankingStrategy = "hybrid"
+) -> list[str]:
     reasons: list[str] = []
     event_topics = set(event.topics)
 
@@ -45,7 +48,7 @@ def explain_match(user: UserContext, event: EventFeatures, *, now: datetime) -> 
     if disliked:
         reasons.append(f"Есть тема из «не интересно»: {_titles(disliked)}")
 
-    if user.embedding and event.embedding:
+    if strategy != "rules" and user.embedding and event.embedding:
         sim = cosine_similarity(user.embedding, event.embedding)
         if sim >= VERY_CLOSE:
             reasons.append("Очень близко по смыслу к вашему профилю и оценкам")
@@ -53,13 +56,15 @@ def explain_match(user: UserContext, event: EventFeatures, *, now: datetime) -> 
             reasons.append("Близко по смыслу к вашему профилю и оценкам")
 
     gaps = skill_gap_matches(user, event)
-    if gaps:
+    if strategy != "rules" and gaps:
         reasons.append(f"Нужно для ваших целей: {_titles(gaps)}")
 
     if user.preferred_format and user.preferred_format == event.format:
         reasons.append(f"Подходящий формат: {event.format}")
     if user.city and user.city not in ("any", "unknown") and user.city == event.city:
         reasons.append(f"В вашем городе: {city_label(event.city)}")
+    if strategy != "hybrid":
+        return reasons or ["Нет явных совпадений с текущим профилем"]
     if event.quality_score is not None and event.quality_score >= HIGH_QUALITY:
         reasons.append(f"Высокая информативность ({event.quality_score}/10)")
     if event.start_at is not None:
@@ -78,6 +83,8 @@ def explain_match(user: UserContext, event: EventFeatures, *, now: datetime) -> 
 COMPONENT_LABELS: dict[str, str] = {
     "cosine": "смысл",  # близость эмбеддингов профиля/оценок и события
     "rule": "темы, формат, город",
+    "interest": "ваши интересы",
+    "preferences": "формат и город",
     "bayesian": "ваши оценки",
     "skill_gap": "ваши цели",
     "quality": "качество",

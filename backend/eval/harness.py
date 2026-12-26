@@ -19,6 +19,7 @@ from eval.metrics import (
 )
 from eval.synthetic import Dataset, build_dataset
 from eventmind.application.recommender.ranker import HybridRanker
+from eventmind.domain.recommender.scoring import RankingStrategy
 from eventmind.domain.recommender.weights import ScoringWeights
 
 KS = (1, 3, 5, 10)
@@ -76,9 +77,10 @@ def _rank_ids(
 
 
 def evaluate_variant(
-    dataset: Dataset, name: str, weights: ScoringWeights, *, seed: int
+    dataset: Dataset, name: str, weights: ScoringWeights, *, seed: int,
+    strategy: RankingStrategy = "hybrid",
 ) -> VariantResult:
-    ranker = HybridRanker(weights)
+    ranker = HybridRanker(weights, strategy=strategy)
     res = VariantResult(variant=name)
     recall_acc = {k: 0.0 for k in KS}
     ndcg_acc = {k: 0.0 for k in KS}
@@ -112,11 +114,16 @@ def run_evaluation(
     seed: int = 42, variants: dict[str, ScoringWeights] | None = None
 ) -> EvalReport:
     dataset = build_dataset(seed)
-    variants = variants or default_variants()
     results = [
         evaluate_variant(dataset, name, weights, seed=seed)
-        for name, weights in variants.items()
+        for name, weights in (variants or default_variants()).items()
     ]
+    if not variants:
+        strategies: tuple[RankingStrategy, ...] = ("rules", "focused")
+        for strategy in strategies:
+            results.append(evaluate_variant(
+                dataset, strategy, ScoringWeights(), seed=seed, strategy=strategy
+            ))
     return EvalReport(
         seed=seed,
         n_users=len(dataset.users),

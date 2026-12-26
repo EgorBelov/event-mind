@@ -74,6 +74,7 @@ class ExplainEvent:
         weights: ScoringWeights,
         *,
         model_id: str = "local",
+        ranker: HybridRanker | None = None,
     ) -> None:
         self._search = search
         self._uow_factory = uow_factory
@@ -81,6 +82,7 @@ class ExplainEvent:
         self._cache = cache
         self._clock = clock
         self._weights = weights
+        self._ranker = ranker or HybridRanker(weights)
         self._model_id = model_id
 
     async def execute(
@@ -142,5 +144,6 @@ class ExplainEvent:
                 user_id, now=now, gamma=self._weights.bayes_decay_per_day
             )
         user, features = build_user_context(prefs, stats), event_to_features(event)
-        breakdown = HybridRanker(self._weights).explain(user, features, stats, now=now)
-        return explain_match(user, features, now=now), contributions(breakdown)
+        breakdown = self._ranker.explain(user, features, stats, now=now)
+        reasons = explain_match(user, features, now=now, strategy=self._ranker.strategy)
+        return reasons, contributions(breakdown)

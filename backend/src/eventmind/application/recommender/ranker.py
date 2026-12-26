@@ -17,9 +17,12 @@ from eventmind.domain.recommender.bayesian import posterior_mean, thompson_score
 from eventmind.domain.recommender.mmr import RankedItem, mmr_rerank, series_anti_flood
 from eventmind.domain.recommender.scoring import (
     EventFeatures,
+    RankingStrategy,
     UserContext,
     cosine_similarity,
     freshness_score,
+    interest_score,
+    preference_score,
     rule_score,
     skill_gap_score,
 )
@@ -38,7 +41,10 @@ class ScoredEvent:
 
 
 class HybridRanker:
-    def __init__(self, weights: ScoringWeights | None = None) -> None:
+    def __init__(
+        self, weights: ScoringWeights | None = None, *, strategy: RankingStrategy = "hybrid"
+    ) -> None:
+        self.strategy = strategy
         self._w = weights or ScoringWeights()
 
     def _breakdown(
@@ -61,6 +67,19 @@ class HybridRanker:
             except Exception as exc:
                 _logger.warning("scorer_failed", scorer=name, event_id=event.id, error=str(exc))
                 out[name] = 0.0
+
+        if self.strategy == "rules":
+            safe("rule", lambda: rule_score(user, event))
+            return out
+        if self.strategy == "focused":
+            # Контроль с равными весами. Пропущенный сигнал не даёт бонуса.
+            safe("interest", lambda: interest_score(user, event) / 4)
+            safe("skill_gap", lambda: skill_gap_score(user, event) / 4)
+            safe("cosine", lambda: max(0.0, min(1.0, cosine_similarity(
+                user.embedding, event.embedding
+            ))) / 4)
+            safe("preferences", lambda: preference_score(user, event) / 4)
+            return out
 
         safe("rule", lambda: rule_score(user, event) * w.rule)
         safe("cosine", lambda: cosine_similarity(user.embedding, event.embedding) * w.cosine)
@@ -105,7 +124,8 @@ class HybridRanker:
         limit: int = 20,
         rng: random.Random | None = None,
     ) -> list[ScoredEvent]:
-        rng = rng or random.Random()
+        if self.strategy == "hybrid":
+            rng = rng or random.Random()
         scored: list[ScoredEvent] = []
         by_features: dict[int, EventFeatures] = {}
         for ev in events:
@@ -114,6 +134,23 @@ class HybridRanker:
                 ScoredEvent(event_id=ev.id, score=sum(breakdown.values()), breakdown=breakdown)
             )
             by_features[ev.id] = ev
+
+        if self.strategy != "hybrid":
+            def sort_key(item: ScoredEvent) -> tuple[float, bool, datetime, int]:
+                start = by_features[item.event_id].start_at
+                return -item.score, start is None, start or now, item.event_id
+
+            scored.sort(key=sort_key)
+            seen: set[str] = set()
+            result = []
+            for item in scored:
+                series = by_features[item.event_id].series_slug
+                if series:
+                    if series in seen:
+                        continue
+                    seen.add(series)
+                result.append(item)
+            return result[:limit]
 
         scored.sort(key=lambda s: s.score, reverse=True)
 

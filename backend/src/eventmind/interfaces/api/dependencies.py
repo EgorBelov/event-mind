@@ -249,6 +249,7 @@ def get_explain_event_uc(container: ContainerDep) -> ExplainEvent:
         container.cache,
         container.clock,
         container.scoring_weights,
+        ranker=container.ranker,
         model_id=container.settings.llm_identity,
     )
 

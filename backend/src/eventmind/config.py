@@ -18,6 +18,8 @@ from typing import Literal
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from eventmind.domain.recommender.scoring import RankingStrategy
+
 Context = Literal["api", "worker", "scheduler", "bot"]
 
 
@@ -103,6 +105,7 @@ class Settings(BaseSettings):
     dedup_llm_arbiter: bool = True
 
     # ── рекомендер (M4) ──────────────────────────────────────────────────
+    reco_strategy: RankingStrategy = "hybrid"
     reco_candidate_limit: int = 100
     reco_result_limit: int = 20
     reco_cache_ttl_seconds: int = 900

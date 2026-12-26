@@ -26,7 +26,7 @@ VALID_ACTIONS = frozenset({"like", "dislike", "save", "view"})
 def recommendation_cache_key(user_id: int) -> str:
     """Ключ кэша персональной выдачи — сбрасывать при любом изменении модели
     пользователя (оценки, профиль, город/формат)."""
-    return f"reco:{user_id}"
+    return f"reco:v2:{user_id}"
 
 
 _cache_key = recommendation_cache_key
@@ -114,11 +114,20 @@ class GetRecommendations:
         self._clock = clock
         self._config = config
         self._weights = weights
+        # Один ключ на аккаунт сохраняет единый сброс по всем каналам.
+        self._policy = {
+            "strategy": ranker.strategy,
+            "weights": asdict(weights),
+            "candidates": config.candidate_limit,
+            "limit": config.result_limit,
+        }
 
     async def execute(self, user_id: int) -> list[RecommendationItem]:
         cached = await self._cache.get(_cache_key(user_id))
         if cached is not None:
-            return [RecommendationItem(**row) for row in json.loads(cached)]
+            payload = json.loads(cached)
+            if payload["policy"] == self._policy:
+                return [RecommendationItem(**row) for row in payload["items"]]
 
         now = self._clock.now()
         async with self._uow_factory() as uow:
@@ -146,7 +155,9 @@ class GetRecommendations:
 
         await self._cache.set(
             _cache_key(user_id),
-            json.dumps([asdict(it) for it in items], ensure_ascii=False),
+            json.dumps(
+                {"policy": self._policy, "items": [asdict(it) for it in items]}, ensure_ascii=False
+            ),
             ttl_seconds=self._config.cache_ttl_seconds,
         )
         return items

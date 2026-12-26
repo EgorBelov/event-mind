@@ -65,7 +65,7 @@ async def test_update_profile_canonicalizes_city(store: FakeStore) -> None:
     cache = AsyncMock()
     uc = UpdateProfile(uow_factory(store), cache)
     user = await uc.execute(uid, city="Piter", preferred_format="online")
-    cache.delete.assert_awaited_once_with(f"reco:{uid}")
+    cache.delete.assert_awaited_once_with(f"reco:v2:{uid}")
     assert user.city == "spb"
     assert user.preferred_format == "online"
     assert store.users[uid].city == "spb"

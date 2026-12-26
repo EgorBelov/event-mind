@@ -253,7 +253,7 @@ async def test_update_profile_extracts_embeds_saves_and_recomputes() -> None:
         "recompute",
         "commit",
     ]
-    assert cache.deleted == ["reco:7"]
+    assert cache.deleted == ["reco:v2:7"]
 
 
 async def test_manual_lists_override_llm_and_anti_wins() -> None:
@@ -342,7 +342,7 @@ async def test_apply_profile_changes_use_case_reembeds_and_recomputes() -> None:
     assert profile.embedding == [1.0, 0.0] and profile.updated_at == NOW
     assert "devops" in embedding.texts[0]
     assert [e if isinstance(e, str) else e[0] for e in log] == ["save", "recompute", "commit"]
-    assert cache.deleted == ["reco:5"]
+    assert cache.deleted == ["reco:v2:5"]
 
 
 async def test_apply_empty_changes_is_noop() -> None:

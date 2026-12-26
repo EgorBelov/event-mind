@@ -64,3 +64,41 @@ def test_limit_respected() -> None:
     events = [EventFeatures(id=i, embedding=[1.0, 0.0], start_at=NOW) for i in range(1, 11)]
     ranked = HybridRanker().rank(user, events, {}, now=NOW, limit=3, rng=_rng())
     assert len(ranked) == 3
+
+
+def test_rules_have_stable_ties_and_keep_best_event_in_series() -> None:
+    user = UserContext(topics={"backend"})
+    events = [
+        EventFeatures(id=5, start_at=None),
+        EventFeatures(id=4, start_at=NOW),
+        EventFeatures(id=3, start_at=NOW),
+        EventFeatures(id=2, start_at=NOW, series_slug="py", quality_score=10),
+        EventFeatures(id=1, start_at=NOW + timedelta(days=1), series_slug="py",
+                      topics=["backend"]),
+    ]
+    ranker = HybridRanker(strategy="rules")
+    for candidates in (events, list(reversed(events))):
+        ranked = ranker.rank(user, candidates, {"backend": (1, 2)}, now=NOW)
+        assert [row.event_id for row in ranked] == [1, 3, 4, 5]
+        assert ranked[0].breakdown == {"rule": 2.0}
+
+
+def test_focused_prioritizes_goals_and_explains_actual_score() -> None:
+    ranker = HybridRanker(strategy="focused")
+    user = UserContext(topics={"backend"}, skill_gaps={"airflow"}, embedding=[1, 0],
+                       topic_weights={"ads": -6}, city="moscow", preferred_format="online")
+    stats = {"ads": (200, 1)}
+    events = [
+        EventFeatures(id=1, topics=["ads"], hype_score=10, quality_score=10),
+        EventFeatures(id=2, topics=["backend"], quality_score=10),
+        EventFeatures(id=3, topics=["backend"], tech_stack=["Airflow"],
+                      embedding=[1, 0], format="online"),
+    ]
+    ranked = ranker.rank(user, events, stats, now=NOW)
+    assert [row.event_id for row in ranked] == [3, 2, 1]
+    assert ranked == ranker.rank(user, events[::-1], stats, now=NOW, rng=_rng())
+    assert ranked[-1].score < 0
+    assert ranked[1].breakdown["cosine"] == 0
+    assert ranked[0].breakdown == ranker.explain(user, events[2], stats, now=NOW)
+    assert set(ranked[0].breakdown) == {"interest", "skill_gap", "cosine", "preferences"}
+    assert 0 < ranked[0].score <= 1

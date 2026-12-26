@@ -128,3 +128,25 @@ def test_hidden_and_saved_events_leave_the_feed(settings: Settings) -> None:
 
         items = client.get("/api/v1/recommendations").json()
         assert [it["event_id"] for it in items] == [ids[1]]
+
+
+@pytest.mark.parametrize("strategy", ["rules", "focused"])
+def test_switch_strategy_ignores_previous_feed(settings: Settings, strategy: str) -> None:
+    ids = _seed_events(settings.database_url)
+    with TestClient(create_app(settings)) as client:
+        _register(client, "variants@example.com")
+        previous = client.get("/api/v1/recommendations").json()
+        assert previous[0]["score"] > 1
+        cookies = dict(client.cookies)
+
+    variant = settings.model_copy(update={"reco_strategy": strategy})
+    with TestClient(create_app(variant)) as client:
+        client.cookies.update(cookies)
+        items = client.get("/api/v1/recommendations").json()
+        assert [row["event_id"] for row in items] == ids
+        assert all(row["score"] <= 1 for row in items)
+        assert client.get("/api/v1/recommendations").json() == items
+        response = client.post("/api/v1/interactions", json={"event_id": ids[0], "action": "like"})
+        assert response.status_code == 200
+        after = client.get("/api/v1/recommendations").json()
+        assert ids[0] not in [row["event_id"] for row in after]

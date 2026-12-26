@@ -201,7 +201,7 @@ def _build_resources(settings: Settings) -> dict[str, Any]:
     get_recommendations = GetRecommendations(
         rec_uow_factory,
         PgvectorCandidateGenerator(session_factory),
-        HybridRanker(weights),
+        HybridRanker(weights, strategy=settings.reco_strategy),
         cache,
         clock,
         RecommenderConfig(

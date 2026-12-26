@@ -161,7 +161,7 @@ def build_container(settings: Settings) -> Container:
         ),
         cache=RedisCache(redis),
         candidate_generator=PgvectorCandidateGenerator(session_factory),
-        ranker=HybridRanker(weights),
+        ranker=HybridRanker(weights, strategy=settings.reco_strategy),
         scoring_weights=weights,
         recommender_config=RecommenderConfig(
             candidate_limit=settings.reco_candidate_limit,

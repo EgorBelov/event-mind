@@ -8,8 +8,11 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass, field
 from datetime import datetime
+from typing import Literal
 
 from eventmind.domain.events.taxonomy import slugify_code
+
+RankingStrategy = Literal["hybrid", "rules", "focused"]
 
 
 @dataclass(slots=True)
@@ -109,3 +112,21 @@ def quality_component(event: EventFeatures) -> float:
 def hype_component(event: EventFeatures) -> float:
     h = event.hype_score or 0
     return (h / 10.0) if h > 0 else 0.0
+
+
+def interest_score(user: UserContext, event: EventFeatures) -> float:
+    """Одно совпадение достаточно, число тегов не даёт бонуса. Анти-интерес сильнее."""
+    topics = set(event.topics)
+    if any(user.topic_weights.get(t, 0) < 0 for t in topics):
+        return -1.0
+    return float(bool(user.topics & topics))
+
+
+def preference_score(user: UserContext, event: EventFeatures) -> float:
+    """Доля явно заданных предпочтений, которым отвечает событие."""
+    matches = []
+    if user.preferred_format not in (None, "", "any", "unknown"):
+        matches.append(event.format == user.preferred_format)
+    if user.city not in (None, "", "any", "unknown"):
+        matches.append(event.city == user.city or event.format == "online")
+    return sum(matches) / len(matches) if matches else 0.0
