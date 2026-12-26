@@ -2,7 +2,9 @@
 
 Сервис собирает IT-мероприятия, подбирает события по интересам и целям пользователя и доставляет дайджесты. Сайт и Telegram-бот работают через общий API. Помощник умеет искать события, объяснять рекомендации и предлагать изменения профиля.
 
-[Быстрый старт](#быстрый-старт-docker-compose) · [Выбор LLM](#выбор-llm) · [Подробный запуск](docs/LAUNCH.md) · [Архитектура](ARCHITECTURE.md) · [Аудит и план](docs/AUDIT.md) · [Правила разработки](AGENTS.md) · [Независимое заключение](docs/INDEPENDENT_REVIEW.md)
+[Быстрый старт](#быстрый-старт-docker-compose) · [Выбор LLM](#выбор-llm) · [Подробный запуск](docs/LAUNCH.md) · [Архитектура](ARCHITECTURE.md) · [Аудит](docs/AUDIT.md) · [Правила разработки](AGENTS.md) · [Независимое заключение](docs/INDEPENDENT_REVIEW.md)
+
+[План рефакторинга](docs/REFACTORING.md) · [Исследование рекомендера и «Моя неделя»](docs/RECOMMENDER.md)
 
 ## Возможности
 
@@ -81,7 +83,7 @@ ARCHITECTURE.md   AGENTS.md   Makefile   .env.example
 - **`notification_preferences`** — частота дайджеста, каналы, тихие часы.
 - **`one_time_tokens`** — верификация email / сброс пароля / привязка Telegram
   (хранится хеш, TTL, одноразовость).
-- **`outbox`** — надёжная публикация доменных событий.
+- **`outbox`** — запись доменных событий для последующей обработки. Ограничения повторной доставки описаны в [плане R3](docs/REFACTORING.md).
 - **`topics` · `events` · `raw_events` · `event_topics`** — каталог: `events`
   с `embedding vector(384)` (HNSW), `start_at timestamptz` + строка `date`,
   `series_slug` (индекс), `quality_score`/`hype_score`.
@@ -94,9 +96,9 @@ ARCHITECTURE.md   AGENTS.md   Makefile   .env.example
 ## Рекомендер (two-stage)
 
 **Стадия 1 — кандидаты** (`PgvectorCandidateGenerator`): kNN по user-эмбеддингу
-на HNSW среди upcoming-событий; **cold-start** (нет эмбеддинга/стат) — свежие
-качественные события. Это ограничивает скоринг top-N кандидатами, а не всей
-таблицей.
+среди событий с вектором. Без вектора пользователя отбор идёт по качеству и дате.
+В обоих случаях SQL допускает записи без даты и события, начавшиеся до шести
+часов назад. До ранжирования доходит ограниченный список кандидатов.
 
 **Стадия 2 — ранжирование** (`HybridRanker`): взвешенная сумма компонентов, все в
 try/except (сбой одного не рушит выдачу):
@@ -240,7 +242,8 @@ cd backend && uv run python -m eval.run --json /tmp/eval.json
 Метрики **Recall@k / nDCG@k / MAP** + catalog-coverage + intra-list diversity по
 абляциям весов (`rule-only` / `content-only` / `bayesian-only` / `full` /
 `full-no-MMR`) — видно вклад компонентов и trade-off MMR (точность ↔
-разнообразие).
+разнообразие). В штатном `rule_only` остаётся MMR. Для сравнения с чистыми
+правилами см. [проверку на 30 синтетических наборах](docs/RECOMMENDER.md).
 
 ### Проверка агента и моделей
 
@@ -288,8 +291,8 @@ make load-test BASE_URL=http://localhost:8000   # deploy/loadtest/k6-smoke.js
   ([`deploy/prometheus/alerts.yml`](deploy/prometheus/alerts.yml): ApiDown,
   5xx>5%, p95>1.5s, LLM error/breaker, сбои доставки).
 - **Отказоустойчивость** — сбой LLM/источника/скорера/канала не роняет запрос
-  (деградация + circuit-breaker + per-provider cooldown); идемпотентные джобы,
-  ретраи, DLQ, graceful shutdown с дренажом очереди.
+  в предусмотренных сценариях деградации. Для сырья предусмотрены повторы и DLQ.
+  Ограничения доставки и восстановления описаны в [заключении](docs/INDEPENDENT_REVIEW.md).
 - **Безопасность** — JWT (httpOnly-cookie) + внутренний API-key
   (`hmac.compare_digest`), prompt-safety (sanitize + границы user-text перед LLM),
   верификация email/каналов перед рассылкой, unsubscribe-ссылки, whitelisted
