@@ -25,7 +25,7 @@ class UserPrefs:
 
 
 class CandidateGenerator(Protocol):
-    """Первая стадия: kNN по user-embedding + фильтры (upcoming/город), топ-N."""
+    """Объединить основной отбор, темы и новые события. Город — предпочтение."""
 
     async def generate(
         self,
@@ -35,6 +35,7 @@ class CandidateGenerator(Protocol):
         limit: int,
         now: datetime,
         exclude_interacted_by: int | None = None,
+        topic_codes: tuple[str, ...] = (),
     ) -> list[Event]: ...
 
 

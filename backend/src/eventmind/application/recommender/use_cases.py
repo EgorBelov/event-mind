@@ -116,6 +116,7 @@ class GetRecommendations:
         self._weights = weights
         # Один ключ на аккаунт сохраняет единый сброс по всем каналам.
         self._policy = {
+            "retrieval": "mixed-v1",
             "strategy": ranker.strategy,
             "weights": asdict(weights),
             "candidates": config.candidate_limit,
@@ -136,7 +137,9 @@ class GetRecommendations:
                 user_id, now=now, gamma=self._weights.bayes_decay_per_day
             )
 
+        context = build_user_context(prefs, stats)
         candidates = await self._candidates.generate(
+            topic_codes=tuple(sorted(context.topics | context.skill_gaps)),
             user_embedding=prefs.embedding,
             city=prefs.city,
             limit=self._config.candidate_limit,
@@ -145,7 +148,7 @@ class GetRecommendations:
         )
         by_id = {ev.id: ev for ev in candidates if ev.id is not None}
         ranked = self._ranker.rank(
-            build_user_context(prefs, stats),
+            context,
             [event_to_features(ev) for ev in candidates if ev.id is not None],
             stats,
             now=now,

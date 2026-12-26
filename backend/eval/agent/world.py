@@ -4,7 +4,7 @@
 настоящие use-case'ы и инструменты приложения (NlSearch, GetRecommendations,
 RecordInteraction, ApplyProfileChanges, ExplainEvent):
 - `SearchRepository` — строгий поиск по фильтрам (как SQL в приложении);
-- `CandidateGenerator` — kNN по cosine (как pgvector) / cold-start по quality;
+- `CandidateGenerator` — kNN или качество, темы профиля и события без вектора;
 - `RecommendationUnitOfWork` — профиль, оценки, Bayesian-статы, Rocchio;
 - смена города/формата — аналог accounts `UpdateProfile`.
 """
@@ -56,6 +56,7 @@ from eventmind.application.search.use_cases import NlSearch
 from eventmind.domain.events.entities import Event
 from eventmind.domain.events.taxonomy import canonicalize_city
 from eventmind.domain.recommender.bayesian import PRIOR_ALPHA, PRIOR_BETA, feedback_delta
+from eventmind.domain.recommender.candidates import merge_candidates
 from eventmind.domain.recommender.scoring import cosine_similarity
 from eventmind.domain.recommender.user_model import UserProfile, combine_user_embedding
 from eventmind.domain.recommender.weights import ScoringWeights
@@ -193,6 +194,7 @@ class World:
         limit: int,
         now: datetime,
         exclude_interacted_by: int | None = None,
+        topic_codes: tuple[str, ...] = (),
     ) -> list[Event]:
         excluded = (
             {eid for eid, action in self.user.interactions if action in _EXCLUDING}
@@ -200,12 +202,28 @@ class World:
             else set()
         )
         pool = [e for e in self.events.values() if self._upcoming(e) and e.id not in excluded]
+
+        def quality(e: Event) -> tuple[int, bool, datetime, int]:
+            return -(e.quality_score or 0), e.start_at is None, e.start_at or now, e.id or 0
+
+        primary = sorted(pool, key=quality)
         if user_embedding is not None:
-            pool = [e for e in pool if e.embedding is not None]
-            pool.sort(key=lambda e: (-cosine_similarity(user_embedding, e.embedding), e.id or 0))
-        else:
-            pool.sort(key=lambda e: (-(e.quality_score or 0), e.id or 0))
-        return pool[:limit]
+            primary = [e for e in pool if e.embedding is not None]
+            primary.sort(key=lambda e: (-cosine_similarity(user_embedding, e.embedding), e.id or 0))
+        topics = set(topic_codes)
+        topical = [e for e in pool if topics.intersection(e.topics)]
+        topical.sort(key=quality)
+        if city and city not in ("any", "unknown"):
+            topical.sort(key=lambda e: e.city != city and e.format not in ("online", "hybrid"))
+        pending = [e for e in pool if e.embedding is None]
+        pending.sort(key=lambda e: (e.created_at or now, e.id or 0), reverse=True)
+        ids = merge_candidates(
+            [e.id for e in primary if e.id is not None],
+            [e.id for e in topical if e.id is not None],
+            [e.id for e in pending if e.id is not None],
+            limit=limit,
+        )
+        return [self.events[eid] for eid in ids]
 
     # ── аналог accounts UpdateProfile (город/формат) ─────────────────────
     async def execute(
@@ -245,6 +263,7 @@ class WorldUow:
             embedding=u.embedding,
             interests=list(u.profile.interests),
             anti_interests=list(u.profile.anti_interests),
+            skill_gaps=list(u.profile.skill_gaps),
         )
 
     async def load_bayesian_stats(

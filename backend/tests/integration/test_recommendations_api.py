@@ -150,3 +150,45 @@ def test_switch_strategy_ignores_previous_feed(settings: Settings, strategy: str
         assert response.status_code == 200
         after = client.get("/api/v1/recommendations").json()
         assert ids[0] not in [row["event_id"] for row in after]
+
+
+async def test_mixed_candidates_keep_unembedded_matches_and_respect_filters(
+    session_factory,
+) -> None:
+    from eventmind.infrastructure.db.models import UserModel
+    from eventmind.infrastructure.recommender.candidate_generator import PgvectorCandidateGenerator
+
+    async with session_factory() as session:
+        topic = TopicModel(code="backend", title="Backend")
+        user = UserModel()
+        session.add_all([topic, user])
+        await session.flush()
+        for i in range(1, 10):
+            event = EventModel(
+                id=i, source="fixture", title=f"Event {i}", description="test",
+                format="online" if i == 6 else "offline", city="spb", level="any",
+                start_at=NOW + timedelta(days=-2 if i == 7 else i),
+                quality_score=10 if i < 5 else 1, embedding=VEC if i < 5 else None,
+            )
+            session.add(event)
+            await session.flush()
+            if 5 <= i <= 8:
+                session.add(EventTopicModel(event_id=i, topic_id=topic.id))
+        session.add(InteractionModel(user_id=user.id, event_id=8, action="save"))
+        uid = user.id
+        await session.commit()
+
+    generator = PgvectorCandidateGenerator(session_factory)
+    for vector in (VEC, None):
+        small = await generator.generate(
+            user_embedding=vector, city="moscow", limit=3, now=NOW,
+            exclude_interacted_by=uid, topic_codes=("backend",),
+        )
+        assert len({ev.id for ev in small}) == 3
+        assert any(ev.id == 6 and ev.topics == ["backend"] for ev in small)
+        assert any(ev.embedding is not None for ev in small)
+        all_events = await generator.generate(
+            user_embedding=vector, city="moscow", limit=20, now=NOW,
+            exclude_interacted_by=uid, topic_codes=("backend",),
+        )
+        assert sorted(ev.id for ev in all_events) == [1, 2, 3, 4, 5, 6, 9]

@@ -1,9 +1,4 @@
-"""`PgvectorCandidateGenerator` — первая стадия: kNN по user-embedding + upcoming.
-
-Масштабируется на рост каталога: kNN на HNSW-индексе ограничивает скоринг
-top-N кандидатами, а не всей таблицей. Cold-start (нет user-embedding) —
-свежие качественные события.
-"""
+"""Ограниченный отбор по вектору или качеству, темам и новым поступлениям."""
 from __future__ import annotations
 
 from datetime import datetime, timedelta
@@ -12,6 +7,7 @@ from sqlalchemy import or_, select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from eventmind.domain.events.entities import Event
+from eventmind.domain.recommender.candidates import merge_candidates
 from eventmind.infrastructure.db.models import (
     EventModel,
     EventTopicModel,
@@ -19,7 +15,7 @@ from eventmind.infrastructure.db.models import (
     TopicModel,
 )
 
-_GRACE_HOURS = 6  # показываем события, начавшиеся до 6 ч назад (весь день конференции)
+_GRACE_HOURS = 6  # показываем события, начавшиеся до 6 ч назад
 # Уже оценённое не показываем снова (view — только лог, не исключает).
 _EXCLUDING_ACTIONS = ("like", "dislike", "save")
 
@@ -62,6 +58,7 @@ class PgvectorCandidateGenerator:
         limit: int,
         now: datetime,
         exclude_interacted_by: int | None = None,
+        topic_codes: tuple[str, ...] = (),
     ) -> list[Event]:
         cutoff = now - timedelta(hours=_GRACE_HOURS)
         # upcoming-only, NULL-сейф: события без даты остаются в выборке.
@@ -76,31 +73,55 @@ class PgvectorCandidateGenerator:
                 )
             )
 
+        if limit <= 0:
+            return []
+        base = select(EventModel.id).where(*filters).limit(limit)
+        quality = (
+            EventModel.quality_score.desc().nullslast(),
+            EventModel.start_at.asc().nullslast(),
+            EventModel.id,
+        )
         if user_embedding is not None:
-            query = (
-                select(EventModel)
-                .where(*filters, EventModel.embedding.isnot(None))
-                .order_by(EventModel.embedding.cosine_distance(user_embedding))
-                .limit(limit)
+            # Расстояние первым и единственным ключом для индекса pgvector.
+            primary = base.where(EventModel.embedding.isnot(None)).order_by(
+                EventModel.embedding.cosine_distance(user_embedding)
             )
         else:
-            # cold-start: свежие качественные события.
-            query = (
-                select(EventModel)
-                .where(*filters)
-                .order_by(
-                    EventModel.quality_score.desc().nullslast(),
-                    EventModel.start_at.asc().nullslast(),
-                )
-                .limit(limit)
-            )
+            primary = base.order_by(*quality)
 
         async with self._session_factory() as session:
-            events = list((await session.execute(query)).scalars().all())
-            if not events:
+            primary_ids = (await session.scalars(primary)).all()
+            topical_ids: list[int] = []
+            if topic_codes:
+                matching = (
+                    select(EventTopicModel.event_id)
+                    .join(TopicModel, EventTopicModel.topic_id == TopicModel.id)
+                    .where(TopicModel.code.in_(topic_codes))
+                )
+                topical = base.where(EventModel.id.in_(matching))
+                if city and city not in ("any", "unknown"):
+                    local = or_(
+                        EventModel.city == city, EventModel.format.in_(("online", "hybrid"))
+                    )
+                    topical = topical.order_by(local.desc())
+                topical_ids = list(await session.scalars(topical.order_by(*quality)))
+
+            pending = base.where(EventModel.embedding.is_(None)).order_by(
+                EventModel.created_at.desc(), EventModel.id.desc()
+            )
+            pending_ids = (await session.scalars(pending)).all()
+            ids = merge_candidates(primary_ids, topical_ids, pending_ids, limit=limit)
+            if not ids:
                 return []
-            topic_map = await load_event_topics(session, [e.id for e in events])
-        return [event_model_to_entity(e, topic_map.get(e.id, [])) for e in events]
+            # Загружаем тяжёлые поля только для финального набора. Повторно
+            # исключаем оценки, которые могли появиться между запросами.
+            query = select(EventModel).where(*filters, EventModel.id.in_(ids))
+            by_id = {event.id: event for event in await session.scalars(query)}
+            topic_map = await load_event_topics(session, ids)
+            return [
+                event_model_to_entity(by_id[eid], topic_map.get(eid, []))
+                for eid in ids if eid in by_id
+            ]
 
 
 async def load_event_topics(session: AsyncSession, event_ids: list[int]) -> dict[int, list[str]]:

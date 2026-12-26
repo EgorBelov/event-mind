@@ -249,3 +249,24 @@ def test_summarize_and_pool() -> None:
     assert report.hit_rate == 1.0 and report.mean_turns_to_hit == 2.0
     assert report.tool_usage == {"recommend:ok": 1}
     assert unjudged_pairs([run], rels) == {"p01": [4]}
+
+
+async def test_goal_reaches_candidates_before_embedding_backfill() -> None:
+    from eval.agent.world import FixedClock
+
+    from eventmind.application.recommender.config import RecommenderConfig
+    from eventmind.application.recommender.ranker import HybridRanker
+    from eventmind.application.recommender.use_cases import GetRecommendations
+    from eventmind.domain.recommender.weights import ScoringWeights
+
+    new = _event(5, ["airflow"], [], quality=1)
+    new.embedding = None
+    world = World([*EVENTS, new], now=NOW)
+    world.user.embedding = [1.0, 0.0]
+    world.user.profile.skill_gaps = ["airflow"]
+    feed = GetRecommendations(
+        world.uow, world, HybridRanker(strategy="focused"), world.cache,
+        FixedClock(NOW), RecommenderConfig(candidate_limit=1), ScoringWeights(),
+    )
+    assert [row.event_id for row in await feed.execute(USER_ID)] == [5]
+    assert world.user.interactions == []
