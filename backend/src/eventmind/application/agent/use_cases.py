@@ -288,7 +288,6 @@ class AgentTurn(_AgentBase):
                 session.messages.append(_tool_message(call, payload, cfg.tool_result_max_chars))
                 if output is not None and output.events:
                     cards = output.events
-                    session.remember_shown([e.id for e in output.events if e.id is not None])
                 if record.status == "pending" and reply.pending is None:
                     reply.pending = session.pending
 
@@ -308,6 +307,9 @@ class AgentTurn(_AgentBase):
             reply.text = _STEP_LIMIT_REPLY
 
         reply.events = cards[: cfg.max_cards]
+        # Инструмент видел и промежуточные выдачи, клиент получит только итоговые карточки.
+        if not reply.degraded:
+            session.remember_shown([e.id for e in reply.events if e.id is not None])
         return reply
 
     async def _invoke(

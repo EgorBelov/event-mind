@@ -571,3 +571,23 @@ async def test_reset_waits_for_writes_and_does_not_block_another_user() -> None:
         await h.sessions.save(1, AgentSession(session_id="previous"))
     await reset
     assert (await h.sessions.load(1)).session_id != "previous"
+
+
+async def test_feedback_requires_a_card_returned_in_a_previous_turn() -> None:
+    h = Harness(
+        [
+            _call("search_events"),
+            _call("record_feedback", event_id=1, action="save"),
+            _answer("Вот варианты"),
+            _call("record_feedback", event_id=2, action="like"),
+            _answer("Нет такой карточки"),
+        ],
+        config=AgentConfig(max_cards=1),
+    )
+    first = await h.turn.execute(1, "покажи")
+    assert [event.id for event in first.events] == [1]
+    assert first.tool_calls[-1].status == "error"
+    assert (await h.sessions.load(1)).shown_event_ids == [1]
+    second = await h.turn.execute(1, "оцени вторую")
+    assert second.tool_calls[0].status == "error"
+    assert not h.record.calls
