@@ -14,6 +14,7 @@ from eventmind.config import Settings
 from eventmind.domain.events.entities import Event
 from eventmind.domain.recommender.scoring import EventFeatures, RankingStrategy
 from eventmind.domain.recommender.weights import ScoringWeights
+from eventmind.infrastructure.llm.chain import LLMChain
 from eventmind.infrastructure.llm.providers import create_llm_chain
 
 # HTTP-клиент провайдера переиспользует соединения между вызовами.
@@ -23,8 +24,7 @@ NOW = datetime(2026, 7, 10, tzinfo=UTC)
 STRATEGIES: tuple[RankingStrategy, ...] = ("hybrid", "rules", "focused")
 
 
-@pytest.mark.parametrize(("wanted", "excluded"), [("backend", "frontend"), ("frontend", "backend")])
-async def test_profile_changes_top_event(wanted: str, excluded: str) -> None:
+def _live_chain() -> LLMChain:
     settings = Settings()
     key = (
         settings.gigachat_api_key
@@ -33,8 +33,12 @@ async def test_profile_changes_top_event(wanted: str, excluded: str) -> None:
     )
     if not key.get_secret_value().strip():
         pytest.skip(f"Нужен ключ для {settings.llm_provider}")
+    return create_llm_chain(settings)
 
-    profile = await ProfileExtractor(create_llm_chain(settings)).extract(
+
+@pytest.mark.parametrize(("wanted", "excluded"), [("backend", "frontend"), ("frontend", "backend")])
+async def test_profile_changes_top_event(wanted: str, excluded: str) -> None:
+    profile = await ProfileExtractor(_live_chain()).extract(
         f"Мне интересны встречи по {wanted}. Не хочу видеть мероприятия по {excluded}.",
         known_topics=["backend", "frontend"],
     )
@@ -83,3 +87,35 @@ async def test_profile_changes_top_event(wanted: str, excluded: str) -> None:
     )
     items = await feed.execute(USER_ID)
     assert [item.title for item in items] == [wanted]
+
+
+async def test_learning_goal_survives_profile_extraction() -> None:
+    from eventmind.application.recommender.goals import GoalPlanner
+    from eventmind.domain.events.taxonomy import slugify_code
+    from eventmind.domain.recommender.user_model import UserProfile
+
+    chain = _live_chain()
+    topics = ["python", "kubernetes", "frontend"]
+    extracted = await ProfileExtractor(chain).extract(
+        "Работаю с Python. Интересуют встречи по Kubernetes. "
+        "Моя цель — освоить Kubernetes с нуля, опыта с ним нет. "
+        "Мероприятия по frontend не интересуют.",
+        known_topics=topics,
+    )
+    stack = {slugify_code(t) for t in extracted.stack}
+    assert "python" in stack and "kubernetes" not in stack
+    assert "kubernetes" in extracted.interests and extracted.goals
+    profile = UserProfile(
+        user_id=USER_ID,
+        stack=extracted.stack,
+        interests=extracted.interests,
+        goals=extracted.goals,
+        anti_interests=extracted.anti_interests,
+    )
+    gaps = await GoalPlanner(chain).plan(profile, known_topics=topics)
+    assert gaps and "kubernetes" in gaps
+    assert not {"python", "frontend"}.intersection(gaps)
+    user = build_user_context(UserPrefs(skill_gaps=gaps), {})
+    events = [EventFeatures(id=1, topics=["python"]), EventFeatures(id=2, topics=["kubernetes"])]
+    ranked = HybridRanker(strategy="focused").rank(user, events, {}, now=NOW)
+    assert ranked[0].event_id == 2 and ranked[0].breakdown["skill_gap"] > 0

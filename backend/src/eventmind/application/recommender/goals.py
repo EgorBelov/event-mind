@@ -1,7 +1,7 @@
 """Цели → недостающие навыки (P1 №18, оживляет компоненту `skill_gap`).
 
 По целям пользователя («перейти в ML», «стать тимлидом») и тому, что он уже
-знает (роль, уровень, стек, интересы), LLM называет темы и технологии, которых
+знает (роль, уровень, стек), LLM называет темы и технологии, которых
 не хватает. Они попадают в `UserProfile.skill_gaps`, а ранкер поднимает
 события, которые эти пробелы закрывают (`domain/recommender/scoring.py`).
 
@@ -36,7 +36,10 @@ _SYSTEM_PROMPT = """
 - до {max_gaps} пунктов, самые важные первыми;
 - каждый пункт — slug в snake_case: сначала выбирай из тем каталога ниже,
   иначе короткий латинский slug технологии ("pytorch", "system_design");
-- не включай то, что уже есть в стеке или интересах пользователя;
+- исключи технологии из текущего стека и явно нежелательные темы;
+- интерес показывает желание учиться и сам по себе не подтверждает владение;
+- если цель явно называет технологию для изучения с нуля, включи её slug,
+  даже если она есть в интересах, при условии что она не исключена выше;
 - нет целей или они не про IT — верни пустой список.
 
 Темы каталога: {known_topics}
@@ -61,6 +64,7 @@ def _profile_block(profile: UserProfile) -> str:
         f"Уровень: {profile.level}",
         f"Стек: {', '.join(profile.stack) or '—'}",
         f"Интересы: {', '.join(profile.interests) or '—'}",
+        f"Нежелательные темы: {', '.join(profile.anti_interests) or '—'}",
     ]
     text = "\n".join(lines).replace("</profile>", "")
     return f"<profile>\n{text}\n</profile>"
@@ -68,8 +72,7 @@ def _profile_block(profile: UserProfile) -> str:
 
 def postprocess_gaps(raw: Sequence[object], profile: UserProfile) -> list[str]:
     """Канонизация: slug'и, без дублей, без уже известного и без анти-интересов."""
-    known = {slugify_code(v) for v in [*profile.stack, *profile.interests]}
-    blocked = known | set(profile.anti_interests)
+    blocked = {slugify_code(v) for v in [*profile.stack, *profile.anti_interests]}
     out: list[str] = []
     for value in raw:
         slug = slugify_code(value) if isinstance(value, str) else ""

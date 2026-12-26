@@ -69,7 +69,7 @@ def test_postprocess_gaps_drops_known_and_duplicates() -> None:
     gaps = postprocess_gaps(
         ["AI / ML", "python", "ai_ml", "Backend", "PyTorch", "x" * 40, 5], _profile()
     )
-    assert gaps == ["ai_ml", "pytorch"]
+    assert gaps == ["ai_ml", "backend", "pytorch"]
 
 
 async def test_planner_isolates_profile_and_degrades() -> None:
@@ -148,3 +148,15 @@ async def test_new_goal_from_agent_recomputes_gaps_and_failure_keeps_old() -> No
     llm = _LLM(["x"])
     await _apply(store, llm).execute(1, ProfileChanges(remove_goals=("несуществующая",)))
     assert llm.calls == []
+
+
+async def test_interest_can_be_a_learning_goal() -> None:
+    profile = _profile(
+        interests=["kubernetes"], anti_interests=["frontend"],
+        stack=["Python"], goals=["освоить Kubernetes с нуля"],
+    )
+    llm = _LLM(["Kubernetes", "python", "frontend", "Kubernetes"])
+    planner = GoalPlanner(llm)  # type: ignore[arg-type]
+    assert await planner.plan(profile, known_topics=["kubernetes"]) == ["kubernetes"]
+    assert profile.interests == ["kubernetes"] and profile.stack == ["Python"]
+    assert "Нежелательные темы: frontend" in llm.calls[0][0][1].content
