@@ -170,3 +170,18 @@ forbidden_modules = [
     "redis",
     "arq",
 ]
+
+[[tool.importlinter.contracts]]
+name = "Telegram-клиент не импортирует ядро и серверные адаптеры напрямую"
+type = "forbidden"
+source_modules = ["eventmind.interfaces.bot"]
+allow_indirect_imports = true
+forbidden_modules = [
+    "eventmind.domain",
+    "eventmind.application",
+    "eventmind.interfaces.api",
+    "eventmind.infrastructure.db",
+    "eventmind.infrastructure.llm",
+    "eventmind.infrastructure.queue",
+    "eventmind.infrastructure.recommender",
+]
