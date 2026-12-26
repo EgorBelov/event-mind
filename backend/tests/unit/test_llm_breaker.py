@@ -59,3 +59,13 @@ def test_provider_cooldown_success_clears() -> None:
     assert c.should_skip("gemini")
     c.record_success("gemini")
     assert not c.should_skip("gemini")
+
+
+def test_failed_half_open_probe_restarts_cooldown() -> None:
+    clock = _Clock()
+    breaker = CircuitBreaker(threshold=1, cooldown_seconds=10, clock=clock)
+    breaker.record_failure()
+    clock.t = 10
+    assert not breaker.is_open()
+    breaker.record_failure()
+    assert breaker.is_open()

@@ -134,7 +134,7 @@ async def test_filters_are_cached_per_day() -> None:
     await search.execute("Митапы  в СПб")
     await search.execute("митапы в спб")  # та же фраза после нормализации
     assert len(llm.calls) == 1
-    assert next(iter(cache.data)).startswith("nls:v1:2026-10-27:")
+    assert next(iter(cache.data)).startswith("nls:v2:2026-10-27:")
 
 
 async def test_llm_failure_degrades_to_free_text_and_is_not_cached() -> None:
@@ -236,3 +236,14 @@ async def test_similar_without_embedding_uses_topics_and_missing_event_is_none()
     assert found is not None and [e.id for e in found] == [5]
     assert repo.queries[0].topics == ["golang"] and repo.semantic_calls == []
     assert await SimilarEvents(_SimilarRepo(None, []), _Clock()).execute(9) is None  # type: ignore[arg-type]
+
+
+async def test_model_switch_does_not_reuse_filters_or_hyde() -> None:
+    llm, cache = _LLM(SearchFilters(free_text="go")), _Cache()
+    for model in ("gigachat:a", "deepseek:b", "deepseek:b"):
+        search = NlSearch(
+            llm, _Repo(), _Clock(), cache, _Embedding(), SearchConfig(hyde=True), model_id=model
+        )
+        await search.execute("go")
+    assert len(llm.calls) == 4
+    assert len(cache.data) == 4

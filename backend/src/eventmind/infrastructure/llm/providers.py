@@ -11,10 +11,10 @@ from eventmind.infrastructure.llm.chain import ChatModel, LLMChain, ProviderLink
 def build_links(settings: Settings) -> list[ProviderLink]:
     if settings.llm_provider == "deepseek":
         url = "https://api.deepseek.com"
-        model, key = settings.deepseek_model, settings.deepseek_api_key
+        key = settings.deepseek_api_key
     else:
         url = "https://foundation-models.api.cloud.ru/v1"
-        model, key = settings.gigachat_model, settings.gigachat_api_key
+        key = settings.gigachat_api_key
 
     def make_model() -> ChatModel:
         from langchain_openai import ChatOpenAI
@@ -29,7 +29,7 @@ def build_links(settings: Settings) -> list[ProviderLink]:
             max_retries=0,
             top_p=0.95,
             presence_penalty=0,
-            model=model,
+            model=settings.llm_model,
             api_key=key,
             temperature=settings.llm_temperature,
             timeout=settings.llm_timeout_seconds,
@@ -37,7 +37,7 @@ def build_links(settings: Settings) -> list[ProviderLink]:
 
     return [
         ProviderLink(
-            name=f"{settings.llm_provider}:{model}",
+            name=settings.llm_identity,
             factory=make_model,
             enabled=bool(key.get_secret_value().strip()),
         )
@@ -70,6 +70,4 @@ async def reprobe_chain(chain: LLMChain, settings: Settings) -> str | None:
     except LLMUnavailable:
         return None
     chain.set_links(build_links(settings))
-    return (
-        settings.deepseek_model if settings.llm_provider == "deepseek" else settings.gigachat_model
-    )
+    return settings.llm_model

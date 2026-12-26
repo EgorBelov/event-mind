@@ -131,9 +131,9 @@ def _normalize_query(text: str) -> str:
     return " ".join(text.casefold().split())[:_QUERY_MAX_LEN]
 
 
-def _filters_key(query: str, today: _date) -> str:
+def _filters_key(query: str, today: _date, model: str) -> str:
     digest = hashlib.sha1(_normalize_query(query).encode("utf-8")).hexdigest()
-    return f"nls:v1:{today.isoformat()}:{digest}"
+    return f"nls:v2:{today.isoformat()}:{model}:{digest}"
 
 
 def _date_context(now: datetime) -> str:
@@ -150,8 +150,11 @@ class NlSearch:
         cache: Cache | None = None,
         embedding: EmbeddingProvider | None = None,
         config: SearchConfig | None = None,
+        *,
+        model_id: str = "local",
     ) -> None:
         self._llm = llm
+        self._model_id = model_id
         self._repo = repository
         self._clock = clock
         self._cache = cache
@@ -228,7 +231,8 @@ class NlSearch:
     async def _hyde(self, text: str) -> str:
         """HyDE (Gao et al., 2022): эмбеддинг гипотетического документа ближе к
         эмбеддингам событий, чем эмбеддинг короткого запроса. Сбой LLM — запрос."""
-        key = "hyde:v1:" + hashlib.sha1(_normalize_query(text).encode("utf-8")).hexdigest()
+        digest = hashlib.sha1(_normalize_query(text).encode("utf-8")).hexdigest()
+        key = f"hyde:v2:{self._model_id}:{digest}"
         if self._cache is not None and (cached := await self._cache.get(key)):
             return f"{text}\n{cached}"
         query = text.replace("</query>", "").replace("<query>", "")[:_QUERY_MAX_LEN]
@@ -243,14 +247,16 @@ class NlSearch:
         except Exception as exc:
             _logger.warning("hyde_failed", error=str(exc))
             return text
-        document = result.text.strip() or text
+        document = result.text.strip()
+        if not document:
+            return text
         if self._cache is not None:
             await self._cache.set(key, document, ttl_seconds=_HYDE_TTL_SECONDS)
         return f"{text}\n{document}"
 
     async def _extract(self, query_text: str) -> SearchFilters:
         now = self._clock.now()
-        key = _filters_key(query_text, now.date())
+        key = _filters_key(query_text, now.date(), self._model_id)
         if self._cache is not None:
             cached = await self._cache.get(key)
             if cached:

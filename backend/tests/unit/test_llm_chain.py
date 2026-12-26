@@ -258,3 +258,18 @@ async def test_no_call_params_keeps_model_and_structured_reports_provider() -> N
     assert model.updates == [{"temperature": 0.0}]
     await _chain(model).complete(MSGS)
     assert model.updates == [{"temperature": 0.0}]  # без параметров копия не делается
+
+
+async def test_skipped_calls_do_not_reopen_breaker() -> None:
+    breaker = CircuitBreaker(threshold=3)
+    model = FakeChatModel(fail=True)
+    chain = _chain(model, breaker=breaker)
+    for _ in range(5):
+        with pytest.raises(LLMUnavailable):
+            await chain.complete(MSGS)
+    assert model.calls == 2 and not breaker.is_open()
+
+
+async def test_missing_structured_response_is_unavailable() -> None:
+    with pytest.raises(LLMUnavailable):
+        await _chain(FakeChatModel(structured_result=None)).structured_output(MSGS, _Schema)

@@ -256,7 +256,11 @@ class LLMChain:
         lc = _to_lc(messages)
 
         async def call(model: ChatModel) -> Any:
-            return await model.with_structured_output(schema, method="function_calling").ainvoke(lc)
+            parser = model.with_structured_output(schema, method="function_calling")
+            value = await parser.ainvoke(lc)
+            if not isinstance(value, schema):
+                raise ValueError("Модель не вернула ожидаемую структуру")
+            return value
 
         provider, result = await self._run(call, temperature=temperature)
         return StructuredResult(value=result, provider=provider)
@@ -298,7 +302,9 @@ class LLMChain:
             LLM_REQUESTS_TOTAL.labels(link.name, "success").inc()
             return link.name, result
 
-        # Вся цепочка упала — сигнал breaker'у.
+        # Пропуск по cooldown не является новой ошибкой провайдера.
+        if last_exc is None:
+            raise LLMUnavailable("Все LLM-провайдеры на паузе")
         self._breaker.record_failure()
         raise LLMUnavailable("Все LLM-провайдеры недоступны") from last_exc
 

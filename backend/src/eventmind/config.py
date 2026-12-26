@@ -143,6 +143,14 @@ class Settings(BaseSettings):
     public_web_url: str = "http://localhost:3000"
 
     @property
+    def llm_model(self) -> str:
+        return self.deepseek_model if self.llm_provider == "deepseek" else self.gigachat_model
+
+    @property
+    def llm_identity(self) -> str:
+        return f"{self.llm_provider}:{self.llm_model}"
+
+    @property
     def cors_origin_list(self) -> list[str]:
         return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
 

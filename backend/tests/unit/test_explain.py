@@ -145,7 +145,7 @@ async def test_explain_event_caches_summary_and_isolates_event_text() -> None:
     second = await _use_case(llm, cache).execute(1, user_id=7)
     assert first is not None and second is not None
     assert first.summary == second.summary == "Митап для Go-разработчиков."
-    assert len(llm.calls) == 1 and cache.data == {"explain:v1:1": first.summary}
+    assert len(llm.calls) == 1 and list(cache.data.values()) == [first.summary]
     messages, kwargs = llm.calls[0]
     assert messages[1].content.startswith("<event>") and kwargs["temperature"] == 0.2
     assert first.reasons and first.contributions[0].component == "cosine"

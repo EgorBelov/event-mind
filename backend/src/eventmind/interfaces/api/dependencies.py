@@ -249,6 +249,7 @@ def get_explain_event_uc(container: ContainerDep) -> ExplainEvent:
         container.cache,
         container.clock,
         container.scoring_weights,
+        model_id=container.settings.llm_identity,
     )
 
 
@@ -275,6 +276,7 @@ def get_nl_search(container: ContainerDep) -> NlSearch:
             hyde=settings.search_hyde_enabled,
             min_similarity=settings.search_min_similarity,
         ),
+        model_id=container.settings.llm_identity,
     )
 
 

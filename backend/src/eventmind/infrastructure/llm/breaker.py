@@ -47,7 +47,7 @@ class CircuitBreaker:
 
     def record_failure(self) -> None:
         self._consecutive_failures += 1
-        if self._consecutive_failures >= self._threshold and self._opened_at is None:
+        if self._consecutive_failures >= self._threshold and not self.is_open():
             self._opened_at = self._clock()
             _logger.warning(
                 "llm_breaker_open",
@@ -59,7 +59,7 @@ class CircuitBreaker:
 class ProviderCooldown:
     """Per-провайдер skip: `threshold` подряд фейлов одного звена → пауза `cooldown`.
 
-    Не тратим ~2 c на звено, которое стабильно 429-ит (дневная квота Groq и т.п.).
+    Не повторяем запросы к перегруженному провайдеру до истечения паузы.
     """
 
     def __init__(

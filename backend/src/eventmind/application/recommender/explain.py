@@ -10,6 +10,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 from dataclasses import dataclass, field
 
 import structlog
@@ -51,8 +52,10 @@ class EventExplanation:
     contributions: list[Contribution] = field(default_factory=list)
 
 
-def _cache_key(event_id: int) -> str:
-    return f"explain:v1:{event_id}"
+def _cache_key(event: Event, model: str) -> str:
+    content = f"{event.title}\n{event.description[:_DESCRIPTION_MAX]}"
+    digest = hashlib.sha256(content.encode()).hexdigest()
+    return f"explain:v2:{model}:{event.id}:{digest}"
 
 
 def _fallback(event: Event) -> str:
@@ -69,6 +72,8 @@ class ExplainEvent:
         cache: Cache,
         clock: Clock,
         weights: ScoringWeights,
+        *,
+        model_id: str = "local",
     ) -> None:
         self._search = search
         self._uow_factory = uow_factory
@@ -76,6 +81,7 @@ class ExplainEvent:
         self._cache = cache
         self._clock = clock
         self._weights = weights
+        self._model_id = model_id
 
     async def execute(
         self, event_id: int, *, user_id: int | None, with_summary: bool = True
@@ -103,7 +109,8 @@ class ExplainEvent:
 
     async def _summary(self, event: Event) -> tuple[str, str]:
         assert event.id is not None
-        cached = await self._cache.get(_cache_key(event.id))
+        key = _cache_key(event, self._model_id)
+        cached = await self._cache.get(key)
         if cached:
             return cached, "llm"
         description = event.description[:_DESCRIPTION_MAX].replace("</event>", "")
@@ -122,7 +129,7 @@ class ExplainEvent:
         text = result.text.strip()
         if not text:
             return _fallback(event), "description"
-        await self._cache.set(_cache_key(event.id), text, ttl_seconds=SUMMARY_TTL_SECONDS)
+        await self._cache.set(key, text, ttl_seconds=SUMMARY_TTL_SECONDS)
         return text, "llm"
 
     async def _reasons(
