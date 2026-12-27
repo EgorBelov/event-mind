@@ -37,6 +37,8 @@ export interface Recommendation extends EventTime {
   event_type: string | null;
   source_url: string | null;
   score: number;
+  feed_id: string;
+  reasons: string[];
   topics: string[];
 }
 
@@ -120,7 +122,9 @@ export interface Explanation {
   summary: string;
   summary_source: "llm" | "description";
   reasons: string[];
-  /** Вклад компонент гибридного скоринга: доля в балле события (0..1). */
+  reason_source: "current" | "feed" | "unavailable" | "none";
+  order_reasons: string[];
+  /** Доля от суммы модулей, знак берётся из value. */
   contributions: { component: string; label: string; value: number; share: number }[];
 }
 

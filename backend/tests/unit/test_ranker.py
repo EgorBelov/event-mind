@@ -102,3 +102,20 @@ def test_focused_prioritizes_goals_and_explains_actual_score() -> None:
     assert ranked[0].breakdown == ranker.explain(user, events[2], stats, now=NOW)
     assert set(ranked[0].breakdown) == {"interest", "skill_gap", "cosine", "preferences"}
     assert 0 < ranked[0].score <= 1
+
+
+def test_order_explains_mmr_moves_separately_from_series_compaction() -> None:
+    from eventmind.domain.recommender.weights import ScoringWeights
+
+    events = [
+        EventFeatures(id=1, embedding=[1.0, 0.0], quality_score=10, series_slug="go"),
+        EventFeatures(id=2, embedding=[1.0, 0.0], quality_score=9),
+        EventFeatures(id=3, embedding=[0.0, 1.0], quality_score=8, series_slug="go"),
+    ]
+    ranker = HybridRanker(ScoringWeights(mmr_lambda=0.1))
+    first, second = ranker.rank(UserContext(), events, {}, now=NOW)
+    assert [first.event_id, second.event_id] == [1, 2]
+    assert "серии" in first.order_reasons[0]
+    assert "с 2 на 3" in second.order_reasons[0]
+    assert "с 3 на 2" in second.order_reasons[1]
+    assert ranker.rank(UserContext(), events[:1], {}, now=NOW)[0].order_reasons == []

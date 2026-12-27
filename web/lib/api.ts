@@ -99,7 +99,10 @@ export const api = {
       `/api/v1/events/nl-search?q=${encodeURIComponent(q)}&limit=${limit}`,
     ),
   event: (id: number) => request<EventDetail>("GET", `/api/v1/events/${id}`),
-  explain: (id: number) => request<Explanation>("GET", `/api/v1/events/${id}/explain`),
+  explain: (id: number, feedId: string | null) => {
+    const query = feedId ? "?feed_id=" + encodeURIComponent(feedId) : "";
+    return request<Explanation>("GET", `/api/v1/events/${id}/explain${query}`);
+  },
   similar: (id: number, limit = 5) =>
     request<EventDetail[]>("GET", `/api/v1/events/${id}/similar?limit=${limit}`),
 

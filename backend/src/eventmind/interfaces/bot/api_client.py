@@ -133,12 +133,15 @@ class BotApiClient:
             return False
 
     # ── B3: «📖 Подробнее» ────────────────────────────────────────────────────
-    async def explain(self, chat_id: str, event_id: int) -> dict[str, Any] | None:
+    async def explain(
+        self, chat_id: str, event_id: int, *, feed_id: str | None = None
+    ) -> dict[str, Any] | None:
         """{"event": {...}, "summary": str, "summary_source": str, "reasons": [...]}."""
         try:
             return _json_or_none(
                 await self._get_slow(
-                    f"/api/v1/bot/events/{event_id}/explain", {"chat_id": chat_id}
+                    f"/api/v1/bot/events/{event_id}/explain",
+                    {"chat_id": chat_id, **({"feed_id": feed_id} if feed_id else {})},
                 )
             )
         except httpx.HTTPError:

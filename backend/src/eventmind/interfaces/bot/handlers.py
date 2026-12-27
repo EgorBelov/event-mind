@@ -278,8 +278,10 @@ async def _show_feed(
     for it in page:
         await send(
             target,
-            render_event_card(it, score=_as_float(it.get("score"))),
-            reply_markup=feedback_keyboard(int(it["event_id"]), it.get("source_url")),
+            render_event_card(it),
+            reply_markup=feedback_keyboard(
+                int(it["event_id"]), it.get("source_url"), feed_id=it.get("feed_id")
+            ),
         )
     shown.update(int(it["event_id"]) for it in page)
     await state.update_data({_FEED_SHOWN_KEY: sorted(shown)})
@@ -337,14 +339,14 @@ async def on_feedback(callback: CallbackQuery, api: BotApiClient) -> None:
     await callback.answer(labels[action] if ok else _SERVICE_DOWN, show_alert=not ok)
 
 
-@router.callback_query(F.data.regexp(r"^more:\d+$"))
+@router.callback_query(F.data.regexp(r"^more:\d+(?::[0-9a-f]{24})?$"))
 async def on_more(callback: CallbackQuery, api: BotApiClient) -> None:
     chat_id = _chat_id(callback)
     if chat_id is None:
         return
-    _, _, raw_id = (callback.data or "").partition(":")
+    raw_id, _, version = (callback.data or "").removeprefix("more:").partition(":")
     await callback.answer("Готовлю описание…")
-    explanation = await api.explain(chat_id, int(raw_id))
+    explanation = await api.explain(chat_id, int(raw_id), feed_id=version or None)
     if explanation is None:
         await send(callback, "Не удалось получить описание — попробуйте позже.")
         return
@@ -352,7 +354,9 @@ async def on_more(callback: CallbackQuery, api: BotApiClient) -> None:
     await send(
         callback,
         render_explain(explanation),
-        reply_markup=feedback_keyboard(int(raw_id), event.get("source_url")),
+        reply_markup=feedback_keyboard(
+            int(raw_id), event.get("source_url"), feed_id=version or None
+        ),
     )
 
 
@@ -559,9 +563,3 @@ async def _typing(message: Message) -> None:
         await message.bot.send_chat_action(message.chat.id, ChatAction.TYPING)
     except Exception as exc:  # индикатор — косметика
         _logger.debug("typing_failed", error=str(exc))
-
-
-def _as_float(value: object) -> float | None:
-    if isinstance(value, int | float):
-        return float(value)
-    return None

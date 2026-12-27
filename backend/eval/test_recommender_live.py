@@ -148,3 +148,38 @@ async def test_event_time(announcement: str, start: int | None, end: int | None)
         assert event.end_at is None
     else:
         assert event.end_at == datetime(2027, 6, 16, end, tzinfo=UTC)
+
+
+async def test_live_summary_keeps_original_recommendation() -> None:
+    from eventmind.application.recommender.explain import ExplainEvent
+
+    chain = _live_chain()
+    world = World(
+        [
+            Event(
+                id=1,
+                title="Встреча разработчиков Python",
+                source="fixture",
+                description="Практикум для начинающих. Разберём тестирование API с pytest.",
+                topics=["python"],
+                date="",
+                city="any",
+                level="junior",
+                format="online",
+            )
+        ],
+        now=NOW,
+    )
+    world.user.profile.interests = ["python"]
+    clock, weights = FixedClock(NOW), ScoringWeights()
+    feed = GetRecommendations(
+        world.uow, world, HybridRanker(), world.cache, clock, RecommenderConfig(), weights
+    )
+    (item,) = await feed.execute(USER_ID)
+    world.user.profile.interests = ["frontend"]
+    explain = ExplainEvent(world, world.uow, chain, world.cache, clock, weights)
+    result = await explain.execute(1, user_id=USER_ID, feed_id=item.feed_id)
+    assert result and result.summary_source == "llm" and result.summary.strip()
+    assert result.reason_source == "feed" and result.reasons == item.reasons
+    assert "python" in result.reasons[0].lower()
+    assert sum(c.value for c in result.contributions) == pytest.approx(item.score, abs=0.0005)

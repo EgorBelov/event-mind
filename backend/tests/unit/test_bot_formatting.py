@@ -52,13 +52,13 @@ def test_render_card_has_title_and_topics() -> None:
             "format": "offline",
             "topics": ["python", "ml"],
             "description": "Большая конференция",
+            "reasons": ["Ваши темы <Python>"],
             "source_url": "https://ex.com",
         },
-        score=1.234,
     )
     assert "<b>PyCon &lt;2026&gt;</b>" in card  # экранирование
     assert "#python" in card
-    assert "★ 1.23" in card
+    assert "Ваши темы &lt;Python&gt;" in card and "★" not in card
     assert '<a href="https://ex.com">' in card
 
 

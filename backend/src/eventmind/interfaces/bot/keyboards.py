@@ -34,13 +34,16 @@ DIGEST_NEXT = {"daily": "weekly", "weekly": "off", "off": "daily"}
 QUIET_DEFAULT = (23, 8)  # тихие часы по умолчанию при включении
 
 
-def feedback_keyboard(event_id: int, source_url: str | None = None) -> InlineKeyboardMarkup:
+def feedback_keyboard(
+    event_id: int, source_url: str | None = None, *, feed_id: str | None = None
+) -> InlineKeyboardMarkup:
     """Под карточкой события (лента, поиск, «Подробнее»): оценки + подробнее + источник."""
     kb = InlineKeyboardBuilder()
     kb.button(text="👍 Нравится", callback_data=f"like:{event_id}")
     kb.button(text="⭐ Сохранить", callback_data=f"save:{event_id}")
     kb.button(text="👎 Скрыть", callback_data=f"hide:{event_id}")
-    kb.button(text="📖 Подробнее", callback_data=f"more:{event_id}")
+    more = f"more:{event_id}" + (f":{feed_id}" if feed_id else "")
+    kb.button(text="📖 Подробнее", callback_data=more)
     kb.button(text="🔍 Похожие", callback_data=f"sim:{event_id}")
     if source_url:
         kb.button(text="🔗 На источнике", url=source_url)

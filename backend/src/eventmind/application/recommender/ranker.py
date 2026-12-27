@@ -7,6 +7,7 @@ skill_gap/quality/hype/freshness; bandit/gnn — заделы (веса есть
 from __future__ import annotations
 
 import random
+from collections import Counter
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import datetime
@@ -38,6 +39,7 @@ class ScoredEvent:
     event_id: int
     score: float
     breakdown: dict[str, float] = field(default_factory=dict)
+    order_reasons: list[str] = field(default_factory=list)
 
 
 class HybridRanker:
@@ -135,6 +137,7 @@ class HybridRanker:
             )
             by_features[ev.id] = ev
 
+        series_counts = Counter(ev.series_slug for ev in events if ev.series_slug)
         if self.strategy != "hybrid":
             def sort_key(item: ScoredEvent) -> tuple[float, bool, datetime, int]:
                 start = by_features[item.event_id].start_at
@@ -149,6 +152,8 @@ class HybridRanker:
                     if series in seen:
                         continue
                     seen.add(series)
+                    if series_counts[series] > 1:
+                        item.order_reasons.append("Из серии выбран первый выпуск по рейтингу")
                 result.append(item)
             return result[:limit]
 
@@ -165,8 +170,23 @@ class HybridRanker:
             )
             for s in scored
         ]
+        score_by_id = {s.event_id: s for s in scored}
+        before = {s.event_id: i for i, s in enumerate(scored, 1)}
         ranked_items = mmr_rerank(ranked_items, lambda_=self._w.mmr_lambda)
+        for position, row in enumerate(ranked_items, 1):
+            old = before[row.event_id]
+            if old != position:
+                score_by_id[row.event_id].order_reasons.append(
+                    f"Отбор для разнообразия изменил место с {old} на {position}"
+                )
+        before = {row.event_id: i for i, row in enumerate(ranked_items, 1)}
         ranked_items = series_anti_flood(ranked_items, now=now)
 
-        score_by_id = {s.event_id: s for s in scored}
+        for position, row in enumerate(ranked_items[:limit], 1):
+            reasons = score_by_id[row.event_id].order_reasons
+            if row.series_slug and series_counts[row.series_slug] > 1:
+                reasons.append("Из серии оставлен один выпуск с учётом близости даты")
+            old = before[row.event_id]
+            if position != old:
+                reasons.append(f"После отбора по сериям место изменилось с {old} на {position}")
         return [score_by_id[it.event_id] for it in ranked_items[:limit]]

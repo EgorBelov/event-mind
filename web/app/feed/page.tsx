@@ -63,15 +63,15 @@ export default function FeedPage() {
         return (
           <article key={it.event_id} className="card">
             <h3>
-              <Link href={`/events/${it.event_id}`}>{it.title}</Link>
+              <Link href={`/events/${it.event_id}?feed_id=${it.feed_id}`}>{it.title}</Link>
             </h3>
             <div className="meta">
               <span>📅 {eventTime(it)}</span>
               {it.city && <span>📍 {it.city}</span>}
               {it.format && <span>💻 {it.format}</span>}
               {it.event_type && <span>🏷 {it.event_type}</span>}
-              <span title="итоговый скор ранкера">★ {it.score.toFixed(2)}</span>
             </div>
+            {it.reasons?.length > 0 && <p style={{ margin: "0.5rem 0" }}>{it.reasons[0]}</p>}
             <p style={{ margin: "0.4rem 0", color: "var(--muted)" }}>
               {it.description.slice(0, 240)}
               {it.description.length > 240 ? "…" : ""}

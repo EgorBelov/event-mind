@@ -193,3 +193,15 @@ async def test_register_only_when_explicitly_unlinked(
     client, rec = _client_with(monkeypatch, respond)
     assert await _ensure_account(client, "555") is (linked is False)
     assert len(rec.requests) == (2 if linked is False else 1)
+
+
+async def test_feed_version_is_forwarded_by_keyboard_and_client(monkeypatch: pytest.MonkeyPatch):
+    from eventmind.interfaces.bot.keyboards import feedback_keyboard
+
+    version = "ab" * 12
+    keyboard = feedback_keyboard(1, feed_id=version)
+    callbacks = {btn.callback_data for row in keyboard.inline_keyboard for btn in row}
+    assert f"more:1:{version}" in callbacks
+    client, rec = _client_with(monkeypatch, lambda req: httpx.Response(200, json={"event": {}}))
+    await client.explain("123", 1, feed_id=version)
+    assert rec.requests[0].url.params["feed_id"] == version

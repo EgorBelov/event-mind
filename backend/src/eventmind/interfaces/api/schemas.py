@@ -88,6 +88,8 @@ class RecommendationResponse(BaseModel):
     event_type: str | None
     source_url: str | None
     score: float
+    feed_id: str
+    reasons: list[str]
     topics: list[str]
     start_at: str | None
     end_at: str | None
@@ -188,6 +190,8 @@ class ExplainResponse(BaseModel):
     summary: str
     summary_source: str  # llm | description
     reasons: list[str]
+    order_reasons: list[str]
+    reason_source: str
     contributions: list[ContributionResponse] = []
 
     @classmethod
@@ -197,6 +201,8 @@ class ExplainResponse(BaseModel):
             summary=result.summary,
             summary_source=result.summary_source,
             reasons=result.reasons,
+            order_reasons=result.order_reasons,
+            reason_source=result.reason_source,
             contributions=[
                 ContributionResponse(
                     component=c.component, label=c.label, value=c.value, share=c.share

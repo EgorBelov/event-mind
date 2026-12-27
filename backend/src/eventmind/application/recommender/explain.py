@@ -3,10 +3,8 @@
 - Описание — пересказ LLM (о чём, для кого, что даст), общий для всех
   пользователей кэш на 6 ч. LLM недоступна — начало исходного описания.
   Текст события — недоверенный (сторонний сайт): внутри тега `<event>`.
-- Причины — детерминированно из модели пользователя и признаков события
-  (`domain/recommender/explain.py`); для анонимного запроса — пусто.
-- Вклад компонент (P1 №11) — разбор балла тем же `HybridRanker`, что строит
-  ленту (Bayesian — по среднему апостериорного, без случайности сэмпла).
+- По feed_id возвращается сохранённое решение для этого аккаунта и события.
+  Без версии считаем отдельную оценку по текущему профилю.
 """
 from __future__ import annotations
 
@@ -21,6 +19,7 @@ from eventmind.application.ports.recommender import RecommendationUnitOfWorkFact
 from eventmind.application.ports.search import SearchRepository
 from eventmind.application.ports.security import Clock
 from eventmind.application.recommender.ranker import HybridRanker
+from eventmind.application.recommender.snapshots import read_decision
 from eventmind.application.recommender.use_cases import build_user_context, event_to_features
 from eventmind.domain.events.entities import Event
 from eventmind.domain.recommender.explain import Contribution, contributions, explain_match
@@ -50,6 +49,8 @@ class EventExplanation:
     summary_source: str  # "llm" | "description"
     reasons: list[str] = field(default_factory=list)
     contributions: list[Contribution] = field(default_factory=list)
+    order_reasons: list[str] = field(default_factory=list)
+    reason_source: str = "none"
 
 
 def _cache_key(event: Event, model: str) -> str:
@@ -86,28 +87,34 @@ class ExplainEvent:
         self._model_id = model_id
 
     async def execute(
-        self, event_id: int, *, user_id: int | None, with_summary: bool = True
+        self, event_id: int, *, user_id: int | None, with_summary: bool = True,
+        feed_id: str | None = None,
     ) -> EventExplanation | None:
         """`with_summary=False` — только причины, без LLM-пересказа (агент сам
         формулирует ответ по описанию события)."""
         event = await self._search.get_event(event_id)
         if event is None:
             return None
+        decision = (
+            await read_decision(self._cache, user_id, feed_id, event_id)
+            if user_id is not None and feed_id else None
+        )
         if with_summary:
             summary, source = await self._summary(event)
         else:
             summary, source = _fallback(event), "description"
-        reasons: list[str] = []
-        parts: list[Contribution] = []
-        if user_id is not None:
-            reasons, parts = await self._reasons(event, user_id)
-        return EventExplanation(
-            event=event,
-            summary=summary,
-            summary_source=source,
-            reasons=reasons,
-            contributions=parts,
-        )
+        result = EventExplanation(event=event, summary=summary, summary_source=source)
+        if decision:
+            result.reason_source = "feed"
+            result.reasons = decision.reasons
+            result.contributions = contributions(decision.breakdown)
+            result.order_reasons = decision.order_reasons
+        elif feed_id:
+            result.reason_source = "unavailable"
+        elif user_id is not None:
+            result.reason_source = "current"
+            result.reasons, result.contributions = await self._reasons(event, user_id)
+        return result
 
     async def _summary(self, event: Event) -> tuple[str, str]:
         assert event.id is not None
@@ -145,5 +152,7 @@ class ExplainEvent:
             )
         user, features = build_user_context(prefs, stats), event_to_features(event)
         breakdown = self._ranker.explain(user, features, stats, now=now)
-        reasons = explain_match(user, features, now=now, strategy=self._ranker.strategy)
+        reasons = explain_match(
+            user, features, now=now, strategy=self._ranker.strategy, breakdown=breakdown
+        )
         return reasons, contributions(breakdown)

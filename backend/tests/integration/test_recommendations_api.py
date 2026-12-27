@@ -192,3 +192,26 @@ async def test_mixed_candidates_keep_unembedded_matches_and_respect_filters(
             exclude_interacted_by=uid, topic_codes=("backend",),
         )
         assert sorted(ev.id for ev in all_events) == [1, 2, 3, 4, 5, 6, 9]
+
+
+def test_explain_replays_the_feed_after_feedback(settings: Settings) -> None:
+    _seed_events(settings.database_url)
+    with TestClient(create_app(settings)) as client:
+        _register(client, "version@example.com")
+        first = client.get("/api/v1/recommendations").json()[0]
+        event_id, version = first["event_id"], first["feed_id"]
+        url = f"/api/v1/events/{event_id}/explain"
+        assert client.get(url, params={"feed_id": "invalid"}).status_code == 422
+        assert client.post(
+            "/api/v1/interactions", json={"event_id": event_id, "action": "like"}
+        ).status_code == 200
+        other = client.get("/api/v1/recommendations").json()[0]
+        assert other["feed_id"] != version
+        resp = client.get(url, params={"feed_id": version})
+        assert resp.status_code == 200
+        result = resp.json()
+        assert result["reason_source"] == "feed" and result["reasons"] == first["reasons"]
+        total = sum(c["value"] for c in result["contributions"])
+        assert total == pytest.approx(first["score"], abs=0.0005)
+        missing = client.get(url, params={"feed_id": other["feed_id"]}).json()
+        assert missing["reason_source"] == "unavailable" and not missing["contributions"]

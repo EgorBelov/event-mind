@@ -254,10 +254,11 @@ async def explain(
     chat_id: ChatId,
     resolve: Annotated[ResolveAccountByTelegram, Depends(get_resolve_telegram)],
     use_case: Annotated[ExplainEvent, Depends(get_explain_event_uc)],
+    feed_id: Annotated[str | None, Query(pattern="^[0-9a-f]{24}$")] = None,
 ) -> ExplainResponse:
     # причины — только для привязанного аккаунта; пересказ доступен всем
     user_id = await resolve.execute(chat_id)
-    result = await use_case.execute(event_id, user_id=user_id)
+    result = await use_case.execute(event_id, user_id=user_id, feed_id=feed_id)
     if result is None:
         raise ApiError(HTTP_404_NOT_FOUND, "not_found", "Событие не найдено")
     return ExplainResponse.from_explanation(result)

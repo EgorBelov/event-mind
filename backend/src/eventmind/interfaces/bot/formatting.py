@@ -73,7 +73,7 @@ def event_url_line(event: dict[str, Any], label: str = "🔗 Открыть на
     return f'\n<a href="{html.escape(url, quote=True)}">{html.escape(label)}</a>'
 
 
-def render_event_card(event: dict[str, Any], *, score: float | None = None) -> str:
+def render_event_card(event: dict[str, Any]) -> str:
     """Собрать HTML-карточку события для сообщения бота."""
     lines = [f"<b>{esc(event.get('title'))}</b>"]
     meta: list[str] = [f"📅 {esc(format_event_date(event))}"]
@@ -96,8 +96,9 @@ def render_event_card(event: dict[str, Any], *, score: float | None = None) -> s
 
     line = event_url_line(event)
     card = "\n".join(lines)
-    if score is not None:
-        card += f"\n<i>★ {score:.2f}</i>"
+    reasons = event.get("reasons")
+    if isinstance(reasons, list) and reasons:
+        card += f"\n<i>{esc(reasons[0])}</i>"
     return card + line
 
 
@@ -164,16 +165,22 @@ def render_explain(explanation: dict[str, Any]) -> str:
     if summary:
         lines.append("")
         lines.append(esc(summary))
+    source = explanation.get("reason_source")
+    if source == "unavailable":
+        lines.append("Объяснение этой выдачи больше недоступно.")
     reasons = explanation.get("reasons") or []
     if isinstance(reasons, list) and reasons:
         lines.append("")
-        lines.append("<b>Почему рекомендовано</b>")
+        title = "По текущему профилю" if source == "current" else "Почему рекомендовано"
+        lines.append(f"<b>{title}</b>")
         lines.extend(f"• {esc(r)}" for r in reasons)
-    parts = [
-        c for c in explanation.get("contributions") or [] if float(c.get("value", 0)) > 0
-    ][:4]
+    lines.extend(esc(r) for r in explanation.get("order_reasons") or [])
+    parts = explanation.get("contributions") or []
     if parts:
-        shares = " · ".join(f"{esc(c['label'])} {float(c['share']):.0%}" for c in parts)
+        shares = " · ".join(
+            f"{esc(c['label'])} {'−' if c['value'] < 0 else ''}{float(c['share']):.0%}"
+            for c in parts
+        )
         lines.append(f"<i>Вклад в подбор: {shares}</i>")
     return "\n".join(lines) + event_url_line(event)
 

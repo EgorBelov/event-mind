@@ -36,19 +36,25 @@ def _titles(codes: set[str]) -> str:
 
 
 def explain_match(
-    user: UserContext, event: EventFeatures, *, now: datetime, strategy: RankingStrategy = "hybrid"
+    user: UserContext, event: EventFeatures, *, now: datetime,
+    strategy: RankingStrategy = "hybrid", breakdown: Mapping[str, float] | None = None,
 ) -> list[str]:
+    def positive(name: str) -> bool:
+        return breakdown is None or breakdown.get(name, 0) > 0
+
+    interest = "interest" if strategy == "focused" else "rule"
+    preference = "preferences" if strategy == "focused" else "rule"
     reasons: list[str] = []
     event_topics = set(event.topics)
 
     common = user.topics & event_topics
-    if common:
+    if common and positive(interest):
         reasons.append(f"Темы из ваших интересов: {_titles(common)}")
     disliked = {t for t in event_topics if user.topic_weights.get(t, 0) < 0}
-    if disliked:
+    if disliked and (breakdown is None or breakdown.get(interest, 0) != 0):
         reasons.append(f"Есть тема из «не интересно»: {_titles(disliked)}")
 
-    if strategy != "rules" and user.embedding and event.embedding:
+    if strategy != "rules" and positive("cosine") and user.embedding and event.embedding:
         sim = cosine_similarity(user.embedding, event.embedding)
         if sim >= VERY_CLOSE:
             reasons.append("Очень близко по смыслу к вашему профилю и оценкам")
@@ -56,27 +62,34 @@ def explain_match(
             reasons.append("Близко по смыслу к вашему профилю и оценкам")
 
     gaps = skill_gap_matches(user, event)
-    if strategy != "rules" and gaps:
+    if strategy != "rules" and positive("skill_gap") and gaps:
         reasons.append(f"Нужно для ваших целей: {_titles(gaps)}")
 
-    if user.preferred_format and user.preferred_format == event.format:
-        reasons.append(f"Подходящий формат: {event.format}")
-    if user.city and user.city not in ("any", "unknown") and user.city == event.city:
-        reasons.append(f"В вашем городе: {city_label(event.city)}")
-    if strategy != "hybrid":
-        return reasons or ["Нет явных совпадений с текущим профилем"]
-    if event.quality_score is not None and event.quality_score >= HIGH_QUALITY:
-        reasons.append(f"Высокая информативность ({event.quality_score}/10)")
-    if event.start_at is not None:
-        days = (event.start_at - now).days
-        if 0 <= days <= SOON_DAYS:
-            reasons.append("Уже сегодня" if days == 0 else f"Скоро: через {days} дн.")
-
-    if not reasons or (len(reasons) == 1 and disliked):
-        reasons.append(
-            "Подобрано по общей популярности и свежести — расскажите о себе, "
-            "чтобы подбор был точнее"
-        )
+    if positive(preference):
+        if user.preferred_format not in (None, "", "any", "unknown") and (
+            user.preferred_format == event.format
+        ):
+            reasons.append(f"Подходящий формат: {event.format}")
+        if user.city and user.city not in ("any", "unknown"):
+            if user.city == event.city:
+                reasons.append(f"В вашем городе: {city_label(event.city)}")
+            elif strategy == "focused" and event.format == "online":
+                reasons.append("Можно участвовать онлайн из вашего города")
+    if strategy == "hybrid":
+        if positive("quality") and (event.quality_score or 0) >= HIGH_QUALITY:
+            reasons.append(f"Высокая информативность ({event.quality_score}/10)")
+        if positive("freshness") and event.start_at is not None:
+            days = (event.start_at - now).days
+            if 0 <= days <= SOON_DAYS:
+                reasons.append("Близкая дата встречи")
+    if not reasons:
+        if positive("bayesian") and breakdown is not None:
+            reasons.append("В расчёте учтены вероятности интереса к темам")
+        elif breakdown and any(v > 0 for v in breakdown.values()):
+            top = max(breakdown, key=lambda k: breakdown[k])
+            reasons.append(f"Основной вклад в подбор — {COMPONENT_LABELS.get(top, top)}")
+        else:
+            reasons.append("Нет явных совпадений с текущим профилем")
     return reasons
 
 
@@ -85,7 +98,7 @@ COMPONENT_LABELS: dict[str, str] = {
     "rule": "темы, формат, город",
     "interest": "ваши интересы",
     "preferences": "формат и город",
-    "bayesian": "ваши оценки",
+    "bayesian": "вероятность интереса к темам",
     "skill_gap": "ваши цели",
     "quality": "качество",
     "hype": "актуальность",

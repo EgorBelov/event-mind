@@ -18,7 +18,8 @@ export default function EventPage({ params }: { params: { id: string } }) {
     if (!ev) return;
     setExplainState("busy");
     try {
-      setExplanation(await api.explain(ev.id));
+      const feedId = new URLSearchParams(window.location.search).get("feed_id");
+      setExplanation(await api.explain(ev.id, feedId));
       setExplainState("idle");
     } catch (e) {
       setExplainState(e instanceof ApiError && e.status === 401 ? "login" : "error");
@@ -105,9 +106,12 @@ export default function EventPage({ params }: { params: { id: string } }) {
         <article className="card">
           <h3>📖 Коротко о событии</h3>
           <p style={{ whiteSpace: "pre-wrap" }}>{explanation.summary}</p>
+          {explanation.reason_source === "unavailable" && (
+            <p className="notice">Объяснение этой выдачи больше недоступно.</p>
+          )}
           {explanation.reasons.length > 0 && (
             <>
-              <h3>Почему рекомендовано</h3>
+              <h3>{explanation.reason_source === "feed" ? "Почему рекомендовано" : "По текущему профилю"}</h3>
               <ul style={{ margin: 0, paddingLeft: "1.2rem" }}>
                 {explanation.reasons.map((r) => (
                   <li key={r}>{r}</li>
@@ -115,13 +119,12 @@ export default function EventPage({ params }: { params: { id: string } }) {
               </ul>
             </>
           )}
-          {explanation.contributions.some((c) => c.value > 0) && (
+          {explanation.order_reasons?.map((reason) => <p key={reason}>{reason}</p>)}
+          {explanation.contributions.length > 0 && (
             <p className="notice" style={{ marginBottom: 0 }}>
               Вклад в подбор:{" "}
               {explanation.contributions
-                .filter((c) => c.value > 0)
-                .slice(0, 4)
-                .map((c) => `${c.label} ${Math.round(c.share * 100)}%`)
+                .map((c) => `${c.label} ${c.value < 0 ? "−" : ""}${Math.round(c.share * 100)}%`)
                 .join(" · ")}
             </p>
           )}

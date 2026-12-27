@@ -41,7 +41,7 @@ def test_explain_match_lists_concrete_reasons() -> None:
     assert "Подходящий формат: online" in reasons
     assert any(r.startswith("В вашем городе") for r in reasons)
     assert "Высокая информативность (9/10)" in reasons
-    assert "Скоро: через 3 дн." in reasons
+    assert "Близкая дата встречи" in reasons
 
 
 def test_explain_match_flags_anti_interest_and_cold_start() -> None:
@@ -49,7 +49,7 @@ def test_explain_match_flags_anti_interest_and_cold_start() -> None:
     reasons = explain_match(user, _features(topics=["frontend"], quality_score=None,
                                             start_at=None), now=NOW)
     assert reasons[0].startswith("Есть тема из «не интересно»")
-    assert "по общей популярности" in reasons[-1]
+    assert len(reasons) == 1
 
 
 def test_contributions_shares_sum_to_one_and_keep_sign() -> None:
@@ -165,7 +165,7 @@ async def test_explain_without_summary_skips_llm() -> None:
     assert result is not None and llm.calls == []
 
 
-def test_bot_render_explain_shows_positive_contributions() -> None:
+def test_bot_render_explain_shows_signed_contributions() -> None:
     text = render_explain(
         {
             "event": {"title": "Go <Meetup>", "date": "2026-11-01"},
@@ -178,7 +178,7 @@ def test_bot_render_explain_shows_positive_contributions() -> None:
         }
     )
     assert "Go &lt;Meetup&gt;" in text and "<b>Почему рекомендовано</b>" in text
-    assert "Вклад в подбор: смысл 61%" in text and "темы, формат, город" not in text
+    assert "Вклад в подбор: смысл 61%" in text and "темы, формат, город −30%" in text
 
 
 def test_failing_scorer_degrades_to_zero_instead_of_crashing() -> None:
@@ -187,3 +187,56 @@ def test_failing_scorer_degrades_to_zero_instead_of_crashing() -> None:
     broken = UserContext(topics={"golang"}, topic_weights={"golang": "x"})  # type: ignore[dict-item]
     breakdown = HybridRanker().explain(broken, _features(), {}, now=NOW)
     assert breakdown["rule"] == 0.0 and breakdown["cosine"] == 0.0
+
+
+def test_disabled_and_negative_signals_do_not_become_positive_reasons() -> None:
+    user = UserContext(
+        topics={"golang"}, topic_weights={"frontend": -6},
+        skill_gaps={"golang"}, embedding=[1.0, 0.0],
+    )
+    reasons = explain_match(
+        user, _features(topics=["golang", "frontend"]), now=NOW, strategy="focused",
+        breakdown={"interest": -0.25, "cosine": 0.0, "skill_gap": 0.0},
+    )
+    assert len(reasons) == 1 and "не интересно" in reasons[0]
+
+
+async def test_feed_replays_thompson_after_profile_change_and_rejects_foreign_ids() -> None:
+    from eval.agent.world import USER_ID, FixedClock, World
+
+    from eventmind.application.recommender.config import RecommenderConfig
+    from eventmind.application.recommender.use_cases import (
+        GetRecommendations,
+        recommendation_cache_key,
+    )
+
+    world = World([_event()], now=NOW)
+    world.user.profile.interests = ["golang"]
+    world.user.stats = {"golang": (4, 1)}
+    weights = ScoringWeights()
+    clock = FixedClock(NOW)
+    feed = GetRecommendations(
+        world.uow, world, HybridRanker(), world.cache, clock, RecommenderConfig(), weights
+    )
+    explain = ExplainEvent(world, world.uow, _LLM(), world.cache, clock, weights)
+    [item] = await feed.execute(USER_ID)
+    assert [item] == await feed.execute(USER_ID)
+    world.user.stats = {}
+    world.user.profile.interests = ["frontend"]
+    await world.cache.delete(recommendation_cache_key(USER_ID))
+    [new] = await feed.execute(USER_ID)
+    assert new.feed_id != item.feed_id and new.reasons != item.reasons
+    for _ in range(2):
+        result = await explain.execute(1, user_id=USER_ID, feed_id=item.feed_id, with_summary=False)
+        assert result and result.reason_source == "feed" and result.reasons == item.reasons
+        assert any(c.component == "bayesian" for c in result.contributions)
+        assert sum(c.value for c in result.contributions) == pytest.approx(item.score, abs=0.0005)
+    current = await explain.execute(1, user_id=USER_ID, with_summary=False)
+    assert current and current.reason_source == "current" and current.reasons == new.reasons
+    for user_id in (None, USER_ID + 1):
+        denied = await explain.execute(1, user_id=user_id, feed_id=item.feed_id, with_summary=False)
+        assert denied and denied.reason_source == "unavailable"
+        assert denied.reasons == [] and denied.contributions == []
+    world.cache.data.clear()
+    expired = await explain.execute(1, user_id=USER_ID, feed_id=item.feed_id, with_summary=False)
+    assert expired and expired.reason_source == "unavailable" and not expired.reasons

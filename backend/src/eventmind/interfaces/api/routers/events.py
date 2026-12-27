@@ -69,9 +69,10 @@ async def explain_event(
     event_id: int,
     current_user: CurrentUser,
     use_case: Annotated[ExplainEvent, Depends(get_explain_event_uc)],
+    feed_id: Annotated[str | None, Query(pattern="^[0-9a-f]{24}$")] = None,
 ) -> ExplainResponse:
     """«📖 Подробнее»: пересказ события (LLM, кэш 6 ч) + почему рекомендовано."""
-    result = await use_case.execute(event_id, user_id=current_user.id)
+    result = await use_case.execute(event_id, user_id=current_user.id, feed_id=feed_id)
     if result is None:
         raise ApiError(HTTP_404_NOT_FOUND, "not_found", "Событие не найдено")
     return ExplainResponse.from_explanation(result)

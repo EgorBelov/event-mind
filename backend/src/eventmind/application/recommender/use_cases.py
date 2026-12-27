@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import secrets
 from dataclasses import asdict, dataclass, field
 
 from eventmind.application.ports.cache import Cache
@@ -14,8 +15,10 @@ from eventmind.application.ports.recommender import (
 from eventmind.application.ports.security import Clock
 from eventmind.application.recommender.config import RecommenderConfig
 from eventmind.application.recommender.ranker import HybridRanker
+from eventmind.application.recommender.snapshots import Decision, save_decisions
 from eventmind.domain.events.entities import Event
 from eventmind.domain.events.schedule import visible_until
+from eventmind.domain.recommender.explain import explain_match
 from eventmind.domain.recommender.scoring import EventFeatures, UserContext
 from eventmind.domain.recommender.user_model import merge_declared_topics
 from eventmind.domain.recommender.weights import ScoringWeights
@@ -44,6 +47,8 @@ class RecommendationItem:
     event_type: str | None
     source_url: str | None
     score: float
+    feed_id: str = ""
+    reasons: list[str] = field(default_factory=list)
     topics: list[str] = field(default_factory=list)
     start_at: str | None = None
     end_at: str | None = None
@@ -83,7 +88,7 @@ def event_to_features(event: Event) -> EventFeatures:
     )
 
 
-def _to_item(event: Event, score: float) -> RecommendationItem:
+def _to_item(event: Event, score: float, feed_id: str, reasons: list[str]) -> RecommendationItem:
     assert event.id is not None
     return RecommendationItem(
         event_id=event.id,
@@ -99,6 +104,8 @@ def _to_item(event: Event, score: float) -> RecommendationItem:
         event_type=event.event_type,
         source_url=event.source_url,
         score=round(score, 4),
+        feed_id=feed_id,
+        reasons=reasons,
         topics=event.topics,
     )
 
@@ -126,6 +133,7 @@ class GetRecommendations:
         # Один ключ на аккаунт сохраняет единый сброс по всем каналам.
         self._policy = {
             "retrieval": "mixed-v2",
+            "decisions": 1,
             "strategy": ranker.strategy,
             "weights": asdict(weights),
             "candidates": config.candidate_limit,
@@ -157,14 +165,28 @@ class GetRecommendations:
             exclude_interacted_by=user_id,
         )
         by_id = {ev.id: ev for ev in candidates if ev.id is not None}
+        features = {e.id: event_to_features(e) for e in by_id.values()}
         ranked = self._ranker.rank(
             context,
-            [event_to_features(ev) for ev in candidates if ev.id is not None],
+            list(features.values()),
             stats,
             now=now,
             limit=self._config.result_limit,
         )
-        items = [_to_item(by_id[s.event_id], s.score) for s in ranked if s.event_id in by_id]
+        feed_id = secrets.token_hex(12)
+        items = []
+        decisions = {}
+        for scored in ranked:
+            eid = scored.event_id
+            reasons = explain_match(
+                context, features[eid], now=now, strategy=self._ranker.strategy,
+                breakdown=scored.breakdown,
+            )
+            decisions[eid] = Decision(reasons, scored.breakdown, scored.order_reasons)
+            items.append(_to_item(by_id[eid], scored.score, feed_id, reasons))
+        await save_decisions(
+            self._cache, user_id, feed_id, decisions, ttl=self._config.cache_ttl_seconds
+        )
 
         expirations = (
             visible_until(e.start_at, e.end_at, e.date_only)
