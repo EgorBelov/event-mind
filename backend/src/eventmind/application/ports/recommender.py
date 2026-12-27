@@ -26,10 +26,7 @@ class UserPrefs:
 
 
 class CandidateGenerator(Protocol):
-    """Обычная лента смешивает источники. Для задачи отсекаем до ограничения
-    числа мест события без вектора и с исключёнными темами. Пустой кортеж —
-    задача без исключений, None — обычная выдача.
-    """
+    """Исключения действуют до лимита. Для разовой задачи также нужен вектор."""
 
     async def generate(
         self,
@@ -41,7 +38,8 @@ class CandidateGenerator(Protocol):
         exclude_interacted_by: int | None = None,
         topic_codes: tuple[str, ...] = (),
         only_ids: tuple[int, ...] | None = None,
-        task_exclusions: tuple[str, ...] | None = None,
+        excluded_topics: tuple[str, ...] = (),
+        require_embedding: bool = False,
         availability: Availability | WeekAvailability | None = None,
     ) -> list[Event]: ...
 

@@ -152,7 +152,7 @@ class GetRecommendations:
         self._weights = weights
         # Один ключ на аккаунт сохраняет единый сброс по всем каналам.
         self._policy = {
-            "retrieval": "mixed-v2",
+            "retrieval": "mixed-v3",
             "decisions": 3,
             "strategy": ranker.strategy,
             "weights": asdict(weights),
@@ -202,7 +202,7 @@ class GetRecommendations:
         candidates = await self._candidates.generate(
             # Не резервируем места по старым интересам за счёт разового запроса.
             topic_codes=() if query else tuple(sorted(context.topics | context.skill_gaps)),
-            task_exclusions=tuple(prefs.anti_interests) if query else None,
+            excluded_topics=tuple(prefs.anti_interests), require_embedding=query is not None,
             user_embedding=query or prefs.embedding,
             city=prefs.city,
             limit=self._config.candidate_limit,
@@ -282,7 +282,7 @@ class GetRecommendations:
             topics = (context.topics | context.skill_gaps) - topics
         candidates = await self._candidates.generate(
             only_ids=tuple(similarities) if similarities is not None else None,
-            task_exclusions=tuple(prefs.anti_interests) if similarities is not None else None,
+            excluded_topics=tuple(prefs.anti_interests), require_embedding=similarities is not None,
             topic_codes=tuple(sorted(topics)) if similarities is None else (),
             user_embedding=prefs.embedding if similarities is None else None, city=prefs.city,
             limit=self._config.candidate_limit, now=now, exclude_interacted_by=user_id,

@@ -196,7 +196,8 @@ class World:
         exclude_interacted_by: int | None = None,
         topic_codes: tuple[str, ...] = (),
         only_ids: tuple[int, ...] | None = None,
-        task_exclusions: tuple[str, ...] | None = None,
+        excluded_topics: tuple[str, ...] = (),
+        require_embedding: bool = False,
         availability: Availability | WeekAvailability | None = None,
     ) -> list[Event]:
         excluded = (
@@ -208,9 +209,9 @@ class World:
             e for e in self.events.values()
             if self._upcoming(e, now) and e.id not in excluded
             and (only_ids is None or e.id in only_ids)
-            and (task_exclusions is None or (
-                e.embedding is not None and set(task_exclusions).isdisjoint(e.topics)
-            ))
+            and (not require_embedding or e.embedding is not None)
+            and not any(t in excluded_topics for t in e.topics)
+            and not any(t.strip().lower() in excluded_topics for t in e.tech_stack)
             and (availability is None or availability.fits(
                 e.start_at, e.end_at, date_only=e.date_only, now=now
             ))

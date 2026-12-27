@@ -73,7 +73,7 @@ class PreviewWeek:
         events = await self._candidates.generate(
             user_embedding=prefs.embedding, city=prefs.city, topic_codes=tuple(sorted(wanted)),
             limit=self._config.candidate_limit, now=now, exclude_interacted_by=user_id,
-            availability=availability,
+            availability=availability, excluded_topics=tuple(prefs.anti_interests),
         )
         options = []
         by_id = {}

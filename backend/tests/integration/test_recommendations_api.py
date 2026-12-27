@@ -544,6 +544,24 @@ async def test_task_exclusions_apply_before_pgvector_limit(session_factory) -> N
     generator = PgvectorCandidateGenerator(session_factory)
     for excluded, expected in [(None, [1, 2]), ((), [1, 3]), (("excluded",), [3, 4])]:
         result = await generator.generate(
-            user_embedding=VEC, city=None, limit=2, now=NOW, task_exclusions=excluded,
+            user_embedding=VEC, city=None, limit=2, now=NOW,
+            excluded_topics=excluded or (), require_embedding=excluded is not None,
         )
         assert [e.id for e in result] == expected
+
+    for with_vector, expected_ids in [(False, [3, 2]), (True, [3, 4])]:
+        result = await generator.generate(
+            user_embedding=VEC, city=None, limit=2, now=NOW, excluded_topics=("excluded",),
+            require_embedding=with_vector,
+        )
+        assert [e.id for e in result] == expected_ids
+
+    async with session_factory() as session:
+        first = await session.get(EventModel, 1)
+        first.tech_stack = [" Docker "]
+        await session.commit()
+    result = await generator.generate(
+        user_embedding=VEC, city=None, limit=2, now=NOW,
+        excluded_topics=("docker",), require_embedding=True,
+    )
+    assert [e.id for e in result] == [3, 4]
