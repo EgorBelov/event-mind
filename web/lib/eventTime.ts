@@ -10,10 +10,10 @@ function day(iso: string): string {
 }
 
 /** Местное время организатора независимо от часового пояса браузера. */
-export function eventTime(event: EventTime): string {
+export function eventTime(event: EventTime, moscow = false): string {
   if (event.time_precision === "day") return day(event.date) + " · время уточняется";
   if (!event.start_at) return "Дата уточняется";
-  const offset = event.utc_offset_minutes ?? 0;
+  const offset = moscow ? 180 : event.utc_offset_minutes ?? 0;
   const local = (value: string) =>
     new Date(Date.parse(value) + offset * 60000).toISOString();
   const start = local(event.start_at);

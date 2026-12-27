@@ -39,6 +39,7 @@ a:hover {
 }
 
 .nav {
+  flex-wrap: wrap;
   display: flex;
   gap: 1rem;
   align-items: center;
@@ -201,4 +202,14 @@ label {
 .suggestions button {
   font-size: 0.85rem;
   padding: 0.3rem 0.7rem;
+}
+
+.card, .bubble, .tag {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 700px) {
+  .nav {
+    position: static;
+    gap: 0.4rem 0.9rem;
+  }
 }

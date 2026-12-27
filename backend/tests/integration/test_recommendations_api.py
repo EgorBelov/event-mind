@@ -268,3 +268,57 @@ def test_hide_in_telegram_undo_on_site(settings: Settings) -> None:
         assert len(bot.json()) == 3
         assert client.post("/api/v1/interactions", json={**payload, "event_id": 999999}
                            ).status_code == 422
+
+
+def test_available_time_applies_before_limit_and_preserves_normal_feed(settings: Settings) -> None:
+    from sqlalchemy import update
+
+    from tests.integration.test_bot_api import CHAT_ID, _key, _link_account
+
+    ids = _seed_events(settings.database_url)
+    start = NOW + timedelta(days=3)
+    end = start + timedelta(hours=2)
+
+    async def set_times() -> None:
+        engine = create_async_engine(settings.database_url)
+        try:
+            async with engine.begin() as conn:
+                # Первая встреча без окончания, вторая на секунду длиннее доступного времени.
+                for eid, finish in [(ids[1], end + timedelta(seconds=1)), (ids[2], end)]:
+                    await conn.execute(
+                        update(EventModel).where(EventModel.id == eid)
+                        .values(start_at=start, end_at=finish)
+                    )
+        finally:
+            await engine.dispose()
+
+    asyncio.run(set_times())
+    settings.reco_candidate_limit = 1
+    with TestClient(create_app(settings)) as client:
+        _link_account(client, settings, "free@example.com")
+        url = "/api/v1/recommendations"
+        normal = client.get(url).json()
+        assert normal[0]["event_id"] == ids[0]
+        window = {"available_from": start.isoformat(), "available_to": end.isoformat()}
+        response = client.get(url, params=window)
+        assert response.status_code == 200
+        [item] = response.json()
+        assert item["event_id"] == ids[2] and "укладывается" in item["reasons"][0]
+        assert item["feed_id"] != normal[0]["feed_id"]
+        bot = client.get(
+            "/api/v1/bot/recommendations", params={**window, "chat_id": CHAT_ID},
+            headers=_key(settings),
+        )
+        assert [e["event_id"] for e in bot.json()] == [ids[2]]
+        assert client.get(url, params={**window, "available_from": (
+            start + timedelta(seconds=1)
+        ).isoformat()}).json() == []
+        for bad in [
+            {"available_from": start.isoformat()},
+            {**window, "available_to": start.isoformat()},
+            {**window, "available_from": start.replace(tzinfo=None).isoformat()},
+            {"available_from": "2021-01-01T10:00Z", "available_to": "2021-01-01T11:00Z"},
+        ]:
+            assert client.get(url, params=bad).status_code == 422
+        assert client.get(url).json() == normal
+        assert asyncio.run(_count(settings.database_url, InteractionModel)) == 0

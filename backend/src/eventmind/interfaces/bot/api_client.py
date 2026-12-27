@@ -201,8 +201,12 @@ class BotApiClient:
         except httpx.HTTPError:
             return False, "Сервис недоступен, попробуйте позже."
         if r.status_code == 200:
-            return True, r.json().get("detail", "Аккаунт привязан.")
-        return False, _error_message(r, "Токен недействителен или истёк.")
+            return True, "Telegram привязан к вашему аккаунту."
+        if r.status_code == 409:
+            return False, "Этот аккаунт уже связан с Telegram."
+        if r.status_code == 400:
+            return False, "Ссылка больше не действует. Запросите новую в настройках."
+        return False, "Не удалось связать аккаунты. Попробуйте позже."
 
     async def status(self, chat_id: str) -> bool | None:
         """Привязан ли chat_id к аккаунту."""
@@ -215,6 +219,20 @@ class BotApiClient:
             return None
 
     # ── лента и feedback ──────────────────────────────────────────────────────
+    async def available_events(
+        self, chat_id: str, start: str, end: str
+    ) -> list[dict[str, Any]] | None:
+        try:
+            response = await self._get(
+                "/api/v1/bot/recommendations",
+                {"chat_id": chat_id, "available_from": start, "available_to": end},
+            )
+            response.raise_for_status()
+            items = response.json()
+            return items if isinstance(items, list) else None
+        except (httpx.HTTPError, ValueError):
+            return None
+
     async def recommendations(self, chat_id: str) -> list[dict[str, Any]]:
         try:
             r = await self._get("/api/v1/bot/recommendations", {"chat_id": chat_id})

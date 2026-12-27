@@ -16,6 +16,7 @@ from eventmind.application.ports.security import Clock
 from eventmind.application.recommender.config import RecommenderConfig
 from eventmind.application.recommender.ranker import HybridRanker
 from eventmind.application.recommender.snapshots import Decision, save_decisions
+from eventmind.domain.events.availability import Availability
 from eventmind.domain.events.entities import Event
 from eventmind.domain.events.schedule import visible_until
 from eventmind.domain.recommender.explain import explain_match
@@ -138,9 +139,14 @@ class GetRecommendations:
             "limit": config.result_limit,
         }
 
-    async def execute(self, user_id: int) -> list[RecommendationItem]:
+    async def execute(
+        self, user_id: int, *, availability: Availability | None = None
+    ) -> list[RecommendationItem]:
         now = self._clock.now()
-        cached = await self._cache.get(_cache_key(user_id))
+        if availability is not None and availability.end <= now:
+            raise ValueError("Это время уже прошло. Выберите другой период.")
+        # Разовый запрос не читает и не перезаписывает кэш обычной ленты.
+        cached = None if availability else await self._cache.get(_cache_key(user_id))
         if cached is not None:
             payload = json.loads(cached)
             expires = payload.get("expires")
@@ -161,6 +167,7 @@ class GetRecommendations:
             limit=self._config.candidate_limit,
             now=now,
             exclude_interacted_by=user_id,
+            availability=availability,
         )
         by_id = {ev.id: ev for ev in candidates if ev.id is not None}
         features = {e.id: event_to_features(e) for e in by_id.values()}
@@ -180,11 +187,16 @@ class GetRecommendations:
                 context, features[eid], now=now, strategy=self._ranker.strategy,
                 breakdown=scored.breakdown,
             )
+            if availability:
+                reasons.insert(0, "Встреча полностью укладывается в выбранное время")
             decisions[eid] = Decision(reasons, scored.breakdown, scored.order_reasons)
             items.append(_to_item(by_id[eid], scored.score, feed_id, reasons))
         await save_decisions(
             self._cache, user_id, feed_id, decisions, ttl=self._config.cache_ttl_seconds
         )
+
+        if availability:
+            return items
 
         expirations = (
             visible_until(e.start_at, e.end_at, e.date_only)

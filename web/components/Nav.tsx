@@ -10,7 +10,7 @@ const LINKS = [
   { href: "/assistant", label: "Помощник" },
   { href: "/search", label: "Поиск" },
   { href: "/saved", label: "Сохранённое" },
-  { href: "/inbox", label: "Инбокс" },
+  { href: "/inbox", label: "Уведомления" },
   { href: "/settings", label: "Настройки" },
 ];
 

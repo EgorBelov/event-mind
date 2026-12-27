@@ -6,6 +6,7 @@ from datetime import datetime
 from sqlalchemy import or_, select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
+from eventmind.domain.events.availability import Availability
 from eventmind.domain.events.entities import Event
 from eventmind.domain.recommender.candidates import merge_candidates
 from eventmind.infrastructure.db.models import (
@@ -63,8 +64,17 @@ class PgvectorCandidateGenerator:
         now: datetime,
         exclude_interacted_by: int | None = None,
         topic_codes: tuple[str, ...] = (),
+        availability: Availability | None = None,
     ) -> list[Event]:
         filters = [upcoming(now)]
+        if availability is not None:
+            # До LIMIT каждого источника. NULL сравнения отсекают неизвестные границы.
+            filters.extend([
+                EventModel.date_only.is_(False),
+                EventModel.start_at >= max(availability.start, now),
+                EventModel.end_at > EventModel.start_at,
+                EventModel.end_at <= availability.end,
+            ])
         if exclude_interacted_by is not None:
             filters.append(
                 EventModel.id.not_in(

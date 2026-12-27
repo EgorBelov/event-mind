@@ -53,6 +53,7 @@ from eventmind.application.recommender.use_cases import (
     recommendation_cache_key,
 )
 from eventmind.application.search.use_cases import NlSearch
+from eventmind.domain.events.availability import Availability
 from eventmind.domain.events.entities import Event
 from eventmind.domain.events.schedule import visible_until
 from eventmind.domain.events.taxonomy import canonicalize_city
@@ -193,13 +194,20 @@ class World:
         now: datetime,
         exclude_interacted_by: int | None = None,
         topic_codes: tuple[str, ...] = (),
+        availability: Availability | None = None,
     ) -> list[Event]:
         excluded = (
             {eid for eid, action in self.user.interactions if action in _EXCLUDING}
             if exclude_interacted_by is not None
             else set()
         )
-        pool = [e for e in self.events.values() if self._upcoming(e, now) and e.id not in excluded]
+        pool = [
+            e for e in self.events.values()
+            if self._upcoming(e, now) and e.id not in excluded
+            and (availability is None or availability.fits(
+                e.start_at, e.end_at, date_only=e.date_only, now=now
+            ))
+        ]
 
         def quality(e: Event) -> tuple[int, bool, datetime, int]:
             return -(e.quality_score or 0), e.start_at is None, e.start_at or now, e.id or 0

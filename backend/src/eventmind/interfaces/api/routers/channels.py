@@ -61,5 +61,5 @@ async def confirm_telegram_link(
     payload: TelegramConfirmRequest,
     use_case: Annotated[ConfirmTelegramLink, Depends(get_confirm_telegram_link)],
 ) -> MessageResponse:
-    user_id = await use_case.execute(raw_token=payload.token, chat_id=payload.chat_id)
-    return MessageResponse(detail=f"Telegram привязан к аккаунту {user_id}")
+    await use_case.execute(raw_token=payload.token, chat_id=payload.chat_id)
+    return MessageResponse(detail="Telegram привязан к вашему аккаунту.")

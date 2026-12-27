@@ -98,7 +98,7 @@ async def verify_email(
     use_case: Annotated[VerifyEmail, Depends(get_verify_email)],
 ) -> MessageResponse:
     await use_case.execute(raw_token=payload.token)
-    return MessageResponse(detail="Email подтверждён")
+    return MessageResponse(detail="Адрес электронной почты подтверждён")
 
 
 @router.post("/password-reset", response_model=MessageResponse)

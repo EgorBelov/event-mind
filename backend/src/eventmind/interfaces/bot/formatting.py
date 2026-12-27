@@ -29,6 +29,15 @@ def to_plain(text: str) -> str:
     return html.unescape(re.sub(r"<[^>]+>", "", text))
 
 
+def parse_free_time(value: str) -> tuple[datetime, datetime]:
+    day, begin, finish = value.split()
+    start = datetime.strptime(f"{day} {begin}", "%d.%m.%Y %H:%M").replace(tzinfo=_DEFAULT_TZ)
+    end = datetime.strptime(f"{day} {finish}", "%d.%m.%Y %H:%M").replace(tzinfo=_DEFAULT_TZ)
+    if start >= end:
+        raise ValueError("Окончание должно быть позже начала")
+    return start, end
+
+
 def format_event_date(event: dict[str, Any], tz: ZoneInfo = _DEFAULT_TZ) -> str:
     """Дата события для карточки.
 
@@ -50,7 +59,15 @@ def format_event_date(event: dict[str, Any], tz: ZoneInfo = _DEFAULT_TZ) -> str:
             month = _MONTHS_RU_GEN[local.month - 1]
             if time_known:
                 zone = "мск" if tz == _DEFAULT_TZ else local.strftime("%z")
-                return f"{local.day} {month} {local.year}, {local:%H:%M} {zone}"
+                label = f"{local.day} {month} {local.year}, {local:%H:%M}"
+                if event.get("end_at"):
+                    end = datetime.fromisoformat(str(event["end_at"])).astimezone(tz)
+                    if end.date() != local.date():
+                        label += f" – {end.day} {_MONTHS_RU_GEN[end.month - 1]} {end.year}, "
+                    else:
+                        label += " – "
+                    label += f"{end:%H:%M}"
+                return f"{label} {zone}"
             return f"{local.day} {month} {local.year}"
         except (ValueError, TypeError):
             pass
@@ -132,19 +149,26 @@ def render_profile(profile: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def quiet_label(start: int, end: int) -> str:
+    """Часы отправки хранятся в UTC. В интерфейсе бота используем Москву."""
+    return f"{(start + 3) % 24:02d}:00–{(end + 3) % 24:02d}:00 мск"
+
+
 def render_settings(settings: dict[str, Any], profile: dict[str, Any] | None) -> str:
     city = settings.get("city_name") or "не важно"
     fmt = _FORMATS.get(str(settings.get("preferred_format") or ""), "не важно")
-    digest = {"daily": "ежедневно", "weekly": "еженедельно", "off": "выключен"}.get(
+    digest = {"daily": "ежедневно", "weekly": "еженедельно", "off": "выключена"}.get(
         str(settings.get("digest_frequency")), "не задана"
     )
     start, end = settings.get("quiet_hours_start"), settings.get("quiet_hours_end")
-    quiet = f"{start}:00–{end:02d}:00" if start is not None and end is not None else "выключены"
+    quiet = (
+        quiet_label(start, end) if start is not None and end is not None else "выключены"
+    )
     lines = [
         "<b>Настройки</b>",
         f"📍 Город: {esc(city)}",
         f"💻 Формат: {fmt}",
-        f"📬 Дайджест: {digest}",
+        f"📬 Подборка — {digest}",
         f"🔕 Тихие часы: {quiet}",
     ]
     if profile is not None:

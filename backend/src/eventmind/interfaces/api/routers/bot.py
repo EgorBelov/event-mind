@@ -42,6 +42,8 @@ from eventmind.application.recommender.use_cases import (
     RecordInteraction,
     RemoveSavedEvent,
 )
+from eventmind.domain.events.availability import Availability
+from eventmind.interfaces.api.availability import availability
 from eventmind.interfaces.api.dependencies import (
     ContainerDep,
     get_agent_turn,
@@ -114,9 +116,10 @@ async def recommendations(
     chat_id: ChatId,
     resolve: Annotated[ResolveAccountByTelegram, Depends(get_resolve_telegram)],
     use_case: Annotated[GetRecommendations, Depends(get_recommendations_uc)],
+    window: Annotated[Availability | None, Depends(availability)],
 ) -> list[RecommendationResponse]:
     user_id = await _require_account(resolve, chat_id)
-    items = await use_case.execute(user_id)
+    items = await use_case.execute(user_id, availability=window)
     return [RecommendationResponse(**asdict(it)) for it in items]
 
 

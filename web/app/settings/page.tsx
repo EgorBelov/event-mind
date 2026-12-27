@@ -226,7 +226,7 @@ export default function SettingsPage() {
 
       <section className="card">
         <h3>Уведомления</h3>
-        <label htmlFor="freq">Частота дайджеста</label>
+        <label htmlFor="freq">Как часто присылать подборку</label>
         <select
           id="freq"
           value={prefs.digest_frequency}

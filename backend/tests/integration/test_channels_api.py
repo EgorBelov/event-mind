@@ -34,6 +34,7 @@ def test_telegram_link_and_confirm_flow(settings: Settings) -> None:
             headers={"X-API-Key": settings.api_shared_secret},
         )
         assert confirm.status_code == 200
+        assert confirm.json()["detail"] == "Telegram привязан к вашему аккаунту."
 
 
 def test_link_token_requires_auth(settings: Settings) -> None:

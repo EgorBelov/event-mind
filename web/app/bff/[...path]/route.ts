@@ -37,7 +37,7 @@ async function proxy(request: NextRequest, path: string[]): Promise<NextResponse
     upstream = await fetch(target, { method, headers, body, redirect: "manual" });
   } catch {
     return NextResponse.json(
-      { error: { code: "upstream_unreachable", message: "API недоступен" } },
+      { error: { code: "upstream_unreachable", message: "Сервис временно недоступен. Попробуйте ещё раз." } },
       { status: 502 },
     );
   }

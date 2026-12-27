@@ -1,5 +1,6 @@
 "use client";
 
+import { timeWindow } from "@/lib/availability";
 import { eventTime } from "@/lib/eventTime";
 import { EventFeedback } from "@/components/EventFeedback";
 import Link from "next/link";
@@ -12,13 +13,33 @@ export default function FeedPage() {
   const [error, setError] = useState<string | null>(null);
   const [needsProfile, setNeedsProfile] = useState(false);
 
-  async function load() {
+  const [selected, setSelected] = useState<{ from: string; to: string }>();
+  const [busy, setBusy] = useState(false);
+  const [validation, setValidation] = useState("");
+
+  async function load(span?: { from: string; to: string }) {
     setError(null);
+    setValidation("");
+    setBusy(true);
     try {
-      setItems(await api.recommendations(20));
+      setItems(await api.recommendations(20, span));
+      setSelected(span);
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Не удалось загрузить ленту");
       setItems([]);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function applyTime(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    try {
+      const span = timeWindow(String(data.get("day")), String(data.get("begin")), String(data.get("end")));
+      void load(span);
+    } catch (err) {
+      setValidation(err instanceof Error ? err.message : "Проверьте время.");
     }
   }
 
@@ -36,8 +57,31 @@ export default function FeedPage() {
     <main className="container">
       <div className="row" style={{ justifyContent: "space-between" }}>
         <h2 style={{ margin: "0 0 0.5rem" }}>Рекомендации</h2>
-        <button onClick={load}>Обновить</button>
+        <button disabled={busy} onClick={() => load(selected)}>Обновить</button>
       </div>
+      <form className="card" onSubmit={applyTime} onReset={() => load()}>
+        <h3 style={{ marginTop: 0 }}>Когда вы свободны?</h3>
+        <p className="notice">
+          Укажите время по Москве. Покажем встречи, которые успеют начаться и закончиться
+          в этот период. В профиле время не сохраняется.
+        </p>
+        <div className="row">
+          <label>Дата<input type="date" name="day" required /></label>
+          <label>С<input type="time" name="begin" defaultValue="18:00" required /></label>
+          <label>До<input type="time" name="end" defaultValue="21:00" required /></label>
+          <button type="submit" className="primary" disabled={busy}>Подобрать встречи</button>
+          <button type="reset" disabled={busy}>Показать всю ленту</button>
+        </div>
+        {validation && <p className="error" role="alert">{validation}</p>}
+      </form>
+      {busy && <p role="status">Подбираем встречи…</p>}
+      {selected && !busy && !error && (
+        <p className="notice">
+          {new Date(selected.from).toLocaleDateString("ru-RU", {timeZone: "Europe/Moscow", day: "numeric", month: "long", year: "numeric"})},
+          {" "}{selected.from.slice(11, 16)} – {selected.to.slice(11, 16)} мск.
+          {" "}Встречи без точного расписания доступны в общей ленте.
+        </p>
+      )}
       {error && <p className="error">{error}</p>}
       {needsProfile && (
         <p className="notice">
@@ -46,7 +90,10 @@ export default function FeedPage() {
           занимаетесь и что интересно.
         </p>
       )}
-      {items.length === 0 && !error && (
+      {items.length === 0 && !error && !busy && selected && (
+        <p className="notice">Подходящих встреч на это время нет. Попробуйте другую дату.</p>
+      )}
+      {items.length === 0 && !error && !busy && !selected && (
         <p className="notice">
           Пока пусто. Настройте интересы в{" "}
           <Link href="/settings">настройках</Link> или воспользуйтесь{" "}
@@ -55,12 +102,12 @@ export default function FeedPage() {
       )}
       {items.map((it) => {
         return (
-          <article key={it.event_id} className="card">
+          <article key={it.feed_id + it.event_id} className="card">
             <h3>
               <Link href={`/events/${it.event_id}?feed_id=${it.feed_id}`}>{it.title}</Link>
             </h3>
             <div className="meta">
-              <span>📅 {eventTime(it)}</span>
+              <span>📅 {eventTime(it, Boolean(selected))}</span>
               {it.labels.city && <span>📍 {it.labels.city}</span>}
               {it.labels.format && <span>💻 {it.labels.format}</span>}
               {it.labels.event_type && <span>🏷 {it.labels.event_type}</span>}

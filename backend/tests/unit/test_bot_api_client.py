@@ -45,7 +45,7 @@ async def test_confirm_link_success(monkeypatch: pytest.MonkeyPatch) -> None:
     )
     ok, detail = await client.confirm_link("tok-1", "555")
     assert ok is True
-    assert "привязан" in detail
+    assert "привязан" in detail and "7" not in detail
     req = rec.requests[0]
     assert req.headers["X-API-Key"] == "secret"
     assert req.url.path == "/api/v1/channels/telegram/confirm"
@@ -60,7 +60,7 @@ async def test_confirm_link_bad_token(monkeypatch: pytest.MonkeyPatch) -> None:
     )
     ok, detail = await client.confirm_link("bad", "555")
     assert ok is False
-    assert detail == "Токен истёк"
+    assert "Ссылка больше не действует" in detail and "токен" not in detail.lower()
 
 
 async def test_status_linked(monkeypatch: pytest.MonkeyPatch) -> None:

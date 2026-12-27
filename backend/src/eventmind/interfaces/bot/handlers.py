@@ -17,7 +17,9 @@ Chat_id берём из `message.chat.id` (в приватном чате = по
 """
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Any
+from zoneinfo import ZoneInfo
 
 import structlog
 from aiogram import F, Router
@@ -31,6 +33,7 @@ from eventmind.interfaces.bot.api_client import BotApiClient
 from eventmind.interfaces.bot.formatting import (
     esc,
     next_feed_page,
+    parse_free_time,
     render_agent_text,
     render_event_card,
     render_explain,
@@ -68,9 +71,11 @@ _HELP = (
     "Просто напишите, что ищете или что вам интересно: «что есть по Go на "
     "выходных?», «почему второе?», «фронтенд мне больше не интересен».\n\n"
     "• /feed — лента рекомендаций\n"
+    "• Чтобы подобрать по времени, напишите «Свободен 25.12.2027 18:00 21:00» "
+    "с нужной датой и временем по Москве.\n"
     "• /search &lt;запрос&gt; — прямой поиск обычной фразой\n"
     "• /saved — сохранённое\n"
-    "• /settings — о себе, город, формат, дайджест\n"
+    "• /settings — о себе, город, формат, рассылка\n"
     "• /reset — начать разговор заново\n\n"
     "Есть аккаунт на сайте? «Настройки → Привязка Telegram» — история из бота "
     "перенесётся в него."
@@ -245,6 +250,39 @@ async def _finish_onboarding(
 
 
 # ── /feed: лента порциями (B4) ────────────────────────────────────────────────
+@router.message(Command("free"))
+@router.message(F.text.regexp(r"(?i)^свобод(?:ен|на)\s+\d{1,2}\."))
+async def available_feed(message: Message, api: BotApiClient) -> None:
+    try:
+        start, end = parse_free_time((message.text or "").partition(" ")[2])
+    except ValueError:
+        await send(
+            message,
+            "Напишите дату, начало и конец свободного времени по Москве. "
+            "Например, «Свободна 25.12.2027 18:00 21:00».",
+        )
+        return
+    if end <= datetime.now(ZoneInfo("Europe/Moscow")):
+        await send(message, "Это время уже прошло. Выберите другую дату.")
+        return
+    items = await api.available_events(str(message.chat.id), start.isoformat(), end.isoformat())
+    if items is None:
+        await send(message, "Не удалось получить подборку. Откройте /start и попробуйте ещё раз.")
+        return
+    if not items:
+        await send(message, "В это время нет встреч с известным началом и окончанием. "
+                   "Попробуйте другое время или откройте /feed.")
+        return
+    await send(message, "Покажу до пяти встреч. Время указано по Москве.")
+    for item in items[:FEED_PAGE]:
+        await send(
+            message, render_event_card(item),
+            reply_markup=feedback_keyboard(
+                int(item["event_id"]), item.get("source_url"), feed_id=item.get("feed_id")
+            ),
+        )
+
+
 @router.message(Command("feed"))
 async def feed(message: Message, api: BotApiClient, state: FSMContext) -> None:
     await _show_feed(message, api, state, reset=True)

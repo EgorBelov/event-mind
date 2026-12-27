@@ -18,6 +18,8 @@ from __future__ import annotations
 from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 from aiogram.utils.keyboard import InlineKeyboardBuilder
 
+from eventmind.interfaces.bot.formatting import quiet_label
+
 # Популярные города для быстрого выбора; остальные — текстом («Другой»).
 QUICK_CITIES: tuple[tuple[str, str], ...] = (
     ("moscow", "Москва"),
@@ -29,7 +31,7 @@ QUICK_CITIES: tuple[tuple[str, str], ...] = (
     ("nizhny_novgorod", "Нижний Новгород"),
 )
 
-DIGEST_LABELS = {"daily": "ежедневно", "weekly": "еженедельно", "off": "выключен"}
+DIGEST_LABELS = {"daily": "ежедневно", "weekly": "еженедельно", "off": "выключена"}
 DIGEST_NEXT = {"daily": "weekly", "weekly": "off", "off": "daily"}
 QUIET_DEFAULT = (23, 8)  # тихие часы по умолчанию при включении
 
@@ -96,12 +98,12 @@ def settings_keyboard(digest_frequency: str, quiet_on: bool) -> InlineKeyboardMa
     kb.button(text="📍 Город", callback_data="set:city")
     kb.button(text="💻 Формат", callback_data="set:fmt")
     kb.button(
-        text=f"📬 Дайджест: {DIGEST_LABELS.get(digest_frequency, digest_frequency)}",
+        text=f"📬 Подборка — {DIGEST_LABELS.get(digest_frequency, 'не задана')}",
         callback_data="set:digest",
     )
     start, end = QUIET_DEFAULT
     kb.button(
-        text="🔔 Выключить тихие часы" if quiet_on else f"🔕 Тихие часы {start}–{end:02d}",
+        text="🔔 Выключить тихие часы" if quiet_on else f"🔕 Тихие часы {quiet_label(start, end)}",
         callback_data="set:quiet",
     )
     kb.button(text="⭐ Сохранённое", callback_data="set:saved")

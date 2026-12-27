@@ -20,6 +20,8 @@ from eventmind.application.recommender.use_cases import (
     RecordInteraction,
     RemoveSavedEvent,
 )
+from eventmind.domain.events.availability import Availability
+from eventmind.interfaces.api.availability import availability
 from eventmind.interfaces.api.dependencies import (
     CurrentUser,
     get_list_saved_uc,
@@ -43,9 +45,10 @@ router = APIRouter(prefix="/api/v1", tags=["recommendations"])
 async def recommendations(
     current_user: CurrentUser,
     use_case: Annotated[GetRecommendations, Depends(get_recommendations_uc)],
+    window: Annotated[Availability | None, Depends(availability)],
 ) -> list[RecommendationResponse]:
     assert current_user.id is not None
-    items = await use_case.execute(current_user.id)
+    items = await use_case.execute(current_user.id, availability=window)
     return [RecommendationResponse(**asdict(it)) for it in items]
 
 

@@ -13,7 +13,7 @@ export default function InboxPage() {
     try {
       setData(await api.inbox(30));
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Не удалось загрузить инбокс");
+      setError(err instanceof ApiError ? err.message : "Не удалось загрузить уведомления");
       setData({ unread: 0, items: [] });
     }
   }
@@ -40,7 +40,7 @@ export default function InboxPage() {
     <main className="container">
       <div className="row" style={{ justifyContent: "space-between" }}>
         <h2 style={{ margin: "0 0 0.5rem" }}>
-          Инбокс{data.unread > 0 ? ` · ${data.unread} новых` : ""}
+          Уведомления{data.unread > 0 ? ` · Непрочитанные (${data.unread})` : ""}
         </h2>
         <button onClick={load}>Обновить</button>
       </div>
@@ -58,9 +58,6 @@ export default function InboxPage() {
             {!n.read && <span className="unread-dot" />}
             {n.title}
           </h3>
-          <div className="meta">
-            <span>{n.type}</span>
-          </div>
           <p style={{ whiteSpace: "pre-wrap", margin: "0.3rem 0" }}>{n.body}</p>
           {!n.read && (
             <button onClick={() => markRead(n.id)}>Отметить прочитанным</button>

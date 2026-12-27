@@ -191,7 +191,7 @@ export default function AssistantPage() {
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Например: конференции по ML в ноябре онлайн"
+          placeholder="Ищу онлайн-конференции по машинному обучению в ноябре"
           maxLength={2000}
           style={{ flex: 1, minWidth: 220 }}
         />

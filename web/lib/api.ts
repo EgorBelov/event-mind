@@ -45,9 +45,12 @@ async function request<T>(
   const data = text ? JSON.parse(text) : null;
   if (!resp.ok) {
     const err = data?.error ?? {};
-    throw new ApiError(resp.status, err.code ?? "error", typeof err.message === "string" && /[а-яё]/i.test(err.message) && !err.message.includes("_")
-      ? err.message
-      : resp.status === 422 ? "Проверьте введённые данные." : "Не удалось выполнить запрос. Попробуйте ещё раз.");
+    const readable = typeof err.message === "string" && /[а-яё]/i.test(err.message)
+      && !/[_{}]|\b(?:API|LLM|JWT|token|email|ID)\b/i.test(err.message);
+    const fallback = resp.status === 422
+      ? "Проверьте введённые данные."
+      : "Не удалось выполнить запрос. Попробуйте ещё раз.";
+    throw new ApiError(resp.status, err.code ?? "error", readable ? err.message : fallback);
   }
   return data as T;
 }
@@ -86,8 +89,14 @@ export const api = {
     request<Preferences>("PATCH", "/api/v1/users/me/preferences", patch),
 
   // recommendations & interactions
-  recommendations: (limit = 20) =>
-    request<Recommendation[]>("GET", `/api/v1/recommendations?limit=${limit}`),
+  recommendations: (limit = 20, window?: { from: string; to: string }) => {
+    const query = new URLSearchParams({ limit: String(limit) });
+    if (window) {
+      query.set("available_from", window.from);
+      query.set("available_to", window.to);
+    }
+    return request<Recommendation[]>("GET", `/api/v1/recommendations?${query}`);
+  },
   interact: (eventId: number, action: "like" | "dislike" | "save" | "view" | "hide" | "unhide", reason?: string) =>
     request<MessageResponse>("POST", "/api/v1/interactions", {
       event_id: eventId,

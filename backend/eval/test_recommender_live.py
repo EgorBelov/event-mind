@@ -131,6 +131,7 @@ async def test_learning_goal_survives_profile_extraction() -> None:
 )
 async def test_event_time(announcement: str, start: int | None, end: int | None) -> None:
     from eventmind.application.ingestion.normalizer import EventNormalizer
+    from eventmind.domain.events.availability import Availability
 
     event = await EventNormalizer(_live_chain()).normalize(
         title="Митап Python Backend",
@@ -148,6 +149,12 @@ async def test_event_time(announcement: str, start: int | None, end: int | None)
         assert event.end_at is None
     else:
         assert event.end_at == datetime(2027, 6, 16, end, tzinfo=UTC)
+    window = Availability(
+        datetime(2027, 6, 16, 15, tzinfo=UTC), datetime(2027, 6, 16, 18, tzinfo=UTC)
+    )
+    assert window.fits(
+        event.start_at, event.end_at, date_only=event.date_only, now=NOW
+    ) == (end is not None)
 
 
 async def test_live_summary_keeps_original_recommendation() -> None:

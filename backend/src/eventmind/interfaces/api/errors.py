@@ -51,6 +51,17 @@ _DOMAIN_MAP: dict[type[DomainError], tuple[int, str]] = {
 }
 
 
+_ACCOUNT_MESSAGES: dict[type[DomainError], str] = {
+    EmailAlreadyRegistered: "Аккаунт с такой почтой уже есть. Попробуйте войти.",
+    InvalidCredentials: "Проверьте адрес электронной почты и пароль.",
+    UserNotFound: "Аккаунт не найден.",
+    AccountInactive: "Этот аккаунт отключён.",
+    EmailNotVerified: "Сначала подтвердите адрес электронной почты.",
+    ChannelAlreadyLinked: "Этот аккаунт уже связан с Telegram.",
+    TokenInvalidOrExpired: "Ссылка больше не действует. Запросите новую.",
+}
+
+
 def _error_body(code: str, message: str) -> dict[str, dict[str, str]]:
     return {"error": {"code": code, "message": message}}
 
@@ -72,7 +83,8 @@ def install_error_handlers(app: FastAPI) -> None:
     @app.exception_handler(DomainError)
     async def _handle_domain_error(_: Request, exc: DomainError) -> JSONResponse:
         status_code, code = _DOMAIN_MAP.get(type(exc), (HTTP_400_BAD_REQUEST, "domain_error"))
-        return JSONResponse(status_code=status_code, content=_error_body(code, str(exc)))
+        message = _ACCOUNT_MESSAGES.get(type(exc), "Не удалось выполнить действие.")
+        return JSONResponse(status_code=status_code, content=_error_body(code, message))
 
     @app.exception_handler(ValueError)
     async def _handle_value_error(_: Request, exc: ValueError) -> JSONResponse:
