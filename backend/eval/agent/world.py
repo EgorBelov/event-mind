@@ -14,7 +14,7 @@ import asyncio
 from collections import Counter
 from collections.abc import Awaitable, Callable, Sequence
 from dataclasses import dataclass, field
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime
 from typing import Any
 
 from eval.real.data import CorpusEvent
@@ -54,6 +54,7 @@ from eventmind.application.recommender.use_cases import (
 )
 from eventmind.application.search.use_cases import NlSearch
 from eventmind.domain.events.entities import Event
+from eventmind.domain.events.schedule import visible_until
 from eventmind.domain.events.taxonomy import canonicalize_city
 from eventmind.domain.recommender.bayesian import PRIOR_ALPHA, PRIOR_BETA, feedback_delta
 from eventmind.domain.recommender.candidates import merge_candidates
@@ -62,16 +63,10 @@ from eventmind.domain.recommender.user_model import UserProfile, combine_user_em
 from eventmind.domain.recommender.weights import ScoringWeights
 
 USER_ID = 1
-_GRACE_HOURS = 6
 _EXCLUDING = ("like", "dislike", "save")
 _POSITIVE = ("like", "save")
 
 EncodeQuery = Callable[[str], Awaitable[list[float]]]
-
-
-def _day(iso: str, *, end: bool = False) -> datetime:
-    day = datetime.fromisoformat(iso).replace(tzinfo=UTC)
-    return day.replace(hour=23, minute=59) if end else day
 
 
 def corpus_event_to_entity(ev: CorpusEvent, embedding: list[float] | None) -> Event:
@@ -117,8 +112,10 @@ class World:
         self.cache = MemoryCache()
 
     # ── SearchRepository ─────────────────────────────────────────────────
-    def _upcoming(self, event: Event) -> bool:
-        return event.start_at is None or event.start_at >= self.now - timedelta(hours=_GRACE_HOURS)
+    @staticmethod
+    def _upcoming(event: Event, now: datetime) -> bool:
+        until = visible_until(event.start_at, event.end_at, event.date_only)
+        return until is None or now < until
 
     async def search(self, query: SearchQuery, *, limit: int, now: datetime) -> list[Event]:
         out = []
@@ -126,11 +123,12 @@ class World:
             if query.date_from or query.date_to:
                 if ev.start_at is None:
                     continue
-                if query.date_from and ev.start_at < _day(query.date_from):
+                day = ev.date[:10] or ev.start_at.astimezone(UTC).date().isoformat()
+                if query.date_from and day < query.date_from:
                     continue
-                if query.date_to and ev.start_at > _day(query.date_to, end=True):
+                if query.date_to and day > query.date_to:
                     continue
-            elif not self._upcoming(ev):
+            elif not self._upcoming(ev, now):
                 continue
             if query.city and ev.city != query.city:
                 continue
@@ -201,7 +199,7 @@ class World:
             if exclude_interacted_by is not None
             else set()
         )
-        pool = [e for e in self.events.values() if self._upcoming(e) and e.id not in excluded]
+        pool = [e for e in self.events.values() if self._upcoming(e, now) and e.id not in excluded]
 
         def quality(e: Event) -> tuple[int, bool, datetime, int]:
             return -(e.quality_score or 0), e.start_at is None, e.start_at or now, e.id or 0

@@ -1,5 +1,6 @@
 "use client";
 
+import { eventTime } from "@/lib/eventTime";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { api, ApiError } from "@/lib/api";
@@ -65,7 +66,7 @@ export default function FeedPage() {
               <Link href={`/events/${it.event_id}`}>{it.title}</Link>
             </h3>
             <div className="meta">
-              <span>📅 {it.date}</span>
+              <span>📅 {eventTime(it)}</span>
               {it.city && <span>📍 {it.city}</span>}
               {it.format && <span>💻 {it.format}</span>}
               {it.event_type && <span>🏷 {it.event_type}</span>}

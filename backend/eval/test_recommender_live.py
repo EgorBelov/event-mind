@@ -119,3 +119,32 @@ async def test_learning_goal_survives_profile_extraction() -> None:
     events = [EventFeatures(id=1, topics=["python"]), EventFeatures(id=2, topics=["kubernetes"])]
     ranked = HybridRanker(strategy="focused").rank(user, events, {}, now=NOW)
     assert ranked[0].event_id == 2 and ranked[0].breakdown["skill_gap"] > 0
+
+
+@pytest.mark.parametrize(
+    ("announcement", "start", "end"),
+    [
+        ("16 июня 2027 года в Москве", None, None),
+        ("16 июня 2027 года с 19:00 до 21:00 МСК в Москве", 16, 18),
+        ("16 июня 2027 года в 00:00 МСК в Москве", 21, None),
+    ],
+)
+async def test_event_time(announcement: str, start: int | None, end: int | None) -> None:
+    from eventmind.application.ingestion.normalizer import EventNormalizer
+
+    event = await EventNormalizer(_live_chain()).normalize(
+        title="Митап Python Backend",
+        raw_description=f"{announcement}. Практикум для разработчиков по FastAPI и PostgreSQL.",
+        source_url=None,
+    )
+    assert event.is_event and event.date == "2027-06-16"
+    assert event.date_only == (start is None)
+    assert event.start_at and event.start_at.tzinfo
+    if start is not None:
+        assert event.start_at.astimezone(UTC) == datetime(
+            2027, 6, 15 if start == 21 else 16, start, tzinfo=UTC
+        )
+    if end is None:
+        assert event.end_at is None
+    else:
+        assert event.end_at == datetime(2027, 6, 16, end, tzinfo=UTC)

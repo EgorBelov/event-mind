@@ -1,7 +1,7 @@
 """Ограниченный отбор по вектору или качеству, темам и новым поступлениям."""
 from __future__ import annotations
 
-from datetime import datetime, timedelta
+from datetime import datetime
 
 from sqlalchemy import or_, select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
@@ -14,8 +14,8 @@ from eventmind.infrastructure.db.models import (
     InteractionModel,
     TopicModel,
 )
+from eventmind.infrastructure.db.schedule import upcoming
 
-_GRACE_HOURS = 6  # показываем события, начавшиеся до 6 ч назад
 # Уже оценённое не показываем снова (view — только лог, не исключает).
 _EXCLUDING_ACTIONS = ("like", "dislike", "save")
 
@@ -31,6 +31,10 @@ def event_model_to_entity(m: EventModel, topics: list[str]) -> Event:
         level=m.level,
         date=m.date,
         start_at=m.start_at,
+        end_at=m.end_at,
+        date_only=m.date_only,
+        utc_offset_minutes=m.utc_offset_minutes,
+        date_text=m.date_text,
         event_type=m.event_type,
         target_audience=m.target_audience,
         source_url=m.source_url,
@@ -60,9 +64,7 @@ class PgvectorCandidateGenerator:
         exclude_interacted_by: int | None = None,
         topic_codes: tuple[str, ...] = (),
     ) -> list[Event]:
-        cutoff = now - timedelta(hours=_GRACE_HOURS)
-        # upcoming-only, NULL-сейф: события без даты остаются в выборке.
-        filters = [or_(EventModel.start_at.is_(None), EventModel.start_at >= cutoff)]
+        filters = [upcoming(now)]
         if exclude_interacted_by is not None:
             filters.append(
                 EventModel.id.not_in(

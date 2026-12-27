@@ -57,6 +57,10 @@ class Event:
     level: str
     date: str  # человекочитаемая строка/ISO для UI
     id: int | None = None
+    end_at: datetime | None = None
+    date_only: bool = False
+    utc_offset_minutes: int | None = None
+    date_text: str = ""
     start_at: datetime | None = None  # распарсенная дата начала (freshness/сортировка)
     event_type: str | None = None
     target_audience: str | None = None
@@ -73,3 +77,13 @@ class Event:
     # провенанс извлечения: какой LLM-провайдер и какая версия промпта
     llm_provider: str | None = None
     prompt_version: str | None = None
+
+    @property
+    def time_precision(self) -> str:
+        if self.start_at is None:
+            return "unknown"
+        return "day" if self.date_only else "time"
+
+    @property
+    def public_start(self) -> str | None:
+        return self.start_at.isoformat() if self.start_at and not self.date_only else None

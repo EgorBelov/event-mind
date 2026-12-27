@@ -20,11 +20,18 @@ export interface MessageResponse {
   detail: string | null;
 }
 
-export interface Recommendation {
+export interface EventTime {
+  date: string;
+  start_at: string | null;
+  end_at: string | null;
+  time_precision: "unknown" | "day" | "time";
+  utc_offset_minutes: number | null;
+}
+
+export interface Recommendation extends EventTime {
   event_id: number;
   title: string;
   description: string;
-  date: string;
   city: string;
   format: string;
   event_type: string | null;
@@ -33,7 +40,7 @@ export interface Recommendation {
   topics: string[];
 }
 
-export interface EventDetail {
+export interface EventDetail extends EventTime {
   id: number;
   source: string;
   title: string;
@@ -41,8 +48,6 @@ export interface EventDetail {
   format: string;
   city: string;
   level: string;
-  date: string;
-  start_at: string | null;
   event_type: string | null;
   target_audience: string | null;
   source_url: string | null;

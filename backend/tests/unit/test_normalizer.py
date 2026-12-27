@@ -110,3 +110,24 @@ def test_postprocess_keeps_clean_summary() -> None:
     assert r.summary == "Митап про Go: конкурентность и highload."
     long = postprocess(_ev(summary="x" * 1000))
     assert len(long.summary) <= 601 and long.summary.endswith("…")
+
+
+def test_time_needs_evidence_and_valid_offset() -> None:
+    from datetime import UTC, datetime
+
+    day = postprocess(_ev(date="2027-06-16T00:00"), source="16 июня")
+    assert day.date_only and day.end_at is None
+    assert day.start_at == datetime(2027, 6, 15, 21, tzinfo=UTC)
+    exact = postprocess(
+        _ev(date="2027-06-16T00:00+05:00", end_at="2027-06-16T01:30+05:00",
+            date_text="16 июня в 00:00"),
+        source="16 июня в 00:00 до 01:30",
+    )
+    assert not exact.date_only and exact.date_text == "16 июня в 00:00"
+    assert exact.utc_offset_minutes == 300
+    assert exact.start_at == datetime(2027, 6, 15, 19, tzinfo=UTC)
+    assert exact.end_at == datetime(2027, 6, 15, 20, 30, tzinfo=UTC)
+    assert postprocess(_ev(date="2027-06-16T25:00")).date_only
+    assert postprocess(_ev(date="2027-06-16T20:00", city="unknown")).date_only
+    assert postprocess(_ev(date="2027-06-16T20:00", end_at="2027-06-16T19:00")).end_at is None
+    assert postprocess(_ev(date="", end_at="2027-06-16T19:00")).start_at is None

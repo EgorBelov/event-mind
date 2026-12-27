@@ -1,5 +1,6 @@
 "use client";
 
+import { eventTime } from "@/lib/eventTime";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { EventCard } from "@/components/EventCard";
@@ -50,7 +51,7 @@ export default function EventPage({ params }: { params: { id: string } }) {
       <article className="card">
         <h2 style={{ marginTop: 0 }}>{ev.title}</h2>
         <div className="meta">
-          <span>📅 {ev.date}</span>
+          <span>📅 {eventTime(ev)}</span>
           {ev.city && <span>📍 {ev.city}</span>}
           {ev.format && <span>💻 {ev.format}</span>}
           {ev.event_type && <span>🏷 {ev.event_type}</span>}

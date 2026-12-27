@@ -1,5 +1,6 @@
 "use client";
 
+import { eventTime } from "@/lib/eventTime";
 import Link from "next/link";
 import { useState } from "react";
 import { api, ApiError } from "@/lib/api";
@@ -61,7 +62,7 @@ export default function SearchPage() {
             <Link href={`/events/${ev.id}`}>{ev.title}</Link>
           </h3>
           <div className="meta">
-            <span>📅 {ev.date}</span>
+            <span>📅 {eventTime(ev)}</span>
             {ev.city && <span>📍 {ev.city}</span>}
             {ev.format && <span>💻 {ev.format}</span>}
             {ev.event_type && <span>🏷 {ev.event_type}</span>}

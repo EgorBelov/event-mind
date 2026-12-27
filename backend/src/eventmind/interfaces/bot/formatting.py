@@ -41,7 +41,9 @@ def format_event_date(event: dict[str, Any], tz: ZoneInfo = _DEFAULT_TZ) -> str:
     if raw_iso:
         try:
             dt = datetime.fromisoformat(str(raw_iso))
-            time_known = bool(dt.hour or dt.minute or dt.second)
+            time_known = event.get("time_precision") == "time" or bool(
+                dt.hour or dt.minute or dt.second
+            )
             if dt.tzinfo is None:
                 dt = dt.replace(tzinfo=ZoneInfo("UTC"))
             local = dt.astimezone(tz)
@@ -57,7 +59,8 @@ def format_event_date(event: dict[str, Any], tz: ZoneInfo = _DEFAULT_TZ) -> str:
         return "—"
     try:
         d = datetime.fromisoformat(raw_date).date()
-        return f"{d.day} {_MONTHS_RU_GEN[d.month - 1]} {d.year}"
+        label = f"{d.day} {_MONTHS_RU_GEN[d.month - 1]} {d.year}"
+        return label + (" · время уточняется" if event.get("time_precision") == "day" else "")
     except ValueError:
         return raw_date
 

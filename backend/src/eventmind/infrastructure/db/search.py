@@ -12,7 +12,7 @@
 from __future__ import annotations
 
 import re
-from datetime import UTC, datetime, timedelta
+from datetime import datetime
 from typing import Any
 
 from sqlalchemy import Select, func, literal_column, or_, select
@@ -21,8 +21,8 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from eventmind.application.ports.search import SearchQuery
 from eventmind.domain.events.entities import Event
 from eventmind.infrastructure.db.models import EventModel, EventTopicModel, TopicModel
+from eventmind.infrastructure.db.schedule import upcoming
 
-_GRACE_HOURS = 6
 # Конфигурация FTS: русская морфология; латиница (Kubernetes, Go) — english_stem.
 _FTS_CONFIG: Any = literal_column("'russian'")
 _WORD_RE = re.compile(r"\w+", re.UNICODE)
@@ -51,6 +51,10 @@ def _to_entity(m: EventModel, topics: list[str]) -> Event:
     return Event(
         id=m.id, source=m.source, title=m.title, description=m.description,
         format=m.format, city=m.city, level=m.level, date=m.date, start_at=m.start_at,
+        end_at=m.end_at,
+        date_only=m.date_only,
+        utc_offset_minutes=m.utc_offset_minutes,
+        date_text=m.date_text,
         event_type=m.event_type, target_audience=m.target_audience, source_url=m.source_url,
         summary=m.summary, tech_stack=list(m.tech_stack), seniority=m.seniority,
         quality_score=m.quality_score, hype_score=m.hype_score, series_slug=m.series_slug,
@@ -66,15 +70,17 @@ def _hard_filters(
     if query.date_from or query.date_to:
         # явный диапазон: события без start_at отсеиваются
         stmt = stmt.where(EventModel.start_at.isnot(None))
+        # Дата организатора. Для записей без календарной даты используем UTC.
+        day = func.coalesce(
+            func.nullif(EventModel.date, ""),
+            func.to_char(func.timezone("UTC", EventModel.start_at), "YYYY-MM-DD"),
+        )
         if query.date_from:
-            d = datetime.fromisoformat(query.date_from).replace(tzinfo=UTC)
-            stmt = stmt.where(EventModel.start_at >= d)
+            stmt = stmt.where(day >= query.date_from)
         if query.date_to:
-            d = datetime.fromisoformat(query.date_to).replace(hour=23, minute=59, tzinfo=UTC)
-            stmt = stmt.where(EventModel.start_at <= d)
+            stmt = stmt.where(day <= query.date_to)
     else:
-        cutoff = now - timedelta(hours=_GRACE_HOURS)
-        stmt = stmt.where(or_(EventModel.start_at.is_(None), EventModel.start_at >= cutoff))
+        stmt = stmt.where(upcoming(now))
     if query.city:
         stmt = stmt.where(EventModel.city == query.city)
     if query.event_type:

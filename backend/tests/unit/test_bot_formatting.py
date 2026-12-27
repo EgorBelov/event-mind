@@ -88,3 +88,10 @@ def test_feedback_keyboard_has_similar_button() -> None:
     data = [b.callback_data for row in rows for b in row]
     assert "sim:7" in data and "more:7" in data
     assert [len(r) for r in rows] == [3, 2, 1]
+
+
+def test_date_precision_distinguishes_midnight_from_an_unknown_time() -> None:
+    assert "время уточняется" in format_event_date({"date": "2027-06-16", "time_precision": "day"})
+    assert "03:00" in format_event_date(
+        {"start_at": "2027-06-16T00:00:00Z", "time_precision": "time"}
+    )

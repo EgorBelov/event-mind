@@ -148,6 +148,10 @@ class EventModel(Base):
     city: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
     level: Mapped[str] = mapped_column(String(32), nullable=False)
     date: Mapped[str] = mapped_column(String(64), nullable=False, default="")
+    end_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    date_only: Mapped[bool] = mapped_column(default=False, server_default="false")
+    utc_offset_minutes: Mapped[int | None]
+    date_text: Mapped[str] = mapped_column(String(256), default="", server_default="")
     start_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True, index=True
     )

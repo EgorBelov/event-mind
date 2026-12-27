@@ -12,6 +12,7 @@ import datetime as _dt
 import re
 from dataclasses import dataclass
 
+from eventmind.application.ingestion.schedule import parse_schedule
 from eventmind.application.ingestion.schemas import NormalizedEvent
 from eventmind.application.ports.llm import LLMGateway, LLMMessage
 from eventmind.domain.events.taxonomy import (
@@ -52,6 +53,10 @@ class NormalizedResult:
     seniority: str
     quality_score: int | None
     hype_score: int | None
+    end_at: _dt.datetime | None = None
+    date_only: bool = False
+    utc_offset_minutes: int | None = None
+    date_text: str = ""
     start_at: _dt.datetime | None = None
     summary: str = ""
     llm_provider: str = ""
@@ -103,7 +108,7 @@ def _slug_list(values: list[str]) -> list[str]:
     return out
 
 
-def postprocess(raw: NormalizedEvent) -> NormalizedResult:
+def postprocess(raw: NormalizedEvent, *, source: str | None = None) -> NormalizedResult:
     """Канонизировать поля LLM-ответа + defence-in-depth «событие vs не-событие»."""
     topics = _slug_list(list(raw.topics))
 
@@ -138,7 +143,12 @@ def postprocess(raw: NormalizedEvent) -> NormalizedResult:
         if no_date and no_format and no_city and no_type:
             topics = []
 
-    start_at = _dt.datetime.fromisoformat(date) if date else None
+    start_at, end_at, date_only, utc_offset_minutes = parse_schedule(
+        date, raw.date, raw.end_at, city, source
+    )
+    date_text = raw.date_text.strip()[:256]
+    if source is not None and date_text not in source:
+        date_text = ""
 
     return NormalizedResult(
         is_event=bool(topics),
@@ -157,6 +167,10 @@ def postprocess(raw: NormalizedEvent) -> NormalizedResult:
         quality_score=_clamp(raw.quality_score),
         hype_score=_clamp(raw.hype_score),
         start_at=start_at,
+        end_at=end_at,
+        date_only=date_only,
+        utc_offset_minutes=utc_offset_minutes,
+        date_text=date_text,
     )
 
 
@@ -195,7 +209,12 @@ slug в snake_case (topic "mlops", city "barnaul"). Не плоди дубли (
   "piter", "yekaterinburg" — только канонический slug. Прочие города — короткий
   латинский snake_case транслит (Омск→"omsk").
 
-date — строго YYYY-MM-DD (для диапазона — дата начала); неизвестна → "".
+date_text — дословная цитата с датой и временем из анонса.
+date — начало. Если есть только дата, строго YYYY-MM-DD без времени.
+Если явно указано время, верни YYYY-MM-DDTHH:MM с указанным смещением
+(МСК → +03:00, UTC → +00:00). Без указания пояса оставь местное время.
+end_at — так же полные дата и время окончания, только если есть точное время конца.
+Не подставляй 00:00 и не придумывай длительность. Неизвестные поля оставь "".
 topics — список slug'ов, минимум 1 для IT-событий.
 tech_stack — конкретные технологии (["Python","FastAPI","Docker"]).
 summary — каноническое описание 2–3 предложениями: о чём событие, для кого,
@@ -229,7 +248,7 @@ _USER_PROMPT = (
 )
 # Версия промпта нормализатора — пишется с событием (провенанс): при правке
 # промпта видно, какие события извлечены старой версией.
-PROMPT_VERSION = "normalizer-v3"  # v3: + summary (P1 №15)
+PROMPT_VERSION = "normalizer-v4"
 _RAW_MAX_LEN = 8000
 
 
@@ -257,7 +276,9 @@ class EventNormalizer:
         extracted = await self._llm.structured_output_result(
             messages, NormalizedEvent, temperature=0.0
         )
-        result = postprocess(extracted.value)
+        result = postprocess(
+            extracted.value, source=f"{title[:500]}\n{raw_description[:_RAW_MAX_LEN]}"
+        )
         result.llm_provider = extracted.provider
         result.prompt_version = PROMPT_VERSION
         return result

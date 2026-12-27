@@ -89,6 +89,10 @@ class RecommendationResponse(BaseModel):
     source_url: str | None
     score: float
     topics: list[str]
+    start_at: str | None
+    end_at: str | None
+    time_precision: str
+    utc_offset_minutes: int | None
 
 
 class InteractionRequest(BaseModel):
@@ -120,6 +124,9 @@ class EventDetailResponse(BaseModel):
     level: str
     date: str
     start_at: str | None
+    end_at: str | None
+    time_precision: str
+    utc_offset_minutes: int | None
     event_type: str | None
     target_audience: str | None
     source_url: str | None
@@ -143,7 +150,10 @@ class EventDetailResponse(BaseModel):
             city=event.city,
             level=event.level,
             date=event.date,
-            start_at=event.start_at.isoformat() if event.start_at else None,
+            start_at=event.public_start,
+            end_at=event.end_at.isoformat() if event.end_at else None,
+            time_precision=event.time_precision,
+            utc_offset_minutes=event.utc_offset_minutes,
             event_type=event.event_type,
             target_audience=event.target_audience,
             source_url=event.source_url,

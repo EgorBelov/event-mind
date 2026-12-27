@@ -15,6 +15,7 @@ from eventmind.application.ports.security import Clock
 from eventmind.application.recommender.config import RecommenderConfig
 from eventmind.application.recommender.ranker import HybridRanker
 from eventmind.domain.events.entities import Event
+from eventmind.domain.events.schedule import visible_until
 from eventmind.domain.recommender.scoring import EventFeatures, UserContext
 from eventmind.domain.recommender.user_model import merge_declared_topics
 from eventmind.domain.recommender.weights import ScoringWeights
@@ -44,6 +45,10 @@ class RecommendationItem:
     source_url: str | None
     score: float
     topics: list[str] = field(default_factory=list)
+    start_at: str | None = None
+    end_at: str | None = None
+    time_precision: str = "unknown"
+    utc_offset_minutes: int | None = None
 
 
 def build_user_context(prefs: UserPrefs, stats: BayesianStats) -> UserContext:
@@ -85,6 +90,10 @@ def _to_item(event: Event, score: float) -> RecommendationItem:
         title=event.title,
         description=event.description,
         date=event.date,
+        start_at=event.public_start,
+        end_at=event.end_at.isoformat() if event.end_at else None,
+        time_precision=event.time_precision,
+        utc_offset_minutes=event.utc_offset_minutes,
         city=event.city,
         format=event.format,
         event_type=event.event_type,
@@ -116,7 +125,7 @@ class GetRecommendations:
         self._weights = weights
         # Один ключ на аккаунт сохраняет единый сброс по всем каналам.
         self._policy = {
-            "retrieval": "mixed-v1",
+            "retrieval": "mixed-v2",
             "strategy": ranker.strategy,
             "weights": asdict(weights),
             "candidates": config.candidate_limit,
@@ -124,13 +133,14 @@ class GetRecommendations:
         }
 
     async def execute(self, user_id: int) -> list[RecommendationItem]:
+        now = self._clock.now()
         cached = await self._cache.get(_cache_key(user_id))
         if cached is not None:
             payload = json.loads(cached)
-            if payload["policy"] == self._policy:
+            expires = payload.get("expires")
+            if payload["policy"] == self._policy and (expires is None or now.timestamp() < expires):
                 return [RecommendationItem(**row) for row in payload["items"]]
 
-        now = self._clock.now()
         async with self._uow_factory() as uow:
             prefs = await uow.get_user_prefs(user_id) or UserPrefs()
             stats = await uow.load_bayesian_stats(
@@ -156,10 +166,16 @@ class GetRecommendations:
         )
         items = [_to_item(by_id[s.event_id], s.score) for s in ranked if s.event_id in by_id]
 
+        expirations = (
+            visible_until(e.start_at, e.end_at, e.date_only)
+            for e in (by_id[item.event_id] for item in items)
+        )
+        expires = min((d.timestamp() for d in expirations if d is not None), default=None)
         await self._cache.set(
             _cache_key(user_id),
             json.dumps(
-                {"policy": self._policy, "items": [asdict(it) for it in items]}, ensure_ascii=False
+                {"policy": self._policy, "expires": expires, "items": [asdict(it) for it in items]},
+                ensure_ascii=False,
             ),
             ttl_seconds=self._config.cache_ttl_seconds,
         )

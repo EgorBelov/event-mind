@@ -88,3 +88,49 @@ def test_semantic_search_respects_threshold_and_filters(settings: Settings) -> N
         await engine.dispose()
 
     asyncio.run(run())
+
+
+async def test_local_day_and_interval_shared_by_search_and_feed(settings: Settings) -> None:
+    from eventmind.application.ingestion.normalizer import postprocess
+    from eventmind.application.ingestion.schemas import NormalizedEvent
+    from eventmind.domain.events.entities import Event
+    from eventmind.infrastructure.db.event_repositories import SqlAlchemyEventRepository
+    from eventmind.infrastructure.recommender.candidate_generator import PgvectorCandidateGenerator
+
+    engine = create_async_engine(settings.database_url)
+    sf = async_sessionmaker(engine, expire_on_commit=False)
+    async with sf.begin() as session:
+        for title, start, end in [
+            ("day", "2027-06-16", ""),
+            ("night", "2027-06-16T00:00+10:00", ""),
+            ("evening", "2027-06-16T19:00+10:00", "2027-06-16T20:00+10:00"),
+            ("long", "2027-06-16T01:00+10:00", "2027-06-17T03:00+10:00"),
+            ("unknown", "", ""),
+        ]:
+            item = postprocess(NormalizedEvent(date=start, end_at=end, city="vladivostok"))
+            await SqlAlchemyEventRepository(session).add(Event(
+                title=title, city=item.city, format="offline", level="any", source="fixture",
+                description="", date=item.date, start_at=item.start_at, end_at=item.end_at,
+                date_only=item.date_only, utc_offset_minutes=item.utc_offset_minutes,
+            ), [])
+    repo = SqlAlchemySearchRepository(sf)
+    generator = PgvectorCandidateGenerator(sf)
+    for hour, expected in [
+        (2, {"day", "evening", "long", "unknown"}),  # полдень во Владивостоке
+        (9, {"day", "evening", "long", "unknown"}),
+        (10, {"day", "long", "unknown"}),
+        (14, {"long", "unknown"}),
+        (17, {"unknown"}),
+    ]:
+        now = datetime(2027, 6, 16, hour, tzinfo=UTC)
+        feed = await generator.generate(user_embedding=None, city=None, limit=20, now=now)
+        found = await repo.search(SearchQuery(), limit=20, now=now)
+        assert {e.title for e in feed} == {e.title for e in found} == expected
+        if hour == 2:
+            day = next(e for e in feed if e.title == "day")
+            assert day.utc_offset_minutes == 600 and day.public_start is None
+    dated = await repo.search(
+        SearchQuery(date_from="2027-06-16", date_to="2027-06-16"), limit=20, now=NOW
+    )
+    assert {e.title for e in dated} == {"day", "night", "long", "evening"}
+    await engine.dispose()

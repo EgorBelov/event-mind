@@ -1,4 +1,5 @@
 """Pydantic-схема нормализованного события (для LLMGateway.structured_output)."""
+
 from __future__ import annotations
 
 from pydantic import BaseModel, Field
@@ -23,7 +24,11 @@ class NormalizedEvent(BaseModel):
     format: str = "unknown"
     city: str = "unknown"
     level: str = "unknown"
-    date: str = Field(default="", description="Дата начала строго YYYY-MM-DD или пусто")
+    date: str = Field(
+        default="", description="Начало YYYY-MM-DD или ISO datetime с временем из источника"
+    )
+    end_at: str = Field(default="", description="Конец ISO datetime, только если указан")
+    date_text: str = Field(default="", description="Дословный фрагмент с датой и временем")
     topics: list[str] = Field(default_factory=list)
     event_type: str = "unknown"
     target_audience: str = ""
