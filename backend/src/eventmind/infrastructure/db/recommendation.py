@@ -136,6 +136,20 @@ class SqlAlchemyRecommendationUnitOfWork:
         )
         return [code for (code,) in rows.all()]
 
+    async def hidden_event(self, user_id: int, event_id: int) -> tuple[Event, str] | None:
+        row = (await self._s.execute(
+            select(EventModel, InteractionModel.reason)
+            .join(InteractionModel, InteractionModel.event_id == EventModel.id)
+            .where(
+                EventModel.id == event_id, InteractionModel.user_id == user_id,
+                InteractionModel.action == "hide",
+            )
+        )).one_or_none()
+        if not row or not row.reason:
+            return None
+        topics = await self.get_event_topic_codes(event_id)
+        return event_model_to_entity(row[0], topics), row.reason
+
     async def record_interaction(
         self, user_id: int, event_id: int, action: str, *, reason: str | None = None
     ) -> None:

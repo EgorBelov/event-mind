@@ -244,6 +244,20 @@ class BotApiClient:
         except httpx.HTTPError:
             return []
 
+    async def replacement(
+        self, chat_id: str, event_id: int, feed_id: str
+    ) -> dict[str, Any] | None:
+        try:
+            response = await self._get(
+                f"/api/v1/bot/recommendations/{event_id}/replacement",
+                {"chat_id": chat_id, "feed_id": feed_id},
+            )
+            response.raise_for_status()
+            result = response.json()
+            return result if isinstance(result, dict) else None
+        except (httpx.HTTPError, ValueError):
+            return None
+
     async def interact(
         self, chat_id: str, event_id: int, action: str, *, reason: str | None = None
     ) -> bool:

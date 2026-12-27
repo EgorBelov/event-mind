@@ -78,6 +78,7 @@ from eventmind.interfaces.api.schemas import (
     ExplainResponse,
     MessageResponse,
     RecommendationResponse,
+    ReplacementResponse,
     SavedPageResponse,
     UserProfileResponse,
 )
@@ -121,6 +122,19 @@ async def recommendations(
     user_id = await _require_account(resolve, chat_id)
     items = await use_case.execute(user_id, availability=window)
     return [RecommendationResponse(**asdict(it)) for it in items]
+
+
+@router.get("/recommendations/{event_id}/replacement")
+async def replacement(
+    event_id: int,
+    feed_id: Annotated[str, Query(pattern="^[0-9a-f]{24}$")],
+    chat_id: ChatId,
+    resolve: Annotated[ResolveAccountByTelegram, Depends(get_resolve_telegram)],
+    use_case: Annotated[GetRecommendations, Depends(get_recommendations_uc)],
+) -> ReplacementResponse:
+    user_id = await _require_account(resolve, chat_id)
+    result = await use_case.replacement(user_id, event_id, feed_id)
+    return ReplacementResponse(**asdict(result))
 
 
 @router.post("/interactions", response_model=MessageResponse)

@@ -212,6 +212,18 @@ API и worker. В `POST /interactions` и `POST /bot/interactions` переда�
 Старый `dislike` по-прежнему влияет на интересы. Обновить оба клиента,
 чтобы кнопка «Скрыть» использовала новое действие.
 
+**Подобрать замену.** В ленте сайта или Telegram нажмите «Скрыть», выберите
+причину и нажмите «Подобрать замену». Например, если вам неудобно время,
+поищем другую встречу по той же теме. Если вы указали, когда свободны,
+сохраним это ограничение для замены. Кнопка «Отменить скрытие» остаётся
+доступной. Если скрыть без причины, предложение замены не появится.
+
+Для запроса нужен `feed_id` исходной карточки. Сервер проверяет принадлежность
+подборки аккаунту, берёт причину из базы и возвращает `detail` и `item`.
+Если замены нет, `item` равен `null`. При истечении срока подборки
+(по умолчанию 15 минут) нужно обновить ленту. Вызов модели не требуется.
+[Как выбираем замену](docs/RECOMMENDER.md#обратная-связь).
+
 ## REST API (обзор)
 
 `/api/v1`, JWT в httpOnly-cookie. Полная спецификация — `/docs` (OpenAPI).
@@ -222,10 +234,10 @@ API и worker. В `POST /interactions` и `POST /bot/interactions` переда�
 | users | `GET/PATCH /users/me` · `GET/PUT /users/me/profile` (текст «о себе» → модель интересов) · `GET/PATCH /users/me/preferences` |
 | channels | `POST /channels/telegram/{link-token,confirm}` |
 | events | `GET /events/nl-search` · `GET /events/{id}` · `GET /events/{id}/{similar,explain}` |
-| recommendations | `GET /recommendations` · `POST /interactions` |
+| recommendations | `GET /recommendations` · `GET /recommendations/{event_id}/replacement` · `POST /interactions` |
 | notifications | `GET /notifications` · `POST /notifications/{id}/read` · `GET /notifications/unsubscribe` |
 | ingestion | `POST /ingestion/{load-source,load-all,normalize,retry-failed,backfill-embeddings}` · `GET /ingestion/status` |
-| bot (internal) | `GET /bot/{status,recommendations}` · `POST /bot/interactions` (X-API-Key) |
+| bot (internal) | `GET /bot/{status,recommendations}` · `GET /bot/recommendations/{event_id}/replacement` · `POST /bot/interactions` (X-API-Key) |
 | agent | `POST /agent/{messages,confirm}` · `GET/DELETE /agent/session` |
 | ops | `/health` · `/ready` · `/metrics` · `GET /admin/llm/status` · `POST /admin/llm/reprobe` |
 

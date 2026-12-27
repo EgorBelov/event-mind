@@ -322,3 +322,86 @@ def test_available_time_applies_before_limit_and_preserves_normal_feed(settings:
             assert client.get(url, params=bad).status_code == 422
         assert client.get(url).json() == normal
         assert asyncio.run(_count(settings.database_url, InteractionModel)) == 0
+
+
+def test_replacement_across_channels_obeys_original_window(settings: Settings) -> None:
+    from sqlalchemy import update
+
+    from tests.integration.test_bot_api import CHAT_ID, _key, _link_account
+
+    ids = _seed_events(settings.database_url)
+    start = NOW + timedelta(days=1)
+
+    async def schedule() -> None:
+        engine = create_async_engine(settings.database_url)
+        try:
+            async with engine.begin() as conn:
+                # Наиболее заметная замена (вторая встреча) не помещается на одну секунду.
+                for eid, offset, seconds in zip(ids, [0, 1, 1], [3600, 3601, 3600], strict=True):
+                    begin = start + timedelta(hours=offset)
+                    await conn.execute(update(EventModel).where(EventModel.id == eid).values(
+                        start_at=begin, end_at=begin + timedelta(seconds=seconds),
+                    ))
+        finally:
+            await engine.dispose()
+
+    asyncio.run(schedule())
+    settings.reco_result_limit = 1
+    with TestClient(create_app(settings)) as client:
+        _link_account(client, settings, "replace@example.com")
+        window = {"available_from": start.isoformat(),
+                  "available_to": (start + timedelta(hours=2)).isoformat()}
+        (first,) = client.get("/api/v1/recommendations", params=window).json()
+        assert first["event_id"] == ids[0]
+        path = f"/recommendations/{ids[0]}/replacement"
+        url = "/api/v1" + path
+        params = {"feed_id": first["feed_id"]}
+        assert client.get(url, params=params).json()["item"] is None
+        payload = {"action": "hide", "event_id": ids[0], "scope": "event", "reason": "time"}
+        assert client.post("/api/v1/interactions", json=payload).status_code == 200
+        assert client.post("/api/v1/interactions", json={**payload, "reason": "topic"}
+                           ).status_code == 200
+        assert client.get(url, params={"feed_id": "bad"}).status_code == 422
+        assert client.get(url, params={"feed_id": "0"*24}).json()["item"] is None
+        bot = client.get("/api/v1/bot" + path, params={**params, "chat_id": CHAT_ID},
+                         headers=_key(settings))
+        assert bot.status_code == 200
+        item = bot.json()["item"]
+        assert item["event_id"] == ids[2]
+        assert item["feed_id"] != first["feed_id"]
+        assert item["reasons"][:2] == [
+            "Тема та же, а время другое.", "Встреча полностью укладывается в выбранное время",
+        ]
+        assert client.get(url, params=params).json()["item"]["event_id"] == ids[2]
+        assert asyncio.run(_count(settings.database_url, UserTopicStatModel)) == 0
+        assert asyncio.run(_count(settings.database_url, InteractionModel)) == 1
+        assert client.post("/api/v1/interactions", json={
+            "action": "hide", "event_id": ids[2], "scope": "event", "reason": "time",
+        }).status_code == 200
+        empty = client.get(url, params=params).json()
+        assert empty["item"] is None and "выбранное время" in empty["detail"]
+        undo = {"event_id": ids[0], "action": "unhide", "scope": "event", "chat_id": CHAT_ID}
+        assert client.post("/api/v1/bot/interactions", json=undo,
+                           headers=_key(settings)).status_code == 200
+        assert client.get(url, params=params).json()["item"] is None
+
+
+def test_replacement_uses_personal_feed_and_hidden_event(settings: Settings) -> None:
+    ids = _seed_events(settings.database_url)
+    with TestClient(create_app(settings)) as client:
+        url = f"/api/v1/recommendations/{ids[0]}/replacement"
+        payload = {"event_id": ids[0], "action": "hide", "reason": "time", "scope": "event"}
+        _register(client, "first@example.com")
+        params = {"feed_id": client.get("/api/v1/recommendations").json()[0]["feed_id"]}
+        assert client.post("/api/v1/interactions", json=payload).status_code == 200
+        result = client.get(url, params=params).json()
+        assert result["item"]["event_id"] == ids[1]
+        assert "уже есть" in result["detail"]
+        client.cookies.clear()
+        assert client.get(url, params=params).status_code == 401
+        _register(client, "second@example.com")
+        own = {"feed_id": client.get("/api/v1/recommendations").json()[0]["feed_id"]}
+        assert client.get(url, params=own).json()["item"] is None
+        assert client.post("/api/v1/interactions", json=payload).status_code == 200
+        assert client.get(url, params=params).json()["item"] is None
+        assert client.get(url, params=own).json()["item"]["event_id"] == ids[1]

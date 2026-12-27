@@ -363,16 +363,17 @@ async def _run_search(message: Message, query: str, api: BotApiClient) -> None:
 
 
 # ── оценки и «📖 Подробнее» (B3/B5) ───────────────────────────────────────────
-@router.callback_query(F.data.regexp(r"^(like|save|hide):\d+$"))
+@router.callback_query(F.data.regexp(r"^(?:(?:like|save):\d+|hide:\d+(?::[0-9a-f]{24})?)$"))
 async def on_feedback(callback: CallbackQuery, api: BotApiClient) -> None:
     chat_id = _chat_id(callback)
     data = callback.data or ""
-    action, _, raw_id = data.partition(":")
+    action, _, payload = data.partition(":")
+    raw_id, _, version = payload.partition(":")
     if action == "hide":
         await callback.answer()
         await send(
             callback, "Почему хотите скрыть встречу? Ваши интересы останутся прежними.",
-            reply_markup=hide_keyboard(int(raw_id)),
+            reply_markup=hide_keyboard(int(raw_id), version),
         )
         return
     ok = False
@@ -386,10 +387,13 @@ async def on_feedback(callback: CallbackQuery, api: BotApiClient) -> None:
 
 
 @router.callback_query(
-    F.data.regexp(r"^reason:\d+:(time|known|hard|practice|topic|skip|cancel|undo)$")
+    F.data.regexp(
+        r"^reason:\d+:(time|known|hard|practice|topic|skip|cancel|undo)(?::[0-9a-f]{24})?$"
+    )
 )
 async def on_hide_reason(callback: CallbackQuery, api: BotApiClient) -> None:
-    _, raw_id, reason = (callback.data or "").split(":")
+    _, raw_id, payload = (callback.data or "").split(":", 2)
+    reason, _, version = payload.partition(":")
     if reason == "cancel":
         await callback.answer("Ничего не изменилось")
     else:
@@ -408,12 +412,38 @@ async def on_hide_reason(callback: CallbackQuery, api: BotApiClient) -> None:
         if action == "hide":
             await send(
                 callback, "Больше не покажем эту встречу в ленте.",
-                reply_markup=undo_hide_keyboard(int(raw_id)),
+                reply_markup=undo_hide_keyboard(int(raw_id), version if choice else ""),
             )
         else:
             await send(callback, "Встреча снова может появиться в ленте.")
     if isinstance(callback.message, Message):
         await callback.message.edit_reply_markup(reply_markup=None)
+
+
+@router.callback_query(F.data.regexp(r"^replace:\d+:[0-9a-f]{24}$"))
+async def on_replace(callback: CallbackQuery, api: BotApiClient) -> None:
+    chat_id = _chat_id(callback)
+    if chat_id is None:
+        await callback.answer(_SERVICE_DOWN, show_alert=True)
+        return
+    _, raw_id, version = (callback.data or "").split(":")
+    await callback.answer("Ищу замену…")
+    result = await api.replacement(chat_id, int(raw_id), version)
+    if result is None:
+        await send(callback, "Не удалось подобрать замену. Встреча по-прежнему скрыта.")
+        return
+    item = result.get("item")
+    if item:
+        await send(
+            callback, esc(result["detail"]) + "\n\n" + render_event_card(item),
+            reply_markup=feedback_keyboard(
+                int(item["event_id"]), item.get("source_url"), feed_id=item["feed_id"]
+            ),
+        )
+    else:
+        await send(callback, esc(result["detail"]))
+    if isinstance(callback.message, Message):
+        await callback.message.edit_reply_markup(reply_markup=undo_hide_keyboard(int(raw_id)))
 
 
 @router.callback_query(F.data.regexp(r"^more:\d+(?::[0-9a-f]{24})?$"))

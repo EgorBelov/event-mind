@@ -125,7 +125,7 @@ export default function FeedPage() {
               ))}
             </div>
             <div className="row" style={{ marginTop: "0.7rem" }}>
-              <EventFeedback id={it.event_id} />
+              <EventFeedback id={it.event_id} feedId={it.feed_id} moscow={Boolean(selected)} />
               {it.source_url && (
                 <a className="btn" href={it.source_url} target="_blank" rel="noreferrer">
                   Источник ↗

@@ -11,6 +11,7 @@ async function smoke() {
       page.setDefaultTimeout(8000);
       await page.context().addCookies([{ name: "eventmind_access", value: "fixture", url }]);
       const actions = [];
+      const replacements = [];
       const errors = [];
       page.on("pageerror", e => errors.push(e.message));
       await page.route("**/bff/**", route => {
@@ -19,6 +20,19 @@ async function smoke() {
         if (pathname.endsWith("/interactions")) {
           actions.push(request.postDataJSON());
           return route.fulfill({ json: {}, status: actions.length === 1 ? 503 : 200 });
+        }
+        if (pathname.endsWith("/recommendations/1/replacement")) {
+          replacements.push(searchParams.get("feed_id"));
+          if (replacements.length === 1) return route.fulfill({ json: {}, status: 503 });
+          return route.fulfill({ json: {
+            detail: "Ещё один вариант",
+            item: {
+              event_id: 2, feed_id: "b".repeat(24), title: "Встреча за час до практикума",
+              labels: { format: "Онлайн" }, score: 7.65, reasons: ["Тема та же, а время другое."],
+              time_precision: "time", start_at: "2030-07-14T15:00:00Z",
+              end_at: "2030-07-14T16:00:00Z", utc_offset_minutes: 300,
+            },
+          } });
         }
         if (pathname.endsWith("/recommendations")) {
           const period = searchParams.get("available_from");
@@ -52,7 +66,19 @@ async function smoke() {
       await click("Неудобное время");
       await page.getByText("Не удалось сохранить выбор.", { exact: false }).waitFor();
       await click("Неудобное время");
+      await click("Подобрать замену");
+      await page.getByText("Встреча по-прежнему скрыта.", { exact: false }).waitFor();
+      await click("Подобрать замену");
+      await page.getByText("Тема та же, а время другое.").waitFor();
+      const link = page.getByRole("link", { name: "Встреча за час до практикума" });
+      assert.equal(await link.getAttribute("href"), "/events/2?feed_id=" + "b".repeat(24));
+      assert.deepEqual(replacements, ["a".repeat(24), "a".repeat(24)]);
+      const after = await page.locator("body").innerText();
+      assert.match(after, /18:00 – 19:00 мск/);
+      assert.doesNotMatch(after, /7\.65|feed_id|replacement|undefined/);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       await click("Отменить скрытие");
+      await link.waitFor({ state: "detached" });
       await page.getByRole("button", { name: "Скрыть", exact: true }).waitFor();
       assert.deepEqual(actions.map(a => a.action), ["hide", "hide", "unhide"]);
       assert.equal(actions[1].reason, "time");

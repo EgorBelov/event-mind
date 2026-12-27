@@ -1,6 +1,6 @@
 """Явная проверка от извлечения интересов до ленты. Расходует квоту LLM."""
 
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
@@ -207,6 +207,8 @@ async def test_hide_for_time_keeps_topic() -> None:
             Event(
                 id=i,
                 title=f"Практикум Python {i}",
+                start_at=NOW + timedelta(days=i),
+                end_at=NOW + timedelta(days=i, hours=2),
                 source="fixture",
                 topics=["python"],
                 description="Встреча для разработчиков",
@@ -221,15 +223,21 @@ async def test_hide_for_time_keeps_topic() -> None:
     )
     world.user.profile.interests = ["python"]
     stack = build_stack(world, agent_llm=chain, gateway=chain, embedding=QueryEmbedding(encode, 2))
+    feed = await stack.recommendations.execute(USER_ID)
     shown = await stack.agent.execute(USER_ID, "Подбери мне встречи по моим интересам.")
     assert shown.events and not shown.degraded
     target = shown.events[0].id
+    assert target is not None
     reply = await stack.agent.execute(
         USER_ID, "Скрой только первую встречу. Время неудобное, Python мне по-прежнему интересен."
     )
     calls = [c for c in reply.tool_calls if c.tool == "record_feedback" and c.status == "ok"]
     assert calls and calls[0].arguments.get("reason") == "time"
     assert world.user.interactions == [(target, "hide")]
+    assert not world.user.stats and world.user.profile.interests == ["python"]
+    swap = await stack.recommendations.replacement(USER_ID, target, feed[0].feed_id)
+    assert swap.item and swap.item.event_id != target
+    assert swap.item.reasons[0] == "Тема та же, а время другое."
     assert not world.user.stats and world.user.profile.interests == ["python"]
     remaining = await stack.recommendations.execute(USER_ID)
     assert len(remaining) == 1 and remaining[0].event_id != target

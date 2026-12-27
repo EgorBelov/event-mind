@@ -96,6 +96,11 @@ class RecommendationResponse(EventResponse):
     utc_offset_minutes: int | None
 
 
+class ReplacementResponse(BaseModel):
+    detail: str
+    item: RecommendationResponse | None
+
+
 class InteractionRequest(BaseModel):
     event_id: int = Field(gt=0)
     action: Literal["like", "dislike", "save", "view", "hide", "unhide"]

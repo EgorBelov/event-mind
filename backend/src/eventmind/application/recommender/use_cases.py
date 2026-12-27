@@ -15,12 +15,13 @@ from eventmind.application.ports.recommender import (
 from eventmind.application.ports.security import Clock
 from eventmind.application.recommender.config import RecommenderConfig
 from eventmind.application.recommender.ranker import HybridRanker
-from eventmind.application.recommender.snapshots import Decision, save_decisions
+from eventmind.application.recommender.snapshots import Decision, read_feed, save_decisions
 from eventmind.domain.events.availability import Availability
 from eventmind.domain.events.entities import Event
 from eventmind.domain.events.schedule import visible_until
 from eventmind.domain.recommender.explain import explain_match
 from eventmind.domain.recommender.feedback import HideReason, check_feedback
+from eventmind.domain.recommender.replacement import replacement_reason
 from eventmind.domain.recommender.scoring import EventFeatures, UserContext
 from eventmind.domain.recommender.user_model import merge_declared_topics
 from eventmind.domain.recommender.weights import ScoringWeights
@@ -109,6 +110,12 @@ def _to_item(event: Event, score: float, feed_id: str, reasons: list[str]) -> Re
     )
 
 
+@dataclass(slots=True)
+class Replacement:
+    detail: str
+    item: RecommendationItem | None = None
+
+
 class GetRecommendations:
     """Read-only выдача рекомендаций (hot-path через кэш)."""
 
@@ -132,7 +139,7 @@ class GetRecommendations:
         # Один ключ на аккаунт сохраняет единый сброс по всем каналам.
         self._policy = {
             "retrieval": "mixed-v2",
-            "decisions": 2,
+            "decisions": 3,
             "strategy": ranker.strategy,
             "weights": asdict(weights),
             "candidates": config.candidate_limit,
@@ -192,7 +199,8 @@ class GetRecommendations:
             decisions[eid] = Decision(reasons, scored.breakdown, scored.order_reasons)
             items.append(_to_item(by_id[eid], scored.score, feed_id, reasons))
         await save_decisions(
-            self._cache, user_id, feed_id, decisions, ttl=self._config.cache_ttl_seconds
+            self._cache, user_id, feed_id, decisions, ttl=self._config.cache_ttl_seconds,
+            availability=availability,
         )
 
         if availability:
@@ -212,6 +220,65 @@ class GetRecommendations:
             ttl_seconds=self._config.cache_ttl_seconds,
         )
         return items
+
+    async def replacement(self, user_id: int, event_id: int, feed_id: str) -> Replacement:
+        snapshot = await read_feed(self._cache, user_id, feed_id, event_id)
+        if snapshot is None:
+            return Replacement("Эта подборка уже недоступна. Обновите ленту.")
+        shown, window = snapshot
+        now = self._clock.now()
+        async with self._uow_factory() as uow:
+            hidden = await uow.hidden_event(user_id, event_id)
+            if hidden is None:
+                return Replacement("Для замены нужно скрыть встречу и указать причину.")
+            original, reason = hidden
+            prefs = await uow.get_user_prefs(user_id) or UserPrefs()
+            stats = await uow.load_bayesian_stats(
+                user_id, now=now, gamma=self._weights.bayes_decay_per_day
+            )
+        context = build_user_context(prefs, stats)
+        topics = set(original.topics)
+        if reason == "topic":
+            topics = (context.topics | context.skill_gaps) - topics
+        candidates = await self._candidates.generate(
+            topic_codes=tuple(sorted(topics)), user_embedding=prefs.embedding, city=prefs.city,
+            limit=self._config.candidate_limit, now=now, exclude_interacted_by=user_id,
+            availability=window,
+        )
+        excluded = set(prefs.anti_interests)
+        options: list[tuple[Event, str, dict[str, float]]] = []
+        for event in candidates:
+            if event.id is None or excluded.intersection(event.topics):
+                continue
+            why = replacement_reason(original, event, reason, now=now)
+            if why is None:
+                continue
+            features = event_to_features(event)
+            parts = self._ranker.explain(context, features, stats, now=now)
+            options.append((event, why, parts))
+        if not options:
+            if window:
+                return Replacement("На выбранное время подходящей замены пока нет.")
+            return Replacement("Пока не нашли подходящую замену.")
+        # Выбираем одну встречу без случайной перестановки. При равенстве решает её номер.
+        picked, explanation, breakdown = max(
+            options, key=lambda x: (x[0].id not in shown, sum(x[2].values()), -(x[0].id or 0))
+        )
+        assert picked.id is not None
+        reasons = [explanation]
+        if window:
+            reasons.append("Встреча полностью укладывается в выбранное время")
+        reasons.extend(explain_match(
+            context, event_to_features(picked), now=now, strategy=self._ranker.strategy,
+            breakdown=breakdown,
+        ))
+        version = secrets.token_hex(12)
+        await save_decisions(
+            self._cache, user_id, version, {picked.id: Decision(reasons, breakdown, [])},
+            ttl=self._config.cache_ttl_seconds, availability=window,
+        )
+        detail = "Эта встреча уже есть в подборке." if picked.id in shown else "Ещё один вариант"
+        return Replacement(detail, _to_item(picked, sum(breakdown.values()), version, reasons))
 
 
 class RecordInteraction:

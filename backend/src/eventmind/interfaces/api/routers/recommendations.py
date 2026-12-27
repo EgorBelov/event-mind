@@ -35,6 +35,7 @@ from eventmind.interfaces.api.schemas import (
     InteractionRequest,
     MessageResponse,
     RecommendationResponse,
+    ReplacementResponse,
     SavedPageResponse,
 )
 
@@ -50,6 +51,19 @@ async def recommendations(
     assert current_user.id is not None
     items = await use_case.execute(current_user.id, availability=window)
     return [RecommendationResponse(**asdict(it)) for it in items]
+
+
+@router.get("/recommendations/{event_id}/replacement")
+async def replacement(
+    event_id: int,
+    feed_id: Annotated[str, Query(pattern="^[0-9a-f]{24}$")],
+    current_user: CurrentUser,
+    use_case: Annotated[GetRecommendations, Depends(get_recommendations_uc)],
+) -> ReplacementResponse:
+    assert current_user.id is not None
+    user_id = current_user.id
+    result = await use_case.replacement(user_id, event_id, feed_id)
+    return ReplacementResponse(**asdict(result))
 
 
 @router.post("/interactions", response_model=MessageResponse)

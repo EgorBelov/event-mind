@@ -1,8 +1,10 @@
 """Краткоживущий разбор уже показанных карточек. Не содержит текст профиля или векторы."""
 import json
 from dataclasses import asdict, dataclass
+from datetime import datetime
 
 from eventmind.application.ports.cache import Cache
+from eventmind.domain.events.availability import Availability
 
 
 @dataclass(slots=True)
@@ -17,12 +19,20 @@ def _key(user_id: int, feed_id: str) -> str:
 
 
 async def save_decisions(
-    cache: Cache, user_id: int, feed_id: str, decisions: dict[int, Decision], *, ttl: int
+    cache: Cache, user_id: int, feed_id: str, decisions: dict[int, Decision], *,
+    ttl: int, availability: Availability | None = None,
 ) -> None:
     if decisions:
+        rows = {str(k): asdict(v) for k, v in decisions.items()}
+        # У старых подборок нет информации об ограничениях. Для них доступно только объяснение.
+        payload = {
+            **rows,
+            "window": [availability.start.isoformat(), availability.end.isoformat()]
+            if availability else None,
+        }
         await cache.set(
             _key(user_id, feed_id),
-            json.dumps({k: asdict(v) for k, v in decisions.items()}, ensure_ascii=False),
+            json.dumps(payload, ensure_ascii=False),
             ttl_seconds=ttl,
         )
 
@@ -35,3 +45,16 @@ async def read_decision(
         return None
     row = json.loads(value).get(str(event_id))
     return Decision(**row) if row else None
+
+
+async def read_feed(
+    cache: Cache, user_id: int, feed_id: str, event_id: int
+) -> tuple[set[int], Availability | None] | None:
+    data = json.loads(await cache.get(_key(user_id, feed_id)) or "{}")
+    if str(event_id) not in data or "window" not in data:
+        return None
+    window = data.pop("window")
+    span = None
+    if window:
+        span = Availability(datetime.fromisoformat(window[0]), datetime.fromisoformat(window[1]))
+    return {int(key) for key in data}, span

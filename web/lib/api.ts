@@ -97,6 +97,10 @@ export const api = {
     }
     return request<Recommendation[]>("GET", `/api/v1/recommendations?${query}`);
   },
+  replacement: (eventId: number, feedId: string) =>
+    request<{ detail: string; item: Recommendation | null }>(
+      "GET", `/api/v1/recommendations/${eventId}/replacement?feed_id=${encodeURIComponent(feedId)}`
+    ),
   interact: (eventId: number, action: "like" | "dislike" | "save" | "view" | "hide" | "unhide", reason?: string) =>
     request<MessageResponse>("POST", "/api/v1/interactions", {
       event_id: eventId,

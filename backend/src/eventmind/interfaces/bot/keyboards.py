@@ -43,7 +43,8 @@ def feedback_keyboard(
     kb = InlineKeyboardBuilder()
     kb.button(text="👍 Нравится", callback_data=f"like:{event_id}")
     kb.button(text="⭐ Сохранить", callback_data=f"save:{event_id}")
-    kb.button(text="👎 Скрыть", callback_data=f"hide:{event_id}")
+    hide = f"hide:{event_id}" + (f":{feed_id}" if feed_id else "")
+    kb.button(text="👎 Скрыть", callback_data=hide)
     more = f"more:{event_id}" + (f":{feed_id}" if feed_id else "")
     kb.button(text="📖 Подробнее", callback_data=more)
     kb.button(text="🔍 Похожие", callback_data=f"sim:{event_id}")
@@ -141,7 +142,7 @@ def agent_confirm_keyboard(action_id: str) -> InlineKeyboardMarkup:
     )
 
 
-def hide_keyboard(event_id: int) -> InlineKeyboardMarkup:
+def hide_keyboard(event_id: int, feed_id: str = "") -> InlineKeyboardMarkup:
     kb = InlineKeyboardBuilder()
     for reason, title in (
         ("time", "Неудобное время"), ("known", "Уже знаю материал"),
@@ -149,12 +150,16 @@ def hide_keyboard(event_id: int) -> InlineKeyboardMarkup:
         ("topic", "Не интересует тема"), ("skip", "Скрыть без причины"),
         ("cancel", "Отмена"),
     ):
-        kb.button(text=title, callback_data=f"reason:{event_id}:{reason}")
+        suffix = f":{feed_id}" if feed_id and reason not in ("skip", "cancel") else ""
+        kb.button(text=title, callback_data=f"reason:{event_id}:{reason}{suffix}")
     kb.adjust(1)
     return kb.as_markup()
 
 
-def undo_hide_keyboard(event_id: int) -> InlineKeyboardMarkup:
+def undo_hide_keyboard(event_id: int, feed_id: str = "") -> InlineKeyboardMarkup:
     kb = InlineKeyboardBuilder()
+    if feed_id:
+        kb.button(text="Подобрать замену", callback_data=f"replace:{event_id}:{feed_id}")
     kb.button(text="Отменить скрытие", callback_data=f"reason:{event_id}:undo")
+    kb.adjust(1)
     return kb.as_markup()

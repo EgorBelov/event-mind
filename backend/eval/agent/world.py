@@ -99,6 +99,7 @@ class UserState:
     city: str | None = None
     preferred_format: str | None = None
     embedding: list[float] | None = None
+    hide_reasons: dict[int, str] = field(default_factory=dict)
     interactions: list[tuple[int, str]] = field(default_factory=list)
     stats: dict[str, tuple[float, float]] = field(default_factory=dict)
 
@@ -281,11 +282,18 @@ class WorldUow:
         event = self._w.events.get(event_id)
         return list(event.topics) if event else []
 
+    async def hidden_event(self, user_id: int, event_id: int) -> tuple[Event, str] | None:
+        reason = self._w.user.hide_reasons.get(event_id)
+        event = self._w.events.get(event_id)
+        return (event, reason) if user_id == USER_ID and reason and event else None
+
     async def record_interaction(
         self, user_id: int, event_id: int, action: str, *, reason: str | None = None
     ) -> None:
         if action == "hide" and (event_id, action) in self._w.user.interactions:
             return
+        if action == "hide" and reason:
+            self._w.user.hide_reasons[event_id] = reason
         self._w.user.interactions.append((event_id, action))
 
     async def apply_feedback_to_stats(
@@ -334,6 +342,8 @@ class WorldUow:
         return [self._w.events[e] for e in saved[offset : offset + limit]], len(saved)
 
     async def remove_interactions(self, user_id: int, event_id: int, action: str) -> int:
+        if action == "hide":
+            self._w.user.hide_reasons.pop(event_id, None)
         before = len(self._w.user.interactions)
         self._w.user.interactions = [
             (e, a) for e, a in self._w.user.interactions if not (e == event_id and a == action)
