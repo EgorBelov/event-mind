@@ -87,3 +87,44 @@ def test_sparse_feeds_keep_available_links_and_fair_order() -> None:
     assert result["balanced"] == [1, 2, 4, 5]
     assert rss([[1, 2, 3], [3, 4]], 4) == [1, 2, 3, 4]
     assert not rss([[1]], 0)
+
+
+async def test_consistent_embedding_input() -> None:
+    from eval.audit.embedding_input import check
+
+    assert not any((await check()).values())
+
+
+async def test_partial_normalization_uses_source_before_embedding() -> None:
+    from unittest.mock import AsyncMock, Mock
+
+    from eventmind.application.ingestion.config import IngestionConfig
+    from eventmind.application.ingestion.normalizer import postprocess
+    from eventmind.application.ingestion.schemas import NormalizedEvent
+    from eventmind.application.ingestion.use_cases import NormalizeRawEvents, NormalizeResult
+    from eventmind.domain.events.entities import RawEvent
+
+    for title in ("", "Практикум"):
+        for description in ("", "Учимся писать тесты"):
+            result = postprocess(
+                NormalizedEvent(
+                    topics=["qa"],
+                    format="online",
+                    title=title,
+                    description=description,
+                )
+            )
+            model = Mock(normalize=AsyncMock(return_value=result))
+            encoder = Mock(embed_text=AsyncMock(return_value=[1.0]))
+            uow = Mock(
+                topics=Mock(ensure_codes=AsyncMock(return_value={})),
+                raw_events=Mock(update=AsyncMock()),
+                events=Mock(add=AsyncMock(), find_similar=AsyncMock(return_value=[])),
+            )
+            raw = RawEvent("control", "Тестирование №8", "Проверяем работу сервиса")
+            pipeline = NormalizeRawEvents(Mock(), model, encoder, IngestionConfig())
+            await pipeline._process_one(uow, raw, NormalizeResult())
+            expected = (title or raw.title) + "\n" + (description or raw.raw_description)
+            encoder.embed_text.assert_awaited_once_with(expected)
+            event = uow.events.add.await_args.args[0]
+            assert event.title + "\n" + event.description == expected

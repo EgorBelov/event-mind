@@ -7,7 +7,7 @@
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Literal
 
 import structlog
@@ -200,6 +200,13 @@ class NormalizeRawEvents:
             await uow.raw_events.update(raw)
             return
 
+        # Согласуем первый вектор и проверку дублей с сохраняемой карточкой.
+        # При повторном расчёте исходная запись уже не читается.
+        normalized = replace(
+            normalized,
+            title=normalized.title or raw.title,
+            description=normalized.description or raw.raw_description,
+        )
         embedding = await self._safe_embed(
             normalized.title, normalized.description, normalized.summary
         )
@@ -215,8 +222,8 @@ class NormalizeRawEvents:
 
         event = Event(
             source=raw.source,
-            title=normalized.title or raw.title,
-            description=normalized.description or raw.raw_description,
+            title=normalized.title,
+            description=normalized.description,
             format=normalized.format,
             city=normalized.city,
             level=normalized.level,
@@ -234,7 +241,7 @@ class NormalizeRawEvents:
             seniority=normalized.seniority,
             quality_score=normalized.quality_score,
             hype_score=normalized.hype_score,
-            series_slug=compute_series_slug(normalized.title or raw.title, normalized.city),
+            series_slug=compute_series_slug(normalized.title, normalized.city),
             topics=normalized.topics,
             embedding=embedding,
             llm_provider=normalized.llm_provider or None,
