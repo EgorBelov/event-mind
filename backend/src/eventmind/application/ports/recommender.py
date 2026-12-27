@@ -26,7 +26,10 @@ class UserPrefs:
 
 
 class CandidateGenerator(Protocol):
-    """Объединить основной отбор, темы и новые события. Город — предпочтение."""
+    """Обычная лента смешивает источники. Для задачи отсекаем до ограничения
+    числа мест события без вектора и с исключёнными темами. Пустой кортеж —
+    задача без исключений, None — обычная выдача.
+    """
 
     async def generate(
         self,
@@ -38,6 +41,7 @@ class CandidateGenerator(Protocol):
         exclude_interacted_by: int | None = None,
         topic_codes: tuple[str, ...] = (),
         only_ids: tuple[int, ...] | None = None,
+        task_exclusions: tuple[str, ...] | None = None,
         availability: Availability | WeekAvailability | None = None,
     ) -> list[Event]: ...
 

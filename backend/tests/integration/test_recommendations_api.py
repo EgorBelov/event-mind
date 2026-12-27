@@ -522,3 +522,28 @@ def test_task_feed_for_both_channels(settings: Settings, monkeypatch: pytest.Mon
         assert client.get("/api/v1/recommendations").json() == before
         assert asyncio.run(_count(settings.database_url, InteractionModel)) == 0
         assert asyncio.run(_count(settings.database_url, UserTopicStatModel)) == 0
+
+
+async def test_task_exclusions_apply_before_pgvector_limit(session_factory) -> None:
+    from eventmind.infrastructure.recommender.candidate_generator import PgvectorCandidateGenerator
+
+    async with session_factory() as session:
+        topic = TopicModel(code="excluded", title="Не интересует")
+        session.add(topic)
+        await session.flush()
+        for i, vector in enumerate((VEC, None, [0.2, *VEC[1:]], [0.4, *VEC[1:]]), 1):
+            session.add(EventModel(
+                id=i, source="fixture", title=f"Встреча {i}", description="Описание",
+                format="online", city="any", level="any",
+                start_at=NOW + timedelta(days=1), embedding=vector,
+            ))
+        await session.flush()
+        session.add(EventTopicModel(event_id=1, topic_id=topic.id))
+        await session.commit()
+
+    generator = PgvectorCandidateGenerator(session_factory)
+    for excluded, expected in [(None, [1, 2]), ((), [1, 3]), (("excluded",), [3, 4])]:
+        result = await generator.generate(
+            user_embedding=VEC, city=None, limit=2, now=NOW, task_exclusions=excluded,
+        )
+        assert [e.id for e in result] == expected

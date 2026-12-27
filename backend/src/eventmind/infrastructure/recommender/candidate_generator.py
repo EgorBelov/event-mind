@@ -65,9 +65,19 @@ class PgvectorCandidateGenerator:
         exclude_interacted_by: int | None = None,
         topic_codes: tuple[str, ...] = (),
         only_ids: tuple[int, ...] | None = None,
+        task_exclusions: tuple[str, ...] | None = None,
         availability: Availability | WeekAvailability | None = None,
     ) -> list[Event]:
         filters = [upcoming(now)]
+        if task_exclusions is not None:
+            filters.append(EventModel.embedding.isnot(None))
+            if task_exclusions:
+                blocked = (
+                    select(EventTopicModel.event_id)
+                    .join(TopicModel, EventTopicModel.topic_id == TopicModel.id)
+                    .where(TopicModel.code.in_(task_exclusions))
+                )
+                filters.append(EventModel.id.not_in(blocked))
         if only_ids is not None:
             filters.append(EventModel.id.in_(only_ids))
         if availability is not None:
@@ -131,10 +141,12 @@ class PgvectorCandidateGenerator:
                     topical = topical.order_by(local.desc())
                 topical_ids = list(await session.scalars(topical.order_by(*quality)))
 
-            pending = base.where(EventModel.embedding.is_(None)).order_by(
-                EventModel.created_at.desc(), EventModel.id.desc()
-            )
-            pending_ids = (await session.scalars(pending)).all()
+            pending_ids = []
+            if task_exclusions is None:
+                pending = base.where(EventModel.embedding.is_(None)).order_by(
+                    EventModel.created_at.desc(), EventModel.id.desc()
+                )
+                pending_ids = list(await session.scalars(pending))
             ids = merge_candidates(primary_ids, topical_ids, pending_ids, limit=limit)
             if not ids:
                 return []

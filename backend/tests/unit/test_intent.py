@@ -142,3 +142,21 @@ async def test_new_topic_ignores_bonuses_and_keeps_exclusions_on_replacement() -
     assert (await feed.execute(USER_ID, intent="Запрос", new_topic=True))[0].event_id == 2
     with pytest.raises(ValueError):
         await feed.execute(USER_ID, new_topic=True)
+
+
+@pytest.mark.parametrize("new_topic", [False, True])
+async def test_task_limit_reserved_for_eligible_events(new_topic: bool) -> None:
+    world = World([
+        replace(EVENT, topics=["excluded"]),
+        replace(EVENT, id=2, embedding=None),
+        replace(EVENT, id=3, embedding=[0.99, 0.1]),
+        replace(EVENT, id=4, embedding=[0.9, 0.2]),
+    ], now=NOW)
+    world.user.profile.anti_interests = ["excluded"]
+    feed = GetRecommendations(
+        world.uow, world, HybridRanker(), world.cache, FixedClock(NOW),
+        RecommenderConfig(candidate_limit=2, result_limit=2), ScoringWeights(),
+        encoder=Mock(dimension=2, embed_once=AsyncMock(return_value=[1.0, 0.0])),
+    )
+    items = await feed.execute(USER_ID, intent="Ускорить поиск", new_topic=new_topic)
+    assert [item.event_id for item in items] == [3, 4]
