@@ -1,0 +1,147 @@
+{
+  "meta": {
+    "split": "dev",
+    "model": "GigaChat/GigaChat-4-708B-A41",
+    "sha256": "11b8503148c8b2bd1062ea465865790ae2cba5da3f1d134901c42ae95110d728",
+    "variant": "goal_topics"
+  },
+  "attempts": [
+    [
+      "a",
+      "ok",
+      5.003,
+      583,
+      143
+    ],
+    [
+      "b",
+      "ok",
+      2.833,
+      581,
+      149
+    ],
+    [
+      "c",
+      "ok",
+      5.095,
+      574,
+      325
+    ],
+    [
+      "d",
+      "ok",
+      2.373,
+      578,
+      126
+    ],
+    [
+      "e",
+      "ok",
+      3.842,
+      580,
+      121
+    ],
+    [
+      "f",
+      "ok",
+      1.491,
+      571,
+      89
+    ]
+  ],
+  "answers": {
+    "a": {
+      "role": "разработчик",
+      "level": "junior",
+      "stack": [
+        "Python"
+      ],
+      "interests": [
+        "backend",
+        "docker"
+      ],
+      "anti_interests": [
+        "frontend"
+      ],
+      "goals": [
+        "освоить Docker"
+      ]
+    },
+    "b": {
+      "role": "разработчик",
+      "level": "senior",
+      "stack": [
+        "Go"
+      ],
+      "interests": [
+        "kubernetes",
+        "devops"
+      ],
+      "anti_interests": [
+        "ai_ml"
+      ],
+      "goals": [
+        "освоить Kubernetes с нуля"
+      ]
+    },
+    "c": {
+      "role": "",
+      "level": "any",
+      "stack": [],
+      "interests": [
+        "cybersecurity"
+      ],
+      "anti_interests": [
+        "backend",
+        "frontend"
+      ],
+      "goals": []
+    },
+    "d": {
+      "role": "",
+      "level": "middle",
+      "stack": [
+        "SQL",
+        "Python"
+      ],
+      "interests": [
+        "ai_ml",
+        "pytorch"
+      ],
+      "anti_interests": [],
+      "goals": [
+        "освоить PyTorch"
+      ]
+    },
+    "e": {
+      "role": "",
+      "level": "any",
+      "stack": [],
+      "interests": [
+        "go",
+        "backend"
+      ],
+      "anti_interests": [
+        "frontend"
+      ],
+      "goals": [
+        "изучить Go"
+      ]
+    },
+    "f": {
+      "role": "",
+      "level": "any",
+      "stack": [
+        "Docker",
+        "Kubernetes"
+      ],
+      "interests": [
+        "product"
+      ],
+      "anti_interests": [
+        "devops"
+      ],
+      "goals": []
+    }
+  }
+}

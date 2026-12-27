@@ -1,0 +1,1526 @@
+{
+  "dev": {
+    "metrics": {
+      "it": [
+        6,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "all_it": [
+        6,
+        2,
+        0,
+        0.75,
+        1.0,
+        0.8571
+      ],
+      "literal_event": [
+        7,
+        1,
+        0,
+        0.875,
+        1.0,
+        0.9333
+      ],
+      "topics": [
+        4,
+        2,
+        2,
+        0.6667,
+        0.6667,
+        0.6667
+      ],
+      "tech_stack": [
+        6,
+        0,
+        1,
+        1.0,
+        0.8571,
+        0.9231
+      ],
+      "format": [
+        6,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "level": [
+        5,
+        1,
+        1,
+        0.8333,
+        0.8333,
+        0.8333
+      ],
+      "date": [
+        4,
+        1,
+        0,
+        0.8,
+        1.0,
+        0.8889
+      ],
+      "start_at": [
+        2,
+        1,
+        0,
+        0.6667,
+        1.0,
+        0.8
+      ],
+      "end_at": [
+        2,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "literal_profile": [
+        6,
+        4,
+        0,
+        0.6,
+        1.0,
+        0.75
+      ],
+      "experience": [
+        6,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "stack": [
+        6,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "interests": [
+        7,
+        0,
+        3,
+        1.0,
+        0.7,
+        0.8235
+      ],
+      "anti": [
+        6,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "goal_tech": [
+        4,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "errors": [
+      [
+        "h1",
+        "all_it",
+        [
+          "yes"
+        ],
+        []
+      ],
+      [
+        "g1",
+        "topics",
+        [
+          "backend"
+        ],
+        [
+          "databases"
+        ]
+      ],
+      [
+        "g1",
+        "level",
+        [
+          "any"
+        ],
+        [
+          "unknown"
+        ]
+      ],
+      [
+        "y1",
+        "topics",
+        [
+          "backend"
+        ],
+        [
+          "python"
+        ]
+      ],
+      [
+        "y1",
+        "tech_stack",
+        [],
+        [
+          "python"
+        ]
+      ],
+      [
+        "d2",
+        "all_it",
+        [
+          "yes"
+        ],
+        []
+      ],
+      [
+        "d3",
+        "date",
+        [
+          "2025-03-14"
+        ],
+        []
+      ],
+      [
+        "d3",
+        "start_at",
+        [
+          "2025-03-14t17:00+03:00"
+        ],
+        []
+      ],
+      [
+        "d5",
+        "literal_event",
+        [
+          "tensorflow"
+        ],
+        []
+      ],
+      [
+        "a",
+        "literal_profile",
+        [
+          "docker"
+        ],
+        []
+      ],
+      [
+        "a",
+        "interests",
+        [],
+        [
+          "docker"
+        ]
+      ],
+      [
+        "b",
+        "literal_profile",
+        [
+          "kubernetes"
+        ],
+        []
+      ],
+      [
+        "d",
+        "literal_profile",
+        [
+          "pytorch"
+        ],
+        []
+      ],
+      [
+        "d",
+        "interests",
+        [],
+        [
+          "pytorch"
+        ]
+      ],
+      [
+        "e",
+        "literal_profile",
+        [
+          "go"
+        ],
+        []
+      ],
+      [
+        "e",
+        "interests",
+        [],
+        [
+          "go"
+        ]
+      ]
+    ],
+    "cost": {
+      "events": {
+        "attempts": 8,
+        "failed": 0,
+        "median": 4.656499999999999,
+        "p95": 6.847,
+        "tokens": [
+          12668,
+          2921
+        ],
+        "missing_usage": 0
+      },
+      "profiles": {
+        "attempts": 6,
+        "failed": 0,
+        "median": 2.266,
+        "p95": 3.075,
+        "tokens": [
+          3293,
+          750
+        ],
+        "missing_usage": 0
+      }
+    }
+  },
+  "dev_year": {
+    "metrics": {
+      "it": [
+        6,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "all_it": [
+        6,
+        2,
+        0,
+        0.75,
+        1.0,
+        0.8571
+      ],
+      "literal_event": [
+        7,
+        1,
+        0,
+        0.875,
+        1.0,
+        0.9333
+      ],
+      "topics": [
+        4,
+        2,
+        2,
+        0.6667,
+        0.6667,
+        0.6667
+      ],
+      "tech_stack": [
+        6,
+        0,
+        1,
+        1.0,
+        0.8571,
+        0.9231
+      ],
+      "format": [
+        6,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "level": [
+        5,
+        1,
+        1,
+        0.8333,
+        0.8333,
+        0.8333
+      ],
+      "date": [
+        4,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "start_at": [
+        2,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "end_at": [
+        2,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "literal_profile": [
+        6,
+        4,
+        0,
+        0.6,
+        1.0,
+        0.75
+      ],
+      "experience": [
+        6,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "stack": [
+        6,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "interests": [
+        7,
+        0,
+        3,
+        1.0,
+        0.7,
+        0.8235
+      ],
+      "anti": [
+        6,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "goal_tech": [
+        4,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "errors": [
+      [
+        "h1",
+        "all_it",
+        [
+          "yes"
+        ],
+        []
+      ],
+      [
+        "g1",
+        "topics",
+        [
+          "backend"
+        ],
+        [
+          "databases"
+        ]
+      ],
+      [
+        "g1",
+        "level",
+        [
+          "any"
+        ],
+        [
+          "unknown"
+        ]
+      ],
+      [
+        "y1",
+        "topics",
+        [
+          "backend"
+        ],
+        [
+          "python"
+        ]
+      ],
+      [
+        "y1",
+        "tech_stack",
+        [],
+        [
+          "python"
+        ]
+      ],
+      [
+        "d2",
+        "all_it",
+        [
+          "yes"
+        ],
+        []
+      ],
+      [
+        "d5",
+        "literal_event",
+        [
+          "tensorflow"
+        ],
+        []
+      ],
+      [
+        "a",
+        "literal_profile",
+        [
+          "docker"
+        ],
+        []
+      ],
+      [
+        "a",
+        "interests",
+        [],
+        [
+          "docker"
+        ]
+      ],
+      [
+        "b",
+        "literal_profile",
+        [
+          "kubernetes"
+        ],
+        []
+      ],
+      [
+        "d",
+        "literal_profile",
+        [
+          "pytorch"
+        ],
+        []
+      ],
+      [
+        "d",
+        "interests",
+        [],
+        [
+          "pytorch"
+        ]
+      ],
+      [
+        "e",
+        "literal_profile",
+        [
+          "go"
+        ],
+        []
+      ],
+      [
+        "e",
+        "interests",
+        [],
+        [
+          "go"
+        ]
+      ]
+    ],
+    "cost": {
+      "events": {
+        "attempts": 8,
+        "failed": 0,
+        "median": 4.656499999999999,
+        "p95": 6.847,
+        "tokens": [
+          12668,
+          2921
+        ],
+        "missing_usage": 0
+      },
+      "profiles": {
+        "attempts": 6,
+        "failed": 0,
+        "median": 2.266,
+        "p95": 3.075,
+        "tokens": [
+          3293,
+          750
+        ],
+        "missing_usage": 0
+      }
+    }
+  },
+  "dev_alt": {
+    "metrics": {
+      "literal_profile": [
+        6,
+        4,
+        0,
+        0.6,
+        1.0,
+        0.75
+      ],
+      "experience": [
+        6,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "stack": [
+        6,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "interests": [
+        10,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "anti": [
+        6,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "goal_tech": [
+        4,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "errors": [
+      [
+        "a",
+        "literal_profile",
+        [
+          "docker"
+        ],
+        []
+      ],
+      [
+        "b",
+        "literal_profile",
+        [
+          "kubernetes"
+        ],
+        []
+      ],
+      [
+        "d",
+        "literal_profile",
+        [
+          "pytorch"
+        ],
+        []
+      ],
+      [
+        "e",
+        "literal_profile",
+        [
+          "go"
+        ],
+        []
+      ]
+    ],
+    "cost": {
+      "profiles": {
+        "attempts": 6,
+        "failed": 0,
+        "median": 3.3375000000000004,
+        "p95": 5.095,
+        "tokens": [
+          3467,
+          953
+        ],
+        "missing_usage": 0
+      }
+    }
+  },
+  "dev_repeat": {
+    "metrics": {
+      "literal_profile": [
+        6,
+        4,
+        0,
+        0.6,
+        1.0,
+        0.75
+      ],
+      "experience": [
+        6,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "stack": [
+        6,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "interests": [
+        10,
+        1,
+        0,
+        0.9091,
+        1.0,
+        0.9524
+      ],
+      "anti": [
+        6,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "goal_tech": [
+        4,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "errors": [
+      [
+        "a",
+        "literal_profile",
+        [
+          "docker"
+        ],
+        []
+      ],
+      [
+        "b",
+        "literal_profile",
+        [
+          "kubernetes"
+        ],
+        []
+      ],
+      [
+        "b",
+        "interests",
+        [
+          "go"
+        ],
+        []
+      ],
+      [
+        "d",
+        "literal_profile",
+        [
+          "pytorch"
+        ],
+        []
+      ],
+      [
+        "e",
+        "literal_profile",
+        [
+          "go"
+        ],
+        []
+      ]
+    ],
+    "cost": {
+      "profiles": {
+        "attempts": 6,
+        "failed": 0,
+        "median": 2.281,
+        "p95": 3.769,
+        "tokens": [
+          2891,
+          888
+        ],
+        "missing_usage": 0
+      }
+    }
+  },
+  "test": {
+    "metrics": {
+      "it": [
+        6,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "all_it": [
+        6,
+        2,
+        0,
+        0.75,
+        1.0,
+        0.8571
+      ],
+      "literal_event": [
+        6,
+        1,
+        0,
+        0.8571,
+        1.0,
+        0.9231
+      ],
+      "topics": [
+        4,
+        2,
+        2,
+        0.6667,
+        0.6667,
+        0.6667
+      ],
+      "tech_stack": [
+        6,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "format": [
+        6,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "level": [
+        5,
+        1,
+        1,
+        0.8333,
+        0.8333,
+        0.8333
+      ],
+      "date": [
+        4,
+        1,
+        0,
+        0.8,
+        1.0,
+        0.8889
+      ],
+      "start_at": [
+        2,
+        1,
+        0,
+        0.6667,
+        1.0,
+        0.8
+      ],
+      "end_at": [
+        2,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "literal_profile": [
+        6,
+        4,
+        0,
+        0.6,
+        1.0,
+        0.75
+      ],
+      "experience": [
+        6,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "stack": [
+        6,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "interests": [
+        7,
+        0,
+        3,
+        1.0,
+        0.7,
+        0.8235
+      ],
+      "anti": [
+        6,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "goal_tech": [
+        4,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "errors": [
+      [
+        "g2",
+        "topics",
+        [
+          "backend"
+        ],
+        [
+          "databases"
+        ]
+      ],
+      [
+        "y2",
+        "topics",
+        [
+          "backend"
+        ],
+        [
+          "python"
+        ]
+      ],
+      [
+        "y2",
+        "level",
+        [
+          "any"
+        ],
+        [
+          "unknown"
+        ]
+      ],
+      [
+        "t1",
+        "literal_event",
+        [
+          "vue"
+        ],
+        []
+      ],
+      [
+        "t2",
+        "all_it",
+        [
+          "yes"
+        ],
+        []
+      ],
+      [
+        "t3",
+        "date",
+        [
+          "2025-07-17"
+        ],
+        []
+      ],
+      [
+        "t3",
+        "start_at",
+        [
+          "2025-07-17t11:00+03:00"
+        ],
+        []
+      ],
+      [
+        "t5",
+        "all_it",
+        [
+          "yes"
+        ],
+        []
+      ],
+      [
+        "u",
+        "literal_profile",
+        [
+          "kubernetes"
+        ],
+        []
+      ],
+      [
+        "v",
+        "literal_profile",
+        [
+          "wireshark"
+        ],
+        []
+      ],
+      [
+        "v",
+        "interests",
+        [],
+        [
+          "wireshark"
+        ]
+      ],
+      [
+        "x",
+        "literal_profile",
+        [
+          "sql"
+        ],
+        []
+      ],
+      [
+        "x",
+        "interests",
+        [],
+        [
+          "sql"
+        ]
+      ],
+      [
+        "z",
+        "literal_profile",
+        [
+          "react"
+        ],
+        []
+      ],
+      [
+        "z",
+        "interests",
+        [],
+        [
+          "react"
+        ]
+      ]
+    ],
+    "cost": {
+      "events": {
+        "attempts": 9,
+        "failed": 1,
+        "median": 4.422,
+        "p95": 8.313,
+        "tokens": [
+          11198,
+          3579
+        ],
+        "missing_usage": 1
+      },
+      "profiles": {
+        "attempts": 6,
+        "failed": 0,
+        "median": 2.995,
+        "p95": 6.518,
+        "tokens": [
+          2772,
+          1895
+        ],
+        "missing_usage": 0
+      }
+    }
+  },
+  "test_year": {
+    "metrics": {
+      "it": [
+        6,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "all_it": [
+        6,
+        2,
+        0,
+        0.75,
+        1.0,
+        0.8571
+      ],
+      "literal_event": [
+        6,
+        1,
+        0,
+        0.8571,
+        1.0,
+        0.9231
+      ],
+      "topics": [
+        4,
+        2,
+        2,
+        0.6667,
+        0.6667,
+        0.6667
+      ],
+      "tech_stack": [
+        6,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "format": [
+        6,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "level": [
+        5,
+        1,
+        1,
+        0.8333,
+        0.8333,
+        0.8333
+      ],
+      "date": [
+        4,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "start_at": [
+        2,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "end_at": [
+        2,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "literal_profile": [
+        6,
+        4,
+        0,
+        0.6,
+        1.0,
+        0.75
+      ],
+      "experience": [
+        6,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "stack": [
+        6,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "interests": [
+        7,
+        0,
+        3,
+        1.0,
+        0.7,
+        0.8235
+      ],
+      "anti": [
+        6,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "goal_tech": [
+        4,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "errors": [
+      [
+        "g2",
+        "topics",
+        [
+          "backend"
+        ],
+        [
+          "databases"
+        ]
+      ],
+      [
+        "y2",
+        "topics",
+        [
+          "backend"
+        ],
+        [
+          "python"
+        ]
+      ],
+      [
+        "y2",
+        "level",
+        [
+          "any"
+        ],
+        [
+          "unknown"
+        ]
+      ],
+      [
+        "t1",
+        "literal_event",
+        [
+          "vue"
+        ],
+        []
+      ],
+      [
+        "t2",
+        "all_it",
+        [
+          "yes"
+        ],
+        []
+      ],
+      [
+        "t5",
+        "all_it",
+        [
+          "yes"
+        ],
+        []
+      ],
+      [
+        "u",
+        "literal_profile",
+        [
+          "kubernetes"
+        ],
+        []
+      ],
+      [
+        "v",
+        "literal_profile",
+        [
+          "wireshark"
+        ],
+        []
+      ],
+      [
+        "v",
+        "interests",
+        [],
+        [
+          "wireshark"
+        ]
+      ],
+      [
+        "x",
+        "literal_profile",
+        [
+          "sql"
+        ],
+        []
+      ],
+      [
+        "x",
+        "interests",
+        [],
+        [
+          "sql"
+        ]
+      ],
+      [
+        "z",
+        "literal_profile",
+        [
+          "react"
+        ],
+        []
+      ],
+      [
+        "z",
+        "interests",
+        [],
+        [
+          "react"
+        ]
+      ]
+    ],
+    "cost": {
+      "events": {
+        "attempts": 9,
+        "failed": 1,
+        "median": 4.422,
+        "p95": 8.313,
+        "tokens": [
+          11198,
+          3579
+        ],
+        "missing_usage": 1
+      },
+      "profiles": {
+        "attempts": 6,
+        "failed": 0,
+        "median": 2.995,
+        "p95": 6.518,
+        "tokens": [
+          2772,
+          1895
+        ],
+        "missing_usage": 0
+      }
+    }
+  },
+  "test_alt": {
+    "metrics": {
+      "literal_profile": [
+        6,
+        4,
+        0,
+        0.6,
+        1.0,
+        0.75
+      ],
+      "experience": [
+        6,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "stack": [
+        6,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "interests": [
+        10,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "anti": [
+        6,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "goal_tech": [
+        4,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "errors": [
+      [
+        "u",
+        "literal_profile",
+        [
+          "kubernetes"
+        ],
+        []
+      ],
+      [
+        "v",
+        "literal_profile",
+        [
+          "wireshark"
+        ],
+        []
+      ],
+      [
+        "x",
+        "literal_profile",
+        [
+          "sql"
+        ],
+        []
+      ],
+      [
+        "z",
+        "literal_profile",
+        [
+          "react"
+        ],
+        []
+      ]
+    ],
+    "cost": {
+      "profiles": {
+        "attempts": 6,
+        "failed": 0,
+        "median": 2.4539999999999997,
+        "p95": 6.3,
+        "tokens": [
+          3458,
+          1356
+        ],
+        "missing_usage": 0
+      }
+    }
+  },
+  "test_repeat": {
+    "metrics": {
+      "literal_profile": [
+        6,
+        4,
+        0,
+        0.6,
+        1.0,
+        0.75
+      ],
+      "experience": [
+        6,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "stack": [
+        6,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "interests": [
+        10,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "anti": [
+        6,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "goal_tech": [
+        4,
+        0,
+        0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "errors": [
+      [
+        "u",
+        "literal_profile",
+        [
+          "kubernetes"
+        ],
+        []
+      ],
+      [
+        "v",
+        "literal_profile",
+        [
+          "wireshark"
+        ],
+        []
+      ],
+      [
+        "x",
+        "literal_profile",
+        [
+          "sql"
+        ],
+        []
+      ],
+      [
+        "z",
+        "literal_profile",
+        [
+          "react"
+        ],
+        []
+      ]
+    ],
+    "cost": {
+      "profiles": {
+        "attempts": 6,
+        "failed": 0,
+        "median": 2.24,
+        "p95": 4.86,
+        "tokens": [
+          2882,
+          1197
+        ],
+        "missing_usage": 0
+      }
+    }
+  }
+}

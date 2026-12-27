@@ -1,0 +1,147 @@
+{
+  "meta": {
+    "split": "test",
+    "model": "GigaChat/GigaChat-4-708B-A41",
+    "sha256": "11b8503148c8b2bd1062ea465865790ae2cba5da3f1d134901c42ae95110d728",
+    "variant": "goal_topics"
+  },
+  "attempts": [
+    [
+      "u",
+      "ok",
+      2.634,
+      580,
+      145
+    ],
+    [
+      "v",
+      "ok",
+      1.859,
+      7,
+      153
+    ],
+    [
+      "w",
+      "ok",
+      1.988,
+      570,
+      146
+    ],
+    [
+      "x",
+      "ok",
+      2.492,
+      573,
+      121
+    ],
+    [
+      "z",
+      "ok",
+      1.659,
+      579,
+      138
+    ],
+    [
+      "q",
+      "ok",
+      4.86,
+      573,
+      494
+    ]
+  ],
+  "answers": {
+    "u": {
+      "role": "разработчик",
+      "level": "junior",
+      "stack": [
+        "Java"
+      ],
+      "interests": [
+        "devops",
+        "kubernetes"
+      ],
+      "anti_interests": [
+        "backend"
+      ],
+      "goals": [
+        "освоить Kubernetes"
+      ]
+    },
+    "v": {
+      "role": "frontend-разработчик",
+      "level": "senior",
+      "stack": [
+        "React",
+        "TypeScript"
+      ],
+      "interests": [
+        "cybersecurity",
+        "wireshark"
+      ],
+      "anti_interests": [
+        "frontend"
+      ],
+      "goals": [
+        "изучить Wireshark"
+      ]
+    },
+    "w": {
+      "role": "",
+      "level": "any",
+      "stack": [],
+      "interests": [
+        "frontend"
+      ],
+      "anti_interests": [
+        "ai_ml",
+        "devops"
+      ],
+      "goals": []
+    },
+    "x": {
+      "role": "",
+      "level": "middle",
+      "stack": [
+        "Python"
+      ],
+      "interests": [
+        "databases",
+        "sql"
+      ],
+      "anti_interests": [],
+      "goals": [
+        "освоить SQL с нуля"
+      ]
+    },
+    "z": {
+      "role": "",
+      "level": "any",
+      "stack": [],
+      "interests": [
+        "frontend",
+        "react"
+      ],
+      "anti_interests": [
+        "ai_ml"
+      ],
+      "goals": [
+        "освоить React"
+      ]
+    },
+    "q": {
+      "role": "",
+      "level": "any",
+      "stack": [
+        "Go",
+        "PostgreSQL"
+      ],
+      "interests": [
+        "backend"
+      ],
+      "anti_interests": [
+        "databases"
+      ],
+      "goals": []
+    }
+  }
+}
