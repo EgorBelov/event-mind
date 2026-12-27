@@ -1,4 +1,5 @@
 """Офлайн-проверка по фиксированным полям. Без вызова модели."""
+
 import hashlib
 import json
 import math
@@ -42,7 +43,7 @@ def score(path: Path, *, check_year: bool = False) -> dict[str, Any]:
         row[1] += len(actual - gold)
         row[2] += len(gold - actual)
         if gold != actual:
-            errors.append([key, field, sorted(actual-gold), sorted(gold-actual)])
+            errors.append([key, field, sorted(actual - gold), sorted(gold - actual)])
 
     for key, title, raw, _, gold in cases.get("events", []):
         a = answers[key]
@@ -51,10 +52,10 @@ def score(path: Path, *, check_year: bool = False) -> dict[str, Any]:
         if not gold:
             continue
         topics, stack, fmt, level, day, *bounds = gold
-        add(key, "literal_event", stack, mentions(title+" "+raw))
+        add(key, "literal_event", stack, mentions(title + " " + raw))
         if not a.get("is_event"):
             a = {}
-        if check_year and not supported_date(a.get("date", ""), title+"\n"+raw):
+        if check_year and not supported_date(a.get("date", ""), title + "\n" + raw):
             a = dict(a, date="", start_at=None, end_at=None)
         add(key, "topics", topics, a.get("topics", []))
         add(key, "tech_stack", stack, a.get("tech_stack", []))
@@ -66,7 +67,7 @@ def score(path: Path, *, check_year: bool = False) -> dict[str, Any]:
             if actual and not a.get("date_only"):
                 times.append(datetime.fromisoformat(actual).isoformat(timespec="minutes"))
             add(key, name, f"{day}T{bounds[i]}+03:00" if bounds else "", times)
-        if a.get("date_text") and a["date_text"] not in title+"\n"+raw:
+        if a.get("date_text") and a["date_text"] not in title + "\n" + raw:
             raise ValueError("Неверная цитата")
     for key, text, level, stack, interests, anti, goals in cases["profiles"]:
         a = answers[key]
@@ -78,20 +79,22 @@ def score(path: Path, *, check_year: bool = False) -> dict[str, Any]:
         add(key, "goal_tech", goals, mentions(" ".join(a.get("goals", []))))
 
     def ratio(n: int, d: int) -> float | None:
-        return round(n/d, 4) if d else None
+        return round(n / d, 4) if d else None
 
     metrics = {
-        name: [tp, fp, fn, ratio(tp, tp+fp), ratio(tp, tp+fn), ratio(2*tp, 2*tp+fp+fn)]
+        name: [tp, fp, fn, ratio(tp, tp + fp), ratio(tp, tp + fn), ratio(2 * tp, 2 * tp + fp + fn)]
         for name, (tp, fp, fn) in counts.items()
     }
     cost = {}
     for group, rows in cases.items():
         ids = {row[0] for row in rows}
         attempts = [a for a in data["attempts"] if a[0] in ids]
-        times = sorted(a[2] for a in attempts)
+        durations = sorted(a[2] for a in attempts)
         cost[group] = {
-            "attempts": len(times), "failed": sum(a[1] != "ok" for a in attempts),
-            "median": median(times), "p95": times[math.ceil(0.95*len(times))-1],
+            "attempts": len(durations),
+            "failed": sum(a[1] != "ok" for a in attempts),
+            "median": median(durations),
+            "p95": durations[math.ceil(0.95 * len(durations)) - 1],
             "tokens": [sum(a[i] or 0 for a in attempts) for i in [3, 4]],
             "missing_usage": sum(a[3] is None for a in attempts),
         }
@@ -104,5 +107,5 @@ if __name__ == "__main__":
         path = Path(arg)
         report[path.stem] = score(path)
         if path.stem in ("dev", "test"):
-            report[path.stem+"_year"] = score(path, check_year=True)
+            report[path.stem + "_year"] = score(path, check_year=True)
     print(json.dumps(report, indent=2))

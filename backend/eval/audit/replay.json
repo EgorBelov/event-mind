@@ -1,0 +1,39 @@
+{
+  "query": {
+    "attempts": 6,
+    "errors": 0,
+    "tokens": [
+      2747,
+      715
+    ],
+    "median": 2.4154999999999998,
+    "p95": 4.138
+  },
+  "id": {
+    "attempts": 38,
+    "errors": 0,
+    "tokens": [
+      8157,
+      5200
+    ],
+    "median": 2.721,
+    "p95": 4.241
+  },
+  "search": [
+    6,
+    2,
+    6
+  ],
+  "agent": {
+    "cases": 38,
+    "tool": 38,
+    "strict": 37,
+    "args": [
+      56,
+      57
+    ],
+    "misses": [
+      "p04"
+    ]
+  }
+}

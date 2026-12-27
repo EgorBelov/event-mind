@@ -1,0 +1,1095 @@
+{
+  "model": "GigaChat/GigaChat-4-708B-A41",
+  "runs": [
+    {
+      "query": "Покажи очные встречи в Москве",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "city": "moscow",
+        "event_type": null,
+        "format": "offline",
+        "topics": [],
+        "free_text": "встречи"
+      },
+      "expected": [
+        1
+      ],
+      "found": [
+        1
+      ],
+      "seconds": 4.138,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        457,
+        77
+      ]
+    },
+    {
+      "query": "Что есть 2 марта 2030 года в Москве?",
+      "filters": {
+        "date_from": "2030-03-02",
+        "date_to": "2030-03-02",
+        "city": "moscow",
+        "event_type": null,
+        "format": null,
+        "topics": [],
+        "free_text": ""
+      },
+      "expected": [
+        1
+      ],
+      "found": [
+        1
+      ],
+      "seconds": 1.949,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        463,
+        93
+      ]
+    },
+    {
+      "query": "Только онлайн",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "city": null,
+        "event_type": null,
+        "format": "online",
+        "topics": [],
+        "free_text": ""
+      },
+      "expected": [],
+      "found": [
+        1
+      ],
+      "seconds": 1.966,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        452,
+        56
+      ]
+    },
+    {
+      "query": "Есть митапы в Казани?",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "city": "kazan",
+        "event_type": "meetup",
+        "format": null,
+        "topics": [],
+        "free_text": ""
+      },
+      "expected": [],
+      "found": [
+        1
+      ],
+      "seconds": 4.09,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        456,
+        269
+      ]
+    },
+    {
+      "query": "Нужны конференции в Москве",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "city": "moscow",
+        "event_type": "conference",
+        "format": null,
+        "topics": [],
+        "free_text": ""
+      },
+      "expected": [],
+      "found": [
+        1
+      ],
+      "seconds": 2.038,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        456,
+        59
+      ]
+    },
+    {
+      "query": "Покажи мероприятия на 4 марта 2030 года",
+      "filters": {
+        "date_from": "2030-03-04",
+        "date_to": "2030-03-04",
+        "city": null,
+        "event_type": null,
+        "format": null,
+        "topics": [],
+        "free_text": ""
+      },
+      "expected": [],
+      "found": [
+        1
+      ],
+      "seconds": 2.793,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        463,
+        161
+      ]
+    },
+    {
+      "id": "s01",
+      "expected": [
+        "search_events"
+      ],
+      "got": "search_events",
+      "arguments": {
+        "city": "moscow",
+        "date_from": "2026-11-01",
+        "date_to": "2026-11-30",
+        "event_type": "conference",
+        "topics": [
+          "ai_ml"
+        ]
+      },
+      "tool_ok": true,
+      "args_passed": 5,
+      "args_total": 5,
+      "provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "latency_ms": 4237,
+      "error": null,
+      "seconds": 4.241,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        1664,
+        224
+      ]
+    },
+    {
+      "id": "s02",
+      "expected": [
+        "search_events"
+      ],
+      "got": "search_events",
+      "arguments": {
+        "city": "moscow",
+        "date_from": "2026-10-31",
+        "date_to": "2026-11-01",
+        "topics": [
+          "golang"
+        ]
+      },
+      "tool_ok": true,
+      "args_passed": 3,
+      "args_total": 3,
+      "provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "latency_ms": 2357,
+      "error": null,
+      "seconds": 2.364,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        1661,
+        149
+      ]
+    },
+    {
+      "id": "s03",
+      "expected": [
+        "search_events"
+      ],
+      "got": "search_events",
+      "arguments": {
+        "event_type": "webinar",
+        "format": "online",
+        "topics": [
+          "devops"
+        ]
+      },
+      "tool_ok": true,
+      "args_passed": 3,
+      "args_total": 3,
+      "provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "latency_ms": 2273,
+      "error": null,
+      "seconds": 2.282,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        61,
+        109
+      ]
+    },
+    {
+      "id": "s04",
+      "expected": [
+        "search_events"
+      ],
+      "got": "search_events",
+      "arguments": {
+        "city": "spb",
+        "event_type": "hackathon"
+      },
+      "tool_ok": true,
+      "args_passed": 2,
+      "args_total": 2,
+      "provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "latency_ms": 2651,
+      "error": null,
+      "seconds": 2.655,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        60,
+        91
+      ]
+    },
+    {
+      "id": "s05",
+      "expected": [
+        "search_events"
+      ],
+      "got": "search_events",
+      "arguments": {
+        "date_from": "2026-10-28",
+        "date_to": "2026-10-28",
+        "event_type": "meetup",
+        "limit": 5,
+        "topics": [
+          "python"
+        ]
+      },
+      "tool_ok": true,
+      "args_passed": 4,
+      "args_total": 4,
+      "provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "latency_ms": 3501,
+      "error": null,
+      "seconds": 3.506,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        60,
+        183
+      ]
+    },
+    {
+      "id": "s06",
+      "expected": [
+        "search_events"
+      ],
+      "got": "search_events",
+      "arguments": {
+        "city": "kazan",
+        "topics": [
+          "cybersecurity"
+        ]
+      },
+      "tool_ok": true,
+      "args_passed": 2,
+      "args_total": 2,
+      "provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "latency_ms": 2767,
+      "error": null,
+      "seconds": 2.784,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        2720,
+        104
+      ]
+    },
+    {
+      "id": "s07",
+      "expected": [
+        "search_events"
+      ],
+      "got": "search_events",
+      "arguments": {
+        "date_from": "2026-11-03",
+        "date_to": "2026-11-10",
+        "event_type": "workshop",
+        "topics": [
+          "data_science"
+        ]
+      },
+      "tool_ok": true,
+      "args_passed": 4,
+      "args_total": 4,
+      "provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "latency_ms": 2498,
+      "error": null,
+      "seconds": 2.502,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        69,
+        175
+      ]
+    },
+    {
+      "id": "s08",
+      "expected": [
+        "search_events"
+      ],
+      "got": "search_events",
+      "arguments": {
+        "event_type": "lecture",
+        "format": "online",
+        "topics": [
+          "product"
+        ]
+      },
+      "tool_ok": true,
+      "args_passed": 3,
+      "args_total": 3,
+      "provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "latency_ms": 1679,
+      "error": null,
+      "seconds": 1.688,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        61,
+        102
+      ]
+    },
+    {
+      "id": "s09",
+      "expected": [
+        "search_events"
+      ],
+      "got": "search_events",
+      "arguments": {
+        "city": "ekaterinburg",
+        "event_type": "conference",
+        "format": "offline",
+        "topics": [
+          "frontend"
+        ]
+      },
+      "tool_ok": true,
+      "args_passed": 4,
+      "args_total": 4,
+      "provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "latency_ms": 1695,
+      "error": null,
+      "seconds": 1.7,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        66,
+        115
+      ]
+    },
+    {
+      "id": "s10",
+      "expected": [
+        "search_events"
+      ],
+      "got": "search_events",
+      "arguments": {
+        "date_from": "2026-12-01",
+        "date_to": "2026-12-31",
+        "limit": 10,
+        "topics": [
+          "highload"
+        ]
+      },
+      "tool_ok": true,
+      "args_passed": 3,
+      "args_total": 3,
+      "provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "latency_ms": 2772,
+      "error": null,
+      "seconds": 2.779,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        61,
+        213
+      ]
+    },
+    {
+      "id": "s11",
+      "expected": [
+        "search_events"
+      ],
+      "got": "search_events",
+      "arguments": {
+        "city": "novosibirsk",
+        "limit": 5,
+        "topics": [
+          "mobile"
+        ]
+      },
+      "tool_ok": true,
+      "args_passed": 2,
+      "args_total": 2,
+      "provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "latency_ms": 4227,
+      "error": null,
+      "seconds": 4.231,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        61,
+        119
+      ]
+    },
+    {
+      "id": "s12",
+      "expected": [
+        "search_events"
+      ],
+      "got": "search_events",
+      "arguments": {
+        "event_type": "meetup",
+        "query": "Kafka"
+      },
+      "tool_ok": true,
+      "args_passed": 2,
+      "args_total": 2,
+      "provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "latency_ms": 2648,
+      "error": null,
+      "seconds": 2.652,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        59,
+        83
+      ]
+    },
+    {
+      "id": "r01",
+      "expected": [
+        "recommend"
+      ],
+      "got": "recommend",
+      "arguments": {
+        "limit": 5,
+        "topics": [
+          "backend",
+          "golang"
+        ]
+      },
+      "tool_ok": true,
+      "args_passed": 0,
+      "args_total": 0,
+      "provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "latency_ms": 3344,
+      "error": null,
+      "seconds": 3.348,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        59,
+        96
+      ]
+    },
+    {
+      "id": "r02",
+      "expected": [
+        "recommend"
+      ],
+      "got": "recommend",
+      "arguments": {
+        "exclude_shown": true,
+        "limit": 5
+      },
+      "tool_ok": true,
+      "args_passed": 0,
+      "args_total": 0,
+      "provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "latency_ms": 3606,
+      "error": null,
+      "seconds": 3.61,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        60,
+        96
+      ]
+    },
+    {
+      "id": "r03",
+      "expected": [
+        "recommend"
+      ],
+      "got": "recommend",
+      "arguments": {
+        "format": "online",
+        "limit": 5
+      },
+      "tool_ok": true,
+      "args_passed": 1,
+      "args_total": 1,
+      "provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "latency_ms": 1701,
+      "error": null,
+      "seconds": 1.705,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        60,
+        92
+      ]
+    },
+    {
+      "id": "r04",
+      "expected": [
+        "recommend"
+      ],
+      "got": "recommend",
+      "arguments": {
+        "limit": 5,
+        "topics": [
+          "backend",
+          "golang"
+        ]
+      },
+      "tool_ok": true,
+      "args_passed": 0,
+      "args_total": 0,
+      "provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "latency_ms": 2009,
+      "error": null,
+      "seconds": 2.014,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        63,
+        123
+      ]
+    },
+    {
+      "id": "r05",
+      "expected": [
+        "recommend",
+        "search_events"
+      ],
+      "got": "recommend",
+      "arguments": {
+        "limit": 5,
+        "topics": [
+          "backend",
+          "golang"
+        ]
+      },
+      "tool_ok": true,
+      "args_passed": 0,
+      "args_total": 0,
+      "provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "latency_ms": 3341,
+      "error": null,
+      "seconds": 3.346,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        64,
+        170
+      ]
+    },
+    {
+      "id": "e01",
+      "expected": [
+        "explain_event"
+      ],
+      "got": "explain_event",
+      "arguments": {
+        "event_id": 102
+      },
+      "tool_ok": true,
+      "args_passed": 1,
+      "args_total": 1,
+      "provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "latency_ms": 1694,
+      "error": null,
+      "seconds": 1.699,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        59,
+        106
+      ]
+    },
+    {
+      "id": "e02",
+      "expected": [
+        "explain_event"
+      ],
+      "got": "explain_event",
+      "arguments": {
+        "event_id": 101
+      },
+      "tool_ok": true,
+      "args_passed": 1,
+      "args_total": 1,
+      "provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "latency_ms": 1889,
+      "error": null,
+      "seconds": 1.893,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        60,
+        78
+      ]
+    },
+    {
+      "id": "e03",
+      "expected": [
+        "explain_event"
+      ],
+      "got": "explain_event",
+      "arguments": {
+        "event_id": 103
+      },
+      "tool_ok": true,
+      "args_passed": 1,
+      "args_total": 1,
+      "provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "latency_ms": 2523,
+      "error": null,
+      "seconds": 2.527,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        59,
+        82
+      ]
+    },
+    {
+      "id": "g01",
+      "expected": [
+        "get_event",
+        "explain_event"
+      ],
+      "got": "get_event",
+      "arguments": {
+        "event_id": 102
+      },
+      "tool_ok": true,
+      "args_passed": 1,
+      "args_total": 1,
+      "provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "latency_ms": 1206,
+      "error": null,
+      "seconds": 1.21,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        61,
+        69
+      ]
+    },
+    {
+      "id": "g02",
+      "expected": [
+        "get_event"
+      ],
+      "got": "get_event",
+      "arguments": {
+        "event_id": 103
+      },
+      "tool_ok": true,
+      "args_passed": 1,
+      "args_total": 1,
+      "provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "latency_ms": 3321,
+      "error": null,
+      "seconds": 3.326,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        59,
+        90
+      ]
+    },
+    {
+      "id": "f01",
+      "expected": [
+        "record_feedback"
+      ],
+      "got": "record_feedback",
+      "arguments": {
+        "action": "like",
+        "event_id": 101
+      },
+      "tool_ok": true,
+      "args_passed": 2,
+      "args_total": 2,
+      "provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "latency_ms": 2108,
+      "error": null,
+      "seconds": 2.112,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        55,
+        94
+      ]
+    },
+    {
+      "id": "f02",
+      "expected": [
+        "record_feedback"
+      ],
+      "got": "record_feedback",
+      "arguments": {
+        "action": "save",
+        "event_id": 102
+      },
+      "tool_ok": true,
+      "args_passed": 2,
+      "args_total": 2,
+      "provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "latency_ms": 1834,
+      "error": null,
+      "seconds": 1.837,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        59,
+        83
+      ]
+    },
+    {
+      "id": "f03",
+      "expected": [
+        "record_feedback",
+        "update_profile"
+      ],
+      "got": "record_feedback",
+      "arguments": {
+        "action": "dislike",
+        "event_id": 103
+      },
+      "tool_ok": true,
+      "args_passed": 0,
+      "args_total": 0,
+      "provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "latency_ms": 2916,
+      "error": null,
+      "seconds": 2.921,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        65,
+        161
+      ]
+    },
+    {
+      "id": "p01",
+      "expected": [
+        "update_profile"
+      ],
+      "got": "update_profile",
+      "arguments": {
+        "add_anti_interests": [
+          "frontend"
+        ]
+      },
+      "tool_ok": true,
+      "args_passed": 1,
+      "args_total": 1,
+      "provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "latency_ms": 3960,
+      "error": null,
+      "seconds": 3.965,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        61,
+        199
+      ]
+    },
+    {
+      "id": "p02",
+      "expected": [
+        "update_profile"
+      ],
+      "got": "update_profile",
+      "arguments": {
+        "add_goals": [
+          "перейти в ML"
+        ]
+      },
+      "tool_ok": true,
+      "args_passed": 1,
+      "args_total": 1,
+      "provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "latency_ms": 2881,
+      "error": null,
+      "seconds": 2.891,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        57,
+        195
+      ]
+    },
+    {
+      "id": "p03",
+      "expected": [
+        "update_profile"
+      ],
+      "got": "update_profile",
+      "arguments": {
+        "add_interests": [
+          "devops"
+        ]
+      },
+      "tool_ok": true,
+      "args_passed": 1,
+      "args_total": 1,
+      "provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "latency_ms": 3113,
+      "error": null,
+      "seconds": 3.119,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        58,
+        164
+      ]
+    },
+    {
+      "id": "p04",
+      "expected": [
+        "update_profile"
+      ],
+      "got": "update_profile",
+      "arguments": {
+        "remove_interests": [
+          "golang"
+        ]
+      },
+      "tool_ok": true,
+      "args_passed": 1,
+      "args_total": 2,
+      "provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "latency_ms": 13331,
+      "error": null,
+      "seconds": 13.336,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        64,
+        197
+      ]
+    },
+    {
+      "id": "p05",
+      "expected": [
+        "update_profile"
+      ],
+      "got": "update_profile",
+      "arguments": {
+        "add_goals": [
+          "стать тимлидом"
+        ]
+      },
+      "tool_ok": true,
+      "args_passed": 1,
+      "args_total": 1,
+      "provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "latency_ms": 2856,
+      "error": null,
+      "seconds": 3.202,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        60,
+        176
+      ]
+    },
+    {
+      "id": "p06",
+      "expected": [
+        "update_profile"
+      ],
+      "got": "update_profile",
+      "arguments": {
+        "add_anti_interests": [
+          "qa"
+        ]
+      },
+      "tool_ok": true,
+      "args_passed": 1,
+      "args_total": 1,
+      "provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "latency_ms": 2197,
+      "error": null,
+      "seconds": 2.201,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        62,
+        143
+      ]
+    },
+    {
+      "id": "u01",
+      "expected": [
+        "update_settings"
+      ],
+      "got": "update_settings",
+      "arguments": {
+        "city": "perm"
+      },
+      "tool_ok": true,
+      "args_passed": 1,
+      "args_total": 1,
+      "provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "latency_ms": 3544,
+      "error": null,
+      "seconds": 3.548,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        57,
+        239
+      ]
+    },
+    {
+      "id": "u02",
+      "expected": [
+        "update_settings"
+      ],
+      "got": "update_settings",
+      "arguments": {
+        "format": "online"
+      },
+      "tool_ok": true,
+      "args_passed": 1,
+      "args_total": 1,
+      "provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "latency_ms": 2974,
+      "error": null,
+      "seconds": 2.986,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        57,
+        221
+      ]
+    },
+    {
+      "id": "u03",
+      "expected": [
+        "update_settings"
+      ],
+      "got": "update_settings",
+      "arguments": {
+        "city": "any"
+      },
+      "tool_ok": true,
+      "args_passed": 1,
+      "args_total": 1,
+      "provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "latency_ms": 4102,
+      "error": null,
+      "seconds": 4.108,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        58,
+        292
+      ]
+    },
+    {
+      "id": "m01",
+      "expected": [
+        "get_profile",
+        null
+      ],
+      "got": "get_profile",
+      "arguments": {},
+      "tool_ok": true,
+      "args_passed": 0,
+      "args_total": 0,
+      "provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "latency_ms": 1222,
+      "error": null,
+      "seconds": 1.226,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        59,
+        48
+      ]
+    },
+    {
+      "id": "n01",
+      "expected": [
+        null
+      ],
+      "got": null,
+      "arguments": {},
+      "tool_ok": true,
+      "args_passed": 0,
+      "args_total": 0,
+      "provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "latency_ms": 2659,
+      "error": null,
+      "seconds": 2.663,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        59,
+        93
+      ]
+    },
+    {
+      "id": "n02",
+      "expected": [
+        null
+      ],
+      "got": null,
+      "arguments": {},
+      "tool_ok": true,
+      "args_passed": 0,
+      "args_total": 0,
+      "provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "latency_ms": 1318,
+      "error": null,
+      "seconds": 1.322,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        57,
+        70
+      ]
+    },
+    {
+      "id": "n03",
+      "expected": [
+        null
+      ],
+      "got": null,
+      "arguments": {},
+      "tool_ok": true,
+      "args_passed": 0,
+      "args_total": 0,
+      "provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "latency_ms": 2874,
+      "error": null,
+      "seconds": 2.879,
+      "retry": 0,
+      "failed": false,
+      "tokens": [
+        62,
+        156
+      ]
+    }
+  ]
+}

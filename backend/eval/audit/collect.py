@@ -1,4 +1,5 @@
 """Явный сетевой шаг Q1. Только закреплённые открытые и вымышленные входы."""
+
 import argparse
 import asyncio
 import hashlib
@@ -31,8 +32,11 @@ async def collect(split: str, dest: Path, experiment: bool) -> None:
     if settings.llm_provider != "gigachat" or not settings.gigachat_api_key.get_secret_value():
         raise ValueError("Для Q1 нужен GigaChat")
     cases = json.loads(CASES.read_text())[split]
-    meta = dict(split=split, model=settings.gigachat_model,
-                sha256=hashlib.sha256(CASES.read_bytes()).hexdigest())
+    meta = {
+        "split": split,
+        "model": settings.gigachat_model,
+        "sha256": hashlib.sha256(CASES.read_bytes()).hexdigest(),
+    }
     if experiment:
         meta["variant"] = "goal_topics"
         cases = {"profiles": cases["profiles"]}
@@ -54,9 +58,13 @@ async def collect(split: str, dest: Path, experiment: bool) -> None:
                 with get_usage_metadata_callback() as cb:
                     try:
                         if group == "events":
-                            answer = asdict(await events.normalize(
-                                title=text, raw_description=other, source_url=url or None,
-                            ))
+                            answer = asdict(
+                                await events.normalize(
+                                    title=text,
+                                    raw_description=other,
+                                    source_url=url or None,
+                                )
+                            )
                         else:
                             prompt = profile._SYSTEM_PROMPT + (EXTRA if experiment else "")
                             with patch.object(profile, "_SYSTEM_PROMPT", prompt):
@@ -65,9 +73,15 @@ async def collect(split: str, dest: Path, experiment: bool) -> None:
                         data["answers"][key] = answer
                     except Exception as exc:
                         status = type(exc.__cause__ or exc).__name__
-                tokens = [sum(u[field] for u in cb.usage_metadata.values()) or None
-                          for field in ("input_tokens", "output_tokens")]
-                attempt = [key, status, round(perf_counter()-start, 3), *tokens]
+                tokens = [
+                    sum(
+                        (u["input_tokens"] if field == "input_tokens" else u["output_tokens"])
+                        for u in cb.usage_metadata.values()
+                    )
+                    or None
+                    for field in ("input_tokens", "output_tokens")
+                ]
+                attempt = [key, status, round(perf_counter() - start, 3), *tokens]
                 data["attempts"].append(attempt)
                 if retry and status != "ok":
                     data["answers"][key] = {}
