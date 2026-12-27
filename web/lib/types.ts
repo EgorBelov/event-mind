@@ -1,6 +1,7 @@
 /** Типы ответов backend-API (зеркалят Pydantic-схемы interfaces/api/schemas.py). */
 
 export interface UserResponse {
+  city_name: string;
   id: number;
   email: string;
   email_verified: boolean;
@@ -20,6 +21,14 @@ export interface MessageResponse {
   detail: string | null;
 }
 
+interface EventLabels {
+  city: string;
+  format: string;
+  event_type: string;
+  level: string;
+  topics: string[];
+}
+
 export interface EventTime {
   date: string;
   start_at: string | null;
@@ -29,6 +38,7 @@ export interface EventTime {
 }
 
 export interface Recommendation extends EventTime {
+  labels: EventLabels;
   event_id: number;
   title: string;
   description: string;
@@ -43,6 +53,7 @@ export interface Recommendation extends EventTime {
 }
 
 export interface EventDetail extends EventTime {
+  labels: EventLabels;
   id: number;
   source: string;
   title: string;
@@ -84,6 +95,7 @@ export interface InboxResponse {
 
 /** Текстовый профиль «о себе» + как его поняла система (LLM-выжимка). */
 export interface UserProfile {
+  labels: Record<string, string>;
   about: string;
   role: string;
   level: string;

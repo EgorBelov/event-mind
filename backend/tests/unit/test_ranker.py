@@ -116,6 +116,6 @@ def test_order_explains_mmr_moves_separately_from_series_compaction() -> None:
     first, second = ranker.rank(UserContext(), events, {}, now=NOW)
     assert [first.event_id, second.event_id] == [1, 2]
     assert "серии" in first.order_reasons[0]
-    assert "с 2 на 3" in second.order_reasons[0]
-    assert "с 3 на 2" in second.order_reasons[1]
+    assert "чередовать разные темы" in second.order_reasons[0]
+    assert "убрали повторы" in second.order_reasons[1]
     assert ranker.rank(UserContext(), events[:1], {}, now=NOW)[0].order_reasons == []

@@ -10,9 +10,9 @@ import type {
 } from "@/lib/types";
 
 const LEVEL_LABELS: Record<string, string> = {
-  junior: "junior",
-  middle: "middle",
-  senior: "senior",
+  junior: "начинающий",
+  middle: "с опытом",
+  senior: "опытный",
   any: "не указан",
 };
 
@@ -118,9 +118,7 @@ export default function SettingsPage() {
       <section className="card">
         <h3>О себе</h3>
         <p className="notice">
-          Расскажите своими словами, чем занимаетесь и что интересно — по этому
-          тексту система строит модель ваших интересов и подбирает события сразу,
-          ещё до первых лайков.
+          Расскажите о работе и о том, чему хотите научиться. Мы учтём это в подборке.
         </p>
         <textarea
           value={about}
@@ -128,7 +126,7 @@ export default function SettingsPage() {
           rows={5}
           maxLength={2000}
           style={{ width: "100%" }}
-          placeholder="Например: backend-разработчик на Go, 3 года опыта. Хочу перейти в ML, интересны highload и Kubernetes. Фронтенд не интересен. Предпочитаю онлайн."
+          placeholder="Уже три года пишу на Go. Хочу освоить машинное обучение. Ищу занятия онлайн."
         />
         <button
           className="primary"
@@ -136,25 +134,25 @@ export default function SettingsPage() {
           disabled={savingAbout}
           style={{ marginTop: "0.7rem" }}
         >
-          {savingAbout ? "Разбираю…" : "Сохранить и разобрать"}
+          {savingAbout ? "Разбираю…" : "Сохранить"}
         </button>
 
         {profile && !profile.is_empty && (
           <div style={{ marginTop: "1rem" }}>
-            <h4 style={{ margin: "0 0 0.4rem" }}>Как система вас видит</h4>
-            {profile.role && <p style={{ margin: "0.2rem 0" }}>Роль: {profile.role}</p>}
+            <h4 style={{ margin: "0 0 0.4rem" }}>Ваши интересы и цели</h4>
+            {profile.role && <p style={{ margin: "0.2rem 0" }}>Роль: {profile.labels[profile.role]}</p>}
             <p style={{ margin: "0.2rem 0" }}>
-              Уровень: {LEVEL_LABELS[profile.level] ?? profile.level}
+              Уровень: {LEVEL_LABELS[profile.level] ?? "не указан"}
             </p>
             {profile.stack.length > 0 && (
-              <p style={{ margin: "0.2rem 0" }}>Стек: {profile.stack.join(", ")}</p>
+              <p style={{ margin: "0.2rem 0" }}>Технологии: {profile.stack.map(t => profile.labels[t]).filter(Boolean).join(", ")}</p>
             )}
             {profile.goals.length > 0 && (
               <p style={{ margin: "0.2rem 0" }}>Цели: {profile.goals.join("; ")}</p>
             )}
             {profile.skill_gaps.length > 0 && (
               <p style={{ margin: "0.2rem 0" }}>
-                Не хватает для целей: {profile.skill_gaps.join(", ")}{" "}
+                Что можно изучить: {profile.skill_gaps.map(t => profile.labels[t]).filter(Boolean).join(", ")}{" "}
                 <span className="notice">— подбираем события под это</span>
               </p>
             )}
@@ -163,7 +161,7 @@ export default function SettingsPage() {
               {profile.interests.length === 0 && <span className="notice">—</span>}
               {profile.interests.map((t) => (
                 <span key={t} className="tag">
-                  {t}{" "}
+                  {profile.labels[t]}{" "}
                   <button
                     title="Убрать из интересов"
                     onClick={() => removeTopic("interests", t)}
@@ -180,7 +178,7 @@ export default function SettingsPage() {
               {profile.anti_interests.length === 0 && <span className="notice">—</span>}
               {profile.anti_interests.map((t) => (
                 <span key={t} className="tag">
-                  {t}{" "}
+                  {profile.labels[t]}{" "}
                   <button
                     title="Убрать из «не интересно»"
                     onClick={() => removeTopic("anti_interests", t)}
@@ -192,12 +190,6 @@ export default function SettingsPage() {
                 </span>
               ))}
             </div>
-            {!profile.has_embedding && (
-              <p className="notice" style={{ marginTop: "0.5rem" }}>
-                Семантический вектор профиля пока не построен (модель эмбеддингов
-                недоступна) — подбор идёт по объявленным интересам.
-              </p>
-            )}
           </div>
         )}
       </section>
@@ -209,9 +201,9 @@ export default function SettingsPage() {
           <label htmlFor="city">Город (влияет на рекомендации)</label>
           <input
             id="city"
-            value={user.city ?? ""}
-            onChange={(e) => setUser({ ...user, city: e.target.value || null })}
-            placeholder="moscow, spb…"
+            value={user.city_name}
+            onChange={(e) => setUser({ ...user, city_name: e.target.value, city: e.target.value || null })}
+            placeholder="Москва, Санкт-Петербург…"
           />
           <label htmlFor="fmt">Предпочитаемый формат</label>
           <select
@@ -222,9 +214,9 @@ export default function SettingsPage() {
             }
           >
             <option value="">не важно</option>
-            <option value="online">online</option>
-            <option value="offline">offline</option>
-            <option value="hybrid">hybrid</option>
+            <option value="online">Онлайн</option>
+            <option value="offline">Очно</option>
+            <option value="hybrid">Очно и онлайн</option>
           </select>
           <button className="primary" type="submit" style={{ marginTop: "0.7rem" }}>
             Сохранить профиль
@@ -252,7 +244,7 @@ export default function SettingsPage() {
               onChange={(e) => savePrefs({ email_enabled: e.target.checked })}
               style={{ width: "auto", marginRight: "0.4rem" }}
             />
-            Email
+            Электронная почта
           </label>
           <label style={{ margin: 0 }}>
             <input
@@ -275,7 +267,7 @@ export default function SettingsPage() {
         {tg && (
           <p style={{ marginTop: "0.7rem" }}>
             <a href={tg.deep_link} target="_blank" rel="noreferrer">
-              {tg.deep_link}
+              Открыть Telegram
             </a>
           </p>
         )}

@@ -117,3 +117,18 @@ uv run --frozen python -m eval.run --seed 42 --json /tmp/eventmind-eval.json
 cd ../web
 npm ci && npm run typecheck && npm run lint && npm run build
 ```
+
+## Русский язык интерфейса
+
+База `2b96d1d`. В первом запуске прошли 383 из 384 тестов. Один тест ожидал англоязычное сокращение темы. После обновления ожидания и добавления проверки непонятного предложения помощника прошли 338 модульных тестов. В первом запуске прошли все 47 интеграционных проверок без SMTP. Два теста дат веба на Node 24 прошли. Проверяем русские подписи в ответе API и карточке бота, сокрытие внутренних чисел, сохранение исходной цены, версии Python и времени встречи. Исторические уведомления не переписывались.
+
+Живой прогон 10 на GigaChat через Cloud.ru прошёл 7/7. В пересказе проверены русский текст и отсутствие известных служебных подстановок. После уточнения языка профессии и целей выполнен прогон 11 по трём сценариям профиля, 3/3. Это выборочная проверка. Полноту перевода всех возможных текстов организаторов и ответов модели она не гарантирует.
+
+```bash
+cd backend
+uv run --frozen pytest tests/unit
+LLM_PROVIDER=gigachat uv run --frozen pytest eval/test_recommender_live.py
+LLM_PROVIDER=gigachat uv run --frozen pytest eval/test_recommender_live.py -k 'profile_changes or learning_goal'
+cd ../web
+node --experimental-strip-types tests/eventTime.test.mjs
+```

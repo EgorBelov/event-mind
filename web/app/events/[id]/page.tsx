@@ -53,17 +53,16 @@ export default function EventPage({ params }: { params: { id: string } }) {
         <h2 style={{ marginTop: 0 }}>{ev.title}</h2>
         <div className="meta">
           <span>📅 {eventTime(ev)}</span>
-          {ev.city && <span>📍 {ev.city}</span>}
-          {ev.format && <span>💻 {ev.format}</span>}
-          {ev.event_type && <span>🏷 {ev.event_type}</span>}
-          {ev.level && <span>🎓 {ev.level}</span>}
-          <span>источник: {ev.source}</span>
+          {ev.labels.city && <span>📍 {ev.labels.city}</span>}
+          {ev.labels.format && <span>💻 {ev.labels.format}</span>}
+          {ev.labels.event_type && <span>🏷 {ev.labels.event_type}</span>}
+          {ev.labels.level && <span>🎓 {ev.labels.level}</span>}
         </div>
         {ev.summary && <p style={{ fontWeight: 500 }}>{ev.summary}</p>}
         <p style={{ whiteSpace: "pre-wrap" }}>{ev.description}</p>
         {ev.tech_stack.length > 0 && (
           <div style={{ marginTop: "0.6rem" }}>
-            <strong className="notice">Стек: </strong>
+            <strong className="notice">Технологии: </strong>
             {ev.tech_stack.map((t) => (
               <span key={t} className="tag">
                 {t}
@@ -71,9 +70,9 @@ export default function EventPage({ params }: { params: { id: string } }) {
             ))}
           </div>
         )}
-        {ev.topics.length > 0 && (
+        {ev.labels.topics.length > 0 && (
           <div style={{ marginTop: "0.4rem" }}>
-            {ev.topics.map((t) => (
+            {ev.labels.topics.map((t) => (
               <span key={t} className="tag">
                 {t}
               </span>
@@ -107,7 +106,7 @@ export default function EventPage({ params }: { params: { id: string } }) {
           <h3>📖 Коротко о событии</h3>
           <p style={{ whiteSpace: "pre-wrap" }}>{explanation.summary}</p>
           {explanation.reason_source === "unavailable" && (
-            <p className="notice">Объяснение этой выдачи больше недоступно.</p>
+            <p className="notice">Мы больше не храним объяснение для этой подборки.</p>
           )}
           {explanation.reasons.length > 0 && (
             <>
@@ -120,14 +119,6 @@ export default function EventPage({ params }: { params: { id: string } }) {
             </>
           )}
           {explanation.order_reasons?.map((reason) => <p key={reason}>{reason}</p>)}
-          {explanation.contributions.length > 0 && (
-            <p className="notice" style={{ marginBottom: 0 }}>
-              Вклад в подбор:{" "}
-              {explanation.contributions
-                .map((c) => `${c.label} ${c.value < 0 ? "−" : ""}${Math.round(c.share * 100)}%`)
-                .join(" · ")}
-            </p>
-          )}
         </article>
       )}
       {similar.length > 0 && (

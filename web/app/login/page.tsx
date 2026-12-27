@@ -35,7 +35,7 @@ function LoginForm() {
         <h2 style={{ marginTop: 0 }}>Вход</h2>
         <form onSubmit={submit}>
           <div className="field">
-            <label htmlFor="email">Email</label>
+            <label htmlFor="email">Электронная почта</label>
             <input
               id="email"
               type="email"

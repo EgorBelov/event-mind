@@ -19,9 +19,8 @@ export default function HomePage() {
     <main className="container">
       <h1 style={{ fontSize: "2rem", marginBottom: "0.5rem" }}>EventMind</h1>
       <p className="notice" style={{ fontSize: "1rem", maxWidth: 560 }}>
-        Агрегируем IT-мероприятия из десятков источников и строим персональную
-        ленту: контентные эмбеддинги, Thompson-sampling и NL-поиск по обычной
-        фразе. Войдите, чтобы получить рекомендации.
+        Найдите конференции и практические занятия по интересующим вас темам.
+        Расскажите, чему хотите научиться, и мы подберём подходящие встречи.
       </p>
       <div className="row" style={{ marginTop: "1.5rem" }}>
         <Link href="/login" className="btn primary">

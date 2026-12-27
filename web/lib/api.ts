@@ -45,7 +45,9 @@ async function request<T>(
   const data = text ? JSON.parse(text) : null;
   if (!resp.ok) {
     const err = data?.error ?? {};
-    throw new ApiError(resp.status, err.code ?? "error", err.message ?? resp.statusText);
+    throw new ApiError(resp.status, err.code ?? "error", typeof err.message === "string" && /[а-яё]/i.test(err.message) && !err.message.includes("_")
+      ? err.message
+      : resp.status === 422 ? "Проверьте введённые данные." : "Не удалось выполнить запрос. Попробуйте ещё раз.");
   }
   return data as T;
 }

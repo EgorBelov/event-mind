@@ -35,11 +35,11 @@ from eventmind.application.recommender.use_cases import (
 from eventmind.application.search.schemas import SearchFilters
 from eventmind.application.search.use_cases import NlSearch
 from eventmind.domain.events.entities import Event
+from eventmind.domain.events.labels import topic
 from eventmind.domain.events.taxonomy import (
     canonicalize_city,
     city_label,
     slugify_code,
-    topic_title,
 )
 from eventmind.domain.recommender.user_model import ProfileChanges, UserProfile
 
@@ -287,8 +287,6 @@ class ExplainEventTool(AgentTool):
             "event": event_brief(result.event),
             "description": clean_text(result.event.description, _DESCRIPTION_LEN),
             "reasons": result.reasons,
-            # что реально подняло событие в подборке: доля компоненты в балле
-            "contributions": {c.label: f"{c.share:.0%}" for c in result.contributions[:4]},
         }
         return ToolOutput(data=data, events=[result.event])
 
@@ -343,7 +341,10 @@ class RecordFeedbackTool(AgentTool):
 
 
 def _topics(values: Sequence[str]) -> str:
-    return ", ".join(topic_title(slugify_code(v)) for v in values)
+    names = [topic(v) for v in values]
+    if any(not name or name == "Другая тема" for name in names):
+        raise ToolError("Уточните название темы по-русски")
+    return ", ".join(names)
 
 
 class ProfileChangeArgs(BaseModel):

@@ -73,8 +73,8 @@ def skip_about_keyboard() -> InlineKeyboardMarkup:
 def format_keyboard() -> InlineKeyboardMarkup:
     kb = InlineKeyboardBuilder()
     kb.button(text="💻 Онлайн", callback_data="fmt:online")
-    kb.button(text="🏢 Офлайн", callback_data="fmt:offline")
-    kb.button(text="🔀 Гибрид", callback_data="fmt:hybrid")
+    kb.button(text="🏢 Очно", callback_data="fmt:offline")
+    kb.button(text="🔀 Очно и онлайн", callback_data="fmt:hybrid")
     kb.button(text="Не важно", callback_data="fmt:")
     kb.adjust(3, 1)
     return kb.as_markup()

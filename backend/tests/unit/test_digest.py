@@ -16,7 +16,7 @@ def _item(i: int) -> RecommendationItem:
 
 def test_build_digest_message() -> None:
     msg = build_digest_message([_item(1), _item(2)], unsubscribe_url="http://u/unsub")
-    assert "2 рекомендаций" in msg.subject
+    assert "Подборка рекомендаций" in msg.subject
     assert "Event 1" in msg.text and "Event 2" in msg.text
     assert "http://u/unsub" in msg.text
     assert "unsub" in msg.html

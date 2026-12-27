@@ -133,7 +133,7 @@ class GetRecommendations:
         # Один ключ на аккаунт сохраняет единый сброс по всем каналам.
         self._policy = {
             "retrieval": "mixed-v2",
-            "decisions": 1,
+            "decisions": 2,
             "strategy": ranker.strategy,
             "weights": asdict(weights),
             "candidates": config.candidate_limit,

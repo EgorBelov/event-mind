@@ -5,11 +5,16 @@ from html import escape
 
 from eventmind.application.ports.notifications import NotificationMessage
 from eventmind.application.recommender.use_cases import RecommendationItem
+from eventmind.domain.events.labels import FORMATS, place, public_text
+
+
+def _meta(item: RecommendationItem) -> str:
+    return ", ".join(filter(None, (item.date, place(item.city), FORMATS.get(item.format, ""))))
 
 
 def _line(item: RecommendationItem) -> str:
-    bits = [item.title]
-    meta = ", ".join(p for p in (item.date, item.city, item.format) if p and p != "unknown")
+    bits = [public_text(item.title, "Встреча")]
+    meta = _meta(item)
     if meta:
         bits.append(f"({meta})")
     return " ".join(bits)
@@ -19,7 +24,7 @@ def build_digest_message(
     items: list[RecommendationItem], *, unsubscribe_url: str | None
 ) -> NotificationMessage:
     """Собрать сообщение дайджеста (subject + text + html + payload)."""
-    subject = f"EventMind: {len(items)} рекомендаций для вас"
+    subject = "Подборка рекомендаций от EventMind"
 
     text_lines = [
         f"• {_line(it)}" + (f"\n  {it.source_url}" if it.source_url else "") for it in items
@@ -29,9 +34,10 @@ def build_digest_message(
         text += f"\n\n—\nОтписаться: {unsubscribe_url}"
 
     html_items = "".join(
-        f'<li><a href="{escape(it.source_url or "#")}">{escape(it.title)}</a>'
+        f'<li><a href="{escape(it.source_url or "#")}">'
+        f'{escape(public_text(it.title, "Встреча"))}</a>'
         f'<br><span style="color:#666;font-size:13px">'
-        f'{escape(", ".join(p for p in (it.date, it.city, it.format) if p and p != "unknown"))}'
+        f'{escape(_meta(it))}'
         f"</span></li>"
         for it in items
     )

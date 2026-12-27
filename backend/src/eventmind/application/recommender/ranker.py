@@ -153,7 +153,7 @@ class HybridRanker:
                         continue
                     seen.add(series)
                     if series_counts[series] > 1:
-                        item.order_reasons.append("Из серии выбран первый выпуск по рейтингу")
+                        item.order_reasons.append("Из нескольких похожих встреч выбрали одну")
                 result.append(item)
             return result[:limit]
 
@@ -177,7 +177,7 @@ class HybridRanker:
             old = before[row.event_id]
             if old != position:
                 score_by_id[row.event_id].order_reasons.append(
-                    f"Отбор для разнообразия изменил место с {old} на {position}"
+                    "Порядок встреч изменён, чтобы чередовать разные темы"
                 )
         before = {row.event_id: i for i, row in enumerate(ranked_items, 1)}
         ranked_items = series_anti_flood(ranked_items, now=now)
@@ -185,8 +185,8 @@ class HybridRanker:
         for position, row in enumerate(ranked_items[:limit], 1):
             reasons = score_by_id[row.event_id].order_reasons
             if row.series_slug and series_counts[row.series_slug] > 1:
-                reasons.append("Из серии оставлен один выпуск с учётом близости даты")
+                reasons.append("Из этой серии показываем одну встречу с учётом даты")
             old = before[row.event_id]
             if position != old:
-                reasons.append(f"После отбора по сериям место изменилось с {old} на {position}")
+                reasons.append("Встреча поднялась выше, когда мы убрали повторы")
         return [score_by_id[it.event_id] for it in ranked_items[:limit]]

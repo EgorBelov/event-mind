@@ -180,6 +180,9 @@ async def test_live_summary_keeps_original_recommendation() -> None:
     explain = ExplainEvent(world, world.uow, chain, world.cache, clock, weights)
     result = await explain.execute(1, user_id=USER_ID, feed_id=item.feed_id)
     assert result and result.summary_source == "llm" and result.summary.strip()
+    from eventmind.domain.events.labels import public_text
+
+    assert public_text(result.summary) and any("а" <= c <= "я" for c in result.summary.lower())
     assert result.reason_source == "feed" and result.reasons == item.reasons
     assert "python" in result.reasons[0].lower()
     assert sum(c.value for c in result.contributions) == pytest.approx(item.score, abs=0.0005)

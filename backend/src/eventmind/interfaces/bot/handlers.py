@@ -76,7 +76,7 @@ _HELP = (
 
 _ASK_ABOUT = (
     "Расскажите о себе парой фраз: чем занимаетесь, что интересно, чего не хотите "
-    "видеть. Например: <i>«backend на Go, 3 года, хочу в ML, фронтенд не "
+    "видеть. Например: <i>«пишу на Go три года, хочу изучить машинное обучение, дизайн не "
     "интересен»</i>.\n\nПо этому тексту я сразу подберу события — ещё до первых оценок."
 )
 
@@ -227,7 +227,7 @@ async def city_typed(message: Message, api: BotApiClient, state: FSMContext) -> 
     if settings is None:
         await send(message, _SERVICE_DOWN)
         return
-    await send(message, f"📍 Город: {esc(settings.get('city') or 'не важно')}")
+    await send(message, f"📍 Город: {esc(settings.get('city_name') or 'не важно')}")
     if onboarding:
         await _finish_onboarding(message, api, state)
     else:

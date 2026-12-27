@@ -67,9 +67,9 @@ export default function FeedPage() {
             </h3>
             <div className="meta">
               <span>📅 {eventTime(it)}</span>
-              {it.city && <span>📍 {it.city}</span>}
-              {it.format && <span>💻 {it.format}</span>}
-              {it.event_type && <span>🏷 {it.event_type}</span>}
+              {it.labels.city && <span>📍 {it.labels.city}</span>}
+              {it.labels.format && <span>💻 {it.labels.format}</span>}
+              {it.labels.event_type && <span>🏷 {it.labels.event_type}</span>}
             </div>
             {it.reasons?.length > 0 && <p style={{ margin: "0.5rem 0" }}>{it.reasons[0]}</p>}
             <p style={{ margin: "0.4rem 0", color: "var(--muted)" }}>
@@ -77,7 +77,7 @@ export default function FeedPage() {
               {it.description.length > 240 ? "…" : ""}
             </p>
             <div>
-              {it.topics.slice(0, 6).map((t) => (
+              {it.labels.topics.slice(0, 6).map((t) => (
                 <span key={t} className="tag">
                   {t}
                 </span>

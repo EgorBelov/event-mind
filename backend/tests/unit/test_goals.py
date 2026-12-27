@@ -38,7 +38,7 @@ def test_gap_closing_event_ranks_higher_and_is_explained() -> None:
     ranked = HybridRanker().rank(user, [_event(1, ["devops"]), _event(2, ["ai_ml"])], {}, now=NOW)
     assert ranked[0].event_id == 2 and ranked[0].breakdown["skill_gap"] > 0
     reasons = explain_match(user, _event(2, ["ai_ml"]), now=NOW)
-    assert "Нужно для ваших целей: AI / ML" in reasons
+    assert "Нужно для ваших целей: Искусственный интеллект и машинное обучение" in reasons
 
 
 class _LLM:

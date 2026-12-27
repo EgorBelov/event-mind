@@ -37,10 +37,10 @@ def test_explain_match_lists_concrete_reasons() -> None:
     )
     reasons = explain_match(user, _features(), now=NOW)
     assert reasons[0].startswith("Темы из ваших интересов")
-    assert "Очень близко по смыслу к вашему профилю и оценкам" in reasons
-    assert "Подходящий формат: online" in reasons
+    assert "Тема очень похожа на то, что вам интересно" in reasons
+    assert "Подходит по формату — онлайн" in reasons
     assert any(r.startswith("В вашем городе") for r in reasons)
-    assert "Высокая информативность (9/10)" in reasons
+    assert "Организатор подробно описал встречу" in reasons
     assert "Близкая дата встречи" in reasons
 
 
@@ -165,7 +165,7 @@ async def test_explain_without_summary_skips_llm() -> None:
     assert result is not None and llm.calls == []
 
 
-def test_bot_render_explain_shows_signed_contributions() -> None:
+def test_bot_render_explain_keeps_internal_numbers_private() -> None:
     text = render_explain(
         {
             "event": {"title": "Go <Meetup>", "date": "2026-11-01"},
@@ -178,7 +178,7 @@ def test_bot_render_explain_shows_signed_contributions() -> None:
         }
     )
     assert "Go &lt;Meetup&gt;" in text and "<b>Почему рекомендовано</b>" in text
-    assert "Вклад в подбор: смысл 61%" in text and "темы, формат, город −30%" in text
+    assert "%" not in text and "Вклад" not in text and "Golang" in text
 
 
 def test_failing_scorer_degrades_to_zero_instead_of_crashing() -> None:

@@ -49,7 +49,8 @@ def format_event_date(event: dict[str, Any], tz: ZoneInfo = _DEFAULT_TZ) -> str:
             local = dt.astimezone(tz)
             month = _MONTHS_RU_GEN[local.month - 1]
             if time_known:
-                return f"{local.day} {month} {local.year}, {local:%H:%M} {tz.key.split('/')[-1]}"
+                zone = "мск" if tz == _DEFAULT_TZ else local.strftime("%z")
+                return f"{local.day} {month} {local.year}, {local:%H:%M} {zone}"
             return f"{local.day} {month} {local.year}"
         except (ValueError, TypeError):
             pass
@@ -77,12 +78,10 @@ def render_event_card(event: dict[str, Any]) -> str:
     """Собрать HTML-карточку события для сообщения бота."""
     lines = [f"<b>{esc(event.get('title'))}</b>"]
     meta: list[str] = [f"📅 {esc(format_event_date(event))}"]
-    if event.get("city"):
-        meta.append(f"📍 {esc(event['city'])}")
-    if event.get("format"):
-        meta.append(f"💻 {esc(event['format'])}")
-    if event.get("event_type"):
-        meta.append(f"🏷 {esc(event['event_type'])}")
+    labels = event.get("labels") or {}
+    for key, icon in (("city", "📍"), ("format", "💻"), ("event_type", "🏷"), ("level", "🎓")):
+        if labels.get(key):
+            meta.append(f"{icon} {esc(labels[key])}")
     lines.append(" · ".join(meta))
 
     summary = str(event.get("summary") or event.get("description") or "").strip()
@@ -90,9 +89,9 @@ def render_event_card(event: dict[str, Any]) -> str:
         clipped = summary[:400] + ("…" if len(summary) > 400 else "")
         lines.append(esc(clipped))
 
-    topics = event.get("topics") or []
+    topics = labels.get("topics") or []
     if isinstance(topics, list) and topics:
-        lines.append(" ".join(f"#{esc(t)}" for t in topics[:6]))
+        lines.append(" · ".join(esc(t) for t in topics[:6]))
 
     line = event_url_line(event)
     card = "\n".join(lines)
@@ -103,8 +102,8 @@ def render_event_card(event: dict[str, Any]) -> str:
 
 
 # ── профиль, настройки, «Подробнее» (B2/B3) ───────────────────────────────────
-_LEVELS = {"junior": "junior", "middle": "middle", "senior": "senior"}
-_FORMATS = {"online": "онлайн", "offline": "офлайн", "hybrid": "гибрид"}
+_LEVELS = {"junior": "начинающий", "middle": "с опытом", "senior": "опытный"}
+_FORMATS = {"online": "онлайн", "offline": "очно", "hybrid": "очно и онлайн"}
 
 
 def render_profile(profile: dict[str, Any]) -> str:
@@ -112,34 +111,32 @@ def render_profile(profile: dict[str, Any]) -> str:
     if profile.get("is_empty"):
         return "Профиль пока пуст — расскажите о себе: /settings → «✏️ О себе»."
     lines = ["<b>Как я вас понял</b>"]
-    if profile.get("role"):
-        lines.append(f"👤 {esc(profile['role'])}")
+    names = profile.get("labels") or {}
+    if role := names.get(profile.get("role")):
+        lines.append(f"👤 {esc(role)}")
     level = _LEVELS.get(str(profile.get("level") or ""))
     if level:
         lines.append(f"📈 Уровень: {level}")
     for key, label in (
-        ("stack", "🧰 Стек"),
+        ("stack", "🧰 Технологии"),
         ("interests", "✅ Интересно"),
         ("anti_interests", "🚫 Не интересно"),
         ("goals", "🎯 Цели"),
-        ("skill_gaps", "🧭 Не хватает для целей"),
+        ("skill_gaps", "🧭 Что можно изучить"),
     ):
         values = profile.get(key) or []
         if isinstance(values, list) and values:
-            sep = "; " if key == "goals" else ", "
-            lines.append(f"{label}: {esc(sep.join(str(v) for v in values))}")
-    if not profile.get("has_embedding"):
-        lines.append(
-            "<i>Семантический профиль пока не построен — подбираю по объявленным интересам.</i>"
-        )
+            words = values if key == "goals" else [names.get(v, "") for v in values]
+            if any(words):
+                lines.append(f"{label} — {esc(', '.join(filter(None, words)))}")
     return "\n".join(lines)
 
 
 def render_settings(settings: dict[str, Any], profile: dict[str, Any] | None) -> str:
-    city = settings.get("city") or "не важно"
+    city = settings.get("city_name") or "не важно"
     fmt = _FORMATS.get(str(settings.get("preferred_format") or ""), "не важно")
     digest = {"daily": "ежедневно", "weekly": "еженедельно", "off": "выключен"}.get(
-        str(settings.get("digest_frequency")), str(settings.get("digest_frequency"))
+        str(settings.get("digest_frequency")), "не задана"
     )
     start, end = settings.get("quiet_hours_start"), settings.get("quiet_hours_end")
     quiet = f"{start}:00–{end:02d}:00" if start is not None and end is not None else "выключены"
@@ -167,7 +164,7 @@ def render_explain(explanation: dict[str, Any]) -> str:
         lines.append(esc(summary))
     source = explanation.get("reason_source")
     if source == "unavailable":
-        lines.append("Объяснение этой выдачи больше недоступно.")
+        lines.append("Мы больше не храним объяснение для этой подборки.")
     reasons = explanation.get("reasons") or []
     if isinstance(reasons, list) and reasons:
         lines.append("")
@@ -175,13 +172,6 @@ def render_explain(explanation: dict[str, Any]) -> str:
         lines.append(f"<b>{title}</b>")
         lines.extend(f"• {esc(r)}" for r in reasons)
     lines.extend(esc(r) for r in explanation.get("order_reasons") or [])
-    parts = explanation.get("contributions") or []
-    if parts:
-        shares = " · ".join(
-            f"{esc(c['label'])} {'−' if c['value'] < 0 else ''}{float(c['share']):.0%}"
-            for c in parts
-        )
-        lines.append(f"<i>Вклад в подбор: {shares}</i>")
     return "\n".join(lines) + event_url_line(event)
 
 

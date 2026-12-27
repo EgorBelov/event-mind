@@ -30,7 +30,7 @@ export default function SearchPage() {
     <main className="container">
       <h2 style={{ marginTop: 0 }}>Поиск по фразе</h2>
       <p className="notice">
-        Например: «конференции по AI с 3 по 10 июня в Москве» или «онлайн вебинары
+        Например: «конференции по искусственному интеллекту с 3 по 10 июня в Москве» или «онлайн вебинары
         про Go».
       </p>
       <form onSubmit={submit} className="row" style={{ marginBottom: "1rem" }}>
@@ -63,15 +63,15 @@ export default function SearchPage() {
           </h3>
           <div className="meta">
             <span>📅 {eventTime(ev)}</span>
-            {ev.city && <span>📍 {ev.city}</span>}
-            {ev.format && <span>💻 {ev.format}</span>}
-            {ev.event_type && <span>🏷 {ev.event_type}</span>}
+            {ev.labels.city && <span>📍 {ev.labels.city}</span>}
+            {ev.labels.format && <span>💻 {ev.labels.format}</span>}
+            {ev.labels.event_type && <span>🏷 {ev.labels.event_type}</span>}
           </div>
           <p style={{ margin: "0.4rem 0", color: "var(--muted)" }}>
             {(ev.summary ?? ev.description).slice(0, 220)}…
           </p>
           <div>
-            {ev.topics.slice(0, 6).map((t) => (
+            {ev.labels.topics.slice(0, 6).map((t) => (
               <span key={t} className="tag">
                 {t}
               </span>

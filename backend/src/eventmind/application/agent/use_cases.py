@@ -48,6 +48,7 @@ from eventmind.application.ports.llm import LLMMessage, ToolCall, ToolCallingLLM
 from eventmind.application.ports.recommender import RecommendationUnitOfWorkFactory
 from eventmind.application.ports.security import Clock
 from eventmind.domain.events.entities import Event
+from eventmind.domain.events.labels import public_text
 from eventmind.domain.recommender.user_model import UserProfile
 
 _logger = structlog.get_logger("eventmind.agent")
@@ -331,11 +332,18 @@ class AgentTurn(_AgentBase):
             if ctx.session.pending is not None:
                 record.status, record.error = "rejected", "one_change_at_a_time"
                 return {"error": "Одно изменение за раз — дождись подтверждения"}, None, record
+            try:
+                description = tool.describe(args)
+                if not public_text(description):
+                    raise ToolError("Уточните изменение обычными словами")
+            except ToolError as exc:
+                record.status, record.error = "rejected", "unclear_change"
+                return {"error": str(exc)}, None, record
             ctx.session.pending = PendingAction(
                 id=new_id(),
                 tool=tool.name,
                 arguments=args.model_dump(),
-                description=tool.describe(args),
+                description=description,
             )
             record.status = "pending"
             return (

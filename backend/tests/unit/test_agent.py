@@ -396,7 +396,7 @@ async def test_profile_change_waits_for_confirmation() -> None:
     reply = await h.turn.execute(1, "хочу в ML, фронт не интересен")
 
     assert reply.stop_reason == "confirmation" and reply.pending is not None
-    assert "AI / ML" in reply.text and "Frontend" in reply.text
+    assert "Искусственный интеллект" in reply.text and "Разработка интерфейсов" in reply.text
     assert h.apply.calls == []  # без подтверждения ничего не меняется
     assert reply.tool_calls[0].status == "pending"
 
@@ -591,3 +591,11 @@ async def test_feedback_requires_a_card_returned_in_a_previous_turn() -> None:
     second = await h.turn.execute(1, "оцени вторую")
     assert second.tool_calls[0].status == "error"
     assert not h.record.calls
+
+
+async def test_unreadable_profile_change_never_reaches_confirmation() -> None:
+    h = Harness([_call("update_profile", add_interests=["some_internal_code"]),
+                 _answer("Уточните тему")])
+    reply = await h.turn.execute(1, "хочу добавить тему")
+    assert reply.pending is None and reply.tool_calls[0].status == "rejected"
+    assert h.apply.calls == []

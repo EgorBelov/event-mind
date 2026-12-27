@@ -18,7 +18,7 @@ def test_format_date_from_iso_without_time_shows_only_date() -> None:
 
 def test_format_date_with_time_localizes_to_msk() -> None:
     out = format_event_date({"start_at": "2026-06-16T16:00:00+00:00"})
-    assert out == "16 июня 2026, 19:00 Moscow"
+    assert out == "16 июня 2026, 19:00 мск"
 
 
 def test_format_date_bare_iso_string_humanized() -> None:
@@ -50,14 +50,14 @@ def test_render_card_has_title_and_topics() -> None:
             "date": "2026-06-16",
             "city": "moscow",
             "format": "offline",
-            "topics": ["python", "ml"],
+            "labels": {"topics": ["Python"], "city": "Москва", "format": "Очно"},
             "description": "Большая конференция",
             "reasons": ["Ваши темы <Python>"],
             "source_url": "https://ex.com",
         },
     )
     assert "<b>PyCon &lt;2026&gt;</b>" in card  # экранирование
-    assert "#python" in card
+    assert "Python" in card and "Москва" in card and "Очно" in card
     assert "Ваши темы &lt;Python&gt;" in card and "★" not in card
     assert '<a href="https://ex.com">' in card
 

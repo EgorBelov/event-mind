@@ -1,14 +1,16 @@
 """Pydantic-схемы запросов/ответов API (границы транспорта)."""
 from __future__ import annotations
 
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, EmailStr, Field, computed_field, model_validator
 
 from eventmind.application.agent.session import PendingAction
 from eventmind.application.agent.use_cases import AgentReply
 from eventmind.application.recommender.explain import EventExplanation
 from eventmind.domain.accounts.entities import NotificationPreference, User
 from eventmind.domain.events.entities import Event
+from eventmind.domain.events.labels import public_text, topic
 from eventmind.domain.recommender.user_model import UserProfile
+from eventmind.interfaces.api.presentation import CityResponse, EventResponse
 
 
 class RegisterRequest(BaseModel):
@@ -34,7 +36,7 @@ class PasswordResetConfirm(BaseModel):
     new_password: str = Field(min_length=8, max_length=128)
 
 
-class UserResponse(BaseModel):
+class UserResponse(CityResponse):
     id: int
     email: str | None  # None — аккаунт создан в Telegram-боте
     email_verified: bool
@@ -78,19 +80,13 @@ class TelegramConfirmRequest(BaseModel):
     chat_id: str = Field(min_length=1, max_length=64)
 
 
-class RecommendationResponse(BaseModel):
+class RecommendationResponse(EventResponse):
     event_id: int
-    title: str
-    description: str
     date: str
-    city: str
-    format: str
-    event_type: str | None
     source_url: str | None
     score: float
     feed_id: str
     reasons: list[str]
-    topics: list[str]
     start_at: str | None
     end_at: str | None
     time_precision: str
@@ -116,20 +112,15 @@ class InboxResponse(BaseModel):
     items: list[NotificationResponse]
 
 
-class EventDetailResponse(BaseModel):
+class EventDetailResponse(EventResponse):
     id: int
     source: str
-    title: str
-    description: str
-    format: str
-    city: str
     level: str
     date: str
     start_at: str | None
     end_at: str | None
     time_precision: str
     utc_offset_minutes: int | None
-    event_type: str | None
     target_audience: str | None
     source_url: str | None
     summary: str | None
@@ -138,7 +129,6 @@ class EventDetailResponse(BaseModel):
     quality_score: int | None
     hype_score: int | None
     series_slug: str | None
-    topics: list[str]
 
     @classmethod
     def from_entity(cls, event: Event) -> EventDetailResponse:
@@ -198,7 +188,7 @@ class ExplainResponse(BaseModel):
     def from_explanation(cls, result: EventExplanation) -> ExplainResponse:
         return cls(
             event=EventDetailResponse.from_entity(result.event),
-            summary=result.summary,
+            summary=public_text(result.summary, "Подробности уточняйте у организатора."),
             summary_source=result.summary_source,
             reasons=result.reasons,
             order_reasons=result.order_reasons,
@@ -244,6 +234,12 @@ class UserProfileResponse(BaseModel):
     skill_gaps: list[str]
     has_embedding: bool
     is_empty: bool
+
+    @computed_field  # type: ignore[prop-decorator]
+    @property
+    def labels(self) -> dict[str, str]:
+        names = [self.role, *self.interests, *self.anti_interests, *self.stack, *self.skill_gaps]
+        return {key: topic(key) for key in names}
 
     @classmethod
     def from_entity(cls, profile: UserProfile) -> UserProfileResponse:
@@ -299,7 +295,7 @@ class BotProfileRequest(UserProfileRequest):
     chat_id: str = Field(min_length=1, max_length=64)
 
 
-class BotSettingsResponse(BaseModel):
+class BotSettingsResponse(CityResponse):
     city: str | None
     preferred_format: str | None
     digest_frequency: str
@@ -377,7 +373,7 @@ class AgentReplyResponse(BaseModel):
     @classmethod
     def from_reply(cls, reply: AgentReply) -> AgentReplyResponse:
         return cls(
-            text=reply.text,
+            text=public_text(reply.text, "Уточните, пожалуйста, что вы хотите найти."),
             events=[EventDetailResponse.from_entity(e) for e in reply.events],
             pending=AgentPendingResponse.from_pending(reply.pending),
             stop_reason=reply.stop_reason,
@@ -388,6 +384,12 @@ class AgentReplyResponse(BaseModel):
 class AgentHistoryMessage(BaseModel):
     role: str  # user | assistant
     text: str
+
+    @model_validator(mode="after")
+    def readable_answer(self) -> AgentHistoryMessage:
+        if self.role == "assistant":
+            self.text = public_text(self.text, "Не удалось показать ответ.")
+        return self
 
 
 class AgentHistoryResponse(BaseModel):
