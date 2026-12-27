@@ -1,0 +1,594 @@
+{
+  "events": {
+    "12159": {
+      "hype_score": 9,
+      "quality_score": 9,
+      "tech_stack": [
+        "Wildberries"
+      ],
+      "topics": [
+        "ai_ml",
+        "backend"
+      ]
+    },
+    "12278": {
+      "hype_score": 8,
+      "quality_score": 7,
+      "tech_stack": [
+        "Spark",
+        "Kubernetes"
+      ],
+      "topics": [
+        "ai_ml",
+        "mlops",
+        "devops"
+      ]
+    },
+    "12407": {
+      "hype_score": 6,
+      "quality_score": 7,
+      "tech_stack": [
+        "PowerShell",
+        "Ansible"
+      ],
+      "topics": [
+        "devops"
+      ]
+    },
+    "12766": {
+      "hype_score": 7,
+      "quality_score": 6,
+      "tech_stack": [
+        "Kubernetes"
+      ],
+      "topics": [
+        "devops"
+      ]
+    },
+    "13004": {
+      "hype_score": 7,
+      "quality_score": 7,
+      "tech_stack": [
+        "Apache Kafka"
+      ],
+      "topics": [
+        "backend",
+        "devops"
+      ]
+    },
+    "13018": {
+      "hype_score": 7,
+      "quality_score": 8,
+      "tech_stack": [
+        "Soda",
+        "Great Expectations",
+        "Deequ",
+        "Blob Storage"
+      ],
+      "topics": [
+        "data_science"
+      ]
+    },
+    "13028": {
+      "hype_score": 8,
+      "quality_score": 8,
+      "tech_stack": [
+        "Kubernetes",
+        "ebpf",
+        "iptables"
+      ],
+      "topics": [
+        "devops",
+        "cybersecurity"
+      ]
+    },
+    "13041": {
+      "hype_score": 7,
+      "quality_score": 8,
+      "tech_stack": [
+        "iproute2",
+        "Linux network namespaces",
+        "virtual network interfaces",
+        "OpenVSwitch",
+        "Kubernetes",
+        "Docker"
+      ],
+      "topics": [
+        "devops",
+        "backend"
+      ]
+    },
+    "13071": {
+      "hype_score": 7,
+      "quality_score": 7,
+      "tech_stack": [],
+      "topics": [
+        "backend"
+      ]
+    },
+    "13072": {
+      "hype_score": 7,
+      "quality_score": 7,
+      "tech_stack": [],
+      "topics": [
+        "backend",
+        "devops"
+      ]
+    },
+    "13087": {
+      "hype_score": 7,
+      "quality_score": 8,
+      "tech_stack": [],
+      "topics": [
+        "backend",
+        "data_science"
+      ]
+    },
+    "13107": {
+      "hype_score": 8,
+      "quality_score": 8,
+      "tech_stack": [],
+      "topics": [
+        "backend",
+        "devops"
+      ]
+    },
+    "13157": {
+      "hype_score": 7,
+      "quality_score": 8,
+      "tech_stack": [],
+      "topics": [
+        "data_science",
+        "devops"
+      ]
+    },
+    "13179": {
+      "hype_score": 7,
+      "quality_score": 7,
+      "tech_stack": [],
+      "topics": [
+        "backend",
+        "devops"
+      ]
+    },
+    "13238": {
+      "hype_score": 8,
+      "quality_score": 7,
+      "tech_stack": [],
+      "topics": [
+        "devops"
+      ]
+    },
+    "13242": {
+      "hype_score": 9,
+      "quality_score": 8,
+      "tech_stack": [
+        "OpenSearch",
+        "Qdrant"
+      ],
+      "topics": [
+        "ai_ml",
+        "backend"
+      ]
+    },
+    "13243": {},
+    "13437": {
+      "hype_score": null,
+      "quality_score": null,
+      "tech_stack": [],
+      "topics": []
+    },
+    "13488": {
+      "hype_score": 8,
+      "quality_score": 8,
+      "tech_stack": [
+        "GPU"
+      ],
+      "topics": [
+        "ai_ml"
+      ]
+    },
+    "13495": {
+      "hype_score": 8,
+      "quality_score": 8,
+      "tech_stack": [],
+      "topics": [
+        "cybersecurity"
+      ]
+    },
+    "13500": {
+      "hype_score": 8,
+      "quality_score": 8,
+      "tech_stack": [
+        "Drupal 8",
+        "Kubernetes",
+        "PHP",
+        "HPA",
+        "CI/CD"
+      ],
+      "topics": [
+        "backend",
+        "devops"
+      ]
+    },
+    "13517": {
+      "hype_score": null,
+      "quality_score": null,
+      "tech_stack": [
+        "OpenSearch",
+        "Elasticsearch"
+      ],
+      "topics": [
+        "devops",
+        "backend"
+      ]
+    },
+    "13536": {
+      "hype_score": 8,
+      "quality_score": 8,
+      "tech_stack": [
+        "Kubernetes"
+      ],
+      "topics": [
+        "devops"
+      ]
+    },
+    "13560": {
+      "hype_score": 8,
+      "quality_score": 7,
+      "tech_stack": [],
+      "topics": [
+        "ai_ml",
+        "data_science"
+      ]
+    },
+    "13580": {
+      "hype_score": 7,
+      "quality_score": 8,
+      "tech_stack": [],
+      "topics": [
+        "cybersecurity",
+        "devops"
+      ]
+    },
+    "13583": {
+      "hype_score": 6,
+      "quality_score": 7,
+      "tech_stack": [
+        "GitLab",
+        "CI/CD",
+        "DORA Core Model"
+      ],
+      "topics": [
+        "devops"
+      ]
+    },
+    "13680": {
+      "hype_score": 7,
+      "quality_score": 7,
+      "tech_stack": [
+        "LaMa",
+        "LDM",
+        "SAM"
+      ],
+      "topics": [
+        "ai_ml",
+        "data_science"
+      ]
+    },
+    "13698": {
+      "hype_score": 8,
+      "quality_score": 7,
+      "tech_stack": [],
+      "topics": [
+        "cybersecurity"
+      ]
+    },
+    "13711": {
+      "hype_score": 8,
+      "quality_score": 7,
+      "tech_stack": [],
+      "topics": [
+        "ai_ml",
+        "cybersecurity"
+      ]
+    },
+    "13718": {
+      "hype_score": 8,
+      "quality_score": 7,
+      "tech_stack": [],
+      "topics": [
+        "ai_ml",
+        "backend"
+      ]
+    },
+    "13750": {
+      "hype_score": 8,
+      "quality_score": 7,
+      "tech_stack": [
+        "Greenplum",
+        "Iceberg",
+        "Trino",
+        "S3"
+      ],
+      "topics": [
+        "data_science"
+      ]
+    },
+    "13781": {
+      "hype_score": 7,
+      "quality_score": 8,
+      "tech_stack": [
+        "PostgreSQL",
+        "Patroni"
+      ],
+      "topics": [
+        "devops",
+        "backend"
+      ]
+    },
+    "13785": {
+      "hype_score": 8,
+      "quality_score": 8,
+      "tech_stack": [
+        "Yandex Cloud",
+        "YC"
+      ],
+      "topics": [
+        "devops",
+        "cybersecurity"
+      ]
+    },
+    "13811": {
+      "hype_score": 7,
+      "quality_score": 6,
+      "tech_stack": [
+        "Apache Spark"
+      ],
+      "topics": [
+        "data_science"
+      ]
+    },
+    "13831": {
+      "hype_score": 7,
+      "quality_score": 8,
+      "tech_stack": [],
+      "topics": [
+        "devops"
+      ]
+    },
+    "13846": {
+      "hype_score": 8,
+      "quality_score": 9,
+      "tech_stack": [],
+      "topics": [
+        "backend",
+        "devops"
+      ]
+    },
+    "13893": {
+      "hype_score": 8,
+      "quality_score": 6,
+      "tech_stack": [],
+      "topics": [
+        "ai_ml",
+        "data_science",
+        "business_analytics"
+      ]
+    },
+    "13924": {
+      "hype_score": 7,
+      "quality_score": 7,
+      "tech_stack": [],
+      "topics": [
+        "devops"
+      ]
+    },
+    "13958": {
+      "hype_score": 6,
+      "quality_score": 7,
+      "tech_stack": [],
+      "topics": [
+        "devops",
+        "cybersecurity"
+      ]
+    },
+    "14058": {
+      "hype_score": 7,
+      "quality_score": 6,
+      "tech_stack": [],
+      "topics": [
+        "backend"
+      ]
+    }
+  },
+  "meta": {
+    "model": "GigaChat/GigaChat-4-708B-A41",
+    "signature": "23d252cc398ac827fc40b682f4a0377c21bb4b86a670e0647e3da7c3d0fd5507"
+  },
+  "profiles": {
+    "1-direct": {
+      "anti_interests": [],
+      "goals": [],
+      "interests": [
+        "backend"
+      ],
+      "level": "any",
+      "role": "",
+      "stack": []
+    },
+    "1-task": {
+      "anti_interests": [],
+      "goals": [
+        "понять, как делить большой сервис на части",
+        "научиться выдерживать рост числа запросов"
+      ],
+      "interests": [
+        "backend"
+      ],
+      "level": "any",
+      "role": "",
+      "stack": []
+    },
+    "2-direct": {
+      "anti_interests": [],
+      "goals": [],
+      "interests": [
+        "backend"
+      ],
+      "level": "any",
+      "role": "",
+      "stack": [
+        "SQL"
+      ]
+    },
+    "2-task": {
+      "anti_interests": [],
+      "goals": [
+        "быстрее находить записи в больших таблицах",
+        "не терять изменения при сбоях"
+      ],
+      "interests": [],
+      "level": "any",
+      "role": "",
+      "stack": []
+    },
+    "3-direct": {
+      "anti_interests": [],
+      "goals": [],
+      "interests": [
+        "devops"
+      ],
+      "level": "any",
+      "role": "",
+      "stack": []
+    },
+    "3-task": {
+      "anti_interests": [],
+      "goals": [
+        "дать командам единый способ самостоятельно создавать окружения и запускать сервисы"
+      ],
+      "interests": [
+        "devops"
+      ],
+      "level": "any",
+      "role": "",
+      "stack": []
+    },
+    "4-direct": {
+      "anti_interests": [],
+      "goals": [],
+      "interests": [
+        "devops"
+      ],
+      "level": "any",
+      "role": "",
+      "stack": []
+    },
+    "4-task": {
+      "anti_interests": [],
+      "goals": [
+        "улучшить совместную работу разработчиков и инженеров эксплуатации при выпуске новых версий"
+      ],
+      "interests": [
+        "devops"
+      ],
+      "level": "any",
+      "role": "",
+      "stack": []
+    },
+    "5-direct": {
+      "anti_interests": [],
+      "goals": [],
+      "interests": [
+        "cybersecurity"
+      ],
+      "level": "any",
+      "role": "",
+      "stack": []
+    },
+    "5-task": {
+      "anti_interests": [],
+      "goals": [
+        "выявлять угрозы и предотвращать утечки информации в рабочих сервисах"
+      ],
+      "interests": [
+        "cybersecurity"
+      ],
+      "level": "any",
+      "role": "",
+      "stack": []
+    },
+    "6-direct": {
+      "anti_interests": [],
+      "goals": [],
+      "interests": [
+        "devops"
+      ],
+      "level": "any",
+      "role": "",
+      "stack": []
+    },
+    "6-task": {
+      "anti_interests": [],
+      "goals": [
+        "быстрее замечать неполадки",
+        "быстрее восстанавливать работу после сбоев"
+      ],
+      "interests": [],
+      "level": "any",
+      "role": "",
+      "stack": []
+    },
+    "7-direct": {
+      "anti_interests": [],
+      "goals": [],
+      "interests": [
+        "data_science",
+        "mlops",
+        "ai_ml"
+      ],
+      "level": "any",
+      "role": "",
+      "stack": []
+    },
+    "7-task": {
+      "anti_interests": [],
+      "goals": [
+        "наладить сбор и обработку больших потоков записей для обучения моделей"
+      ],
+      "interests": [
+        "data_science",
+        "mlops"
+      ],
+      "level": "any",
+      "role": "",
+      "stack": []
+    },
+    "8-direct": {
+      "anti_interests": [],
+      "goals": [],
+      "interests": [
+        "ai_ml"
+      ],
+      "level": "any",
+      "role": "",
+      "stack": []
+    },
+    "8-task": {
+      "anti_interests": [],
+      "goals": [
+        "освоить машинное обучение",
+        "научить программу понимать тексты и отвечать на вопросы",
+        "делать прогнозы на основе данных"
+      ],
+      "interests": [
+        "ai_ml",
+        "data_science"
+      ],
+      "level": "any",
+      "role": "",
+      "stack": []
+    }
+  }
+}

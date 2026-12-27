@@ -4,7 +4,7 @@
 
 [Быстрый старт](#быстрый-старт-docker-compose) · [Выбор LLM](#выбор-llm) · [Подробный запуск](docs/LAUNCH.md) · [Архитектура](ARCHITECTURE.md) · [Аудит](docs/AUDIT.md) · [Правила разработки](AGENTS.md) · [Независимое заключение](docs/INDEPENDENT_REVIEW.md)
 
-[Соответствие теме работы и план эксперимента](docs/RESEARCH.md) · [План рефакторинга](docs/REFACTORING.md) · [Исследование рекомендера и «Моя неделя»](docs/RECOMMENDER.md)
+[Сравнение на программе HighLoad++](docs/HIGHLOAD_PILOT.md) · [Соответствие теме работы и план эксперимента](docs/RESEARCH.md) · [План рефакторинга](docs/REFACTORING.md) · [Исследование рекомендера и «Моя неделя»](docs/RECOMMENDER.md)
 
 ## Возможности
 

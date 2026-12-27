@@ -2,11 +2,11 @@
 
 Файлы (по умолчанию в `backend/eval/data/`):
 - `personas.json`           — персоны, написанные вручную (в репозитории);
-- `events.jsonl`            — снимок событий из БД (`python -m eval.real export`);
+- `events.jsonl`            — снимок событий из БД;
 - `personas_extracted.json` — профили персон, извлечённые `ProfileExtractor`
-                              (`prepare`; то же, что делает приложение);
-- `labels.jsonl`            — оценки релевантности LLM-судьи (`judge`);
-- `annotation_sample.csv`   — подвыборка для ручной проверки (`sample`);
+                              (то же, что делает приложение);
+- `labels.jsonl`            — оценки релевантности LLM-судьи;
+- `annotation_sample.csv`   — подвыборка для ручной проверки;
 - `cache/`                  — кэш эмбеддингов по энкодерам (не коммитится).
 """
 from __future__ import annotations
