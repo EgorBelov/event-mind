@@ -6,10 +6,8 @@
 2) полнотекстовый (морфология, ts_rank),
 3) семантический (kNN по эмбеддингу запроса; с HyDE — по эмбеддингу
    «идеального события», которое под запрос пишет LLM, P1 №16).
-Списки сливаются Reciprocal Rank Fusion. Если пусто везде — relax-fallback из
-`legacy/app/api/services/nl_search_service.py`: поэтапно снимаем фильтры
-(free_text → topics → format → event_type → city → date) и показываем одно
-ближайшее событие.
+Списки сливаются Reciprocal Rank Fusion. Близкий вариант сохраняет
+дату, город, вид и формат. Не подставляем произвольную встречу из каталога.
 """
 from __future__ import annotations
 
@@ -37,9 +35,6 @@ from eventmind.domain.search.fusion import reciprocal_rank_fusion
 
 _logger = structlog.get_logger("eventmind.search")
 _ISO_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})")
-
-# Порядок снятия фильтров при relax (от наименее до наиболее важного).
-_RELAX_ORDER = ("free_text", "topics", "format", "event_type", "city", "date")
 
 _SYSTEM_PROMPT = (
     "Ты извлекаешь структурированные фильтры из фразы поиска IT-событий. "
@@ -113,20 +108,6 @@ def _relevance_text(query: SearchQuery) -> str:
     return " ".join(p for p in parts if p).strip()
 
 
-def _drop(query: SearchQuery, key: str) -> SearchQuery:
-    # SearchQuery — dataclass со slots: без __dict__, поэтому replace, а не vars()
-    q = dataclasses.replace(query, topics=list(query.topics))
-    if key == "free_text":
-        q.free_text = ""
-    elif key == "topics":
-        q.topics = []
-    elif key == "date":
-        q.date_from = q.date_to = None
-    else:
-        setattr(q, key, None)
-    return q
-
-
 def _normalize_query(text: str) -> str:
     return " ".join(text.casefold().split())[:_QUERY_MAX_LEN]
 
@@ -180,16 +161,22 @@ class NlSearch:
             found.filters = filters_dict
             return found
 
-        # relax: поэтапно снимаем фильтры, показываем 1 ближайшее событие
-        relaxed_query = query
-        for key in _RELAX_ORDER:
-            relaxed_query = _drop(relaxed_query, key)
-            nearest = await self._repo.search(relaxed_query, limit=1, now=now)
+        # Ослабляем только условия по словам и темам. Сохраняем хотя бы
+        # одно условие, иначе ближайшая встреча может быть о чём угодно.
+        hard = query.city or query.format or query.event_type or query.date_from or query.date_to
+        alternatives = []
+        if query.free_text and query.topics:
+            alternatives.append(dataclasses.replace(query, free_text=""))
+        if hard and (query.free_text or query.topics):
+            alternatives.append(dataclasses.replace(query, topics=[], free_text=""))
+        for alternative in alternatives:
+            nearest = await self._repo.search(alternative, limit=1, now=now)
             if nearest:
                 return SearchResult(
                     results=nearest, relaxed=True, filters=filters_dict, mode="relaxed"
                 )
-        return SearchResult(results=[], relaxed=True, filters=filters_dict, mode="relaxed")
+        found.filters = filters_dict
+        return found
 
     async def _retrieve(
         self, query: SearchQuery, *, limit: int, now: datetime, query_text: str | None

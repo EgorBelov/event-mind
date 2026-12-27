@@ -13,3 +13,11 @@ async def test_exclusions_preserve_eligible_candidates() -> None:
     for test in (False, True):
         result = await retrieval(test)
         assert result["recall2"] == 1 and not result["violations"]
+
+
+async def test_search_does_not_remove_hard_constraints() -> None:
+    from eval.audit.scenarios import search
+
+    for test in (False, True):
+        result = await search(test)
+        assert not result["violations"] and result["success"] == result["total"]

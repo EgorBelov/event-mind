@@ -145,12 +145,26 @@ async def test_llm_failure_degrades_to_free_text_and_is_not_cached() -> None:
     assert cache.data == {}
 
 
-async def test_relax_fallback_drops_filters_until_hit() -> None:
+async def test_relax_preserves_city() -> None:
     repo = _Repo(hits={"": [_event(7)]})  # находится только без города
     llm = _LLM(SearchFilters(city="perm", topics=["golang"], free_text="kafka"))
     result = await NlSearch(llm, repo, _Clock()).execute("x")  # type: ignore[arg-type]
-    assert result.relaxed is True and [e.id for e in result.results] == [7]
-    assert repo.queries[-1].city is None and repo.queries[-1].topics == []
+    assert not result.results and not result.relaxed
+    assert all(query.city == "perm" for query in repo.queries)
+
+
+async def test_relax_finds_alternative_only_within_requested_limits() -> None:
+    from unittest.mock import Mock
+
+    from eval.agent.world import FixedClock, World
+    from eval.audit.scenarios import BASE
+    from eval.audit.scenarios import NOW as CLOCK
+
+    search = NlSearch(Mock(), World([BASE], now=CLOCK), FixedClock(CLOCK))
+    nearby = await search.search_filters(SearchFilters(city="moscow", topics=["rust"]))
+    assert nearby.relaxed and nearby.results == [BASE]
+    empty = await search.search_filters(SearchFilters(topics=["rust"]))
+    assert not empty.results
 
 
 # ── гибридный поиск (P1 №7) и HyDE (P1 №16) ──────────────────────────────────
