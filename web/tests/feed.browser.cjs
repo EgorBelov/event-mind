@@ -10,6 +10,7 @@ async function smoke() {
       const page = await browser.newPage({ viewport: { width, height: 900 }, locale: "ru-RU" });
       page.setDefaultTimeout(8000);
       await page.context().addCookies([{ name: "eventmind_access", value: "fixture", url }]);
+      const weeks = [];
       const actions = [];
       const replacements = [];
       const errors = [];
@@ -17,6 +18,21 @@ async function smoke() {
       await page.route("**/bff/**", route => {
         const request = route.request();
         const { pathname, searchParams } = new URL(request.url());
+        if (pathname.endsWith("/recommendations/week")) {
+          weeks.push(request.postDataJSON());
+          if (weeks.length === 1) return route.fulfill({ json: {}, status: 503 });
+          if (weeks.length === 3) return route.fulfill({
+            json: { detail: "На это время встреч нет.", steps: [] },
+          });
+          return route.fulfill({ json: {
+            detail: "На занятия уйдёт 120 мин. из 180 мин.",
+            steps: ["Python", "Redis"].map((name, i) => ({
+              title: "Занятие по " + name, reason: "В описании есть тема из вашего плана — " + name + ".",
+              when: (14 + i) + ".07.2030, 18:00 – 19:00 по вашему времени (UTC+05:00)",
+              location: "Онлайн", event_id: 8 + i, source_url: "https://example.org/program",
+            })),
+          } });
+        }
         if (pathname.endsWith("/interactions")) {
           actions.push(request.postDataJSON());
           return route.fulfill({ json: {}, status: actions.length === 1 ? 503 : 200 });
@@ -85,6 +101,28 @@ async function smoke() {
       assert.equal(actions[1].scope, "event");
       await click("Показать всю ленту");
       await page.getByText("Практикум", { exact: true }).waitFor();
+      await page.getByRole("link", { name: "Моя неделя" }).click();
+      await page.locator('input[name="skills"]').fill("Python, Redis");
+      await page.locator('select[name="zone"]').selectOption("+05:00");
+      await page.locator('input[name="day0"]').fill("2030-07-14");
+      await click("Добавить период");
+      await page.locator('input[name="day1"]').fill("2030-07-15");
+      await click("Составить план");
+      await page.locator("form .error").waitFor();
+      await click("Составить план");
+      await page.getByText("Занятие по Redis").waitFor();
+      assert.equal(await page.locator("article").count(), 2);
+      assert.equal(weeks[1].windows[1].start, "2030-07-15T18:00:00+05:00");
+      assert.deepEqual(weeks[1].skills, ["Python", "Redis"]);
+      assert.equal(weeks[1].break_minutes, 15);
+      assert.equal(weeks[1].budget_minutes, 180);
+      assert.doesNotMatch(await page.locator("body").innerText(), /event_id|skill_gaps|score|undefined/);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await page.getByRole("button", { name: "Убрать период" }).last().click();
+      assert.equal(await page.locator("article").count(), 0);
+      await click("Составить план");
+      await page.getByText("На это время встреч нет.").waitFor();
+      assert.equal(weeks[2].windows.length, 1);
       assert.deepEqual(errors, []);
       console.log("Пройдено", width);
       await page.close();

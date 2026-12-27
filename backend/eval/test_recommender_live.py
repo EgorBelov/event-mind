@@ -241,3 +241,70 @@ async def test_hide_for_time_keeps_topic() -> None:
     assert not world.user.stats and world.user.profile.interests == ["python"]
     remaining = await stack.recommendations.execute(USER_ID)
     assert len(remaining) == 1 and remaining[0].event_id != target
+
+
+async def test_week_depends_on_description_and_goal() -> None:
+    """Одинаковое время и исходное название. Отличаются программа и цель пользователя."""
+    from eventmind.application.ingestion.normalizer import EventNormalizer
+    from eventmind.application.recommender.goals import GoalPlanner
+    from eventmind.application.recommender.week import PreviewWeek
+    from eventmind.domain.events.availability import Availability, WeekAvailability
+    from eventmind.domain.events.labels import skill_code
+    from eventmind.domain.recommender.user_model import UserProfile
+
+    chain = _live_chain()
+    programs = {
+        "kubernetes": "Научимся разворачивать контейнеры в Kubernetes и обновлять приложения.",
+        "postgresql": "Научимся создавать таблицы и строить индексы в PostgreSQL.",
+    }
+    events = []
+    for i, (key, program) in enumerate(programs.items(), 1):
+        normalized = await EventNormalizer(chain).normalize(
+            title="Открытое занятие для начинающих",
+            raw_description=(
+                "16 июня 2027 года с 19:00 до 21:00 МСК. Онлайн-практикум. " + program
+            ),
+            source_url=None,
+        )
+        assert normalized.is_event and normalized.start_at and normalized.end_at
+        assert key in {skill_code(t) for t in normalized.tech_stack}
+        events.append(Event(
+            id=i, source="fixture", title=normalized.title, description=normalized.description,
+            format=normalized.format, level=normalized.level, city=normalized.city,
+            date=normalized.date, start_at=normalized.start_at, end_at=normalized.end_at,
+            date_only=normalized.date_only, topics=normalized.topics,
+            tech_stack=normalized.tech_stack, quality_score=normalized.quality_score,
+        ))
+    world = World(events, now=NOW)
+    preview = PreviewWeek(
+        world.uow, world, HybridRanker(), FixedClock(NOW), RecommenderConfig(), ScoringWeights()
+    )
+    window = WeekAvailability((Availability(
+        datetime(2027, 6, 16, 15, tzinfo=UTC), datetime(2027, 6, 16, 18, tzinfo=UTC)
+    ),))
+    for expected, skill in enumerate(("Kubernetes", "PostgreSQL"), 1):
+        extracted = await ProfileExtractor(chain).extract(
+            f"Пишу на Python. Моя единственная цель на неделю — изучить {skill} с нуля.",
+            known_topics=list(programs),
+        )
+        assert extracted.goals
+        profile = UserProfile(user_id=USER_ID, stack=extracted.stack, goals=extracted.goals)
+        gaps = await GoalPlanner(chain).plan(profile, known_topics=list(programs))
+        assert gaps and skill.lower() in gaps
+        profile.skill_gaps = gaps
+        world.user.profile = profile
+        result = await preview.execute(
+            USER_ID, window, skills=[], budget_minutes=120, break_minutes=0
+        )
+        assert [step.event.id for step in result.steps] == [expected]
+        assert skill in result.steps[0].reason
+        assert not world.user.stats and not world.user.interactions
+
+    # Контроль: нет извлечённых тем и технологий, время само по себе не даёт совпадения.
+    for event in events:
+        event.topics = []
+        event.tech_stack = []
+    without_content = await preview.execute(
+        USER_ID, window, skills=[], budget_minutes=120, break_minutes=0
+    )
+    assert without_content.steps == []

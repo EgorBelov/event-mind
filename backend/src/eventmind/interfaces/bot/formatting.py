@@ -216,3 +216,37 @@ def render_agent_text(reply: dict[str, Any]) -> str:
     в текст — под ним бот ставит кнопки «Да / Нет»."""
     text = str(reply.get("text") or "").strip()
     return esc(text) if text else "Готово."
+
+
+def parse_week(value: str) -> dict[str, Any]:
+    """Даты и локальное время из сообщения. Все правила подбора остаются на сервере."""
+    lines = [line.strip() for line in value.splitlines() if line.strip()]
+    if not lines:
+        raise ValueError("Нет расписания")
+    header = re.fullmatch(r"(?:моя неделя|/week)\s+(\d{1,5})\s*(?:минут[ыа]?|мин\.?)?",
+                          lines[0], re.I)
+    if not header:
+        raise ValueError("Укажите общее время занятий")
+    offset = "+03:00"
+    pause = 15
+    skills: list[str] = []
+    periods = []
+    for line in lines[1:]:
+        if match := re.fullmatch(r"темы[: ]+(.+)", line, re.I):
+            skills = [s.strip() for s in match[1].split(",") if s.strip()]
+        elif match := re.fullmatch(r"перерыв[: ]+(\d{1,4})\s*(?:минут[ыа]?|мин\.?)?", line, re.I):
+            pause = int(match[1])
+        elif match := re.fullmatch(r"время[: ]+(\+(?:0[2-9]|1[0-2]):00)", line, re.I):
+            offset = match[1]
+        else:
+            periods.append(parse_free_time(line))
+    if not 1 <= len(periods) <= 7:
+        raise ValueError("Укажите от одного до семи периодов")
+    return {
+        "budget_minutes": int(header[1]), "break_minutes": pause, "skills": skills,
+        "windows": [
+            {"start": a.strftime("%Y-%m-%dT%H:%M:00") + offset,
+             "end": b.strftime("%Y-%m-%dT%H:%M:00") + offset}
+            for a, b in periods
+        ],
+    }

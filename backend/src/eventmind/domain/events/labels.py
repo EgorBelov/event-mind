@@ -72,3 +72,22 @@ def topic(code: str) -> str:
     # Сохраняем регистр названий технологий, например Next.js.
     name = code.replace("_", " ").strip()
     return name[:1].upper() + name[1:]
+
+
+def skill_code(value: str) -> str:
+    """Понимаем и русские названия из интерфейса, и названия технологий."""
+    key = slugify_code(value)
+    return _SKILL_NAMES.get(slugify_code(_TOPICS.get(key, key)), key)
+
+
+_SKILL_NAMES = {slugify_code(name): code for code, name in _TOPICS.items()}
+_SKILL_NAMES.update({"kubernetes": "kubernetes", "go": "go", "анализ_данных": "data_science"})
+
+
+def skill_name(code: str) -> str:
+    """Для неизвестного кода можно объяснить совпадение без показа кода."""
+    if code in _TOPICS:
+        return _TOPICS[code]
+    if code in {"python", "kubernetes", "docker", "kafka", "airflow", "rust", "java", "redis"}:
+        return code.capitalize()
+    return ""

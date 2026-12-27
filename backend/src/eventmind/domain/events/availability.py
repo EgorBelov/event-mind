@@ -21,3 +21,23 @@ class Availability:
             not date_only and start is not None and end is not None
             and max(self.start, now) <= start < end <= self.end
         )
+
+
+@dataclass(frozen=True, slots=True)
+class WeekAvailability:
+    """До семи периодов в пределах семи календарных дней в поясе первого периода."""
+
+    windows: tuple[Availability, ...]
+
+    def __post_init__(self) -> None:
+        if not 1 <= len(self.windows) <= 7:
+            raise ValueError("Укажите от одного до семи свободных периодов.")
+        first = min(w.start for w in self.windows)
+        last = max(w.end for w in self.windows).astimezone(first.tzinfo)
+        if (last.date() - first.date()).days >= 7:
+            raise ValueError("Выберите даты в пределах одной недели.")
+
+    def fits(
+        self, start: datetime | None, end: datetime | None, *, date_only: bool, now: datetime
+    ) -> bool:
+        return any(w.fits(start, end, date_only=date_only, now=now) for w in self.windows)

@@ -7,7 +7,7 @@ from datetime import datetime
 from types import TracebackType
 from typing import Protocol
 
-from eventmind.domain.events.availability import Availability
+from eventmind.domain.events.availability import Availability, WeekAvailability
 from eventmind.domain.events.entities import Event
 from eventmind.domain.recommender.user_model import UserProfile
 
@@ -37,7 +37,7 @@ class CandidateGenerator(Protocol):
         now: datetime,
         exclude_interacted_by: int | None = None,
         topic_codes: tuple[str, ...] = (),
-        availability: Availability | None = None,
+        availability: Availability | WeekAvailability | None = None,
     ) -> list[Event]: ...
 
 

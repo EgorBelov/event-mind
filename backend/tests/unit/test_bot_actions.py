@@ -83,3 +83,32 @@ async def test_bot_replacement_preserves_undo(monkeypatch: pytest.MonkeyPatch) -
     undo = message.edit_reply_markup.call_args.kwargs["reply_markup"]
     assert undo.inline_keyboard[0][0].callback_data == "reason:8:undo"
     api.interact.assert_awaited_once()
+
+
+async def test_week_in_telegram(monkeypatch: pytest.MonkeyPatch) -> None:
+    sent = AsyncMock()
+    monkeypatch.setattr(handlers, "send", sent)
+    message = SimpleNamespace(chat=SimpleNamespace(id=42), text="Моя неделя")
+    api = AsyncMock()
+    await handlers.week_plan(message, api)
+    api.week.assert_not_called()
+    assert "Пример" in sent.call_args.args[1] or "Например" in sent.call_args.args[1]
+    message.text = ("Моя неделя 140 минут\nТемы Python, базы данных\nПерерыв 20 минут\n"
+                    "25.12.2099 18:00 21:00\nВремя +05:00\n27.12.2099 18:00 20:00")
+    api.week.return_value = {"detail": "На занятия уйдёт 90 мин. из 140 мин.", "steps": [
+        {"title": "Python <начало>", "when": "25.12.2099, 18:00 – 19:30 по вашему времени",
+         "reason": "В программе есть Python.", "location": "Онлайн", "source_url": None},
+    ]}
+    await handlers.week_plan(message, api)
+    api.week.assert_awaited_once_with("42", {
+        "budget_minutes": 140, "break_minutes": 20, "skills": ["Python", "базы данных"],
+        "windows": [
+            {"start": "2099-12-25T18:00:00+05:00", "end": "2099-12-25T21:00:00+05:00"},
+            {"start": "2099-12-27T18:00:00+05:00", "end": "2099-12-27T20:00:00+05:00"},
+        ],
+    })
+    text = sent.call_args.args[1]
+    assert "Python &lt;начало&gt;" in text and "Онлайн" in text
+    api.week.return_value = None
+    await handlers.week_plan(message, api)
+    assert "Не удалось составить" in sent.call_args.args[1]

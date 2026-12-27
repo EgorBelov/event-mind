@@ -162,3 +162,22 @@ export interface AgentHistory {
 export interface ApiErrorBody {
   error: { code: string; message: string };
 }
+
+export interface WeekRequest {
+  windows: { start: string; end: string }[];
+  skills: string[];
+  budget_minutes: number;
+  break_minutes: number;
+}
+
+export interface WeekResponse {
+  detail: string;
+  steps: {
+    event_id: number;
+    title: string;
+    when: string;
+    location: string;
+    reason: string;
+    source_url: string | null;
+  }[];
+}

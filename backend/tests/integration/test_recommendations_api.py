@@ -405,3 +405,72 @@ def test_replacement_uses_personal_feed_and_hidden_event(settings: Settings) -> 
         assert client.post("/api/v1/interactions", json=payload).status_code == 200
         assert client.get(url, params=params).json()["item"] is None
         assert client.get(url, params=own).json()["item"]["event_id"] == ids[1]
+
+
+def test_week_both_channels_filter_before_limit_and_preserve_profile(settings: Settings) -> None:
+    from sqlalchemy import update
+
+    from tests.integration.test_bot_api import CHAT_ID, _key, _link_account
+
+    ids = _seed_events(settings.database_url)
+    day = (NOW + timedelta(days=2)).replace(hour=13, minute=0, second=0, microsecond=0)
+
+    async def schedule() -> None:
+        engine = create_async_engine(settings.database_url)
+        try:
+            async with engine.begin() as conn:
+                # Наиболее популярная встреча в разрыве между периодами.
+                slots = zip(ids, [12, 0, 24], ["Go", "Python", "Redis"], strict=True)
+                for eid, offset, tech in slots:
+                    begin = day + timedelta(hours=offset)
+                    await conn.execute(update(EventModel).where(EventModel.id == eid).values(
+                        start_at=begin, end_at=begin + timedelta(hours=1), tech_stack=[tech],
+                        title=f"Практикум {tech}",
+                    ))
+        finally:
+            await engine.dispose()
+
+    asyncio.run(schedule())
+    settings.reco_candidate_limit = 2
+    periods = []
+    for i in [0, 1]:
+        begin = day + timedelta(days=i)
+        end = begin + timedelta(hours=1)
+        periods.append({"start": begin.isoformat(), "end": end.isoformat()})
+    body = {"windows": periods, "skills": ["Python", "Redis"], "budget_minutes": 120,
+            "break_minutes": 15}
+    url = "/api/v1/recommendations/week"
+    bot = "/api/v1/bot/recommendations/week"
+    with TestClient(create_app(settings)) as client:
+        assert client.post(url, json=body).status_code == 401
+        _link_account(client, settings, "week@example.com")
+        before = client.get("/api/v1/recommendations").json()
+        response = client.post(url, json=body)
+        assert response.status_code == 200
+        plan = response.json()
+        assert [step["event_id"] for step in plan["steps"]] == ids[1:]
+        assert "Python" in plan["steps"][0]["reason"]
+        assert "score" not in response.text and "backend" not in response.text
+        other = client.post(bot, params={"chat_id": CHAT_ID}, headers=_key(settings), json=body)
+        assert other.json() == plan
+        assert client.get("/api/v1/recommendations").json() == before
+        assert asyncio.run(_count(settings.database_url, InteractionModel)) == 0
+        assert asyncio.run(_count(settings.database_url, UserTopicStatModel)) == 0
+        assert client.post(url, json={**body, "skills": []}).json()["steps"] == []
+        assert client.post(url, json={**body, "budget_minutes": 59}).json()["steps"] == []
+        for invalid in [{"budget_minutes": 0}, {"windows": []}, {"break_minutes": -1},
+                        {"user_id": 1}, {"windows": periods * 4}, {"skills": [" "]},
+                        {"windows": [{"start": "2030-01-03T11:00", "end": "2030-01-03T12:00"}]}]:
+            assert client.post(url, json={**body, **invalid}).status_code == 422
+        assert client.post("/api/v1/interactions", json={
+            "action": "hide", "event_id": ids[2], "scope": "event",
+        }).status_code == 200
+        again = client.post(url, json=body).json()
+        assert [step["event_id"] for step in again["steps"]] == [ids[1]]
+
+    # Только один кандидат. Тематический поиск должен учитывать и список технологий.
+    settings.reco_candidate_limit = 1
+    with TestClient(create_app(settings)) as client:
+        _register(client, "week-limit@example.com")
+        best = client.post(url, json={**body, "skills": ["Redis"]}).json()
+        assert [step["event_id"] for step in best["steps"]] == [ids[2]]

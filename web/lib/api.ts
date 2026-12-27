@@ -18,6 +18,8 @@ import type {
   TelegramLinkToken,
   UserProfile,
   UserResponse,
+  WeekRequest,
+  WeekResponse,
 } from "./types";
 
 export class ApiError extends Error {
@@ -97,6 +99,7 @@ export const api = {
     }
     return request<Recommendation[]>("GET", `/api/v1/recommendations?${query}`);
   },
+  week: (data: WeekRequest) => request<WeekResponse>("POST", "/api/v1/recommendations/week", data),
   replacement: (eventId: number, feedId: string) =>
     request<{ detail: string; item: Recommendation | null }>(
       "GET", `/api/v1/recommendations/${eventId}/replacement?feed_id=${encodeURIComponent(feedId)}`

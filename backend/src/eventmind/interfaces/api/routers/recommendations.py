@@ -20,6 +20,7 @@ from eventmind.application.recommender.use_cases import (
     RecordInteraction,
     RemoveSavedEvent,
 )
+from eventmind.application.recommender.week import PreviewWeek
 from eventmind.domain.events.availability import Availability
 from eventmind.interfaces.api.availability import availability
 from eventmind.interfaces.api.dependencies import (
@@ -28,6 +29,7 @@ from eventmind.interfaces.api.dependencies import (
     get_recommendations_uc,
     get_record_interaction_uc,
     get_remove_saved_uc,
+    get_week_preview,
 )
 from eventmind.interfaces.api.errors import ApiError
 from eventmind.interfaces.api.schemas import (
@@ -38,6 +40,7 @@ from eventmind.interfaces.api.schemas import (
     ReplacementResponse,
     SavedPageResponse,
 )
+from eventmind.interfaces.api.week import WeekRequest, WeekResponse, weekly_preview
 
 router = APIRouter(prefix="/api/v1", tags=["recommendations"])
 
@@ -51,6 +54,17 @@ async def recommendations(
     assert current_user.id is not None
     items = await use_case.execute(current_user.id, availability=window)
     return [RecommendationResponse(**asdict(it)) for it in items]
+
+
+@router.post("/recommendations/week")
+async def week(
+    payload: WeekRequest,
+    current_user: CurrentUser,
+    use_case: Annotated[PreviewWeek, Depends(get_week_preview)],
+) -> WeekResponse:
+    assert current_user.id is not None
+    user_id = current_user.id
+    return await weekly_preview(user_id, payload, use_case)
 
 
 @router.get("/recommendations/{event_id}/replacement")

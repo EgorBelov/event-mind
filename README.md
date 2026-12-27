@@ -4,7 +4,7 @@
 
 [Быстрый старт](#быстрый-старт-docker-compose) · [Выбор LLM](#выбор-llm) · [Подробный запуск](docs/LAUNCH.md) · [Архитектура](ARCHITECTURE.md) · [Аудит](docs/AUDIT.md) · [Правила разработки](AGENTS.md) · [Независимое заключение](docs/INDEPENDENT_REVIEW.md)
 
-[План рефакторинга](docs/REFACTORING.md) · [Исследование рекомендера и «Моя неделя»](docs/RECOMMENDER.md)
+[Соответствие теме работы и план эксперимента](docs/RESEARCH.md) · [План рефакторинга](docs/REFACTORING.md) · [Исследование рекомендера и «Моя неделя»](docs/RECOMMENDER.md)
 
 ## Возможности
 
@@ -203,6 +203,47 @@ Bayesian-стат + прогрев user-эмбеддинга + инвалида�
 Для карточек в этом режиме веб использует московское время, как и форма.
 Проверки занятости по личному календарю и времени в пути пока нет.
 
+### Моя неделя
+
+В ленте откройте «Моя неделя». Укажите темы через запятую или оставьте поле пустым,
+чтобы использовать цели из профиля. Выберите часовой пояс, от одного до семи
+свободных периодов в пределах семи дней, общее время занятий и перерыв между ними.
+Получите предварительный план из одной или двух встреч с объяснениями.
+Если подходящих занятий нет, можно изменить условия или вернуться к ленте.
+Сервис не записывает расписание в профиль и не регистрирует на мероприятия.
+
+В Telegram напишите «Моя неделя» для подсказки. Пример одного сообщения
+
+```text
+Моя неделя 180 минут
+Темы Python, базы данных
+Перерыв 15 минут
+25.12.2027 18:00 21:00
+27.12.2027 18:00 21:00
+```
+
+По умолчанию время московское. Чтобы указать время Екатеринбурга, добавьте
+строку «Время +05:00». Для подбора по целям из профиля уберите строку «Темы».
+Если целей в профиле пока нет, укажите интересующие темы в самом запросе.
+
+В API передайте `POST /recommendations/week` или `POST /bot/recommendations/week?chat_id=…`.
+Для бота требуется внутренний ключ. Время в ответе — по часовому поясу
+самого раннего периода. [Правила выбора и ограничения](docs/RECOMMENDER.md#моя-неделя).
+
+```json
+{
+  "skills": ["Python", "базы данных"],
+  "budget_minutes": 180,
+  "break_minutes": 15,
+  "windows": [
+    {"start": "2027-12-25T18:00:00+03:00", "end": "2027-12-25T21:00:00+03:00"},
+    {"start": "2027-12-27T18:00:00+03:00", "end": "2027-12-27T21:00:00+03:00"}
+  ]
+}
+```
+
+### Обратная связь
+
 **Скрытие встречи.** Применить миграцию `0014_event_hide` перед обновлением
 API и worker. В `POST /interactions` и `POST /bot/interactions` передать
 `action=hide`, `scope=event` и по желанию `reason` из списка `time`, `known`,
@@ -234,10 +275,10 @@ API и worker. В `POST /interactions` и `POST /bot/interactions` переда�
 | users | `GET/PATCH /users/me` · `GET/PUT /users/me/profile` (текст «о себе» → модель интересов) · `GET/PATCH /users/me/preferences` |
 | channels | `POST /channels/telegram/{link-token,confirm}` |
 | events | `GET /events/nl-search` · `GET /events/{id}` · `GET /events/{id}/{similar,explain}` |
-| recommendations | `GET /recommendations` · `GET /recommendations/{event_id}/replacement` · `POST /interactions` |
+| recommendations | `GET /recommendations` · `POST /recommendations/week` · `GET /recommendations/{event_id}/replacement` · `POST /interactions` |
 | notifications | `GET /notifications` · `POST /notifications/{id}/read` · `GET /notifications/unsubscribe` |
 | ingestion | `POST /ingestion/{load-source,load-all,normalize,retry-failed,backfill-embeddings}` · `GET /ingestion/status` |
-| bot (internal) | `GET /bot/{status,recommendations}` · `GET /bot/recommendations/{event_id}/replacement` · `POST /bot/interactions` (X-API-Key) |
+| bot (internal) | `GET /bot/{status,recommendations}` · `POST /bot/recommendations/week` · `GET /bot/recommendations/{event_id}/replacement` · `POST /bot/interactions` (X-API-Key) |
 | agent | `POST /agent/{messages,confirm}` · `GET/DELETE /agent/session` |
 | ops | `/health` · `/ready` · `/metrics` · `GET /admin/llm/status` · `POST /admin/llm/reprobe` |
 

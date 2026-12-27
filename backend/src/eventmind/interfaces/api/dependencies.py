@@ -76,6 +76,7 @@ from eventmind.application.recommender.use_cases import (
     RefreshUserEmbeddings,
     RemoveSavedEvent,
 )
+from eventmind.application.recommender.week import PreviewWeek
 from eventmind.application.search.config import SearchConfig
 from eventmind.application.search.use_cases import GetEvent, NlSearch, SimilarEvents
 from eventmind.domain.accounts.entities import User
@@ -210,6 +211,13 @@ def get_recommendations_uc(container: ContainerDep) -> GetRecommendations:
         container.clock,
         container.recommender_config,
         container.scoring_weights,
+    )
+
+
+def get_week_preview(container: ContainerDep) -> PreviewWeek:
+    return PreviewWeek(
+        container.recommendation_uow_factory, container.candidate_generator, container.ranker,
+        container.clock, container.recommender_config, container.scoring_weights,
     )
 
 

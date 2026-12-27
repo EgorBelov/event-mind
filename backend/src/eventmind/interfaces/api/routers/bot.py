@@ -42,6 +42,7 @@ from eventmind.application.recommender.use_cases import (
     RecordInteraction,
     RemoveSavedEvent,
 )
+from eventmind.application.recommender.week import PreviewWeek
 from eventmind.domain.events.availability import Availability
 from eventmind.interfaces.api.availability import availability
 from eventmind.interfaces.api.dependencies import (
@@ -60,6 +61,7 @@ from eventmind.interfaces.api.dependencies import (
     get_update_profile,
     get_update_user_profile,
     get_user_profile_uc,
+    get_week_preview,
     require_internal_api_key,
 )
 from eventmind.interfaces.api.errors import ApiError
@@ -82,6 +84,7 @@ from eventmind.interfaces.api.schemas import (
     SavedPageResponse,
     UserProfileResponse,
 )
+from eventmind.interfaces.api.week import WeekRequest, WeekResponse, weekly_preview
 
 ChatId = Annotated[str, Query(min_length=1, max_length=64)]
 
@@ -122,6 +125,17 @@ async def recommendations(
     user_id = await _require_account(resolve, chat_id)
     items = await use_case.execute(user_id, availability=window)
     return [RecommendationResponse(**asdict(it)) for it in items]
+
+
+@router.post("/recommendations/week")
+async def week(
+    payload: WeekRequest,
+    chat_id: ChatId,
+    resolve: Annotated[ResolveAccountByTelegram, Depends(get_resolve_telegram)],
+    use_case: Annotated[PreviewWeek, Depends(get_week_preview)],
+) -> WeekResponse:
+    user_id = await _require_account(resolve, chat_id)
+    return await weekly_preview(user_id, payload, use_case)
 
 
 @router.get("/recommendations/{event_id}/replacement")

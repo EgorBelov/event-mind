@@ -32,9 +32,11 @@ class BotApiClient:
         async with httpx.AsyncClient(timeout=_LLM_TIMEOUT, headers=self._headers) as c:
             return await c.get(f"{self._base_url}{path}", params=params)
 
-    async def _post(self, path: str, json: dict[str, Any]) -> httpx.Response:
+    async def _post(
+        self, path: str, json: dict[str, Any], *, params: dict[str, Any] | None = None
+    ) -> httpx.Response:
         async with httpx.AsyncClient(timeout=_TIMEOUT, headers=self._headers) as c:
-            return await c.post(f"{self._base_url}{path}", json=json)
+            return await c.post(f"{self._base_url}{path}", json=json, params=params)
 
     async def _send(
         self,
@@ -219,6 +221,22 @@ class BotApiClient:
             return None
 
     # ── лента и feedback ──────────────────────────────────────────────────────
+    async def week(self, chat_id: str, plan: dict[str, Any]) -> dict[str, Any] | None:
+        try:
+            response = await self._post(
+                "/api/v1/bot/recommendations/week", plan, params={"chat_id": chat_id}
+            )
+            if response.status_code == 422:
+                return {
+                    "detail": "Проверьте даты в пределах одной недели, темы и время занятий.",
+                    "steps": [],
+                }
+            response.raise_for_status()
+            body = response.json()
+            return body if isinstance(body, dict) else None
+        except (httpx.HTTPError, ValueError):
+            return None
+
     async def available_events(
         self, chat_id: str, start: str, end: str
     ) -> list[dict[str, Any]] | None:

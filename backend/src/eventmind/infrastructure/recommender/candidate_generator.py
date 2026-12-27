@@ -3,10 +3,10 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from sqlalchemy import or_, select
+from sqlalchemy import ColumnElement, and_, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
-from eventmind.domain.events.availability import Availability
+from eventmind.domain.events.availability import Availability, WeekAvailability
 from eventmind.domain.events.entities import Event
 from eventmind.domain.recommender.candidates import merge_candidates
 from eventmind.infrastructure.db.models import (
@@ -64,16 +64,21 @@ class PgvectorCandidateGenerator:
         now: datetime,
         exclude_interacted_by: int | None = None,
         topic_codes: tuple[str, ...] = (),
-        availability: Availability | None = None,
+        availability: Availability | WeekAvailability | None = None,
     ) -> list[Event]:
         filters = [upcoming(now)]
         if availability is not None:
             # До LIMIT каждого источника. NULL сравнения отсекают неизвестные границы.
+            windows = (
+                (availability,) if isinstance(availability, Availability) else availability.windows
+            )
             filters.extend([
                 EventModel.date_only.is_(False),
-                EventModel.start_at >= max(availability.start, now),
                 EventModel.end_at > EventModel.start_at,
-                EventModel.end_at <= availability.end,
+                or_(*(and_(
+                    EventModel.start_at >= max(window.start, now),
+                    EventModel.end_at <= window.end,
+                ) for window in windows)),
             ])
         if exclude_interacted_by is not None:
             filters.append(
@@ -110,7 +115,12 @@ class PgvectorCandidateGenerator:
                     .join(TopicModel, EventTopicModel.topic_id == TopicModel.id)
                     .where(TopicModel.code.in_(topic_codes))
                 )
-                topical = base.where(EventModel.id.in_(matching))
+                match: ColumnElement[bool] = EventModel.id.in_(matching)
+                if isinstance(availability, WeekAvailability):
+                    # Технология может встретиться только в списке инструментов занятия.
+                    tech = func.jsonb_array_elements_text(EventModel.tech_stack).column_valued()
+                    match = or_(match, select(1).where(func.lower(tech).in_(topic_codes)).exists())
+                topical = base.where(match)
                 if city and city not in ("any", "unknown"):
                     local = or_(
                         EventModel.city == city, EventModel.format.in_(("online", "hybrid"))

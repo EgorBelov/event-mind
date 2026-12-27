@@ -34,6 +34,7 @@ from eventmind.interfaces.bot.formatting import (
     esc,
     next_feed_page,
     parse_free_time,
+    parse_week,
     render_agent_text,
     render_event_card,
     render_explain,
@@ -70,6 +71,7 @@ _HELP = (
     "Я — бот EventMind: подбираю IT-мероприятия под вас и учусь на ваших оценках.\n\n"
     "Просто напишите, что ищете или что вам интересно: «что есть по Go на "
     "выходных?», «почему второе?», «фронтенд мне больше не интересен».\n\n"
+    "• Моя неделя — напишите эти два слова, чтобы получить пример плана.\n"
     "• /feed — лента рекомендаций\n"
     "• Чтобы подобрать по времени, напишите «Свободен 25.12.2027 18:00 21:00» "
     "с нужной датой и временем по Москве.\n"
@@ -250,6 +252,36 @@ async def _finish_onboarding(
 
 
 # ── /feed: лента порциями (B4) ────────────────────────────────────────────────
+@router.message(Command("week"))
+@router.message(F.text.regexp(r"(?i)^моя неделя(?:\s|$)"))
+async def week_plan(message: Message, api: BotApiClient) -> None:
+    try:
+        payload = parse_week(message.text or "")
+    except ValueError:
+        await send(
+            message,
+            "Напишите, сколько минут готовы потратить на занятия. Добавьте до семи "
+            "периодов в пределах недели. Например\n\n"
+            "Моя неделя 180 минут\nТемы Python, базы данных\nПерерыв 15 минут\n"
+            "25.12.2027 18:00 21:00\n27.12.2027 18:00 21:00\n\n"
+            "Без строки с темами возьму цели из профиля. По умолчанию время московское, "
+            "перерыв между занятиями 15 минут. Для другого часового пояса добавьте строку "
+            "со смещением от всемирного времени, например «Время +05:00» для Екатеринбурга.",
+        )
+        return
+    result = await api.week(str(message.chat.id), payload)
+    if result is None:
+        await send(message, "Не удалось составить план. Проверьте подключение через /start.")
+        return
+    await send(message, f"<b>Моя неделя</b>\n{esc(result['detail'])}")
+    for step in result["steps"]:
+        lines = [f"<b>{esc(step['title'])}</b>", esc(step["when"]), esc(step["location"]),
+                 esc(step["reason"])]
+        if step["source_url"]:
+            lines.append(f'<a href="{esc(step["source_url"])}">У организатора</a>')
+        await send(message, "\n".join(filter(None, lines)))
+
+
 @router.message(Command("free"))
 @router.message(F.text.regexp(r"(?i)^свобод(?:ен|на)\s+\d{1,2}\."))
 async def available_feed(message: Message, api: BotApiClient) -> None:

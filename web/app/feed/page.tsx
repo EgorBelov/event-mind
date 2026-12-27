@@ -57,6 +57,7 @@ export default function FeedPage() {
     <main className="container">
       <div className="row" style={{ justifyContent: "space-between" }}>
         <h2 style={{ margin: "0 0 0.5rem" }}>Рекомендации</h2>
+        <Link href="/feed/week" className="btn">Моя неделя</Link>
         <button disabled={busy} onClick={() => load(selected)}>Обновить</button>
       </div>
       <form className="card" onSubmit={applyTime} onReset={() => load()}>

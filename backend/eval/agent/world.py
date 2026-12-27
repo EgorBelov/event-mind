@@ -53,7 +53,7 @@ from eventmind.application.recommender.use_cases import (
     recommendation_cache_key,
 )
 from eventmind.application.search.use_cases import NlSearch
-from eventmind.domain.events.availability import Availability
+from eventmind.domain.events.availability import Availability, WeekAvailability
 from eventmind.domain.events.entities import Event
 from eventmind.domain.events.schedule import visible_until
 from eventmind.domain.events.taxonomy import canonicalize_city
@@ -195,7 +195,7 @@ class World:
         now: datetime,
         exclude_interacted_by: int | None = None,
         topic_codes: tuple[str, ...] = (),
-        availability: Availability | None = None,
+        availability: Availability | WeekAvailability | None = None,
     ) -> list[Event]:
         excluded = (
             {eid for eid, action in self.user.interactions if action in _EXCLUDING}
@@ -218,7 +218,11 @@ class World:
             primary = [e for e in pool if e.embedding is not None]
             primary.sort(key=lambda e: (-cosine_similarity(user_embedding, e.embedding), e.id or 0))
         topics = set(topic_codes)
-        topical = [e for e in pool if topics.intersection(e.topics)]
+        topical = [
+            e for e in pool if topics.intersection(e.topics)
+            or (isinstance(availability, WeekAvailability)
+                and topics.intersection(t.lower() for t in e.tech_stack))
+        ]
         topical.sort(key=quality)
         if city and city not in ("any", "unknown"):
             topical.sort(key=lambda e: e.city != city and e.format not in ("online", "hybrid"))

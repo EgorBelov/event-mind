@@ -1,14 +1,9 @@
 """Разовая замена скрытого события. Используем только проверяемые признаки каталога."""
 from datetime import datetime, timedelta, timezone
 
-from eventmind.domain.events.entities import Event
+from eventmind.domain.events.entities import Event, event_level
 
 _MOSCOW = timezone(timedelta(hours=3))
-_LEVELS = {"beginner": 1, "junior": 1, "middle": 2, "advanced": 3, "senior": 3}
-
-
-def _level(event: Event) -> int | None:
-    return _LEVELS.get(event.level) or _LEVELS.get(event.seniority or "")
 
 
 def _other_time(original: Event, candidate: Event) -> bool:
@@ -46,7 +41,7 @@ def replacement_reason(
         return "Тема та же, а время другое."
     if reason == "practice" and candidate.event_type == "workshop":
         return "По этой теме есть практикум."
-    before, after = _level(original), _level(candidate)
+    before, after = event_level(original), event_level(candidate)
     if reason == "known" and before and after == before + 1:
         return "Здесь ту же тему разбирают на более сложном уровне."
     if reason == "hard" and before != 1 and after == 1:
