@@ -46,6 +46,7 @@ class RssSource:
     def _fetch_sync(self, limit: int) -> list[RawEventDraft]:
         drafts: list[RawEventDraft] = []
         seen: set[str] = set()
+        reserve: dict[str, RawEventDraft] = {}
         per_feed = max(1, limit // max(1, len(self._feed_urls)))
         for url in self._feed_urls:
             url = url.strip()
@@ -65,23 +66,29 @@ class RssSource:
 
             added = 0
             for entry in feed.entries:
-                if added >= per_feed or len(drafts) >= limit:
+                if len(drafts) >= limit or (added >= per_feed and len(reserve) >= limit):
                     break
                 title = (entry.get("title") or "").strip()
                 link = (entry.get("link") or "").strip()
                 if not title or not link or link in seen:
                     continue
-                seen.add(link)
                 description = (entry.get("summary") or entry.get("description") or "").strip()
                 published = (entry.get("published") or entry.get("updated") or "").strip()
                 parts = [p for p in (published, description) if p]
-                drafts.append(
-                    RawEventDraft(
-                        title=title,
-                        raw_description=" | ".join(parts) if parts else title,
-                        source_url=link,
-                    )
+                draft = RawEventDraft(
+                    title=title,
+                    raw_description=" | ".join(parts) if parts else title,
+                    source_url=link,
                 )
-                added += 1
+                if added < per_feed:
+                    drafts.append(draft)
+                    added += 1
+                    seen.add(link)
+                    reserve.pop(link, None)
+                else:
+                    # Не занимать квоту другой ленты. Если в ней окажется
+                    # та же ссылка, приоритет у её основного списка.
+                    reserve.setdefault(link, draft)
+        drafts.extend(list(reserve.values())[:max(0, limit - len(drafts))])
         _logger.info("rss_fetched", count=len(drafts), feeds=len(self._feed_urls))
         return drafts
