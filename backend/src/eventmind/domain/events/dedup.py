@@ -22,6 +22,7 @@ from typing import Literal
 DedupVerdict = Literal["duplicate", "uncertain", "distinct"]
 
 _WORD_RE = re.compile(r"\w+", re.UNICODE)
+_EDITION = re.compile(r"(?:^|\s)[#№]\s*0*(\d+)\b")
 _UNKNOWN_CITIES = frozenset({"", "any", "unknown"})
 
 
@@ -68,6 +69,11 @@ def judge_duplicate(
             return "distinct"
     known = city not in _UNKNOWN_CITIES and candidate.city not in _UNKNOWN_CITIES
     if known and city != candidate.city:
+        return "distinct"
+    # Высокая близость шаблонных анонсов не должна склеивать разные выпуски.
+    numbers = _EDITION.findall(title)
+    other = _EDITION.findall(candidate.title)
+    if len(numbers) == len(other) == 1 and numbers != other:
         return "distinct"
     if candidate.similarity >= policy.duplicate_similarity:
         return "duplicate"
