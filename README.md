@@ -187,6 +187,15 @@ Thompson-шум — ранжируем по контенту/качеству/с
 Bayesian-стат + прогрев user-эмбеддинга + инвалидация кэша. Hot-path
 `GET /recommendations` — read-only, из Redis-кэша (TTL 15 мин).
 
+**Скрытие встречи.** Применить миграцию `0014_event_hide` перед обновлением
+API и worker. В `POST /interactions` и `POST /bot/interactions` передать
+`action=hide`, `scope=event` и по желанию `reason` из списка `time`, `known`,
+`hard`, `practice`, `topic`. Отмена через `action=unhide`, `scope=event`.
+Причина хранится до отмены. Повтор не создаёт дубликат. Скрытие влияет
+только на ленту этого аккаунта, поиск и сохранённые события доступны.
+Старый `dislike` по-прежнему влияет на интересы. Обновить оба клиента,
+чтобы кнопка «Скрыть» использовала новое действие.
+
 ## REST API (обзор)
 
 `/api/v1`, JWT в httpOnly-cookie. Полная спецификация — `/docs` (OpenAPI).

@@ -205,3 +205,11 @@ async def test_feed_version_is_forwarded_by_keyboard_and_client(monkeypatch: pyt
     client, rec = _client_with(monkeypatch, lambda req: httpx.Response(200, json={"event": {}}))
     await client.explain("123", 1, feed_id=version)
     assert rec.requests[0].url.params["feed_id"] == version
+
+
+async def test_hide_reason_is_scoped_to_one_event(monkeypatch: pytest.MonkeyPatch) -> None:
+    client, rec = _client_with(monkeypatch, lambda req: httpx.Response(200, json={}))
+    assert await client.interact("42", 1, "hide", reason="time")
+    assert json.loads(rec.requests[0].content) == {
+        "event_id": 1, "chat_id": "42", "action": "hide", "reason": "time", "scope": "event",
+    }

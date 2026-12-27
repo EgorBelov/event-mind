@@ -127,7 +127,9 @@ async def interactions(
     use_case: Annotated[RecordInteraction, Depends(get_record_interaction_uc)],
 ) -> MessageResponse:
     user_id = await _require_account(resolve, payload.chat_id)
-    await use_case.execute(user_id, payload.event_id, payload.action)
+    await use_case.execute(
+        user_id, payload.event_id, payload.action, reason=payload.reason, scope=payload.scope
+    )
     return MessageResponse(detail="Учтено")
 
 

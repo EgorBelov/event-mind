@@ -88,10 +88,12 @@ export const api = {
   // recommendations & interactions
   recommendations: (limit = 20) =>
     request<Recommendation[]>("GET", `/api/v1/recommendations?limit=${limit}`),
-  interact: (eventId: number, action: "like" | "dislike" | "save" | "view") =>
+  interact: (eventId: number, action: "like" | "dislike" | "save" | "view" | "hide" | "unhide", reason?: string) =>
     request<MessageResponse>("POST", "/api/v1/interactions", {
       event_id: eventId,
       action,
+      reason,
+      scope: action === "hide" || action === "unhide" ? "event" : undefined,
     }),
 
   // search & events

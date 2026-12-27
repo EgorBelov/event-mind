@@ -56,7 +56,10 @@ async def record_interaction(
     use_case: Annotated[RecordInteraction, Depends(get_record_interaction_uc)],
 ) -> MessageResponse:
     assert current_user.id is not None
-    await use_case.execute(current_user.id, payload.event_id, payload.action)
+    await use_case.execute(
+        current_user.id, payload.event_id, payload.action,
+        reason=payload.reason, scope=payload.scope
+    )
     return MessageResponse(detail="Учтено")
 
 

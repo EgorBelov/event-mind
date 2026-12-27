@@ -186,3 +186,43 @@ async def test_live_summary_keeps_original_recommendation() -> None:
     assert result.reason_source == "feed" and result.reasons == item.reasons
     assert "python" in result.reasons[0].lower()
     assert sum(c.value for c in result.contributions) == pytest.approx(item.score, abs=0.0005)
+
+
+async def test_hide_for_time_keeps_topic() -> None:
+    from eval.agent.world import QueryEmbedding, build_stack
+
+    async def encode(_: str) -> list[float]:
+        return [1.0, 0.0]
+
+    chain = _live_chain()
+    world = World(
+        [
+            Event(
+                id=i,
+                title=f"Практикум Python {i}",
+                source="fixture",
+                topics=["python"],
+                description="Встреча для разработчиков",
+                date="",
+                city="any",
+                level="junior",
+                format="online",
+            )
+            for i in (1, 2)
+        ],
+        now=NOW,
+    )
+    world.user.profile.interests = ["python"]
+    stack = build_stack(world, agent_llm=chain, gateway=chain, embedding=QueryEmbedding(encode, 2))
+    shown = await stack.agent.execute(USER_ID, "Подбери мне встречи по моим интересам.")
+    assert shown.events and not shown.degraded
+    target = shown.events[0].id
+    reply = await stack.agent.execute(
+        USER_ID, "Скрой только первую встречу. Время неудобное, Python мне по-прежнему интересен."
+    )
+    calls = [c for c in reply.tool_calls if c.tool == "record_feedback" and c.status == "ok"]
+    assert calls and calls[0].arguments.get("reason") == "time"
+    assert world.user.interactions == [(target, "hide")]
+    assert not world.user.stats and world.user.profile.interests == ["python"]
+    remaining = await stack.recommendations.execute(USER_ID)
+    assert len(remaining) == 1 and remaining[0].event_id != target

@@ -226,11 +226,17 @@ class BotApiClient:
         except httpx.HTTPError:
             return []
 
-    async def interact(self, chat_id: str, event_id: int, action: str) -> bool:
+    async def interact(
+        self, chat_id: str, event_id: int, action: str, *, reason: str | None = None
+    ) -> bool:
         try:
             r = await self._post(
                 "/api/v1/bot/interactions",
-                {"chat_id": chat_id, "event_id": event_id, "action": action},
+                {
+                    "chat_id": chat_id, "event_id": event_id, "action": action,
+                    **({"scope": "event"} if action in {"hide", "unhide"} else {}),
+                    **({"reason": reason} if reason else {}),
+                },
             )
             return r.status_code == 200
         except httpx.HTTPError:

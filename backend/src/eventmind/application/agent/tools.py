@@ -41,6 +41,7 @@ from eventmind.domain.events.taxonomy import (
     city_label,
     slugify_code,
 )
+from eventmind.domain.recommender.feedback import HideReason
 from eventmind.domain.recommender.user_model import ProfileChanges, UserProfile
 
 _CONTROL_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
@@ -316,9 +317,20 @@ class GetProfileTool(AgentTool):
 # ── действия: оценка (сразу), правка профиля и настроек (с подтверждением) ───
 class FeedbackArgs(BaseModel):
     event_id: int = Field(ge=1)
-    action: Literal["like", "dislike", "save"] = Field(
-        description="like — нравится, save — сохранить, dislike — не показывать похожее"
+    action: Literal["like", "dislike", "save", "hide"] = Field(
+        description="hide — скрыть встречу, dislike — только явная просьба реже показывать похожее"
     )
+    reason: HideReason | None = Field(
+        default=None,
+        description="Только для hide. time — неудобное время, known — знакомо, hard — сложно, "
+        "practice — мало практики, topic — не интересует тема",
+    )
+
+    @model_validator(mode="after")
+    def reason_only_for_hide(self) -> FeedbackArgs:
+        if self.reason and self.action != "hide":
+            raise ValueError("Причину можно указать только при скрытии встречи")
+        return self
 
 
 class RecordFeedbackTool(AgentTool):
@@ -336,7 +348,12 @@ class RecordFeedbackTool(AgentTool):
         assert isinstance(args, FeedbackArgs)
         if args.event_id not in ctx.session.shown_event_ids:
             raise ToolError("Оценивать можно только события, показанные в этом диалоге")
-        await self._record.execute(ctx.user_id, args.event_id, args.action)
+        if args.action == "hide":
+            await self._record.execute(
+                ctx.user_id, args.event_id, "hide", reason=args.reason, scope="event"
+            )
+        else:
+            await self._record.execute(ctx.user_id, args.event_id, args.action)
         return ToolOutput(data={"ok": True, "event_id": args.event_id, "action": args.action})
 
 

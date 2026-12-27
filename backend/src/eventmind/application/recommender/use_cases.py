@@ -19,12 +19,10 @@ from eventmind.application.recommender.snapshots import Decision, save_decisions
 from eventmind.domain.events.entities import Event
 from eventmind.domain.events.schedule import visible_until
 from eventmind.domain.recommender.explain import explain_match
+from eventmind.domain.recommender.feedback import HideReason, check_feedback
 from eventmind.domain.recommender.scoring import EventFeatures, UserContext
 from eventmind.domain.recommender.user_model import merge_declared_topics
 from eventmind.domain.recommender.weights import ScoringWeights
-
-# Разрешённые действия feedback (like/save — позитив, dislike — негатив, view — лог).
-VALID_ACTIONS = frozenset({"like", "dislike", "save", "view"})
 
 
 def recommendation_cache_key(user_id: int) -> str:
@@ -219,11 +217,18 @@ class RecordInteraction:
         self._clock = clock
         self._weights = weights
 
-    async def execute(self, user_id: int, event_id: int, action: str) -> None:
-        if action not in VALID_ACTIONS:
-            raise ValueError(f"Недопустимое действие: {action!r}")
+    async def execute(
+        self, user_id: int, event_id: int, action: str, *,
+        reason: HideReason | None = None, scope: str | None = None,
+    ) -> None:
+        check_feedback(action, reason, scope)
         async with self._uow_factory() as uow:
-            await uow.record_interaction(user_id, event_id, action)
+            if action == "unhide":
+                await uow.remove_interactions(user_id, event_id, "hide")
+            elif action == "hide":
+                await uow.record_interaction(user_id, event_id, action, reason=reason)
+            else:
+                await uow.record_interaction(user_id, event_id, action)
             if action in ("like", "dislike", "save"):
                 codes = await uow.get_event_topic_codes(event_id)
                 await uow.apply_feedback_to_stats(

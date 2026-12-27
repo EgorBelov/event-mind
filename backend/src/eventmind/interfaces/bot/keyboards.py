@@ -137,3 +137,22 @@ def agent_confirm_keyboard(action_id: str) -> InlineKeyboardMarkup:
             ]
         ]
     )
+
+
+def hide_keyboard(event_id: int) -> InlineKeyboardMarkup:
+    kb = InlineKeyboardBuilder()
+    for reason, title in (
+        ("time", "Неудобное время"), ("known", "Уже знаю материал"),
+        ("hard", "Слишком сложно"), ("practice", "Хочу больше практики"),
+        ("topic", "Не интересует тема"), ("skip", "Скрыть без причины"),
+        ("cancel", "Отмена"),
+    ):
+        kb.button(text=title, callback_data=f"reason:{event_id}:{reason}")
+    kb.adjust(1)
+    return kb.as_markup()
+
+
+def undo_hide_keyboard(event_id: int) -> InlineKeyboardMarkup:
+    kb = InlineKeyboardBuilder()
+    kb.button(text="Отменить скрытие", callback_data=f"reason:{event_id}:undo")
+    return kb.as_markup()

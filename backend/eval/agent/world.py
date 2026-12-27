@@ -63,7 +63,7 @@ from eventmind.domain.recommender.user_model import UserProfile, combine_user_em
 from eventmind.domain.recommender.weights import ScoringWeights
 
 USER_ID = 1
-_EXCLUDING = ("like", "dislike", "save")
+_EXCLUDING = ("like", "dislike", "save", "hide")
 _POSITIVE = ("like", "save")
 
 EncodeQuery = Callable[[str], Awaitable[list[float]]]
@@ -273,7 +273,11 @@ class WorldUow:
         event = self._w.events.get(event_id)
         return list(event.topics) if event else []
 
-    async def record_interaction(self, user_id: int, event_id: int, action: str) -> None:
+    async def record_interaction(
+        self, user_id: int, event_id: int, action: str, *, reason: str | None = None
+    ) -> None:
+        if action == "hide" and (event_id, action) in self._w.user.interactions:
+            return
         self._w.user.interactions.append((event_id, action))
 
     async def apply_feedback_to_stats(

@@ -15,11 +15,13 @@ from sqlalchemy import (
     DateTime,
     Float,
     ForeignKey,
+    Index,
     Integer,
     String,
     Text,
     UniqueConstraint,
     func,
+    text,
 )
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
@@ -218,6 +220,12 @@ class RawEventModel(Base):
 # ── рекомендер (M4) ──────────────────────────────────────────────────────────
 class InteractionModel(Base):
     __tablename__ = "interactions"
+    __table_args__ = (
+        Index("uq_event_hide", "user_id", "event_id", unique=True,
+              postgresql_where=text("action = 'hide'")),
+    )
+
+    reason: Mapped[str | None] = mapped_column(String(24))
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
     user_id: Mapped[int] = mapped_column(

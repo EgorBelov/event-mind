@@ -45,10 +45,12 @@ from eventmind.interfaces.bot.keyboards import (
     feed_more_keyboard,
     feedback_keyboard,
     format_keyboard,
+    hide_keyboard,
     saved_item_keyboard,
     saved_more_keyboard,
     settings_keyboard,
     skip_about_keyboard,
+    undo_hide_keyboard,
 )
 from eventmind.interfaces.bot.telegram import send
 
@@ -328,15 +330,52 @@ async def on_feedback(callback: CallbackQuery, api: BotApiClient) -> None:
     chat_id = _chat_id(callback)
     data = callback.data or ""
     action, _, raw_id = data.partition(":")
-    api_action = {"like": "like", "save": "save", "hide": "dislike"}[action]
+    if action == "hide":
+        await callback.answer()
+        await send(
+            callback, "Почему хотите скрыть встречу? Ваши интересы останутся прежними.",
+            reply_markup=hide_keyboard(int(raw_id)),
+        )
+        return
     ok = False
     if chat_id is not None:
-        ok = await api.interact(chat_id, int(raw_id), api_action)
+        ok = await api.interact(chat_id, int(raw_id), action)
         if not ok and await _ensure_account(api, chat_id):
             # оценка из поиска до /start — аккаунт создаём на лету и повторяем
-            ok = await api.interact(chat_id, int(raw_id), api_action)
-    labels = {"like": "👍 учтено", "save": "⭐ сохранено", "hide": "👎 больше не покажу"}
+            ok = await api.interact(chat_id, int(raw_id), action)
+    labels = {"like": "👍 учтено", "save": "⭐ сохранено"}
     await callback.answer(labels[action] if ok else _SERVICE_DOWN, show_alert=not ok)
+
+
+@router.callback_query(
+    F.data.regexp(r"^reason:\d+:(time|known|hard|practice|topic|skip|cancel|undo)$")
+)
+async def on_hide_reason(callback: CallbackQuery, api: BotApiClient) -> None:
+    _, raw_id, reason = (callback.data or "").split(":")
+    if reason == "cancel":
+        await callback.answer("Ничего не изменилось")
+    else:
+        chat_id = _chat_id(callback)
+        action = "unhide" if reason == "undo" else "hide"
+        choice = None if reason in {"skip", "undo"} else reason
+        ok = False
+        if chat_id is not None:
+            ok = await api.interact(chat_id, int(raw_id), action, reason=choice)
+            if not ok and await _ensure_account(api, chat_id):
+                ok = await api.interact(chat_id, int(raw_id), action, reason=choice)
+        if not ok:
+            await callback.answer(_SERVICE_DOWN, show_alert=True)
+            return
+        await callback.answer()
+        if action == "hide":
+            await send(
+                callback, "Больше не покажем эту встречу в ленте.",
+                reply_markup=undo_hide_keyboard(int(raw_id)),
+            )
+        else:
+            await send(callback, "Встреча снова может появиться в ленте.")
+    if isinstance(callback.message, Message):
+        await callback.message.edit_reply_markup(reply_markup=None)
 
 
 @router.callback_query(F.data.regexp(r"^more:\d+(?::[0-9a-f]{24})?$"))

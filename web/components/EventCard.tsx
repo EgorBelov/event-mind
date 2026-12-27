@@ -2,11 +2,9 @@
 
 import { eventTime } from "@/lib/eventTime";
 import Link from "next/link";
-import { useState } from "react";
-import { api } from "@/lib/api";
+import { EventFeedback } from "./EventFeedback";
 import type { EventDetail } from "@/lib/types";
 
-type Action = "like" | "dislike" | "save";
 
 /** Компактная карточка события с оценками (помощник, сохранённое). */
 export function EventCard({
@@ -18,13 +16,6 @@ export function EventCard({
   actions?: boolean;
   extra?: React.ReactNode;
 }) {
-  const [chosen, setChosen] = useState<Action | null>(null);
-
-  async function act(action: Action) {
-    setChosen(action);
-    await api.interact(ev.id, action).catch(() => undefined);
-  }
-
   const text = ev.summary ?? ev.description;
   return (
     <article className="card">
@@ -49,22 +40,7 @@ export function EventCard({
         ))}
       </div>
       <div className="row" style={{ marginTop: "0.7rem" }}>
-        {actions && (
-          <>
-            <button className={chosen === "like" ? "primary" : ""} onClick={() => act("like")}>
-              👍
-            </button>
-            <button className={chosen === "save" ? "primary" : ""} onClick={() => act("save")}>
-              ⭐ Сохранить
-            </button>
-            <button
-              className={chosen === "dislike" ? "primary" : ""}
-              onClick={() => act("dislike")}
-            >
-              👎 Скрыть
-            </button>
-          </>
-        )}
+        {actions && <EventFeedback id={ev.id} />}
         {extra}
         {ev.source_url && (
           <a className="btn" href={ev.source_url} target="_blank" rel="noreferrer">

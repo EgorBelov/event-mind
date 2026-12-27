@@ -215,3 +215,56 @@ def test_explain_replays_the_feed_after_feedback(settings: Settings) -> None:
         assert total == pytest.approx(first["score"], abs=0.0005)
         missing = client.get(url, params={"feed_id": other["feed_id"]}).json()
         assert missing["reason_source"] == "unavailable" and not missing["contributions"]
+
+
+def test_hide_once_does_not_unlearn_the_topic(settings: Settings) -> None:
+    ids = _seed_events(settings.database_url)
+    event_id = ids[0]
+    with TestClient(create_app(settings)) as client:
+        _register(client, "time@example.com")
+        assert len(client.get("/api/v1/recommendations").json()) == 3
+        path = "/api/v1/interactions"
+        payload = {"action": "hide", "event_id": event_id, "scope": "event", "reason": "time"}
+        for bad in [{"reason": "wrong"}, {"scope": "profile"}, {"action": "dislike"}]:
+            assert client.post(path, json=payload | bad).status_code == 422
+        for _ in range(2):
+            assert client.post(path, json=payload).status_code == 200
+        assert asyncio.run(_count(settings.database_url, InteractionModel)) == 1
+        assert asyncio.run(_count(settings.database_url, UserTopicStatModel)) == 0
+        remaining = client.get("/api/v1/recommendations").json()
+        assert {it["event_id"] for it in remaining} == set(ids[1:])
+        assert all(it["topics"] == ["backend"] for it in remaining)
+        undo = {"action": "unhide", "event_id": event_id, "scope": "event"}
+        for _ in range(2):
+            assert client.post(path, json=undo).status_code == 200
+        assert asyncio.run(_count(settings.database_url, InteractionModel)) == 0
+        assert len(client.get("/api/v1/recommendations").json()) == 3
+
+
+def test_hide_in_telegram_undo_on_site(settings: Settings) -> None:
+    from tests.integration.test_bot_api import CHAT_ID, _key, _link_account
+
+    ids = _seed_events(settings.database_url)
+    with TestClient(create_app(settings)) as client:
+        _link_account(client, settings, "switch@example.com")
+        payload = {"event_id": ids[1], "action": "hide", "reason": "practice", "scope": "event"}
+        assert client.post("/api/v1/bot/interactions", json={**payload, "chat_id": CHAT_ID},
+                           headers=_key(settings)).status_code == 200
+        assert len(client.get("/api/v1/recommendations").json()) == 2
+
+        async def reason() -> str | None:
+            engine = create_async_engine(settings.database_url)
+            try:
+                async with engine.connect() as conn:
+                    return await conn.scalar(select(InteractionModel.reason))
+            finally:
+                await engine.dispose()
+
+        assert asyncio.run(reason()) == "practice"
+        undo = {"event_id": ids[1], "action": "unhide", "scope": "event"}
+        assert client.post("/api/v1/interactions", json=undo).status_code == 200
+        bot = client.get("/api/v1/bot/recommendations", params={"chat_id": CHAT_ID},
+                         headers=_key(settings))
+        assert len(bot.json()) == 3
+        assert client.post("/api/v1/interactions", json={**payload, "event_id": 999999}
+                           ).status_code == 422

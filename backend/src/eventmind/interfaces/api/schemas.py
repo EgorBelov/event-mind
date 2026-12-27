@@ -1,6 +1,8 @@
 """Pydantic-схемы запросов/ответов API (границы транспорта)."""
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import BaseModel, EmailStr, Field, computed_field, model_validator
 
 from eventmind.application.agent.session import PendingAction
@@ -9,6 +11,7 @@ from eventmind.application.recommender.explain import EventExplanation
 from eventmind.domain.accounts.entities import NotificationPreference, User
 from eventmind.domain.events.entities import Event
 from eventmind.domain.events.labels import public_text, topic
+from eventmind.domain.recommender.feedback import HideReason, check_feedback
 from eventmind.domain.recommender.user_model import UserProfile
 from eventmind.interfaces.api.presentation import CityResponse, EventResponse
 
@@ -94,8 +97,15 @@ class RecommendationResponse(EventResponse):
 
 
 class InteractionRequest(BaseModel):
-    event_id: int
-    action: str = Field(pattern="^(like|dislike|save|view)$")
+    event_id: int = Field(gt=0)
+    action: Literal["like", "dislike", "save", "view", "hide", "unhide"]
+    reason: HideReason | None = None
+    scope: Literal["event"] | None = None
+
+    @model_validator(mode="after")
+    def valid_feedback(self) -> InteractionRequest:
+        check_feedback(self.action, self.reason, self.scope)
+        return self
 
 
 class NotificationResponse(BaseModel):
@@ -276,10 +286,8 @@ class BotStatusResponse(BaseModel):
     user_id: int | None = None
 
 
-class BotInteractionRequest(BaseModel):
+class BotInteractionRequest(InteractionRequest):
     chat_id: str = Field(min_length=1, max_length=64)
-    event_id: int
-    action: str = Field(pattern="^(like|dislike|save|view)$")
 
 
 class BotRegisterRequest(BaseModel):

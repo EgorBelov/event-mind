@@ -10,6 +10,7 @@ from datetime import datetime
 from types import TracebackType
 
 from sqlalchemy import delete, func, select
+from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from eventmind.application.ports.recommender import BayesianStats, UserPrefs
@@ -135,8 +136,24 @@ class SqlAlchemyRecommendationUnitOfWork:
         )
         return [code for (code,) in rows.all()]
 
-    async def record_interaction(self, user_id: int, event_id: int, action: str) -> None:
-        self._s.add(InteractionModel(user_id=user_id, event_id=event_id, action=action))
+    async def record_interaction(
+        self, user_id: int, event_id: int, action: str, *, reason: str | None = None
+    ) -> None:
+        if action == "hide":
+            exists = await self._s.scalar(
+                select(EventModel.id).where(EventModel.id == event_id).with_for_update(
+                    read=True, key_share=True
+                )
+            )
+            if exists is None:
+                raise ValueError("Эта встреча больше недоступна")
+            await self._s.execute(
+                insert(InteractionModel)
+                .values(user_id=user_id, event_id=event_id, action=action, reason=reason)
+                .on_conflict_do_nothing()
+            )
+        else:
+            self._s.add(InteractionModel(user_id=user_id, event_id=event_id, action=action))
 
     async def apply_feedback_to_stats(
         self,

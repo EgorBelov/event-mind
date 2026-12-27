@@ -17,7 +17,7 @@ from eventmind.infrastructure.db.models import (
 from eventmind.infrastructure.db.schedule import upcoming
 
 # Уже оценённое не показываем снова (view — только лог, не исключает).
-_EXCLUDING_ACTIONS = ("like", "dislike", "save")
+_EXCLUDING_ACTIONS = ("like", "dislike", "save", "hide")
 
 
 def event_model_to_entity(m: EventModel, topics: list[str]) -> Event:
