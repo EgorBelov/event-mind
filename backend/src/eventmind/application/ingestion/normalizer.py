@@ -95,6 +95,15 @@ def _validate_iso_date(raw: object) -> str:
     return d.isoformat()
 
 
+def supported_date(date: str, source: str | None) -> str:
+    """Не присваивать дню без года календарь, выбранный моделью."""
+    if date and source is not None and not re.search(
+        rf"(?<!\d){re.escape(date[:4])}(?!\d)", source
+    ):
+        return ""
+    return date
+
+
 def _slug_list(values: list[str]) -> list[str]:
     out: list[str] = []
     seen: set[str] = set()
@@ -132,7 +141,7 @@ def postprocess(raw: NormalizedEvent, *, source: str | None = None) -> Normalize
     def _clamp(v: object) -> int | None:
         return max(1, min(10, int(v))) if isinstance(v, int | float) else None
 
-    date = _validate_iso_date(raw.date)
+    date = supported_date(_validate_iso_date(raw.date), source)
 
     # Defence-in-depth: «не событие» = одновременно нет даты/формата/города/типа.
     if topics:
@@ -144,7 +153,7 @@ def postprocess(raw: NormalizedEvent, *, source: str | None = None) -> Normalize
             topics = []
 
     start_at, end_at, date_only, utc_offset_minutes = parse_schedule(
-        date, raw.date, raw.end_at, city, source
+        date, raw.date, supported_date(raw.end_at.strip(), source), city, source
     )
     date_text = raw.date_text.strip()[:256]
     if source is not None and date_text not in source:

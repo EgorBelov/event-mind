@@ -11,20 +11,26 @@ from statistics import median
 from typing import Any
 
 from eval.audit.collect import CASES
+from eventmind.application.ingestion.normalizer import supported_date
 
-TECH = "Python PostgreSQL Kubernetes Docker SQL Wireshark React TypeScript PyTorch Go Java FastAPI Vue TensorFlow".split()
+TECH = (
+    "Python PostgreSQL Kubernetes Docker SQL Wireshark React TypeScript "
+    "PyTorch Go Java FastAPI Vue TensorFlow"
+).split()
 
 
 def mentions(text: str) -> set[str]:
     return {t.casefold() for t in TECH if re.search(rf"\b{t}\b", text, flags=re.I)}
 
 
-def score(path: Path) -> dict[str, Any]:
+def score(path: Path, *, check_year: bool = False) -> dict[str, Any]:
     data = json.loads(path.read_text())
     if data["meta"]["sha256"] != hashlib.sha256(CASES.read_bytes()).hexdigest():
         raise ValueError("Набор изменился")
     cases = json.loads(CASES.read_text())[data["meta"]["split"]]
     answers = data["answers"]
+    if data["meta"].get("variant"):
+        cases = {"profiles": cases["profiles"]}
     counts: dict[str, list[int]] = defaultdict(lambda: [0, 0, 0])
     errors = []
 
@@ -38,7 +44,7 @@ def score(path: Path) -> dict[str, Any]:
         if gold != actual:
             errors.append([key, field, sorted(actual-gold), sorted(gold-actual)])
 
-    for key, title, raw, _, gold in cases["events"]:
+    for key, title, raw, _, gold in cases.get("events", []):
         a = answers[key]
         add(key, "it", "yes" if gold else "", ["yes"] if a.get("is_event") else [])
         add(key, "all_it", "yes" if gold else "", ["yes"])
@@ -48,6 +54,8 @@ def score(path: Path) -> dict[str, Any]:
         add(key, "literal_event", stack, mentions(title+" "+raw))
         if not a.get("is_event"):
             a = {}
+        if check_year and not supported_date(a.get("date", ""), title+"\n"+raw):
+            a = dict(a, date="", start_at=None, end_at=None)
         add(key, "topics", topics, a.get("topics", []))
         add(key, "tech_stack", stack, a.get("tech_stack", []))
         for name, value in (("format", fmt), ("level", level), ("date", day)):
@@ -91,4 +99,10 @@ def score(path: Path) -> dict[str, Any]:
 
 
 if __name__ == "__main__":
-    print(json.dumps({Path(p).stem: score(Path(p)) for p in sys.argv[1:]}, indent=2))
+    report = {}
+    for arg in sys.argv[1:]:
+        path = Path(arg)
+        report[path.stem] = score(path)
+        if path.stem in ("dev", "test"):
+            report[path.stem+"_year"] = score(path, check_year=True)
+    print(json.dumps(report, indent=2))

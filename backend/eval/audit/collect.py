@@ -2,12 +2,12 @@
 import argparse
 import asyncio
 import hashlib
-from unittest.mock import patch
 import json
 from dataclasses import asdict
 from pathlib import Path
 from time import perf_counter
 from typing import Any
+from unittest.mock import patch
 
 from langchain_core.callbacks import get_usage_metadata_callback
 
