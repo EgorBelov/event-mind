@@ -21,3 +21,11 @@ async def test_search_does_not_remove_hard_constraints() -> None:
     for test in (False, True):
         result = await search(test)
         assert not result["violations"] and result["success"] == result["total"]
+
+
+def test_week_preserves_rare_goals_beyond_twenty() -> None:
+    from eval.audit.scenarios import week
+
+    for test in (False, True):
+        result = week(test)
+        assert not result["conflicts"] and result["coverage"] == 1
