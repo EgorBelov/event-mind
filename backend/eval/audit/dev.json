@@ -1,0 +1,414 @@
+{
+  "meta": {
+    "split": "dev",
+    "model": "GigaChat/GigaChat-4-708B-A41",
+    "sha256": "11b8503148c8b2bd1062ea465865790ae2cba5da3f1d134901c42ae95110d728"
+  },
+  "attempts": [
+    [
+      "h1",
+      "ok",
+      6.847,
+      1593,
+      231
+    ],
+    [
+      "g1",
+      "ok",
+      4.654,
+      1617,
+      396
+    ],
+    [
+      "y1",
+      "ok",
+      3.982,
+      1580,
+      309
+    ],
+    [
+      "d1",
+      "ok",
+      4.659,
+      1581,
+      420
+    ],
+    [
+      "d2",
+      "ok",
+      3.149,
+      1565,
+      201
+    ],
+    [
+      "d3",
+      "ok",
+      4.803,
+      1573,
+      337
+    ],
+    [
+      "d4",
+      "ok",
+      6.446,
+      1595,
+      766
+    ],
+    [
+      "d5",
+      "ok",
+      3.649,
+      1564,
+      261
+    ],
+    [
+      "a",
+      "ok",
+      2.643,
+      554,
+      140
+    ],
+    [
+      "b",
+      "ok",
+      3.075,
+      552,
+      148
+    ],
+    [
+      "c",
+      "ok",
+      2.228,
+      545,
+      133
+    ],
+    [
+      "d",
+      "ok",
+      2.304,
+      549,
+      122
+    ],
+    [
+      "e",
+      "ok",
+      1.638,
+      551,
+      118
+    ],
+    [
+      "f",
+      "ok",
+      1.571,
+      542,
+      89
+    ]
+  ],
+  "answers": {
+    "h1": {
+      "is_event": false,
+      "title": "",
+      "description": "",
+      "format": "offline",
+      "city": "moscow",
+      "level": "unknown",
+      "date": "",
+      "topics": [],
+      "event_type": "unknown",
+      "target_audience": "",
+      "tech_stack": [],
+      "seniority": "any",
+      "quality_score": 2,
+      "hype_score": 2,
+      "end_at": null,
+      "date_only": false,
+      "utc_offset_minutes": null,
+      "date_text": "28 октября 2026 – 22 февраля 2027 | Москва",
+      "start_at": null,
+      "summary": "Премия в области опыта сотрудников (Employee Experience) с приёмом заявок с октября 2026 по февраль 2027 в Москве. Событие относится к HR и управлению, а не к разработке ПО, данным или IT-инфраструктуре.",
+      "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "prompt_version": "normalizer-v5"
+    },
+    "g1": {
+      "is_event": true,
+      "title": "FOSDEM PGDay 2027",
+      "description": "2027-01-28 – 2027-01-29. Brussels, Belgium. PostgreSQL Europe will host FOSDEM PGDay 2027.",
+      "format": "offline",
+      "city": "brussels",
+      "level": "any",
+      "date": "2027-01-28",
+      "topics": [
+        "backend"
+      ],
+      "event_type": "conference",
+      "target_audience": "",
+      "tech_stack": [
+        "PostgreSQL"
+      ],
+      "seniority": "any",
+      "quality_score": 6,
+      "hype_score": 7,
+      "end_at": null,
+      "date_only": true,
+      "utc_offset_minutes": 180,
+      "date_text": "2027-01-28 – 2027-01-29. Brussels, Belgium.",
+      "start_at": "2027-01-28 00:00:00+03:00",
+      "summary": "Офлайн-конференция PostgreSQL Europe в Брюсселе, посвящённая PostgreSQL. Для разработчиков и администраторов баз данных. Ключевая тема — PostgreSQL и экосистема вокруг него.",
+      "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "prompt_version": "normalizer-v5"
+    },
+    "y1": {
+      "is_event": true,
+      "title": "Hamburg Python Pizza 2027",
+      "description": "Python Events. 27 Feb. 2027. Hamburg, Germany, and Online",
+      "format": "hybrid",
+      "city": "any",
+      "level": "unknown",
+      "date": "2027-02-27",
+      "topics": [
+        "backend"
+      ],
+      "event_type": "meetup",
+      "target_audience": "",
+      "tech_stack": [],
+      "seniority": "any",
+      "quality_score": 4,
+      "hype_score": 5,
+      "end_at": null,
+      "date_only": true,
+      "utc_offset_minutes": 180,
+      "date_text": "27 Feb. 2027. Hamburg, Germany, and Online",
+      "start_at": "2027-02-27 00:00:00+03:00",
+      "summary": "Офлайн-встреча Python-сообщества в Гамбурге с онлайн-трансляцией в формате пицца-митапа. Для Python-разработчиков и интересующихся экосистемой языка. Ключевая тема — разработка на Python.",
+      "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "prompt_version": "normalizer-v5"
+    },
+    "d1": {
+      "is_event": true,
+      "title": "Практикум для начинающих",
+      "description": "Онлайн 12.02.2027, 18:00–20:00 МСК. Разработка серверной части на Python и FastAPI.",
+      "format": "online",
+      "city": "any",
+      "level": "beginner",
+      "date": "2027-02-12",
+      "topics": [
+        "backend"
+      ],
+      "event_type": "workshop",
+      "target_audience": "",
+      "tech_stack": [
+        "Python",
+        "FastAPI"
+      ],
+      "seniority": "any",
+      "quality_score": 6,
+      "hype_score": 5,
+      "end_at": "2027-02-12 20:00:00+03:00",
+      "date_only": false,
+      "utc_offset_minutes": 180,
+      "date_text": "Онлайн 12.02.2027, 18:00–20:00 МСК",
+      "start_at": "2027-02-12 18:00:00+03:00",
+      "summary": "Онлайн-практикум для начинающих по разработке серверной части веб-приложений. Участники осваивают создание backend-сервисов на Python с использованием фреймворка FastAPI. Подходит тем, кто делает первые шаги в серверной разработке.",
+      "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "prompt_version": "normalizer-v5"
+    },
+    "d2": {
+      "is_event": false,
+      "title": "Новости разработки",
+      "description": "Запустили сервис на Go, ищем сотрудников. Собеседования 05.03.2027.",
+      "format": "unknown",
+      "city": "unknown",
+      "level": "unknown",
+      "date": "2027-03-05",
+      "topics": [],
+      "event_type": "unknown",
+      "target_audience": "",
+      "tech_stack": [],
+      "seniority": "any",
+      "quality_score": null,
+      "hype_score": null,
+      "end_at": null,
+      "date_only": true,
+      "utc_offset_minutes": 180,
+      "date_text": "Собеседования 05.03.2027.",
+      "start_at": "2027-03-05 00:00:00+03:00",
+      "summary": "",
+      "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "prompt_version": "normalizer-v5"
+    },
+    "d3": {
+      "is_event": true,
+      "title": "Вебинар по защите приложений",
+      "description": "Для опытных специалистов. 14 марта в 17:00 МСК. Кибербезопасность и анализ трафика с Wireshark.",
+      "format": "online",
+      "city": "unknown",
+      "level": "advanced",
+      "date": "2025-03-14",
+      "topics": [
+        "cybersecurity"
+      ],
+      "event_type": "webinar",
+      "target_audience": "",
+      "tech_stack": [
+        "Wireshark"
+      ],
+      "seniority": "any",
+      "quality_score": 6,
+      "hype_score": 7,
+      "end_at": null,
+      "date_only": false,
+      "utc_offset_minutes": 180,
+      "date_text": "14 марта в 17:00 МСК",
+      "start_at": "2025-03-14 17:00:00+03:00",
+      "summary": "Вебинар для опытных специалистов по защите приложений: кибербезопасность и анализ сетевого трафика с помощью Wireshark.",
+      "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "prompt_version": "normalizer-v5"
+    },
+    "d4": {
+      "is_event": true,
+      "title": "Митап DevOps",
+      "description": "Очно в Москве 2027-06-11 с 10:00 до 11:30. Разворачиваем контейнеры с Docker. Регистрация до 2027-06-08.",
+      "format": "offline",
+      "city": "moscow",
+      "level": "unknown",
+      "date": "2027-06-11",
+      "topics": [
+        "devops"
+      ],
+      "event_type": "meetup",
+      "target_audience": "",
+      "tech_stack": [
+        "Docker"
+      ],
+      "seniority": "any",
+      "quality_score": 6,
+      "hype_score": 6,
+      "end_at": "2027-06-11 11:30:00+03:00",
+      "date_only": false,
+      "utc_offset_minutes": 180,
+      "date_text": "Очно в Москве 2027-06-11 с 10:00 до 11:30",
+      "start_at": "2027-06-11 10:00:00+03:00",
+      "summary": "Очный митап DevOps в Москве, посвящённый разворачиванию контейнеров с Docker. Для DevOps-инженеров и разработчиков, интересующихся контейнеризацией и настройкой окружения.",
+      "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "prompt_version": "normalizer-v5"
+    },
+    "d5": {
+      "is_event": true,
+      "title": "Онлайн-конференция про машинное обучение",
+      "description": "",
+      "format": "online",
+      "city": "any",
+      "level": "unknown",
+      "date": "",
+      "topics": [
+        "ai_ml"
+      ],
+      "event_type": "conference",
+      "target_audience": "",
+      "tech_stack": [
+        "PyTorch"
+      ],
+      "seniority": "any",
+      "quality_score": 5,
+      "hype_score": 8,
+      "end_at": null,
+      "date_only": false,
+      "utc_offset_minutes": null,
+      "date_text": "Дату уточним",
+      "start_at": null,
+      "summary": "Онлайн-конференция о машинном обучении: обучение моделей с PyTorch. Для разработчиков и специалистов по данным, интересующихся практическим ML. Ключевая технология — PyTorch.",
+      "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+      "prompt_version": "normalizer-v5"
+    },
+    "a": {
+      "role": "разработчик",
+      "level": "junior",
+      "stack": [
+        "Python"
+      ],
+      "interests": [
+        "backend"
+      ],
+      "anti_interests": [
+        "frontend"
+      ],
+      "goals": [
+        "освоить Docker"
+      ]
+    },
+    "b": {
+      "role": "разработчик",
+      "level": "senior",
+      "stack": [
+        "Go"
+      ],
+      "interests": [
+        "devops",
+        "kubernetes"
+      ],
+      "anti_interests": [
+        "ai_ml"
+      ],
+      "goals": [
+        "изучить Kubernetes с нуля"
+      ]
+    },
+    "c": {
+      "role": "",
+      "level": "any",
+      "stack": [],
+      "interests": [
+        "cybersecurity"
+      ],
+      "anti_interests": [
+        "backend",
+        "frontend"
+      ],
+      "goals": []
+    },
+    "d": {
+      "role": "",
+      "level": "middle",
+      "stack": [
+        "SQL",
+        "Python"
+      ],
+      "interests": [
+        "ai_ml"
+      ],
+      "anti_interests": [],
+      "goals": [
+        "освоить PyTorch"
+      ]
+    },
+    "e": {
+      "role": "",
+      "level": "any",
+      "stack": [],
+      "interests": [
+        "backend"
+      ],
+      "anti_interests": [
+        "frontend"
+      ],
+      "goals": [
+        "изучить Go"
+      ]
+    },
+    "f": {
+      "role": "",
+      "level": "any",
+      "stack": [
+        "Docker",
+        "Kubernetes"
+      ],
+      "interests": [
+        "product"
+      ],
+      "anti_interests": [
+        "devops"
+      ],
+      "goals": []
+    }
+  }
+}
