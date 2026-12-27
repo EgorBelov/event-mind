@@ -1,0 +1,112 @@
+{
+  "retrieval": [
+    {
+      "candidates": [
+        1,
+        4
+      ],
+      "recall2": 0.5,
+      "violations": 1,
+      "displayed": [
+        1,
+        4
+      ],
+      "quality_only_recall2": 0.0
+    },
+    {
+      "candidates": [
+        1,
+        4
+      ],
+      "recall2": 0.5,
+      "violations": 1,
+      "displayed": [
+        1,
+        4
+      ],
+      "quality_only_recall2": 0.0
+    }
+  ],
+  "search": [
+    {
+      "success": 2,
+      "total": 6,
+      "violations": 4,
+      "ids": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "success": 2,
+      "total": 6,
+      "violations": 4,
+      "ids": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ]
+    }
+  ],
+  "week": [
+    {
+      "coverage": 0.5,
+      "conflicts": 0,
+      "best_single": 0.5
+    },
+    {
+      "coverage": 0.5,
+      "conflicts": 0,
+      "best_single": 0.5
+    }
+  ],
+  "replacements": {
+    "accepted": 5,
+    "rejected": 5
+  },
+  "duplicates": {
+    "gold": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "pred": [
+      true,
+      true,
+      false,
+      false
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "calendar": [
+    false,
+    false,
+    true,
+    true,
+    false
+  ],
+  "editions": [
+    false,
+    true,
+    true,
+    false,
+    true
+  ],
+  "week": [
+    {
+      "mean": 0.685,
+      "violations": 0,
+      "p95_ms": 0.5346
+    },
+    {
+      "mean": 0.66,
+      "violations": 0,
+      "p95_ms": 0.5296
+    }
+  ]
+}
