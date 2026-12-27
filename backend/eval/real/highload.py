@@ -50,25 +50,51 @@ TRACKS = {
 }
 
 
+TRACKS_2025 = {
+    "Архитектура и масштабируемость": TRACKS["Архитектура"],
+    "Базы данных и системы хранения": TRACKS["Базы данных и системы хранения"],
+    "Platform Engineering": TRACKS["Platform Engineering"],
+    "Языки программирования и технические стеки": (
+        "Интересуют языки программирования, компиляторы и среды выполнения.",
+        "Хочу понять, как выбор языка влияет на скорость работы программы и расход памяти.",
+    ),
+    "Безопасность высоконагруженных систем": TRACKS["Безопасность"],
+    "SRE и эксплуатация систем": TRACKS["Эксплуатация систем"],
+    "Data Engineering": TRACKS[
+        "BigData и инфраструктура машинного обучения (data engineering)"
+    ],
+    "GenAI и большие языковые модели (LLM)": TRACKS[
+        "Нейронные сети и искусственный интеллект (data science)"
+    ],
+}
+
+
 @dataclass
 class Study:
     events: list[CorpusEvent]
     personas: list[Persona]
     targets: dict[str, set[int]]
+    year: int = 2024
+
+    @property
+    def source(self) -> str:
+        return SOURCE.replace("2024", str(self.year))
 
 
 def fingerprint(event: CorpusEvent) -> str:
     return hashlib.sha256(f"{event.title}\n{event.description}".encode()).hexdigest()
 
 
-def sample(html: str, *, size: int = 5, seed: int = 42) -> Study:
+def sample(html: str, *, size: int = 5, seed: int = 42, year: int = 2024) -> Study:
+    tracks = {2024: TRACKS, 2025: TRACKS_2025}[year]
+    source = SOURCE.replace("2024", str(year))
     soup = BeautifulSoup(html, "lxml")
     rng = random.Random(seed)
     events: list[CorpusEvent] = []
     personas = []
     targets = {}
     seen: set[int] = set()
-    for number, (track, queries) in enumerate(TRACKS.items()):
+    for number, (track, queries) in enumerate(tracks.items()):
         group: dict[int, CorpusEvent] = {}
         for block in soup.select(".thesis__block"):
             heading = block.select_one(".thesis__block-title")
@@ -80,15 +106,17 @@ def sample(html: str, *, size: int = 5, seed: int = 42) -> Study:
                 desc = card.select_one(".thesis__text")
                 if not a or not desc or not card.select_one(".thesis__item-status--adopted"):
                     continue
-                m = re.fullmatch(r"/moscow/2024/abstracts/(\d+)", str(a["href"]))
+                m = re.fullmatch(rf"/moscow/{year}/abstracts/(\d+)", str(a["href"]))
                 if not m or int(m[1]) in seen:
                     continue
                 title = " ".join(a.stripped_strings)
                 text = " ".join(desc.get_text(" ", strip=True).split())
+                if year == 2025:
+                    text = re.sub(r"https?://\S+", "", text).strip()
                 if title and text:
                     group[int(m[1])] = CorpusEvent(
                         id=int(m[1]), title=title, description=text,
-                        source="highload2024", source_url=f"{SOURCE}/{m[1]}",
+                        source=f"highload{year}", source_url=f"{source}/{m[1]}",
                     )
         if len(group) < size:
             raise ValueError(f"Недостаточно докладов в секции {track}")
@@ -101,7 +129,7 @@ def sample(html: str, *, size: int = 5, seed: int = 42) -> Study:
             targets[pid] = set(ids)
     if len({fingerprint(e) for e in events}) != len(events):
         raise ValueError("Повтор описания")
-    return Study(sorted(events, key=lambda e: e.id), personas, targets)
+    return Study(sorted(events, key=lambda e: e.id), personas, targets, year)
 
 
 def review_sheet(study: Study, output: Path, *, seed: int = 42) -> None:

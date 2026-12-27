@@ -112,3 +112,31 @@ async def test_week_in_telegram(monkeypatch: pytest.MonkeyPatch) -> None:
     api.week.return_value = None
     await handlers.week_plan(message, api)
     assert "Не удалось составить" in sent.call_args.args[1]
+
+
+@pytest.mark.parametrize(("response", "expected"), [
+    (None, "Общая лента"), ([], "пока нет"),
+    ([{"event_id": 8, "title": "Разбор примеров", "feed_id": "a" * 24}], "Разбор примеров"),
+])
+async def test_task_feed(monkeypatch: pytest.MonkeyPatch, response, expected) -> None:
+    sent = AsyncMock()
+    monkeypatch.setattr(handlers, "send", sent)
+    message = SimpleNamespace(chat=SimpleNamespace(id=42), text="Задача: ускорить поиск")
+    api = AsyncMock()
+    api.task_feed.return_value = response
+    await handlers.task_feed(message, api)
+    api.task_feed.assert_awaited_once_with("42", "ускорить поиск", new_topic=False)
+    assert expected in sent.call_args.args[1]
+    message.text = "/task"
+    await handlers.task_feed(message, api)
+    assert "500 знаков" in sent.call_args.args[1]
+    api.task_feed.assert_awaited_once()
+
+
+async def test_new_topic_russian_shortcut(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(handlers, "send", AsyncMock())
+    message = SimpleNamespace(chat=SimpleNamespace(id=42), text="Новая тема — анализ данных")
+    api = AsyncMock()
+    api.task_feed.return_value = []
+    await handlers.task_feed(message, api)
+    api.task_feed.assert_awaited_once_with("42", "анализ данных", new_topic=True)

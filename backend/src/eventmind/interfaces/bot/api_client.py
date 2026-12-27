@@ -221,6 +221,20 @@ class BotApiClient:
             return None
 
     # ── лента и feedback ──────────────────────────────────────────────────────
+    async def task_feed(
+        self, chat_id: str, task: str, *, new_topic: bool = False,
+    ) -> list[dict[str, Any]] | None:
+        try:
+            response = await self._post(
+                "/api/v1/bot/recommendations/task", {"task": task, "new_topic": new_topic},
+                params={"chat_id": chat_id},
+            )
+            response.raise_for_status()
+            items = response.json()
+            return items if isinstance(items, list) else None
+        except (httpx.HTTPError, ValueError):
+            return None
+
     async def week(self, chat_id: str, plan: dict[str, Any]) -> dict[str, Any] | None:
         try:
             response = await self._post(

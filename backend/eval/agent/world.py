@@ -195,6 +195,7 @@ class World:
         now: datetime,
         exclude_interacted_by: int | None = None,
         topic_codes: tuple[str, ...] = (),
+        only_ids: tuple[int, ...] | None = None,
         availability: Availability | WeekAvailability | None = None,
     ) -> list[Event]:
         excluded = (
@@ -205,6 +206,7 @@ class World:
         pool = [
             e for e in self.events.values()
             if self._upcoming(e, now) and e.id not in excluded
+            and (only_ids is None or e.id in only_ids)
             and (availability is None or availability.fits(
                 e.start_at, e.end_at, date_only=e.date_only, now=now
             ))

@@ -1,0 +1,916 @@
+{
+  "meta": {
+    "signature": "2ae64d502a49552388d63ef017d136cb941358c133ae1193ccb1b185b5cbcd4c",
+    "model": "GigaChat/GigaChat-4-708B-A41"
+  },
+  "events": {
+    "15884": {
+      "topics": [
+        "ai_ml"
+      ],
+      "tech_stack": [],
+      "quality_score": 7,
+      "hype_score": 8
+    },
+    "15898": {
+      "topics": [
+        "ai_ml"
+      ],
+      "tech_stack": [
+        "GPT",
+        "LLM",
+        "RAG"
+      ],
+      "quality_score": 8,
+      "hype_score": 9
+    },
+    "16117": {
+      "topics": [
+        "devops"
+      ],
+      "tech_stack": [],
+      "quality_score": 6,
+      "hype_score": 5
+    },
+    "16128": {
+      "topics": [
+        "devops",
+        "cybersecurity"
+      ],
+      "tech_stack": [
+        "CI/CD"
+      ],
+      "quality_score": 7,
+      "hype_score": 8
+    },
+    "16182": {
+      "topics": [
+        "devops"
+      ],
+      "tech_stack": [],
+      "quality_score": 7,
+      "hype_score": 7
+    },
+    "16210": {
+      "topics": [
+        "devops",
+        "ai_ml"
+      ],
+      "tech_stack": [],
+      "quality_score": 8,
+      "hype_score": 8
+    },
+    "16279": {
+      "topics": [
+        "cybersecurity",
+        "devops"
+      ],
+      "tech_stack": [],
+      "quality_score": 8,
+      "hype_score": 8
+    },
+    "16356": {
+      "topics": [
+        "devops"
+      ],
+      "tech_stack": [],
+      "quality_score": 7,
+      "hype_score": 7
+    },
+    "16360": {
+      "topics": [
+        "backend",
+        "devops"
+      ],
+      "tech_stack": [
+        "PostgreSQL",
+        "Redis",
+        "Valkey",
+        "Ya Go"
+      ],
+      "quality_score": 9,
+      "hype_score": 8
+    },
+    "16369": {
+      "topics": [
+        "ai_ml",
+        "backend",
+        "devops"
+      ],
+      "tech_stack": [
+        "Kafka",
+        "Triton Server",
+        "FastConformer",
+        "Whisper"
+      ],
+      "quality_score": 9,
+      "hype_score": 8
+    },
+    "16372": {
+      "topics": [],
+      "tech_stack": [],
+      "quality_score": null,
+      "hype_score": null
+    },
+    "16414": {
+      "topics": [
+        "ai_ml"
+      ],
+      "tech_stack": [
+        "MCP",
+        "LLM",
+        "OpenAI",
+        "Anthropic",
+        "Telegram Bot API"
+      ],
+      "quality_score": 8,
+      "hype_score": 9
+    },
+    "16426": {
+      "topics": [
+        "backend",
+        "devops"
+      ],
+      "tech_stack": [],
+      "quality_score": 8,
+      "hype_score": 7
+    },
+    "16439": {
+      "topics": [
+        "devops"
+      ],
+      "tech_stack": [],
+      "quality_score": 7,
+      "hype_score": 7
+    },
+    "16554": {
+      "topics": [
+        "ai_ml",
+        "data_science"
+      ],
+      "tech_stack": [
+        "LLM",
+        "RAG",
+        "GraphRAG",
+        "LightRAG"
+      ],
+      "quality_score": 9,
+      "hype_score": 9
+    },
+    "16557": {
+      "topics": [
+        "devops",
+        "backend"
+      ],
+      "tech_stack": [
+        "Kubernetes",
+        "CR"
+      ],
+      "quality_score": 8,
+      "hype_score": 7
+    },
+    "16572": {
+      "topics": [
+        "ai_ml",
+        "data_science"
+      ],
+      "tech_stack": [],
+      "quality_score": 7,
+      "hype_score": 7
+    },
+    "16592": {
+      "topics": [
+        "ai_ml"
+      ],
+      "tech_stack": [],
+      "quality_score": 6,
+      "hype_score": 7
+    },
+    "16642": {
+      "topics": [
+        "backend"
+      ],
+      "tech_stack": [
+        "Protocol Buffers",
+        "FlatBuffers",
+        "Go",
+        "gRPC"
+      ],
+      "quality_score": 8,
+      "hype_score": 6
+    },
+    "16648": {
+      "topics": [
+        "backend",
+        "devops"
+      ],
+      "tech_stack": [
+        "YTsaurus",
+        "Raft"
+      ],
+      "quality_score": 8,
+      "hype_score": 7
+    },
+    "16701": {
+      "topics": [
+        "devops",
+        "data_science"
+      ],
+      "tech_stack": [
+        "Proxmox",
+        "ceph",
+        "Deckhouse CE"
+      ],
+      "quality_score": null,
+      "hype_score": null
+    },
+    "16783": {
+      "topics": [
+        "backend"
+      ],
+      "tech_stack": [],
+      "quality_score": 8,
+      "hype_score": 7
+    },
+    "16793": {
+      "topics": [
+        "devops",
+        "cybersecurity"
+      ],
+      "tech_stack": [
+        "Kubernetes",
+        "GitLab",
+        "SSO",
+        "IAM",
+        "Open Source"
+      ],
+      "quality_score": 8,
+      "hype_score": 8
+    },
+    "16794": {
+      "topics": [
+        "frontend",
+        "backend"
+      ],
+      "tech_stack": [
+        "Rust",
+        "WebAssembly",
+        "JavaScript",
+        "wasm-bindgen",
+        "2D Canvas"
+      ],
+      "quality_score": 8,
+      "hype_score": 7
+    },
+    "16802": {
+      "topics": [
+        "data_science",
+        "backend"
+      ],
+      "tech_stack": [
+        "Apache Flink",
+        "YTsaurus"
+      ],
+      "quality_score": 8,
+      "hype_score": 7
+    },
+    "16803": {
+      "topics": [
+        "backend"
+      ],
+      "tech_stack": [
+        "PHP",
+        "Golang",
+        "Node.js",
+        "Python"
+      ],
+      "quality_score": 8,
+      "hype_score": 7
+    },
+    "16819": {
+      "topics": [
+        "backend",
+        "devops"
+      ],
+      "tech_stack": [
+        "Tarantool",
+        "RAFT",
+        "Paxos"
+      ],
+      "quality_score": 8,
+      "hype_score": 7
+    },
+    "16825": {
+      "topics": [
+        "backend",
+        "devops"
+      ],
+      "tech_stack": [],
+      "quality_score": 7,
+      "hype_score": 7
+    },
+    "16845": {
+      "topics": [
+        "ai_ml"
+      ],
+      "tech_stack": [],
+      "quality_score": 8,
+      "hype_score": 9
+    },
+    "16855": {
+      "topics": [
+        "backend"
+      ],
+      "tech_stack": [],
+      "quality_score": 6,
+      "hype_score": 6
+    },
+    "16856": {
+      "topics": [
+        "devops"
+      ],
+      "tech_stack": [
+        "Open vSwitch",
+        "GoBGP",
+        "Kubernetes",
+        "EVPN"
+      ],
+      "quality_score": 8,
+      "hype_score": 7
+    },
+    "16871": {
+      "topics": [
+        "devops"
+      ],
+      "tech_stack": [],
+      "quality_score": 8,
+      "hype_score": 7
+    },
+    "16874": {
+      "topics": [
+        "devops",
+        "cybersecurity"
+      ],
+      "tech_stack": [
+        "WireGuard",
+        "SSH",
+        "GitLab",
+        "Victoria Metrics",
+        "Grafana",
+        "Vector",
+        "Victoria Logs"
+      ],
+      "quality_score": 8,
+      "hype_score": 7
+    },
+    "16883": {
+      "topics": [
+        "ai_ml"
+      ],
+      "tech_stack": [],
+      "quality_score": 7,
+      "hype_score": 8
+    },
+    "16897": {
+      "topics": [
+        "devops",
+        "cybersecurity"
+      ],
+      "tech_stack": [
+        "Kubernetes",
+        "Kyverno",
+        "CI/CD"
+      ],
+      "quality_score": 8,
+      "hype_score": 8
+    },
+    "16925": {
+      "topics": [
+        "devops"
+      ],
+      "tech_stack": [
+        "Kubernetes",
+        "CRD"
+      ],
+      "quality_score": 8,
+      "hype_score": 8
+    },
+    "16962": {
+      "topics": [
+        "ai_ml",
+        "backend"
+      ],
+      "tech_stack": [
+        "LLM",
+        "Mixture-of-Experts"
+      ],
+      "quality_score": 8,
+      "hype_score": 9
+    },
+    "16965": {
+      "topics": [
+        "ai_ml"
+      ],
+      "tech_stack": [
+        "RAG",
+        "языковые модели"
+      ],
+      "quality_score": 8,
+      "hype_score": 9
+    },
+    "16981": {
+      "topics": [
+        "devops",
+        "backend"
+      ],
+      "tech_stack": [
+        "Perforator",
+        "Kubernetes"
+      ],
+      "quality_score": 7,
+      "hype_score": 7
+    },
+    "17114": {
+      "topics": [
+        "developer_tools",
+        "ai_ml"
+      ],
+      "tech_stack": [],
+      "quality_score": 7,
+      "hype_score": 8
+    }
+  },
+  "profiles": {
+    "1-direct": {
+      "role": "",
+      "level": "any",
+      "stack": [],
+      "interests": [
+        "backend"
+      ],
+      "anti_interests": [],
+      "goals": []
+    },
+    "1-task": {
+      "role": "",
+      "level": "any",
+      "stack": [],
+      "interests": [
+        "backend",
+        "devops"
+      ],
+      "anti_interests": [],
+      "goals": [
+        "научиться делить большой сервис на части и выдерживать рост числа запросов"
+      ]
+    },
+    "2-direct": {
+      "role": "",
+      "level": "any",
+      "stack": [
+        "SQL"
+      ],
+      "interests": [
+        "backend",
+        "data_science"
+      ],
+      "anti_interests": [],
+      "goals": []
+    },
+    "2-task": {
+      "role": "",
+      "level": "any",
+      "stack": [],
+      "interests": [],
+      "anti_interests": [],
+      "goals": [
+        "быстрее находить записи в больших таблицах",
+        "не терять изменения при сбоях"
+      ]
+    },
+    "3-direct": {
+      "role": "",
+      "level": "any",
+      "stack": [],
+      "interests": [
+        "devops",
+        "developer_tools"
+      ],
+      "anti_interests": [],
+      "goals": []
+    },
+    "3-task": {
+      "role": "",
+      "level": "any",
+      "stack": [],
+      "interests": [
+        "devops"
+      ],
+      "anti_interests": [],
+      "goals": [
+        "дать командам единый способ самостоятельно создавать окружения и запускать сервисы"
+      ]
+    },
+    "4-direct": {
+      "role": "",
+      "level": "any",
+      "stack": [],
+      "interests": [
+        "developer_tools"
+      ],
+      "anti_interests": [],
+      "goals": []
+    },
+    "4-task": {
+      "role": "",
+      "level": "any",
+      "stack": [],
+      "interests": [],
+      "anti_interests": [],
+      "goals": [
+        "понять, как выбор языка влияет на скорость работы программы и расход памяти"
+      ]
+    },
+    "5-direct": {
+      "role": "",
+      "level": "any",
+      "stack": [],
+      "interests": [
+        "cybersecurity"
+      ],
+      "anti_interests": [],
+      "goals": []
+    },
+    "5-task": {
+      "role": "",
+      "level": "any",
+      "stack": [],
+      "interests": [
+        "cybersecurity"
+      ],
+      "anti_interests": [],
+      "goals": [
+        "выявлять угрозы и предотвращать утечки информации в рабочих сервисах"
+      ]
+    },
+    "6-direct": {
+      "role": "",
+      "level": "any",
+      "stack": [],
+      "interests": [
+        "devops"
+      ],
+      "anti_interests": [],
+      "goals": []
+    },
+    "6-task": {
+      "role": "",
+      "level": "any",
+      "stack": [],
+      "interests": [],
+      "anti_interests": [],
+      "goals": [
+        "быстрее замечать неполадки",
+        "быстрее восстанавливать работу после сбоев"
+      ]
+    },
+    "7-direct": {
+      "role": "",
+      "level": "any",
+      "stack": [],
+      "interests": [
+        "data_science",
+        "ai_ml",
+        "devops"
+      ],
+      "anti_interests": [],
+      "goals": []
+    },
+    "7-task": {
+      "role": "",
+      "level": "any",
+      "stack": [],
+      "interests": [
+        "data_science",
+        "ai_ml"
+      ],
+      "anti_interests": [],
+      "goals": [
+        "наладить сбор и обработку больших потоков записей для обучения моделей"
+      ]
+    },
+    "8-direct": {
+      "role": "",
+      "level": "any",
+      "stack": [],
+      "interests": [
+        "ai_ml"
+      ],
+      "anti_interests": [],
+      "goals": []
+    },
+    "8-task": {
+      "role": "",
+      "level": "any",
+      "stack": [],
+      "interests": [
+        "ai_ml",
+        "data_science"
+      ],
+      "anti_interests": [],
+      "goals": [
+        "освоить машинное обучение",
+        "научить программу понимать тексты",
+        "научить программу отвечать на вопросы",
+        "научить программу делать прогнозы"
+      ]
+    }
+  },
+  "attempts": [
+    [
+      "events",
+      "15884",
+      "ok"
+    ],
+    [
+      "events",
+      "15898",
+      "ok"
+    ],
+    [
+      "events",
+      "16117",
+      "ok"
+    ],
+    [
+      "events",
+      "16128",
+      "ok"
+    ],
+    [
+      "events",
+      "16182",
+      "ok"
+    ],
+    [
+      "events",
+      "16210",
+      "ok"
+    ],
+    [
+      "events",
+      "16279",
+      "ok"
+    ],
+    [
+      "events",
+      "16356",
+      "ok"
+    ],
+    [
+      "events",
+      "16360",
+      "ok"
+    ],
+    [
+      "events",
+      "16369",
+      "ok"
+    ],
+    [
+      "events",
+      "16372",
+      "ok"
+    ],
+    [
+      "events",
+      "16414",
+      "ok"
+    ],
+    [
+      "events",
+      "16426",
+      "ok"
+    ],
+    [
+      "events",
+      "16439",
+      "ok"
+    ],
+    [
+      "events",
+      "16554",
+      "ok"
+    ],
+    [
+      "events",
+      "16557",
+      "ok"
+    ],
+    [
+      "events",
+      "16572",
+      "ok"
+    ],
+    [
+      "events",
+      "16592",
+      "ok"
+    ],
+    [
+      "events",
+      "16642",
+      "ok"
+    ],
+    [
+      "events",
+      "16648",
+      "ok"
+    ],
+    [
+      "events",
+      "16701",
+      "ok"
+    ],
+    [
+      "events",
+      "16783",
+      "ok"
+    ],
+    [
+      "events",
+      "16793",
+      "ok"
+    ],
+    [
+      "events",
+      "16794",
+      "ok"
+    ],
+    [
+      "events",
+      "16802",
+      "ok"
+    ],
+    [
+      "events",
+      "16803",
+      "ok"
+    ],
+    [
+      "events",
+      "16819",
+      "ok"
+    ],
+    [
+      "events",
+      "16825",
+      "ok"
+    ],
+    [
+      "events",
+      "16845",
+      "ok"
+    ],
+    [
+      "events",
+      "16855",
+      "ok"
+    ],
+    [
+      "events",
+      "16856",
+      "ok"
+    ],
+    [
+      "events",
+      "16871",
+      "ok"
+    ],
+    [
+      "events",
+      "16874",
+      "ok"
+    ],
+    [
+      "events",
+      "16883",
+      "ok"
+    ],
+    [
+      "events",
+      "16897",
+      "ok"
+    ],
+    [
+      "events",
+      "16925",
+      "ok"
+    ],
+    [
+      "events",
+      "16962",
+      "ok"
+    ],
+    [
+      "events",
+      "16965",
+      "ok"
+    ],
+    [
+      "events",
+      "16981",
+      "ok"
+    ],
+    [
+      "events",
+      "17114",
+      "ok"
+    ],
+    [
+      "profiles",
+      "1-direct",
+      "ok"
+    ],
+    [
+      "profiles",
+      "1-task",
+      "RateLimitError"
+    ],
+    [
+      "profiles",
+      "1-task",
+      "ok"
+    ],
+    [
+      "profiles",
+      "2-direct",
+      "ok"
+    ],
+    [
+      "profiles",
+      "2-task",
+      "ok"
+    ],
+    [
+      "profiles",
+      "3-direct",
+      "ok"
+    ],
+    [
+      "profiles",
+      "3-task",
+      "ok"
+    ],
+    [
+      "profiles",
+      "4-direct",
+      "ok"
+    ],
+    [
+      "profiles",
+      "4-task",
+      "ok"
+    ],
+    [
+      "profiles",
+      "5-direct",
+      "ok"
+    ],
+    [
+      "profiles",
+      "5-task",
+      "ok"
+    ],
+    [
+      "profiles",
+      "6-direct",
+      "ok"
+    ],
+    [
+      "profiles",
+      "6-task",
+      "ok"
+    ],
+    [
+      "profiles",
+      "7-direct",
+      "ok"
+    ],
+    [
+      "profiles",
+      "7-task",
+      "ok"
+    ],
+    [
+      "profiles",
+      "8-direct",
+      "ok"
+    ],
+    [
+      "profiles",
+      "8-task",
+      "ok"
+    ]
+  ]
+}

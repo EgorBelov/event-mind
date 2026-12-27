@@ -93,3 +93,6 @@ class SentenceTransformerEmbeddingProvider:
 
     async def embed_text(self, text: str) -> list[float]:
         return (await self.embed_texts([text]))[0]
+
+    async def embed_once(self, text: str) -> list[float]:
+        return (await asyncio.to_thread(self._encode_sync, [text]))[0]

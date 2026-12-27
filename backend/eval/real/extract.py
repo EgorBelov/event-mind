@@ -16,8 +16,10 @@ from eventmind.application.recommender.profile_extractor import ProfileExtractor
 from eventmind.config import Settings
 from eventmind.infrastructure.llm.providers import create_llm_chain
 
+
 # Из общего заголовка программы. Секция и имена докладчиков сюда не попадают.
-CONTEXT = "Доклад из программы конференции HighLoad++ 2024 в Москве."
+def context(study: Study) -> str:
+    return f"Доклад из программы конференции HighLoad++ {study.year} в Москве."
 
 
 def signature(study: Study) -> str:
@@ -26,7 +28,7 @@ def signature(study: Study) -> str:
         "profiles": [(p.id, p.about) for p in study.personas],
         "prompt": PROMPT_VERSION,
         "profile": 1,
-        "context": CONTEXT,
+        "context": context(study),
     }
     return hashlib.sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest()
 
@@ -92,7 +94,8 @@ async def extract(study: Study, path: Path) -> None:
     async def event_at(index: int) -> dict[str, Any]:
         event = study.events[index]
         result = await normalizer.normalize(
-            title=event.title, raw_description=f"{CONTEXT}\n{event.description}", source_url=None,
+            title=event.title, raw_description=f"{context(study)}\n{event.description}",
+            source_url=None,
         )
         return {
             "topics": result.topics, "tech_stack": result.tech_stack,

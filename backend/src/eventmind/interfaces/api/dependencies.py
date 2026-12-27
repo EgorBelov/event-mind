@@ -211,6 +211,7 @@ def get_recommendations_uc(container: ContainerDep) -> GetRecommendations:
         container.clock,
         container.recommender_config,
         container.scoring_weights,
+        encoder=container.embedding,
     )
 
 

@@ -474,3 +474,51 @@ def test_week_both_channels_filter_before_limit_and_preserve_profile(settings: S
         _register(client, "week-limit@example.com")
         best = client.post(url, json={**body, "skills": ["Redis"]}).json()
         assert [step["event_id"] for step in best["steps"]] == [ids[2]]
+
+
+def test_task_feed_for_both_channels(settings: Settings, monkeypatch: pytest.MonkeyPatch) -> None:
+    from unittest.mock import AsyncMock
+
+    from eventmind.infrastructure.embedding.minilm import SentenceTransformerEmbeddingProvider
+    from tests.integration.test_bot_api import CHAT_ID, _key, _link_account
+
+    ids = _seed_events(settings.database_url)
+    embed = AsyncMock(return_value=VEC)
+    monkeypatch.setattr(SentenceTransformerEmbeddingProvider, "embed_once", embed)
+    url = "/api/v1/recommendations/task"
+    bot = "/api/v1/bot/recommendations/task"
+    body = {"task": "Научиться разделять сервисы"}
+    with TestClient(create_app(settings)) as client:
+        assert client.post(url, json=body).status_code == 401
+        _link_account(client, settings, "task@example.com")
+        before = client.get("/api/v1/recommendations").json()
+        for bad in ({"user_id": 5}, {"task": "  "}, {"task": "a" * 501}):
+            assert client.post(url, json={**body, **bad}).status_code == 422
+        embed.assert_not_awaited()
+        found = client.post(url, json=body).json()
+        assert [x["event_id"] for x in found] == ids
+        assert "запросу" in found[0]["reasons"][0]
+        other = client.post(bot, params={"chat_id": CHAT_ID}, headers=_key(settings), json=body)
+        assert [x["event_id"] for x in other.json()] == ids
+        fresh = client.post(url, json={**body, "new_topic": True}).json()
+        assert [x["event_id"] for x in fresh] == ids
+        assert client.get("/api/v1/recommendations").json() == before
+        assert client.post("/api/v1/interactions", json={
+            "action": "hide", "event_id": ids[0], "scope": "event", "reason": "time",
+        }).status_code == 200
+        swap = client.get(
+            f"/api/v1/recommendations/{ids[0]}/replacement", params={"feed_id": fresh[0]["feed_id"]}
+        ).json()
+        assert swap["item"]["event_id"] == ids[1]
+        assert client.post("/api/v1/interactions", json={
+            "action": "unhide", "event_id": ids[0], "scope": "event",
+        }).status_code == 200
+        before = client.get("/api/v1/recommendations").json()
+        embed.return_value = [-x for x in VEC]
+        assert client.post(url, json=body).json() == []
+        embed.side_effect = RuntimeError("private")
+        failed = client.post(url, json=body)
+        assert failed.status_code == 503 and "private" not in failed.text
+        assert client.get("/api/v1/recommendations").json() == before
+        assert asyncio.run(_count(settings.database_url, InteractionModel)) == 0
+        assert asyncio.run(_count(settings.database_url, UserTopicStatModel)) == 0

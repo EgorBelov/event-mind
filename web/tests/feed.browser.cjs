@@ -12,6 +12,7 @@ async function smoke() {
       await page.context().addCookies([{ name: "eventmind_access", value: "fixture", url }]);
       const weeks = [];
       const actions = [];
+      const tasks = [];
       const replacements = [];
       const errors = [];
       page.on("pageerror", e => errors.push(e.message));
@@ -50,7 +51,7 @@ async function smoke() {
             },
           } });
         }
-        if (pathname.endsWith("/recommendations")) {
+        if (pathname.endsWith("/recommendations") || pathname.endsWith("/recommendations/task")) {
           const period = searchParams.get("available_from");
           const item = {
             event_id: 1, title: period ? "Вечерний практикум" : "Практикум",
@@ -61,6 +62,15 @@ async function smoke() {
             start_at: "2030-07-14T16:00:00Z", end_at: "2030-07-14T18:00:00Z",
             utc_offset_minutes: 180,
           };
+          if (pathname.endsWith("/recommendations/task")) {
+            tasks.push([request.method(), request.postDataJSON(), period, [...searchParams.keys()]]);
+            if (tasks.length === 1) return route.fulfill({ status: 503, json: {
+              error: { message: "Подбор по задаче временно недоступен." }
+            } });
+            if (tasks.length === 2) return route.fulfill({ json: [] });
+            item.title = "Разбор запросов";
+            item.reasons = ["Описание встречи близко по смыслу к вашему запросу"];
+          }
           return route.fulfill({ json: [item] });
         }
         return route.fulfill({ json: { is_empty: false } });
@@ -101,6 +111,27 @@ async function smoke() {
       assert.equal(actions[1].scope, "event");
       await click("Показать всю ленту");
       await page.getByText("Практикум", { exact: true }).waitFor();
+      const goal = "Как ускорить поиск в больших таблицах";
+      const field = page.getByLabel("Задача на этот раз");
+      await field.fill(goal);
+      await click("Подобрать встречи");
+      await page.getByText("Подбор по задаче временно недоступен.").waitFor();
+      await click("Обновить");
+      await page.getByText("Близких по смыслу встреч", { exact: false }).waitFor();
+      assert.deepEqual(tasks[0], ["POST", { task: goal, new_topic: false }, null, ["limit"]]);
+      assert.deepEqual(tasks[1], tasks[0]);
+      const fresh = page.getByLabel("Ищу новую тему");
+      await fresh.check();
+      await page.locator('input[name="day"]').fill("2030-07-14");
+      await click("Подобрать встречи");
+      await page.getByText("Разбор запросов", { exact: true }).waitFor();
+      assert.equal(tasks[2][1].new_topic, true);
+      assert.equal(tasks[2][2], "2030-07-14T18:00:00+03:00");
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await click("Показать всю ленту");
+      await page.getByText("Практикум", { exact: true }).waitFor();
+      assert.equal(await field.inputValue(), "");
+      assert.equal(await fresh.isChecked(), false);
       await page.getByRole("link", { name: "Моя неделя" }).click();
       await page.locator('input[name="skills"]').fill("Python, Redis");
       await page.locator('select[name="zone"]').selectOption("+05:00");

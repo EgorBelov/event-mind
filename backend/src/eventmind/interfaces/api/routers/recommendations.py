@@ -32,6 +32,7 @@ from eventmind.interfaces.api.dependencies import (
     get_week_preview,
 )
 from eventmind.interfaces.api.errors import ApiError
+from eventmind.interfaces.api.intent import TaskRequest, task_feed
 from eventmind.interfaces.api.schemas import (
     EventDetailResponse,
     InteractionRequest,
@@ -54,6 +55,17 @@ async def recommendations(
     assert current_user.id is not None
     items = await use_case.execute(current_user.id, availability=window)
     return [RecommendationResponse(**asdict(it)) for it in items]
+
+
+@router.post("/recommendations/task", response_model=list[RecommendationResponse])
+async def for_task(
+    payload: TaskRequest,
+    current_user: CurrentUser,
+    use_case: Annotated[GetRecommendations, Depends(get_recommendations_uc)],
+    window: Annotated[Availability | None, Depends(availability)],
+) -> list[RecommendationResponse]:
+    assert current_user.id is not None
+    return await task_feed(current_user.id, payload, window, use_case)
 
 
 @router.post("/recommendations/week")

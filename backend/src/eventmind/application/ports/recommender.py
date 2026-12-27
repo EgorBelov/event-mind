@@ -37,6 +37,7 @@ class CandidateGenerator(Protocol):
         now: datetime,
         exclude_interacted_by: int | None = None,
         topic_codes: tuple[str, ...] = (),
+        only_ids: tuple[int, ...] | None = None,
         availability: Availability | WeekAvailability | None = None,
     ) -> list[Event]: ...
 

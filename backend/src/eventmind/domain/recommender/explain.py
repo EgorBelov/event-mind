@@ -43,9 +43,13 @@ def explain_match(
     def positive(name: str) -> bool:
         return breakdown is None or breakdown.get(name, 0) > 0
 
-    interest = "interest" if strategy == "focused" else "rule"
-    preference = "preferences" if strategy == "focused" else "rule"
+    by_task = breakdown is not None and "intent" in breakdown
+    separate = by_task or strategy == "focused"
+    interest = "interest" if separate else "rule"
+    preference = "preferences" if separate else "rule"
     reasons: list[str] = []
+    if by_task:
+        reasons.append("Описание встречи близко по смыслу к вашему запросу")
     event_topics = set(event.topics)
 
     common = user.topics & event_topics
@@ -63,7 +67,7 @@ def explain_match(
             reasons.append("Тема похожа на то, что вам интересно")
 
     gaps = skill_gap_matches(user, event)
-    if strategy != "rules" and positive("skill_gap") and _titles(gaps):
+    if (by_task or strategy != "rules") and positive("skill_gap") and _titles(gaps):
         reasons.append(f"Нужно для ваших целей: {_titles(gaps)}")
 
     if positive(preference):
@@ -74,7 +78,7 @@ def explain_match(
         if user.city and user.city not in ("any", "unknown"):
             if user.city == event.city:
                 reasons.append(f"В вашем городе — {place(event.city)}")
-            elif strategy == "focused" and event.format == "online":
+            elif separate and event.format == "online":
                 reasons.append("Можно участвовать онлайн из вашего города")
     if strategy == "hybrid":
         if positive("quality") and (event.quality_score or 0) >= HIGH_QUALITY:
@@ -89,6 +93,7 @@ def explain_match(
 
 
 COMPONENT_LABELS: dict[str, str] = {
+    "intent": "ваш запрос",
     "cosine": "смысл",  # близость эмбеддингов профиля/оценок и события
     "rule": "темы, формат, город",
     "interest": "ваши интересы",

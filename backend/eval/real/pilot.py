@@ -11,7 +11,8 @@ from typing import Any, TypeVar
 from eval.real.data import CorpusEvent, ExtractedPersona, Persona
 from eval.real.encoders import EmbeddingCache
 from eval.real.extract import signature
-from eval.real.highload import SOURCE, Study, fingerprint
+from eval.real.highload import Study, fingerprint
+from eval.real.intent import pairs, rank_pairs, summarize_pairs
 from eval.real.minilm import REVISION, SPEC, MiniLM
 from eval.real.stats import bootstrap_ci, mean, ndcg_at_k, precision_at_k
 from eval.real.systems import (
@@ -173,9 +174,23 @@ async def compare(study: Study, features: Path, model: Path, output: Path) -> No
         dict(zip(pids, profiles, strict=True)),
     )
     result = {
-        "source": SOURCE, "encoder": SPEC.model, "revision": REVISION,
+        "source": study.source, "encoder": SPEC.model, "revision": REVISION,
         "meta": data["meta"], "fingerprints": {e.id: fingerprint(e) for e in events},
         "targets": {k: sorted(v) for k, v in study.targets.items()},
         "rankings": rankings, **summarize(study.targets, rankings),
     }
+    if study.year == 2025:
+        cases = pairs(people)
+        joined = await cache.queries(
+            [f"{profile.about} {task.about}" for task, profile in cases],
+            encoder.encode, batch_size=8,
+        )
+        _check_vectors(dict(enumerate(joined)), set(range(len(cases))))
+        event_rows = [event_features(e, vec) for e, vec in zip(events, docs, strict=True)]
+        table = rank_pairs(
+            cases, event_rows, extracted, dict(zip(pids, queries, strict=True)),
+            joined, rankings["hybrid"],
+        )
+        result["pairs"] = table
+        result["intent"] = summarize_pairs(study.targets, table)
     output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

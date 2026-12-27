@@ -64,9 +64,12 @@ class PgvectorCandidateGenerator:
         now: datetime,
         exclude_interacted_by: int | None = None,
         topic_codes: tuple[str, ...] = (),
+        only_ids: tuple[int, ...] | None = None,
         availability: Availability | WeekAvailability | None = None,
     ) -> list[Event]:
         filters = [upcoming(now)]
+        if only_ids is not None:
+            filters.append(EventModel.id.in_(only_ids))
         if availability is not None:
             # До LIMIT каждого источника. NULL сравнения отсекают неизвестные границы.
             windows = (

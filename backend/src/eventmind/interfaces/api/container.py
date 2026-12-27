@@ -15,7 +15,7 @@ from eventmind.application.accounts.config import AccountsConfig
 from eventmind.application.agent.config import AgentConfig
 from eventmind.application.ingestion.config import IngestionConfig
 from eventmind.application.ingestion.normalizer import EventNormalizer
-from eventmind.application.ports.embedding import EmbeddingProvider
+from eventmind.application.ports.embedding import QueryEmbeddingProvider
 from eventmind.application.ports.events import EventsUnitOfWork
 from eventmind.application.ports.notifications import (
     NotificationChannel,
@@ -79,7 +79,7 @@ class Container:
     clock: Clock
     accounts_config: AccountsConfig
     llm: LLMChain
-    embedding: EmbeddingProvider
+    embedding: QueryEmbeddingProvider
     sources: dict[str, EventSource]
     normalizer: EventNormalizer
     profile_extractor: ProfileExtractor

@@ -71,6 +71,8 @@ _HELP = (
     "Я — бот EventMind: подбираю IT-мероприятия под вас и учусь на ваших оценках.\n\n"
     "Просто напишите, что ищете или что вам интересно: «что есть по Go на "
     "выходных?», «почему второе?», «фронтенд мне больше не интересен».\n\n"
+    "• Для разовой подборки напишите «Задача ускорить поиск в больших таблицах».\n"
+    "• Чтобы не учитывать привычные интересы, напишите «Новая тема — анализ данных».\n"
     "• Моя неделя — напишите эти два слова, чтобы получить пример плана.\n"
     "• /feed — лента рекомендаций\n"
     "• Чтобы подобрать по времени, напишите «Свободен 25.12.2027 18:00 21:00» "
@@ -280,6 +282,36 @@ async def week_plan(message: Message, api: BotApiClient) -> None:
         if step["source_url"]:
             lines.append(f'<a href="{esc(step["source_url"])}">У организатора</a>')
         await send(message, "\n".join(filter(None, lines)))
+
+
+@router.message(Command("task"))
+@router.message(F.text.regexp(r"(?i)^(?:задача|новая тема)(?:[ :—]|$)"))
+async def task_feed(message: Message, api: BotApiClient) -> None:
+    text = (message.text or "").strip()
+    new_topic = text.casefold().startswith("новая тема")
+    prefix = "новая тема" if new_topic else "задача"
+    task = (text[len(prefix):].lstrip(" :—") if text.casefold().startswith(prefix)
+            else text.partition(" ")[2])
+    if not task.strip() or len(task) > 500:
+        await send(message, "Опишите задачу в пределах 500 знаков. "
+                   "Например, «Задача ускорить поиск в больших таблицах».")
+        return
+    items = await api.task_feed(str(message.chat.id), task, new_topic=new_topic)
+    if items is None:
+        await send(message, "Сейчас не удалось подобрать встречи. Общая лента доступна по /feed.")
+        return
+    if not items:
+        await send(message, "Близких по смыслу встреч пока нет. Попробуйте описать задачу иначе.")
+        return
+    await send(message, "Подборка по новой теме без учёта привычных интересов." if new_topic
+               else "Подборка по вашей задаче. Интересы в профиле остались прежними.")
+    for item in items[:FEED_PAGE]:
+        await send(
+            message, render_event_card(item),
+            reply_markup=feedback_keyboard(
+                int(item["event_id"]), item.get("source_url"), feed_id=item.get("feed_id")
+            ),
+        )
 
 
 @router.message(Command("free"))

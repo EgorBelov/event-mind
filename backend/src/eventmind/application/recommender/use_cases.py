@@ -2,10 +2,12 @@
 from __future__ import annotations
 
 import json
+import math
 import secrets
 from dataclasses import asdict, dataclass, field
 
 from eventmind.application.ports.cache import Cache
+from eventmind.application.ports.embedding import QueryEmbeddingProvider
 from eventmind.application.ports.recommender import (
     BayesianStats,
     CandidateGenerator,
@@ -14,13 +16,14 @@ from eventmind.application.ports.recommender import (
 )
 from eventmind.application.ports.security import Clock
 from eventmind.application.recommender.config import RecommenderConfig
-from eventmind.application.recommender.ranker import HybridRanker
+from eventmind.application.recommender.ranker import HybridRanker, ScoredEvent
 from eventmind.application.recommender.snapshots import Decision, read_feed, save_decisions
 from eventmind.domain.events.availability import Availability
 from eventmind.domain.events.entities import Event
 from eventmind.domain.events.schedule import visible_until
 from eventmind.domain.recommender.explain import explain_match
 from eventmind.domain.recommender.feedback import HideReason, check_feedback
+from eventmind.domain.recommender.intent import intent_components, rank_intent
 from eventmind.domain.recommender.replacement import replacement_reason
 from eventmind.domain.recommender.scoring import EventFeatures, UserContext
 from eventmind.domain.recommender.user_model import merge_declared_topics
@@ -56,9 +59,13 @@ class RecommendationItem:
     utc_offset_minutes: int | None = None
 
 
-def build_user_context(prefs: UserPrefs, stats: BayesianStats) -> UserContext:
+def build_user_context(
+    prefs: UserPrefs, stats: BayesianStats, *, new_topic: bool = False,
+) -> UserContext:
     """Собрать профиль скоринга: выученные интересы (темы с α>β) + объявленные в
     текстовом профиле; анти-интересы — штраф в rule-скоринге."""
+    if new_topic:
+        return UserContext(topic_weights=merge_declared_topics({}, [], prefs.anti_interests))
     learned = {code: int(round(a - b)) for code, (a, b) in stats.items() if a > b}
     weights = merge_declared_topics(learned, prefs.interests, prefs.anti_interests)
     topics = (set(learned) | set(prefs.interests)) - set(prefs.anti_interests)
@@ -116,6 +123,10 @@ class Replacement:
     item: RecommendationItem | None = None
 
 
+class IntentUnavailable(Exception):
+    """Не удалось обработать задачу. Обычная лента остаётся доступной."""
+
+
 class GetRecommendations:
     """Read-only выдача рекомендаций (hot-path через кэш)."""
 
@@ -128,7 +139,10 @@ class GetRecommendations:
         clock: Clock,
         config: RecommenderConfig,
         weights: ScoringWeights,
+        *,
+        encoder: QueryEmbeddingProvider | None = None,
     ) -> None:
+        self._encoder = encoder
         self._uow_factory = uow_factory
         self._candidates = candidate_generator
         self._ranker = ranker
@@ -146,14 +160,32 @@ class GetRecommendations:
             "limit": config.result_limit,
         }
 
+    async def _encode(self, intent: str) -> list[float]:
+        if not intent.strip() or len(intent) > 500:
+            raise ValueError("Опишите задачу в пределах 500 знаков.")
+        if self._encoder is None:
+            raise IntentUnavailable
+        try:
+            vector = await self._encoder.embed_once(intent.strip())
+        except Exception:
+            raise IntentUnavailable from None
+        if (len(vector) != self._encoder.dimension or not all(map(math.isfinite, vector))
+                or not any(vector)):
+            raise IntentUnavailable
+        return vector
+
     async def execute(
-        self, user_id: int, *, availability: Availability | None = None
+        self, user_id: int, *, availability: Availability | None = None,
+        intent: str | None = None, new_topic: bool = False,
     ) -> list[RecommendationItem]:
         now = self._clock.now()
         if availability is not None and availability.end <= now:
             raise ValueError("Это время уже прошло. Выберите другой период.")
         # Разовый запрос не читает и не перезаписывает кэш обычной ленты.
-        cached = None if availability else await self._cache.get(_cache_key(user_id))
+        if new_topic and intent is None:
+            raise ValueError("Укажите новую тему.")
+        query = await self._encode(intent) if intent is not None else None
+        cached = None if availability or query else await self._cache.get(_cache_key(user_id))
         if cached is not None:
             payload = json.loads(cached)
             expires = payload.get("expires")
@@ -162,14 +194,15 @@ class GetRecommendations:
 
         async with self._uow_factory() as uow:
             prefs = await uow.get_user_prefs(user_id) or UserPrefs()
-            stats = await uow.load_bayesian_stats(
+            stats = {} if new_topic else await uow.load_bayesian_stats(
                 user_id, now=now, gamma=self._weights.bayes_decay_per_day
             )
 
-        context = build_user_context(prefs, stats)
+        context = build_user_context(prefs, stats, new_topic=new_topic)
         candidates = await self._candidates.generate(
-            topic_codes=tuple(sorted(context.topics | context.skill_gaps)),
-            user_embedding=prefs.embedding,
+            # Не резервируем места по старым интересам за счёт разового запроса.
+            topic_codes=() if query else tuple(sorted(context.topics | context.skill_gaps)),
+            user_embedding=query or prefs.embedding,
             city=prefs.city,
             limit=self._config.candidate_limit,
             now=now,
@@ -178,13 +211,18 @@ class GetRecommendations:
         )
         by_id = {ev.id: ev for ev in candidates if ev.id is not None}
         features = {e.id: event_to_features(e) for e in by_id.values()}
-        ranked = self._ranker.rank(
-            context,
-            list(features.values()),
-            stats,
-            now=now,
-            limit=self._config.result_limit,
-        )
+        similarities = None
+        if query:
+            matches = rank_intent(context, list(features.values()), query)
+            similarities = {eid: parts["intent"] for eid, parts in matches.items()}
+            ranked = [
+                ScoredEvent(eid, sum(parts.values()), parts)
+                for eid, parts in list(matches.items())[:self._config.result_limit]
+            ]
+        else:
+            ranked = self._ranker.rank(
+                context, list(features.values()), stats, now=now, limit=self._config.result_limit,
+            )
         feed_id = secrets.token_hex(12)
         items = []
         decisions = {}
@@ -200,10 +238,10 @@ class GetRecommendations:
             items.append(_to_item(by_id[eid], scored.score, feed_id, reasons))
         await save_decisions(
             self._cache, user_id, feed_id, decisions, ttl=self._config.cache_ttl_seconds,
-            availability=availability,
+            availability=availability, similarities=similarities, new_topic=new_topic,
         )
 
-        if availability:
+        if availability or query:
             return items
 
         expirations = (
@@ -225,7 +263,8 @@ class GetRecommendations:
         snapshot = await read_feed(self._cache, user_id, feed_id, event_id)
         if snapshot is None:
             return Replacement("Эта подборка уже недоступна. Обновите ленту.")
-        shown, window = snapshot
+        shown, window = snapshot.shown, snapshot.window
+        similarities, new_topic = snapshot.similarities, snapshot.new_topic
         now = self._clock.now()
         async with self._uow_factory() as uow:
             hidden = await uow.hidden_event(user_id, event_id)
@@ -233,15 +272,17 @@ class GetRecommendations:
                 return Replacement("Для замены нужно скрыть встречу и указать причину.")
             original, reason = hidden
             prefs = await uow.get_user_prefs(user_id) or UserPrefs()
-            stats = await uow.load_bayesian_stats(
+            stats = {} if new_topic else await uow.load_bayesian_stats(
                 user_id, now=now, gamma=self._weights.bayes_decay_per_day
             )
-        context = build_user_context(prefs, stats)
+        context = build_user_context(prefs, stats, new_topic=new_topic)
         topics = set(original.topics)
         if reason == "topic":
             topics = (context.topics | context.skill_gaps) - topics
         candidates = await self._candidates.generate(
-            topic_codes=tuple(sorted(topics)), user_embedding=prefs.embedding, city=prefs.city,
+            only_ids=tuple(similarities) if similarities is not None else None,
+            topic_codes=tuple(sorted(topics)) if similarities is None else (),
+            user_embedding=prefs.embedding if similarities is None else None, city=prefs.city,
             limit=self._config.candidate_limit, now=now, exclude_interacted_by=user_id,
             availability=window,
         )
@@ -254,7 +295,13 @@ class GetRecommendations:
             if why is None:
                 continue
             features = event_to_features(event)
-            parts = self._ranker.explain(context, features, stats, now=now)
+            if similarities is not None:
+                # Только исходные совпадения. Заново проверяем ограничения и профиль.
+                parts = intent_components(context, features, similarities.get(event.id, 0.0))
+                if parts is None:
+                    continue
+            else:
+                parts = self._ranker.explain(context, features, stats, now=now)
             options.append((event, why, parts))
         if not options:
             if window:
@@ -276,6 +323,7 @@ class GetRecommendations:
         await save_decisions(
             self._cache, user_id, version, {picked.id: Decision(reasons, breakdown, [])},
             ttl=self._config.cache_ttl_seconds, availability=window,
+            similarities=similarities, new_topic=new_topic,
         )
         detail = "Эта встреча уже есть в подборке." if picked.id in shown else "Ещё один вариант"
         return Replacement(detail, _to_item(picked, sum(breakdown.values()), version, reasons))

@@ -65,6 +65,7 @@ from eventmind.interfaces.api.dependencies import (
     require_internal_api_key,
 )
 from eventmind.interfaces.api.errors import ApiError
+from eventmind.interfaces.api.intent import TaskRequest, task_feed
 from eventmind.interfaces.api.schemas import (
     AgentReplyResponse,
     BotAgentConfirmRequest,
@@ -125,6 +126,18 @@ async def recommendations(
     user_id = await _require_account(resolve, chat_id)
     items = await use_case.execute(user_id, availability=window)
     return [RecommendationResponse(**asdict(it)) for it in items]
+
+
+@router.post("/recommendations/task", response_model=list[RecommendationResponse])
+async def for_task(
+    payload: TaskRequest,
+    chat_id: ChatId,
+    resolve: Annotated[ResolveAccountByTelegram, Depends(get_resolve_telegram)],
+    use_case: Annotated[GetRecommendations, Depends(get_recommendations_uc)],
+    window: Annotated[Availability | None, Depends(availability)],
+) -> list[RecommendationResponse]:
+    user_id = await _require_account(resolve, chat_id)
+    return await task_feed(user_id, payload, window, use_case)
 
 
 @router.post("/recommendations/week")

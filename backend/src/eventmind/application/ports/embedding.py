@@ -23,3 +23,9 @@ class EmbeddingProvider(Protocol):
     async def embed_text(self, text: str) -> list[float]:
         """Векторизовать один текст."""
         ...
+
+
+class QueryEmbeddingProvider(EmbeddingProvider, Protocol):
+    async def embed_once(self, text: str) -> list[float]:
+        """Не сохранять текст разового запроса в кэше."""
+        ...

@@ -91,11 +91,16 @@ export const api = {
     request<Preferences>("PATCH", "/api/v1/users/me/preferences", patch),
 
   // recommendations & interactions
-  recommendations: (limit = 20, window?: { from: string; to: string }) => {
+  recommendations: (limit = 20, window?: { from: string; to: string }, task?: string, newTopic = false) => {
     const query = new URLSearchParams({ limit: String(limit) });
     if (window) {
       query.set("available_from", window.from);
       query.set("available_to", window.to);
+    }
+    if (task) {
+      return request<Recommendation[]>("POST", `/api/v1/recommendations/task?${query}`, {
+        task, new_topic: newTopic,
+      });
     }
     return request<Recommendation[]>("GET", `/api/v1/recommendations?${query}`);
   },

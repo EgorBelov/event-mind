@@ -9,7 +9,8 @@ from unittest.mock import AsyncMock
 import pytest
 from eval.real import extract
 from eval.real.data import CorpusEvent, ExtractedPersona, Persona
-from eval.real.highload import TRACKS, Study, sample
+from eval.real.highload import TRACKS, TRACKS_2025, Study, sample
+from eval.real.intent import METHODS, summarize_pairs
 from eval.real.pilot import rank, summarize
 
 
@@ -146,10 +147,11 @@ async def test_failed_structure_keeps_event_and_allows_profile(
     assert json.loads(path.read_text())["events"] == {"1": {}}
 
 
-def test_published_pilot_replays_without_models_or_network() -> None:
+@pytest.mark.parametrize("year", [2024, 2025])
+def test_published_pilot_replays_without_models_or_network(year: int) -> None:
     root = Path(__file__).resolve().parents[2] / "eval/data"
-    report = json.loads((root / "highload2024.json").read_text(encoding="utf-8"))
-    features = json.loads((root / "highload2024_features.json").read_text(encoding="utf-8"))
+    report = json.loads((root / f"highload{year}.json").read_text(encoding="utf-8"))
+    features = json.loads((root / f"highload{year}_features.json").read_text(encoding="utf-8"))
     assert report["meta"] == features["meta"]
     assert len(report["fingerprints"]) == 40
     assert len(report["rankings"]) == 14
@@ -161,3 +163,39 @@ def test_published_pilot_replays_without_models_or_network() -> None:
     actual = summarize(targets, report["rankings"])
     assert actual["metrics"] == report["metrics"]
     assert actual["contrasts"] == report["contrasts"]
+    if year == 2025:
+        assert summarize_pairs(targets, report["pairs"]) == report["intent"]
+        other = json.loads((root / "highload2024.json").read_text(encoding="utf-8"))
+        assert set(other["fingerprints"].values()).isdisjoint(report["fingerprints"].values())
+
+
+def test_year_and_removal_of_contact_links() -> None:
+    html = _html().replace("2024", "2025").replace(
+        "Только программа", "Только программа https://example.org/invite"
+    )
+    for old, new in zip(TRACKS, TRACKS_2025, strict=True):
+        html = html.replace(f">{old} (2)", f">{new} (2)")
+    study = sample(html, size=1, year=2025)
+    assert all(e.description == "Только программа" for e in study.events)
+    assert all("/2025/" in e.source_url for e in study.events)
+    assert "2025" in extract.context(study)
+
+
+def test_reference_is_the_current_task_even_when_profile_differs() -> None:
+    targets = {"1-task": set(range(5)), "2-task": set(range(5, 10))}
+    profiles = {
+        f"{a}-task/{b}-direct": sorted(targets[f"{b}-task"])
+        for a in (1, 2) for b in (1, 2)
+    }
+    rankings = {name: dict(profiles) for name in METHODS}
+    rankings["separate"]["1-task/2-direct"] = list(range(5))
+    rankings["separate"]["2-task/1-direct"] = []
+    summary = summarize_pairs(targets, rankings)
+    assert summary["same"]["metrics"]["profile"]["ndcg5"] == 1
+    diff = summary["different"]
+    assert diff["metrics"]["profile"]["ndcg5"] == 0
+    assert diff["metrics"]["separate"]["empty"] == 1
+    assert diff["separate_minus"]["query"]["delta"] == 0.5
+    del rankings["joined"]["1-task/2-direct"]
+    with pytest.raises(ValueError, match="неполна"):
+        summarize_pairs(targets, rankings)
