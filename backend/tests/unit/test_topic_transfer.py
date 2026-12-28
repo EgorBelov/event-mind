@@ -139,3 +139,51 @@ def test_observations_do_not_count_retries_as_examples() -> None:
     )
     assert usage["tokens"] == [4, 5] and usage["missing_usage"] == 1
     assert usage["p50"] == 2 and usage["p95"] == 3
+
+
+def test_partial_campaign_reports_coverage_without_grading() -> None:
+    from eval.transfer.progress import coverage
+
+    keys = schedule("transfer")
+    attempts = [{"id": key, "status": "ok", "tokens": [5, 7], "seconds": 1.0} for key in keys[:2]]
+    attempts.extend(
+        {"id": keys[2], "status": "Timeout", "tokens": [None, None], "seconds": 5.0}
+        for _ in range(2)
+    )
+    data = {
+        "meta": dict(metadata("transfer"), model="GigaChat/GigaChat-4-708B-A41"),
+        "attempts": attempts,
+    }
+    counts = coverage(data)
+    assert counts["planned"] == 96
+    assert counts["complete_pairs"] == 1
+    assert counts["answered"] == 2
+    assert counts["exhausted"] == [keys[2]]
+    assert counts["unattempted"] == 93
+    with pytest.raises(ValueError, match="Неполный"):
+        evaluate("transfer", data)
+
+
+def test_recall_ceiling_counts_all_lost_topics_without_reading_predictions() -> None:
+    from eval.transfer.progress import coverage
+
+    rows = cases("transfer")
+    multi = next(r for r in rows if r["url"] and len(r["topics"]) > 1)
+    data = {
+        "meta": dict(metadata("transfer"), model="GigaChat/GigaChat-4-708B-A41"),
+        "attempts": [
+            {
+                "id": f"{multi['id']}/trial/0",
+                "status": "Timeout",
+                "seconds": 5.0,
+                "tokens": [None, None],
+            }
+        ]
+        * 2,
+    }
+    bounds = coverage(data)["recall_ceiling"]
+    assert bounds["trial/0/public"] == {"expected": 11, "lost": 2, "max_recall": 0.8182}
+    assert bounds["trial/1/public"]["max_recall"] == 1.0
+    assert bounds["base/0/public"]["max_recall"] == 1.0
+    data["attempts"].pop()
+    assert coverage(data)["recall_ceiling"]["trial/0/public"]["max_recall"] == 1.0

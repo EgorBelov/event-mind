@@ -1,0 +1,1431 @@
+{
+  "development": {
+    "base": {
+      "main": {
+        "all": {
+          "tp": 4,
+          "fp": 12,
+          "fn": 11,
+          "precision": 0.25,
+          "recall": 0.2667,
+          "f1": 0.2581,
+          "n": 16,
+          "exact": 5,
+          "errors": {
+            "pg0": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "pg1": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "pg2": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "pg3": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "py2252": {
+              "missing": [
+                "python"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "py2196": {
+              "missing": [
+                "python"
+              ],
+              "extra": [
+                "backend",
+                "frontend"
+              ]
+            },
+            "py2193": {
+              "missing": [
+                "python"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "py2256": {
+              "missing": [
+                "python"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "d0": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "d1": {
+              "missing": [
+                "go"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "d5": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "data_science"
+              ]
+            }
+          }
+        },
+        "public": {
+          "tp": 0,
+          "fp": 9,
+          "fn": 8,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "n": 8,
+          "exact": 0,
+          "errors": {
+            "pg0": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "pg1": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "pg2": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "pg3": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "py2252": {
+              "missing": [
+                "python"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "py2196": {
+              "missing": [
+                "python"
+              ],
+              "extra": [
+                "backend",
+                "frontend"
+              ]
+            },
+            "py2193": {
+              "missing": [
+                "python"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "py2256": {
+              "missing": [
+                "python"
+              ],
+              "extra": [
+                "backend"
+              ]
+            }
+          }
+        },
+        "synthetic": {
+          "tp": 4,
+          "fp": 3,
+          "fn": 3,
+          "precision": 0.5714,
+          "recall": 0.5714,
+          "f1": 0.5714,
+          "n": 8,
+          "exact": 5,
+          "errors": {
+            "d0": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "d1": {
+              "missing": [
+                "go"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "d5": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "data_science"
+              ]
+            }
+          }
+        },
+        "checks": {
+          "it": {
+            "tp": 14,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "false_events": [],
+          "tech": {
+            "tp": 10,
+            "fp": 1,
+            "fn": 7,
+            "precision": 0.9091,
+            "recall": 0.5882,
+            "f1": 0.7143
+          },
+          "format": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "day": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "extra_tech_in_summary": {},
+          "missing_summary": [],
+          "attempts": 16,
+          "failures": 0,
+          "unknown_usage": 0,
+          "tokens": [
+            23438,
+            5249
+          ],
+          "median": 3.587,
+          "p95": 8.83
+        },
+        "failed_ids": []
+      },
+      "repeat": {
+        "all": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.3333,
+          "recall": 0.3333,
+          "f1": 0.3333,
+          "n": 4,
+          "exact": 2,
+          "errors": {
+            "pg0": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "py2196": {
+              "missing": [
+                "python"
+              ],
+              "extra": [
+                "backend"
+              ]
+            }
+          }
+        },
+        "public": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "n": 2,
+          "exact": 0,
+          "errors": {
+            "pg0": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "py2196": {
+              "missing": [
+                "python"
+              ],
+              "extra": [
+                "backend"
+              ]
+            }
+          }
+        },
+        "synthetic": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 2,
+          "exact": 2,
+          "errors": {}
+        },
+        "checks": {
+          "it": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "false_events": [],
+          "tech": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6667
+          },
+          "format": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "day": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "extra_tech_in_summary": {},
+          "missing_summary": [],
+          "attempts": 4,
+          "failures": 0,
+          "unknown_usage": 0,
+          "tokens": [
+            4736,
+            1443
+          ],
+          "median": 3.2885,
+          "p95": 5.374
+        },
+        "failed_ids": []
+      },
+      "stability": {
+        "n": 4,
+        "same": 3,
+        "changed": [
+          "py2196"
+        ]
+      }
+    },
+    "legacy": {
+      "main": {
+        "all": {
+          "tp": 15,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 16,
+          "exact": 16,
+          "errors": {}
+        },
+        "public": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 8,
+          "exact": 8,
+          "errors": {}
+        },
+        "synthetic": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 8,
+          "exact": 8,
+          "errors": {}
+        },
+        "checks": {
+          "it": {
+            "tp": 14,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "false_events": [],
+          "tech": {
+            "tp": 10,
+            "fp": 1,
+            "fn": 7,
+            "precision": 0.9091,
+            "recall": 0.5882,
+            "f1": 0.7143
+          },
+          "format": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "day": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "extra_tech_in_summary": {},
+          "missing_summary": [],
+          "attempts": 16,
+          "failures": 0,
+          "unknown_usage": 0,
+          "tokens": [
+            23438,
+            5249
+          ],
+          "median": 3.587,
+          "p95": 8.83
+        },
+        "failed_ids": []
+      },
+      "repeat": {
+        "all": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 4,
+          "exact": 4,
+          "errors": {}
+        },
+        "public": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 2,
+          "exact": 2,
+          "errors": {}
+        },
+        "synthetic": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 2,
+          "exact": 2,
+          "errors": {}
+        },
+        "checks": {
+          "it": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "false_events": [],
+          "tech": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6667
+          },
+          "format": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "day": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "extra_tech_in_summary": {},
+          "missing_summary": [],
+          "attempts": 4,
+          "failures": 0,
+          "unknown_usage": 0,
+          "tokens": [
+            4736,
+            1443
+          ],
+          "median": 3.2885,
+          "p95": 5.374
+        },
+        "failed_ids": []
+      },
+      "stability": {
+        "n": 4,
+        "same": 4,
+        "changed": []
+      }
+    },
+    "canonical": {
+      "main": {
+        "all": {
+          "tp": 4,
+          "fp": 12,
+          "fn": 11,
+          "precision": 0.25,
+          "recall": 0.2667,
+          "f1": 0.2581,
+          "n": 16,
+          "exact": 5,
+          "errors": {
+            "pg0": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "pg1": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "pg2": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "pg3": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "py2252": {
+              "missing": [
+                "python"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "py2196": {
+              "missing": [
+                "python"
+              ],
+              "extra": [
+                "backend",
+                "frontend"
+              ]
+            },
+            "py2193": {
+              "missing": [
+                "python"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "py2256": {
+              "missing": [
+                "python"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "d0": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "d1": {
+              "missing": [
+                "go"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "d5": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "data_science"
+              ]
+            }
+          }
+        },
+        "public": {
+          "tp": 0,
+          "fp": 9,
+          "fn": 8,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "n": 8,
+          "exact": 0,
+          "errors": {
+            "pg0": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "pg1": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "pg2": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "pg3": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "py2252": {
+              "missing": [
+                "python"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "py2196": {
+              "missing": [
+                "python"
+              ],
+              "extra": [
+                "backend",
+                "frontend"
+              ]
+            },
+            "py2193": {
+              "missing": [
+                "python"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "py2256": {
+              "missing": [
+                "python"
+              ],
+              "extra": [
+                "backend"
+              ]
+            }
+          }
+        },
+        "synthetic": {
+          "tp": 4,
+          "fp": 3,
+          "fn": 3,
+          "precision": 0.5714,
+          "recall": 0.5714,
+          "f1": 0.5714,
+          "n": 8,
+          "exact": 5,
+          "errors": {
+            "d0": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "d1": {
+              "missing": [
+                "go"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "d5": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "data_science"
+              ]
+            }
+          }
+        },
+        "checks": {
+          "it": {
+            "tp": 14,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "false_events": [],
+          "tech": {
+            "tp": 10,
+            "fp": 1,
+            "fn": 7,
+            "precision": 0.9091,
+            "recall": 0.5882,
+            "f1": 0.7143
+          },
+          "format": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "day": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "extra_tech_in_summary": {},
+          "missing_summary": [],
+          "attempts": 16,
+          "failures": 0,
+          "unknown_usage": 0,
+          "tokens": [
+            23438,
+            5249
+          ],
+          "median": 3.587,
+          "p95": 8.83
+        },
+        "failed_ids": []
+      },
+      "repeat": {
+        "all": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.3333,
+          "recall": 0.3333,
+          "f1": 0.3333,
+          "n": 4,
+          "exact": 2,
+          "errors": {
+            "pg0": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "py2196": {
+              "missing": [
+                "python"
+              ],
+              "extra": [
+                "backend"
+              ]
+            }
+          }
+        },
+        "public": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "n": 2,
+          "exact": 0,
+          "errors": {
+            "pg0": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "py2196": {
+              "missing": [
+                "python"
+              ],
+              "extra": [
+                "backend"
+              ]
+            }
+          }
+        },
+        "synthetic": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 2,
+          "exact": 2,
+          "errors": {}
+        },
+        "checks": {
+          "it": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "false_events": [],
+          "tech": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6667
+          },
+          "format": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "day": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "extra_tech_in_summary": {},
+          "missing_summary": [],
+          "attempts": 4,
+          "failures": 0,
+          "unknown_usage": 0,
+          "tokens": [
+            4736,
+            1443
+          ],
+          "median": 3.2885,
+          "p95": 5.374
+        },
+        "failed_ids": []
+      },
+      "stability": {
+        "n": 4,
+        "same": 3,
+        "changed": [
+          "py2196"
+        ]
+      }
+    },
+    "prompt": {
+      "main": {
+        "all": {
+          "tp": 15,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 16,
+          "exact": 16,
+          "errors": {}
+        },
+        "public": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 8,
+          "exact": 8,
+          "errors": {}
+        },
+        "synthetic": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 8,
+          "exact": 8,
+          "errors": {}
+        },
+        "checks": {
+          "it": {
+            "tp": 14,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "false_events": [],
+          "tech": {
+            "tp": 13,
+            "fp": 1,
+            "fn": 4,
+            "precision": 0.9286,
+            "recall": 0.7647,
+            "f1": 0.8387
+          },
+          "format": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "day": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "extra_tech_in_summary": {},
+          "missing_summary": [],
+          "attempts": 17,
+          "failures": 1,
+          "unknown_usage": 1,
+          "tokens": [
+            29294,
+            9113
+          ],
+          "median": 5.402,
+          "p95": 21.573
+        },
+        "failed_ids": []
+      },
+      "repeat": {
+        "all": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 4,
+          "exact": 4,
+          "errors": {}
+        },
+        "public": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 2,
+          "exact": 2,
+          "errors": {}
+        },
+        "synthetic": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 2,
+          "exact": 2,
+          "errors": {}
+        },
+        "checks": {
+          "it": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "false_events": [],
+          "tech": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571
+          },
+          "format": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "day": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "extra_tech_in_summary": {},
+          "missing_summary": [],
+          "attempts": 4,
+          "failures": 0,
+          "unknown_usage": 0,
+          "tokens": [
+            7320,
+            2659
+          ],
+          "median": 9.734,
+          "p95": 11.251
+        },
+        "failed_ids": []
+      },
+      "stability": {
+        "n": 4,
+        "same": 4,
+        "changed": []
+      }
+    },
+    "evidence": {
+      "main": {
+        "all": {
+          "tp": 14,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9333,
+          "f1": 0.9655,
+          "n": 16,
+          "exact": 15,
+          "errors": {
+            "pg1": {
+              "missing": [
+                "databases"
+              ],
+              "extra": []
+            }
+          }
+        },
+        "public": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.875,
+          "f1": 0.9333,
+          "n": 8,
+          "exact": 7,
+          "errors": {
+            "pg1": {
+              "missing": [
+                "databases"
+              ],
+              "extra": []
+            }
+          }
+        },
+        "synthetic": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 8,
+          "exact": 8,
+          "errors": {}
+        },
+        "checks": {
+          "it": {
+            "tp": 13,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.9286,
+            "f1": 0.963
+          },
+          "false_events": [],
+          "tech": {
+            "tp": 12,
+            "fp": 1,
+            "fn": 5,
+            "precision": 0.9231,
+            "recall": 0.7059,
+            "f1": 0.8
+          },
+          "format": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "day": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "extra_tech_in_summary": {},
+          "missing_summary": [
+            "pg1"
+          ],
+          "attempts": 17,
+          "failures": 1,
+          "unknown_usage": 1,
+          "tokens": [
+            29294,
+            9113
+          ],
+          "median": 5.402,
+          "p95": 21.573
+        },
+        "failed_ids": [],
+        "invalid_quotes": {
+          "pg1": [
+            0
+          ]
+        },
+        "proposed": 15
+      },
+      "repeat": {
+        "all": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 4,
+          "exact": 4,
+          "errors": {}
+        },
+        "public": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 2,
+          "exact": 2,
+          "errors": {}
+        },
+        "synthetic": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 2,
+          "exact": 2,
+          "errors": {}
+        },
+        "checks": {
+          "it": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "false_events": [],
+          "tech": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571
+          },
+          "format": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "day": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "extra_tech_in_summary": {},
+          "missing_summary": [],
+          "attempts": 4,
+          "failures": 0,
+          "unknown_usage": 0,
+          "tokens": [
+            7320,
+            2659
+          ],
+          "median": 9.734,
+          "p95": 11.251
+        },
+        "failed_ids": [],
+        "invalid_quotes": {},
+        "proposed": 3
+      },
+      "stability": {
+        "n": 4,
+        "same": 4,
+        "changed": []
+      }
+    }
+  },
+  "development_misses": {
+    "prompt": [
+      "dev/main/failures"
+    ],
+    "evidence": [
+      "dev/main/regression",
+      "dev/main/failures",
+      "dev/main/it/recall",
+      "dev/main/it/f1"
+    ]
+  },
+  "development_cost": {
+    "base": {
+      "attempts": 20,
+      "status": {
+        "ok": 20
+      },
+      "missing_usage": 0,
+      "tokens": [
+        28174,
+        6692
+      ],
+      "p50": 3.587,
+      "p95": 8.467
+    },
+    "trial": {
+      "attempts": 21,
+      "status": {
+        "ok": 20,
+        "RateLimitError": 1
+      },
+      "missing_usage": 1,
+      "tokens": [
+        36614,
+        11772
+      ],
+      "p50": 5.932,
+      "p95": 11.775
+    }
+  },
+  "transfer_progress": {
+    "recall_ceiling": {
+      "base/0/public": {
+        "expected": 11,
+        "lost": 2,
+        "max_recall": 0.8182
+      },
+      "base/0/synthetic": {
+        "expected": 11,
+        "lost": 1,
+        "max_recall": 0.9091
+      },
+      "base/1/public": {
+        "expected": 11,
+        "lost": 0,
+        "max_recall": 1.0
+      },
+      "base/1/synthetic": {
+        "expected": 11,
+        "lost": 0,
+        "max_recall": 1.0
+      },
+      "trial/0/public": {
+        "expected": 11,
+        "lost": 2,
+        "max_recall": 0.8182
+      },
+      "trial/0/synthetic": {
+        "expected": 11,
+        "lost": 2,
+        "max_recall": 0.8182
+      },
+      "trial/1/public": {
+        "expected": 11,
+        "lost": 0,
+        "max_recall": 1.0
+      },
+      "trial/1/synthetic": {
+        "expected": 11,
+        "lost": 0,
+        "max_recall": 1.0
+      }
+    },
+    "planned": 96,
+    "answered": 7,
+    "complete_pairs": 3,
+    "unattempted": 83,
+    "retry_pending": [
+      "ru12/base/0"
+    ],
+    "exhausted": [
+      "ru9/base/0",
+      "ru9/trial/0",
+      "dc150/trial/0",
+      "dc150/base/0",
+      "ru1/trial/0"
+    ],
+    "cost": {
+      "attempts": 19,
+      "status": {
+        "ok": 7,
+        "RateLimitError": 6,
+        "LLMUnavailable": 2,
+        "PermissionDeniedError": 4
+      },
+      "missing_usage": 12,
+      "tokens": [
+        12222,
+        3232
+      ],
+      "p50": 3.278,
+      "p95": 13.169
+    }
+  }
+}

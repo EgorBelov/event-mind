@@ -357,3 +357,24 @@ LLM_PROVIDER=gigachat DEEPSEEK_API_KEY= uv run python -m eval.transfer.live dev 
 LLM_PROVIDER=gigachat DEEPSEEK_API_KEY= uv run python -m eval.transfer.live transfer "$out/transfer.json" --spacing 7
 uv run python -c 'import json,sys; from eval.transfer.score import evaluate; print(json.dumps(evaluate("transfer",json.load(open(sys.argv[1]))),ensure_ascii=False))' "$out/transfer.json"
 ```
+
+### № 45. Прерванное сравнение на 24 новых описаниях
+
+План из 96 заданий и [19 попыток](../backend/eval/transfer/transfer.json) сохранены. Семь ответов, три полные пары, пять заданий исчерпали обе попытки, одно допускает ещё одну, 83 не начаты. Регулярные ограничения частоты и HTTP 403 не позволили закончить. [Сводка](../backend/eval/transfer/progress.json) отделяет метрики dev от доступности на независимом наборе. Одна из двух разрешённых попыток может быть отклонена ещё локально. Остановка процесса не сбрасывает счётчик. Для проверки и последующего продолжения после восстановления доступа скопируйте файлы в новую папку. Первые две команды работают без сети.
+
+```bash
+uv run python -m eval.transfer.progress > /tmp/transfer-progress.json
+cmp /tmp/transfer-progress.json eval/transfer/progress.json
+out=$(mktemp -d)
+cp eval/transfer/transfer.json "$out/transfer.json"
+LLM_PROVIDER=gigachat DEEPSEEK_API_KEY= uv run python -m eval.transfer.live transfer "$out/transfer.json" --spacing 7
+uv run python -c 'import json,sys; from eval.transfer.score import evaluate; from eval.transfer.diagnostics import diagnose; d=json.load(open(sys.argv[1])); print(json.dumps([evaluate("transfer", d), diagnose(d)],ensure_ascii=False))' "$out/transfer.json"
+```
+
+Команды полного отчёта отклоняют незаконченный план. В дополнительных измерениях приводятся исходные темы до валидации, изменения после старых правил и парный 95% интервал разности F1 по 2000 повторных выборок карточек. Времена сетевых вызовов включают неудачные попытки. Расход токенов приведён только для известных значений.
+
+### № 46. Регрессии Q2R
+
+457 модульных проверок прошли. В раннем запуске без локальных сокетов остановлено ожидание выполнения в другом потоке после 161 успешного теста. Повтор с доступными локальными сокетами прошёл полностью. В совместном запуске до четырёх последних тестов стенда прошли 453 модульных и 55 интеграционных проверок с PostgreSQL и Redis. Одна ошибка подготовки проверки почты, образ MailHog отсутствует, при отдельной загрузке не хватило места для распаковки. Клиенты не менялись и не пересобирались.
+
+Ruff, mypy (228 файлов) и три контракта импортов прошли. Исторический отчёт Q2 и симуляция рекомендателя с фиксированным начальным значением 42 воспроизводятся без изменений. В проверках Q1 прошли пять дат и пять пар выпусков. В двух сериях по сто расписаний полное достижимое покрытие и ноль конфликтов. Эти проверки подтверждают отдельные ограничения и воспроизводимость. Качество модели остаётся открытым.

@@ -1,0 +1,363 @@
+{
+  "meta": {
+    "split": "transfer",
+    "temperature": 0.0,
+    "data": "a75ad3c7de88e8d26ab54df93a86ac37d5d7192bce052dd5156db5cc4f72cb5e",
+    "order": "6b9cb48542499e27a96de9974eab8b7373880dd501150da6ac65f172c157fa60",
+    "user": "6c0e8a36e724bbf37d6e125a459c3f5fe3ee2b6ca0e0e53f4209c360c631a78e",
+    "arms": {
+      "base": [
+        "4a966a89c686088db59150b64f749515991de1e6803de684689441c3e1b61c0c",
+        "85aeb779528e7cba8523168d6a1c2fdd1005d377094b38d047ca3e6c13a66441"
+      ],
+      "trial": [
+        "b6c19ee93f8b925495829c31bd988d1b61d0b27c2bea26ddd8750e70e4e4d2f5",
+        "ad02ac7fcf645e0c607dc38379f64f5c7a712cf34e36c50716aa848a7b06c2a1"
+      ]
+    },
+    "model": "GigaChat/GigaChat-4-708B-A41"
+  },
+  "attempts": [
+    {
+      "id": "ccc44/base/0",
+      "status": "ok",
+      "seconds": 8.361,
+      "tokens": [
+        1732,
+        298
+      ],
+      "answer": {
+        "title": "Resource Consumption of AI - Degrow or Die",
+        "description": "",
+        "summary": "Доклад на конференции 38C3 о потреблении ресурсов искусственным интеллектом: энергия, вода и металлы, воздействие дата-центров на окружающую среду. Обсуждаются известные факты, прогнозы и сценарии дегроуфта — можно ли сократить ресурсы дата-центров без потери цифровой жизни и какие альтернативные технологии помогут сэкономить.",
+        "format": "offline",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "2024-12-30",
+        "end_at": "",
+        "date_text": "38C3 · Talk · 2024-12-30",
+        "topics": [
+          "ai_ml"
+        ],
+        "event_type": "lecture",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 7
+      }
+    },
+    {
+      "id": "ccc44/trial/0",
+      "status": "ok",
+      "seconds": 4.378,
+      "tokens": [
+        1994,
+        462
+      ],
+      "answer": {
+        "title": "Resource Consumption of AI - Degrow or Die",
+        "description": "Not only the energy consumption of AI is exploding. Less known is that other resources like water or metal are also affected. The talk gives an overview on the devastating impact of datacenters on our environment.\n\nDegrowth scenarios seem to be the only way to escape from this ecological nightmare.\n\nSummarizing the known facts and serious predictions the talk gives an overview on the upcoming possible and impossible scenarios of the energy and resource consumptions. Even if predictions are not easy economical and ecological limits are discussed.\n\nFinally, degrowth will be discussed. Can we degrow datacenters without loosing too much of our digital life? How much can be saved using alternative technologies.",
+        "summary": "Доклад на 38C3 о влиянии ИИ и дата-центров на окружающую среду: потребление энергии, воды и металлов, а также сценарии дегроуфинга — можно ли сократить ресурсы дата-центров без потери цифровой жизни и сколько могут дать альтернативные технологии. Для широкой аудитории, интересующейся экологическими аспектами инфраструктуры ИИ.",
+        "format": "unknown",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "2024-12-30",
+        "end_at": "",
+        "date_text": "38C3 · Talk · 2024-12-30",
+        "topics": [],
+        "event_type": "lecture",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 7,
+        "topic_evidence": []
+      }
+    },
+    {
+      "id": "ru6/trial/0",
+      "status": "ok",
+      "seconds": 4.038,
+      "tokens": [
+        1851,
+        264
+      ],
+      "answer": {
+        "title": "Разбор полётов",
+        "description": "",
+        "summary": "Онлайн-встреча из двух независимых частей: в первой учат делать элементы формы понятными для читателей экрана, во второй разбирают маршрутизацию между автономными системами через BGP. Для веб-разработчиков и сетевых инженеров.",
+        "format": "online",
+        "city": "any",
+        "level": "unknown",
+        "date": "2027-05-14",
+        "end_at": "",
+        "date_text": "",
+        "topics": [
+          "frontend",
+          "networking"
+        ],
+        "event_type": "meetup",
+        "target_audience": "",
+        "tech_stack": [
+          "BGP"
+        ],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "topic_evidence": [
+          "учимся делать элементы формы понятными для читателей экрана",
+          "разбираем маршрутизацию между автономными системами с помощью BGP"
+        ]
+      }
+    },
+    {
+      "id": "ru6/base/0",
+      "status": "RateLimitError",
+      "seconds": 1.03,
+      "tokens": [
+        null,
+        null
+      ],
+      "answer": null
+    },
+    {
+      "id": "ru6/base/0",
+      "status": "ok",
+      "seconds": 13.169,
+      "tokens": [
+        1589,
+        1244
+      ],
+      "answer": {
+        "title": "Разбор полётов",
+        "description": "",
+        "summary": "Встреча из двух независимых частей: в первой учат делать элементы форм понятными для программ чтения с экрана (доступность фронтенда), во второй разбирают маршрутизацию между автономными системами по протоколу BGP. Полезно фронтенд-разработчикам и сетевым инженерам.",
+        "format": "online",
+        "city": "any",
+        "level": "unknown",
+        "date": "2027-05-14",
+        "end_at": "",
+        "date_text": "Онлайн · 2027-05-14",
+        "topics": [
+          "frontend",
+          "networking"
+        ],
+        "event_type": "meetup",
+        "target_audience": "фронтенд-разработчики и сетевые инженеры",
+        "tech_stack": [
+          "BGP"
+        ],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 6
+      }
+    },
+    {
+      "id": "ru9/base/0",
+      "status": "RateLimitError",
+      "seconds": 0.677,
+      "tokens": [
+        null,
+        null
+      ],
+      "answer": null
+    },
+    {
+      "id": "ru9/base/0",
+      "status": "RateLimitError",
+      "seconds": 1.813,
+      "tokens": [
+        null,
+        null
+      ],
+      "answer": null
+    },
+    {
+      "id": "ru9/trial/0",
+      "status": "LLMUnavailable",
+      "seconds": 0.005,
+      "tokens": [
+        null,
+        null
+      ],
+      "answer": null
+    },
+    {
+      "id": "ru9/trial/0",
+      "status": "RateLimitError",
+      "seconds": 3.685,
+      "tokens": [
+        null,
+        null
+      ],
+      "answer": null
+    },
+    {
+      "id": "dc150/trial/0",
+      "status": "RateLimitError",
+      "seconds": 2.428,
+      "tokens": [
+        null,
+        null
+      ],
+      "answer": null
+    },
+    {
+      "id": "dc150/trial/0",
+      "status": "LLMUnavailable",
+      "seconds": 0.007,
+      "tokens": [
+        null,
+        null
+      ],
+      "answer": null
+    },
+    {
+      "id": "dc150/base/0",
+      "status": "PermissionDeniedError",
+      "seconds": 3.278,
+      "tokens": [
+        null,
+        null
+      ],
+      "answer": null
+    },
+    {
+      "id": "dc150/base/0",
+      "status": "PermissionDeniedError",
+      "seconds": 3.059,
+      "tokens": [
+        null,
+        null
+      ],
+      "answer": null
+    },
+    {
+      "id": "ru7/base/0",
+      "status": "ok",
+      "seconds": 6.036,
+      "tokens": [
+        1594,
+        318
+      ],
+      "answer": {
+        "title": "Верните кнопку",
+        "description": "Онлайн · 2027-05-14. Практикум для авторов интерфейсов: обработчики нажатий и переходов между экранами браузера с помощью SolidJS. Тестирование и работа с базами данных в программу не входят.",
+        "summary": "Практикум для разработчиков интерфейсов, посвящённый написанию обработчиков нажатий и переходов между экранами браузера на SolidJS. Тестирование и работа с базами данных не входят в программу.",
+        "format": "online",
+        "city": "any",
+        "level": "unknown",
+        "date": "2027-05-14",
+        "end_at": "",
+        "date_text": "",
+        "topics": [
+          "frontend"
+        ],
+        "event_type": "workshop",
+        "target_audience": "авторы интерфейсов, frontend-разработчики",
+        "tech_stack": [
+          "SolidJS"
+        ],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null
+      }
+    },
+    {
+      "id": "ru7/trial/0",
+      "status": "ok",
+      "seconds": 4.522,
+      "tokens": [
+        1856,
+        309
+      ],
+      "answer": {
+        "title": "",
+        "description": "",
+        "summary": "Практикум для авторов интерфейсов: написание обработчиков нажатий и переходов между экранами браузера с помощью SolidJS. Тестирование и работа с базами данных не входят в программу.",
+        "format": "online",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "2027-05-14",
+        "end_at": "",
+        "date_text": "Онлайн · 2027-05-14",
+        "topics": [
+          "frontend"
+        ],
+        "event_type": "workshop",
+        "target_audience": "",
+        "tech_stack": [
+          "SolidJS"
+        ],
+        "seniority": "any",
+        "quality_score": 7,
+        "hype_score": 6,
+        "topic_evidence": [
+          "Напишем обработчики нажатий и переходов между экранами браузера с помощью SolidJS."
+        ]
+      }
+    },
+    {
+      "id": "ru1/trial/0",
+      "status": "PermissionDeniedError",
+      "seconds": 0.464,
+      "tokens": [
+        null,
+        null
+      ],
+      "answer": null
+    },
+    {
+      "id": "ru1/trial/0",
+      "status": "RateLimitError",
+      "seconds": 4.009,
+      "tokens": [
+        null,
+        null
+      ],
+      "answer": null
+    },
+    {
+      "id": "ru1/base/0",
+      "status": "ok",
+      "seconds": 5.347,
+      "tokens": [
+        1606,
+        337
+      ],
+      "answer": {
+        "title": "Обещание в договоре",
+        "description": "Онлайн · 2027-05-14. На практикуме потренируемся замечать поломку до выпуска. Составим набор входов для сервиса, сверим полученные ответы с обещанными и научимся воспроизводить сбои. Решения пишем на Nim. Устройство языка не обсуждаем.",
+        "summary": "Практикум по проверке поведения сервиса до выпуска: составление набора входных данных, сверка ответов с обещанными и воспроизведение сбоев. Решения пишутся на Nim. Для разработчиков, которым интересна практическая отладка и тестирование сервисов.",
+        "format": "online",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "2027-05-14",
+        "end_at": "",
+        "date_text": "",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "workshop",
+        "target_audience": "Разработчики, тестировщики",
+        "tech_stack": [
+          "Nim"
+        ],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null
+      }
+    },
+    {
+      "id": "ru12/base/0",
+      "status": "PermissionDeniedError",
+      "seconds": 0.924,
+      "tokens": [
+        null,
+        null
+      ],
+      "answer": null
+    }
+  ]
+}
