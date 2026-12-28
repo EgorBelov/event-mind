@@ -22,7 +22,8 @@ CASES = ROOT / "cases.json"
 CONTROL = normalizer._SYSTEM_PROMPT
 TRIAL = CONTROL.replace(
     f"topics: {normalizer._PREFERRED_TOPICS}",
-    f"topics: {normalizer._PREFERRED_TOPICS}, databases, qa, mobile, architecture, python, go, javascript, rust",
+    f"topics: {normalizer._PREFERRED_TOPICS}, databases, qa, mobile, architecture, "
+    "python, go, javascript, rust",
 ).replace(
     "topics — список slug'ов, минимум 1 для IT-событий.",
     """topics — только основные направления программы, обычно одно, при двух равноправных — оба.
@@ -40,7 +41,7 @@ def digest(text: str) -> str:
 def schedule(split: str) -> list[tuple[str, str, int]]:
     rows = json.loads(CASES.read_text())[split]
     random.Random(217).shuffle(rows)
-    calls = []
+    calls: list[tuple[str, str, int]] = []
     for repeat in range(2):
         for i, row in enumerate(rows):
             if repeat and row["id"] not in REPEAT:
@@ -77,7 +78,7 @@ async def run(split: str, dest: Path) -> None:
         prior = [a for a in data["attempts"] if a["id"] == uid]
         if prior and prior[-1]["status"] == "ok":
             continue
-        for retry in range(len(prior), 2):
+        for _retry in range(len(prior), 2):
             start = perf_counter()
             status = "ok"
             answer = None

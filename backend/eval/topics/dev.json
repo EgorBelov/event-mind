@@ -1,0 +1,1447 @@
+{
+  "meta": {
+    "split": "dev",
+    "model": "GigaChat/GigaChat-4-708B-A41",
+    "data": "dd12d0c81715720f097c5cf6f4367bb2ca3108c401b2f5c2b6de0411bce7d4d3",
+    "prompts": {
+      "base": "4a966a89c686088db59150b64f749515991de1e6803de684689441c3e1b61c0c",
+      "prompt": "24325341cab7d1f83167a8f167a0d5427bb3c043417e6b5e37533a6ddddb6c32"
+    }
+  },
+  "attempts": [
+    {
+      "id": "d7/base/0",
+      "status": "ok",
+      "seconds": 8.467,
+      "tokens": [
+        1556,
+        221
+      ],
+      "answer": {
+        "is_event": false,
+        "title": "Новый релиз PostgreSQL",
+        "description": "Вышла новая версия базы данных. Публикуем список изменений.",
+        "format": "unknown",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [],
+        "event_type": "unknown",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Анонсирован новый релиз PostgreSQL со списком изменений. Это публикация о выходе версии базы данных, а не дискретное мероприятие с датой, площадкой или программой.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "d7/prompt/0",
+      "status": "ok",
+      "seconds": 5.516,
+      "tokens": [
+        1631,
+        548
+      ],
+      "answer": {
+        "is_event": false,
+        "title": "Новый релиз PostgreSQL",
+        "description": "Вышла новая версия базы данных. Публикуем список изменений.",
+        "format": "unknown",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [],
+        "event_type": "unknown",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "pg0/prompt/0",
+      "status": "ok",
+      "seconds": 3.986,
+      "tokens": [
+        1646,
+        268
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "PGMeetup: Механизмы секционирования больших таблиц",
+        "description": "Встреча из календаря PGConf по PostgreSQL.",
+        "format": "unknown",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "databases"
+        ],
+        "event_type": "meetup",
+        "target_audience": "",
+        "tech_stack": [
+          "PostgreSQL"
+        ],
+        "seniority": "any",
+        "quality_score": 5,
+        "hype_score": 6,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Митап сообщества PGConf, посвящённый механизмам секционирования больших таблиц в PostgreSQL. Для разработчиков и администраторов баз данных, работающих с крупными объёмами данных. Ключевая тема — управление большими таблицами и их секционирование.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "pg0/base/0",
+      "status": "ok",
+      "seconds": 3.193,
+      "tokens": [
+        1571,
+        199
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "PGMeetup: Механизмы секционирования больших таблиц",
+        "description": "",
+        "format": "unknown",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "meetup",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Встреча из календаря PGConf, посвящённая механизмам секционирования больших таблиц в PostgreSQL. Для разработчиков и администраторов баз данных, работающих с крупными таблицами. Ключевая тема — секционирование в PostgreSQL.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "d4/base/0",
+      "status": "ok",
+      "seconds": 3.831,
+      "tokens": [
+        1559,
+        248
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Доставка сервисов",
+        "description": "Онлайн-встреча DevOps. Настроим сборку и развёртывание в Kubernetes.",
+        "format": "online",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "devops"
+        ],
+        "event_type": "meetup",
+        "target_audience": "",
+        "tech_stack": [
+          "Kubernetes"
+        ],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Онлайн-встреча для DevOps-специалистов о настройке сборки и развёртывания сервисов в Kubernetes. Участники разберут практический пайплайн доставки приложений в кластер.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "d4/prompt/0",
+      "status": "ok",
+      "seconds": 3.469,
+      "tokens": [
+        1634,
+        283
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Доставка сервисов",
+        "description": "Онлайн-встреча DevOps. Настроим сборку и развёртывание в Kubernetes.",
+        "format": "online",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "devops"
+        ],
+        "event_type": "meetup",
+        "target_audience": "DevOps-инженеры, инженеры по развёртыванию",
+        "tech_stack": [
+          "Kubernetes"
+        ],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Онлайн-встреча сообщества DevOps о доставке сервисов: участники настраивают сборку и развёртывание приложений в Kubernetes. Для инженеров, интересующихся автоматизацией развёртывания и контейнерной оркестрацией.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "d2/prompt/0",
+      "status": "ok",
+      "seconds": 3.843,
+      "tokens": [
+        1632,
+        255
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Вебинар о серверной разработке",
+        "description": "Онлайн. Построим серверное приложение на Python с FastAPI.",
+        "format": "online",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "backend",
+          "python"
+        ],
+        "event_type": "webinar",
+        "target_audience": "",
+        "tech_stack": [
+          "Python",
+          "FastAPI"
+        ],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Онлайн-вебинар по серверной разработке: участники построят серверное приложение на Python с использованием фреймворка FastAPI. Подходит для разработчиков, интересующихся созданием backend-сервисов на Python.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "d2/base/0",
+      "status": "ok",
+      "seconds": 7.495,
+      "tokens": [
+        1557,
+        809
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Вебинар о серверной разработке",
+        "description": "",
+        "format": "online",
+        "city": "any",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "webinar",
+        "target_audience": "",
+        "tech_stack": [
+          "Python",
+          "FastAPI"
+        ],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 7,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Вебинар по серверной разработке: участники построят серверное приложение на Python с использованием FastAPI. Событие ориентировано на разработчиков, интересующихся backend-разработкой на Python.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "py2193/base/0",
+      "status": "ok",
+      "seconds": 8.83,
+      "tokens": [
+        1586,
+        982
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "",
+        "description": "",
+        "format": "offline",
+        "city": "eisenstadt",
+        "level": "unknown",
+        "date": "2027-04-11",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [
+          "Python"
+        ],
+        "seniority": "any",
+        "quality_score": 4,
+        "hype_score": 7,
+        "end_at": null,
+        "date_only": true,
+        "utc_offset_minutes": 180,
+        "date_text": "11 April 2027 – 12 April 2027 Eisenstadt, Austria",
+        "start_at": "2027-04-11 00:00:00+03:00",
+        "summary": "Конференция Python-сообщества Австрии для разработчиков на Python. Ключевые темы — разработка на Python и экосистема языка: библиотеки, инструменты и практические кейсы.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "py2193/prompt/0",
+      "status": "ok",
+      "seconds": 8.859,
+      "tokens": [
+        1661,
+        1002
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "PyCon Austria 2027",
+        "description": "Python Events. 11 April 2027 – 12 April 2027 Eisenstadt, Austria",
+        "format": "offline",
+        "city": "eisenstadt",
+        "level": "unknown",
+        "date": "2027-04-11",
+        "topics": [
+          "python"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [
+          "Python"
+        ],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 8,
+        "end_at": null,
+        "date_only": true,
+        "utc_offset_minutes": 180,
+        "date_text": "11 April 2027 – 12 April 2027 Eisenstadt, Austria",
+        "start_at": "2027-04-11 00:00:00+03:00",
+        "summary": "PyCon Austria 2027 — очная конференция Python-сообщества в Австрии. Для разработчиков и энтузиастов Python: доклады о языке, экосистеме и практическом применении. Ключевая технология — Python.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "d0/prompt/0",
+      "status": "ok",
+      "seconds": 6.953,
+      "tokens": [
+        1632,
+        765
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Как ускорить запросы",
+        "description": "Онлайн-практикум. Изучим индексы и планы выполнения запросов в MySQL.",
+        "format": "online",
+        "city": "any",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "databases"
+        ],
+        "event_type": "workshop",
+        "target_audience": "",
+        "tech_stack": [
+          "MySQL"
+        ],
+        "seniority": "any",
+        "quality_score": 7,
+        "hype_score": 6,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Онлайн-практикум по ускорению запросов в MySQL: индексы и планы выполнения. Для разработчиков и администраторов баз данных, которые хотят повысить производительность запросов.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "d0/base/0",
+      "status": "ok",
+      "seconds": 3.042,
+      "tokens": [
+        1557,
+        259
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Как ускорить запросы",
+        "description": "Онлайн-практикум. Изучим индексы и планы выполнения запросов в MySQL.",
+        "format": "online",
+        "city": "any",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "workshop",
+        "target_audience": "",
+        "tech_stack": [
+          "MySQL"
+        ],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Онлайн-практикум по ускорению запросов в MySQL: разбираются индексы и планы выполнения запросов. Для разработчиков и администраторов баз данных, работающих с MySQL.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "py2256/base/0",
+      "status": "ok",
+      "seconds": 3.039,
+      "tokens": [
+        1589,
+        286
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "PyCon CZ 2027",
+        "description": "",
+        "format": "offline",
+        "city": "plzen",
+        "level": "any",
+        "date": "2027-04-16",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 7,
+        "end_at": null,
+        "date_only": true,
+        "utc_offset_minutes": 180,
+        "date_text": "16 April 2027 – 18 April 2027 Pilsen, Czech Republic",
+        "start_at": "2027-04-16 00:00:00+03:00",
+        "summary": "Конференция сообщества Python в Чехии: доклады и встречи разработчиков на темы экосистемы Python, разработки ПО и смежных технологий. Для участников любого уровня — от новичков до опытных инженеров.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "py2256/prompt/0",
+      "status": "ok",
+      "seconds": 4.436,
+      "tokens": [
+        1664,
+        299
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "PyCon CZ 2027",
+        "description": "",
+        "format": "offline",
+        "city": "plzen",
+        "level": "unknown",
+        "date": "2027-04-16",
+        "topics": [
+          "python"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": 8,
+        "hype_score": 7,
+        "end_at": null,
+        "date_only": true,
+        "utc_offset_minutes": 180,
+        "date_text": "16 April 2027 – 18 April 2027 Pilsen, Czech Republic",
+        "start_at": "2027-04-16 00:00:00+03:00",
+        "summary": "Конференция сообщества Python в Чехии, посвящённая языку Python и его экосистеме. Для разработчиков и всех, кто работает с Python: доклады о практике разработки, библиотеках и инструментах.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "d5/prompt/0",
+      "status": "ok",
+      "seconds": 2.761,
+      "tokens": [
+        1639,
+        229
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "",
+        "description": "",
+        "format": "online",
+        "city": "any",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "ai_ml",
+          "databases"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [
+          "PyTorch",
+          "PostgreSQL"
+        ],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 7,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Онлайн-конференция из двух равноправных частей: машинное обучение с PyTorch и хранение данных в PostgreSQL. Для разработчиков и специалистов по данным, интересующихся ML и базами данных.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "d5/base/0",
+      "status": "ok",
+      "seconds": 3.51,
+      "tokens": [
+        1564,
+        213
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Модели и данные",
+        "description": "",
+        "format": "online",
+        "city": "any",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "ai_ml",
+          "data_science"
+        ],
+        "event_type": "unknown",
+        "target_audience": "",
+        "tech_stack": [
+          "PyTorch",
+          "PostgreSQL"
+        ],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 7,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Онлайн-конференция из двух частей: машинное обучение с PyTorch и хранение данных в PostgreSQL. Для разработчиков и специалистов по данным, интересующихся ML и базами данных.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "py2196/base/0",
+      "status": "ok",
+      "seconds": 3.258,
+      "tokens": [
+        1592,
+        309
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "PyCon Namibia 2027",
+        "description": "",
+        "format": "offline",
+        "city": "windhoek",
+        "level": "any",
+        "date": "2027-02-26",
+        "topics": [
+          "backend",
+          "frontend"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": 5,
+        "hype_score": 5,
+        "end_at": null,
+        "date_only": true,
+        "utc_offset_minutes": 180,
+        "date_text": "26 Feb. 2027 – 04 March 2027 Windhoek, Namibia",
+        "start_at": "2027-02-26 00:00:00+03:00",
+        "summary": "Конференция PyCon Namibia 2027 посвящена экосистеме Python: доклады и встречи для разработчиков и всех, кто использует язык в работе и исследованиях. Ключевые темы — разработка на Python, библиотеки и инструменты, обмен опытом внутри сообщества.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "py2196/prompt/0",
+      "status": "ok",
+      "seconds": 4.164,
+      "tokens": [
+        1667,
+        327
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "",
+        "description": "Python Events. 26 Feb. 2027 – 04 March 2027 Windhoek, Namibia",
+        "format": "offline",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "2027-02-26",
+        "topics": [
+          "python"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": 5,
+        "hype_score": 6,
+        "end_at": null,
+        "date_only": true,
+        "utc_offset_minutes": 180,
+        "date_text": "26 Feb. 2027 – 04 March 2027 Windhoek, Namibia",
+        "start_at": "2027-02-26 00:00:00+03:00",
+        "summary": "Конференция сообщества Python в Виндхуке (Намибия), посвящённая языку Python и его экосистеме. Для разработчиков и исследователей, работающих с Python. Ключевые темы — применение языка в разработке и анализе данных.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "pg1/prompt/0",
+      "status": "ok",
+      "seconds": 3.033,
+      "tokens": [
+        1644,
+        221
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "PGMeetup: Шардирование больших баз данных",
+        "description": "",
+        "format": "unknown",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "databases"
+        ],
+        "event_type": "meetup",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 7,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Встреча из календаря PGConf, посвящённая шардированию больших баз данных в PostgreSQL. Для разработчиков и администраторов баз данных, работающих с масштабированием СУБД.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "pg1/base/0",
+      "status": "ok",
+      "seconds": 3.083,
+      "tokens": [
+        1569,
+        207
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "",
+        "description": "",
+        "format": "unknown",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "meetup",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": 5,
+        "hype_score": 7,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Встреча из календаря PGConf, посвящённая шардированию больших баз данных на PostgreSQL. Для разработчиков и администраторов баз данных, работающих с масштабированием PostgreSQL. Ключевая тема — горизонтальное масштабирование крупных БД.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "d6/base/0",
+      "status": "ok",
+      "seconds": 4.185,
+      "tokens": [
+        1552,
+        216
+      ],
+      "answer": {
+        "is_event": false,
+        "title": "Клуб продаж",
+        "description": "Встреча онлайн. Продвижение курсов по Python без технической программы.",
+        "format": "online",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [],
+        "event_type": "unknown",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": 1,
+        "hype_score": 1,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Онлайн-встреча клуба продаж, посвящённая продвижению курсов по Python. Технической программы нет, событие относится к продажам и маркетингу, а не к разработке.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "d6/prompt/0",
+      "status": "ok",
+      "seconds": 2.337,
+      "tokens": [
+        1627,
+        117
+      ],
+      "answer": {
+        "is_event": false,
+        "title": "Клуб продаж",
+        "description": "Встреча онлайн. Продвижение курсов по Python без технической программы.",
+        "format": "online",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [],
+        "event_type": "unknown",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "d3/prompt/0",
+      "status": "ok",
+      "seconds": 3.01,
+      "tokens": [
+        1635,
+        208
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Разработка интерфейсов",
+        "description": "Онлайн-митап про компоненты и состояние в React. Серверную часть не рассматриваем.",
+        "format": "online",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "frontend"
+        ],
+        "event_type": "meetup",
+        "target_audience": "",
+        "tech_stack": [
+          "React"
+        ],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Онлайн-митап о разработке интерфейсов на React: компоненты, управление состоянием. Серверная часть не рассматривается. Для фронтенд-разработчиков.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "d3/base/0",
+      "status": "ok",
+      "seconds": 3.823,
+      "tokens": [
+        1560,
+        268
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Разработка интерфейсов",
+        "description": "Онлайн-митап про компоненты и состояние в React. Серверную часть не рассматриваем.",
+        "format": "online",
+        "city": "any",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "frontend"
+        ],
+        "event_type": "meetup",
+        "target_audience": "Веб-разработчики, интересующиеся клиентской частью приложений на React",
+        "tech_stack": [
+          "React"
+        ],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Онлайн-митап о разработке интерфейсов на React: устройство компонентов, работа с состоянием на фронтенде. Для веб-разработчиков, интересующихся клиентской частью приложений; серверная часть не рассматривается.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "py2252/base/0",
+      "status": "ok",
+      "seconds": 3.951,
+      "tokens": [
+        1595,
+        310
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "",
+        "description": "",
+        "format": "offline",
+        "city": "abidjan",
+        "level": "any",
+        "date": "2027-01-22",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 7,
+        "end_at": null,
+        "date_only": true,
+        "utc_offset_minutes": 180,
+        "date_text": "22 Jan. 2027 – 23 Jan. 2027 Abidjan, Côte d'Ivoire",
+        "start_at": "2027-01-22 00:00:00+03:00",
+        "summary": "Конференция Python в Абиджане (Кот-д'Ивуар), посвящённая экосистеме Python: доклады и встречи сообщества для разработчиков и специалистов по данным. Ключевые темы — разработка на Python, автоматизация и инженерные практики.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "py2252/prompt/0",
+      "status": "ok",
+      "seconds": 3.991,
+      "tokens": [
+        1670,
+        377
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "PyCon CI 2027",
+        "description": "Python Events. 22 Jan. 2027 – 23 Jan. 2027 Abidjan, Côte d'Ivoire",
+        "format": "offline",
+        "city": "abidjan",
+        "level": "any",
+        "date": "2027-01-22",
+        "topics": [
+          "python"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 7,
+        "end_at": null,
+        "date_only": true,
+        "utc_offset_minutes": 180,
+        "date_text": "22 Jan. 2027 – 23 Jan. 2027 Abidjan, Côte d'Ivoire",
+        "start_at": "2027-01-22 00:00:00+03:00",
+        "summary": "Конференция Python в Абиджане (Кот-д'Ивуар), посвящённая языку Python и его экосистеме. Для разработчиков и всех, кто работает с Python. Ключевая тема — язык Python.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "pg2/prompt/0",
+      "status": "ok",
+      "seconds": 3.168,
+      "tokens": [
+        48,
+        204
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "PGMeetup: Технологии хранения больших объектов в БД PostgreSQL \\ Postgres Pro",
+        "description": "",
+        "format": "unknown",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "databases"
+        ],
+        "event_type": "meetup",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Встреча из календаря PGConf, посвящённая технологиям хранения больших объектов в СУБД PostgreSQL и Postgres Pro. Для разработчиков и администраторов баз данных. Ключевая тема — хранение и работа с большими объектами в PostgreSQL.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "pg2/base/0",
+      "status": "ok",
+      "seconds": 3.053,
+      "tokens": [
+        101,
+        300
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "PGMeetup: Технологии хранения больших объектов в БД PostgreSQL \\ Postgres Pro",
+        "description": "",
+        "format": "unknown",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "meetup",
+        "target_audience": "Разработчики и администраторы баз данных PostgreSQL",
+        "tech_stack": [
+          "PostgreSQL",
+          "Postgres Pro"
+        ],
+        "seniority": "any",
+        "quality_score": 5,
+        "hype_score": 6,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Встреча сообщества PGMeetup, посвящённая технологиям хранения больших объектов в СУБД PostgreSQL и Postgres Pro. Событие из календаря PGConf для разработчиков и администраторов баз данных. Ключевые темы — внутреннее устройство хранения и работа с крупными объектами в PostgreSQL.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "pg3/base/0",
+      "status": "ok",
+      "seconds": 2.981,
+      "tokens": [
+        1569,
+        202
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "",
+        "description": "",
+        "format": "unknown",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "meetup",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": 3,
+        "hype_score": 5,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Встреча из календаря PGConf, посвящённая настройке и оптимизации SQL-запросов в PostgreSQL. Для разработчиков и администраторов баз данных, работающих с PostgreSQL. Ключевая тема — SQL-tuning.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "pg3/prompt/0",
+      "status": "ok",
+      "seconds": 2.509,
+      "tokens": [
+        1644,
+        195
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "",
+        "description": "",
+        "format": "unknown",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "databases"
+        ],
+        "event_type": "meetup",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": 3,
+        "hype_score": 5,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Встреча из календаря PGConf, посвящённая настройке производительности SQL-запросов в PostgreSQL. Для разработчиков и администраторов баз данных, интересующихся оптимизацией запросов.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "d1/prompt/0",
+      "status": "ok",
+      "seconds": 2.418,
+      "tokens": [
+        1628,
+        210
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Устройство языка Go",
+        "description": "Онлайн-лекция о горутинах и каналах в Go.",
+        "format": "online",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "go"
+        ],
+        "event_type": "lecture",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Онлайн-лекция о языке Go: устройство горутин и каналов, базовые принципы конкурентного программирования. Для разработчиков, интересующихся Go.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "d1/base/0",
+      "status": "ok",
+      "seconds": 3.664,
+      "tokens": [
+        1361,
+        220
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Устройство языка Go",
+        "description": "Онлайн-лекция о горутинах и каналах в Go.",
+        "format": "online",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "lecture",
+        "target_audience": "",
+        "tech_stack": [
+          "Go"
+        ],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Онлайн-лекция о внутреннем устройстве языка Go: горутины и каналы. Для разработчиков, интересующихся параллельным программированием. Ключевая технология — Go.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "pg0/base/1",
+      "status": "ok",
+      "seconds": 2.682,
+      "tokens": [
+        1571,
+        253
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "PGMeetup: Механизмы секционирования больших таблиц",
+        "description": "Встреча из календаря PGConf по PostgreSQL.",
+        "format": "unknown",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "meetup",
+        "target_audience": "Разработчики и администраторы баз данных PostgreSQL",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Встреча сообщества PGConf, посвящённая механизмам секционирования больших таблиц в PostgreSQL. Для разработчиков и администраторов баз данных, работающих с крупными объёмами данных. Ключевая тема — секционирование таблиц в PostgreSQL.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "pg0/prompt/1",
+      "status": "ok",
+      "seconds": 3.088,
+      "tokens": [
+        46,
+        204
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "PGMeetup: Механизмы секционирования больших таблиц",
+        "description": "Встреча из календаря PGConf по PostgreSQL.",
+        "format": "unknown",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "databases"
+        ],
+        "event_type": "meetup",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Встреча сообщества PGConf, посвящённая механизмам секционирования больших таблиц в PostgreSQL. Разбираются подходы к работе с крупными объёмами данных в СУБД. Для разработчиков и администраторов баз данных.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "d2/base/1",
+      "status": "ok",
+      "seconds": 5.374,
+      "tokens": [
+        1557,
+        679
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Вебинар о серверной разработке",
+        "description": "Онлайн. Построим серверное приложение на Python с FastAPI.",
+        "format": "online",
+        "city": "any",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "webinar",
+        "target_audience": "",
+        "tech_stack": [
+          "Python",
+          "FastAPI"
+        ],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 6,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Онлайн-вебинар по серверной разработке. Участники построят серверное приложение на Python с использованием FastAPI. Событие ориентировано на разработчиков, интересующихся backend.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "d2/prompt/1",
+      "status": "ok",
+      "seconds": 2.812,
+      "tokens": [
+        32,
+        255
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Вебинар о серверной разработке",
+        "description": "Онлайн. Построим серверное приложение на Python с FastAPI.",
+        "format": "online",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "backend",
+          "python"
+        ],
+        "event_type": "webinar",
+        "target_audience": "",
+        "tech_stack": [
+          "Python",
+          "FastAPI"
+        ],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Онлайн-вебинар по серверной разработке: участники построят серверное приложение на Python с использованием фреймворка FastAPI. Подходит для разработчиков, интересующихся backend-разработкой на Python.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "py2196/prompt/1",
+      "status": "ok",
+      "seconds": 3.534,
+      "tokens": [
+        1667,
+        348
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "PyCon Namibia 2027",
+        "description": "Python Events. 26 Feb. 2027 – 04 March 2027 Windhoek, Namibia",
+        "format": "offline",
+        "city": "windhoek",
+        "level": "unknown",
+        "date": "2027-02-26",
+        "topics": [
+          "python"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": 5,
+        "hype_score": 6,
+        "end_at": null,
+        "date_only": true,
+        "utc_offset_minutes": 180,
+        "date_text": "26 Feb. 2027 – 04 March 2027 Windhoek, Namibia",
+        "start_at": "2027-02-26 00:00:00+03:00",
+        "summary": "Конференция сообщества Python в Виндхуке (Намибия): доклады и встречи разработчиков на языке Python, обмен опытом и практиками разработки. Для участников любого уровня, работающих с Python.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "py2196/base/1",
+      "status": "ok",
+      "seconds": 3.895,
+      "tokens": [
+        1592,
+        346
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "PyCon Namibia 2027",
+        "description": "Python Events. 26 Feb. 2027 – 04 March 2027 Windhoek, Namibia",
+        "format": "offline",
+        "city": "windhoek",
+        "level": "any",
+        "date": "2027-02-26",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": true,
+        "utc_offset_minutes": 180,
+        "date_text": "26 Feb. 2027 – 04 March 2027 Windhoek, Namibia",
+        "start_at": "2027-02-26 00:00:00+03:00",
+        "summary": "Конференция PyCon Namibia 2027 в Виндхуке (Намибия), посвящённая языку Python и его экосистеме. Событие для разработчиков и всех, кто интересуется Python: доклады и встречи сообщества о разработке ПО на Python.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "d6/prompt/1",
+      "status": "ok",
+      "seconds": 1.584,
+      "tokens": [
+        1627,
+        117
+      ],
+      "answer": {
+        "is_event": false,
+        "title": "Клуб продаж",
+        "description": "Встреча онлайн. Продвижение курсов по Python без технической программы.",
+        "format": "online",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [],
+        "event_type": "unknown",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "d6/base/1",
+      "status": "ok",
+      "seconds": 1.985,
+      "tokens": [
+        16,
+        165
+      ],
+      "answer": {
+        "is_event": false,
+        "title": "Клуб продаж",
+        "description": "Встреча онлайн. Продвижение курсов по Python без технической программы.",
+        "format": "online",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [],
+        "event_type": "unknown",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Онлайн-встреча клуба продаж, посвящённая продвижению курсов по Python, без технической программы.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    }
+  ]
+}
