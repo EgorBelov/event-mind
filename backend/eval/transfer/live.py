@@ -1,0 +1,173 @@
+"""Q2R. Метки доступны только при локальной оценке. Один вызов на вариант."""
+
+import argparse
+import asyncio
+import json
+import random
+from pathlib import Path
+from time import perf_counter
+from typing import Any
+
+from langchain_core.callbacks import get_usage_metadata_callback
+from pydantic import Field
+
+from eval.topics.live import CASES, CONTROL, REPEAT, digest
+from eventmind.application.ingestion import normalizer as norm
+from eventmind.application.ingestion.schemas import NormalizedEvent
+from eventmind.application.ports.llm import LLMMessage
+from eventmind.config import Settings
+from eventmind.infrastructure.llm.providers import create_llm_chain
+
+ROOT = Path(__file__).parent
+Row = dict[str, Any]
+
+
+class SupportedEvent(NormalizedEvent):
+    """Поля анонса, для каждой темы нужен фрагмент первоисточника."""
+
+    topic_evidence: list[str] = Field(
+        default_factory=list,
+        description=(
+            "Для каждого элемента topics в том же порядке одна короткая непрерывная "
+            "дословная цитата из заголовка или программы, без перевода и многоточий."
+        ),
+    )
+
+
+# Общие направления уже есть в каталоге продукта. Список открыт.
+TRIAL = CONTROL.replace(
+    f"topics: {norm._PREFERRED_TOPICS}",
+    f"topics: {norm._PREFERRED_TOPICS}, qa, databases, architecture, mobile, "
+    "data_engineering, sre, cloud, mlops, web_development, nlp, computer_vision",
+).replace(
+    "topics — список slug'ов, минимум 1 для IT-событий.\n"
+    'tech_stack — конкретные технологии (["Python","FastAPI","Docker"]).',
+    """Для IT-события выдели самостоятельные предметы обучения.
+Сначала установи цель программы: что именно участник научится делать или понимать?
+topics — наиболее точное направление этой работы, обычно одно. Не добавляй смежные
+или родительские категории. Если есть независимые части с разными целями, верни
+тему каждой. Когда подходящей области в списке нет, дай свой краткий код.
+Если изучается сам язык программирования, темой служит его название в нижнем
+регистре. Если изучается применение инструмента для решения задачи, тема — задача.
+Проверка: при замене инструмента останется тот же урок? Тогда это только средство.
+Не путай предмет с объектом упражнения, профессией аудитории, фоном, предпосылкой,
+отвергнутым вариантом или исключённым материалом. Учитывай смысл всей программы.
+tech_stack — только конкретные явно названные технологии, которые изучают или
+применяют. Сохрани их написание. Не достраивай обычное окружение по догадке.
+topic_evidence — подтверждение каждой темы на языке источника. Приведи короткую
+точную цитату о содержании. Если опоры нет, не добавляй тему. Для не-событий
+и не-IT верни пустые topics и topic_evidence.""",
+)
+PROMPTS = {"base": CONTROL, "trial": TRIAL}
+SCHEMAS: dict[str, type[NormalizedEvent]] = {"base": NormalizedEvent, "trial": SupportedEvent}
+
+
+def cases(split: str) -> list[Row]:
+    if split == "dev":
+        return list(json.loads(CASES.read_text())["dev"])
+    if split != "transfer":
+        raise ValueError(split)
+    return list(json.loads((ROOT / "cases.json").read_text()))
+
+
+def schedule(split: str) -> list[str]:
+    keys = [r["id"] for r in cases(split)]
+    random.Random(145).shuffle(keys)
+    return [
+        f"{key}/{arm}/{repeat}"
+        for repeat in range(2)
+        for i, key in enumerate(keys)
+        if split != "dev" or not repeat or key in REPEAT
+        for arm in (["trial"] if split == "dev" else list(PROMPTS)[:: (-1) ** (i + repeat)])
+    ]
+
+
+def messages(row: Row, arm: str) -> list[LLMMessage]:
+    return [
+        LLMMessage(role="system", content=PROMPTS[arm]),
+        LLMMessage(
+            role="user",
+            content=norm._USER_PROMPT.format(
+                title=norm._untrusted(row["title"], 500),
+                description=norm._untrusted(row["text"], norm._RAW_MAX_LEN),
+                source_url=norm._untrusted(row["url"], 1024),
+            ),
+        ),
+    ]
+
+
+def metadata(split: str) -> Row:
+    return {
+        "split": split,
+        "temperature": 0.0,
+        "data": digest(json.dumps(cases(split), sort_keys=True)),
+        "order": digest(json.dumps(schedule(split))),
+        "user": digest(norm._USER_PROMPT),
+        "arms": {
+            arm: [digest(p), digest(json.dumps(SCHEMAS[arm].model_json_schema()))]
+            for arm, p in PROMPTS.items()
+        },
+    }
+
+
+async def run(split: str, dest: Path) -> None:
+    settings = Settings()
+    if settings.llm_provider != "gigachat" or not settings.gigachat_api_key.get_secret_value():
+        raise ValueError("Нужен GigaChat")
+    chain = create_llm_chain(settings)
+    meta = dict(metadata(split), model=settings.gigachat_model)
+    data: Row = {"meta": meta, "attempts": []}
+    if dest.exists():
+        data = json.loads(dest.read_text())
+        if data["meta"] != meta:
+            raise ValueError("Условия изменились")
+    index = {r["id"]: r for r in cases(split)}
+    for uid in schedule(split):
+        key, arm, _ = uid.split("/")
+        prior = [a for a in data["attempts"] if a["id"] == uid]
+        if prior and prior[-1]["status"] == "ok":
+            continue
+        for retry in range(len(prior), 2):
+            start = perf_counter()
+            status = "ok"
+            answer = None
+            with get_usage_metadata_callback() as cb:
+                try:
+                    value = await chain.structured_output_result(
+                        messages(index[key], arm), SCHEMAS[arm], temperature=0.0
+                    )
+                    answer = value.value.model_dump()
+                except Exception as exc:
+                    status = type(exc.__cause__ or exc).__name__
+            tokens = [
+                sum(m[k] for m in cb.usage_metadata.values()) or None
+                for k in ("input_tokens", "output_tokens")
+            ]
+            elapsed = round(perf_counter() - start, 3)
+            data["attempts"].append(
+                {
+                    "id": uid,
+                    "status": status,
+                    "seconds": elapsed,
+                    "tokens": tokens,
+                    "answer": answer,
+                }
+            )
+            tmp = dest.with_suffix(".tmp")
+            tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+            tmp.replace(dest)
+            print(uid, status, elapsed, flush=True)
+            if status == "ok":
+                break
+            if status in {"AuthenticationError", "PermissionDeniedError", "LLMUnavailable"}:
+                raise RuntimeError("Нет доступа к модели")
+            if not retry or status == "RateLimitError":
+                await asyncio.sleep(65 if status == "RateLimitError" else 3)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("split", choices=["dev", "transfer"])
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    asyncio.run(run(args.split, args.output))
