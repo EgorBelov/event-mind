@@ -143,31 +143,22 @@ def test_never_invent_year_even_with_exact_time() -> None:
     assert valid.start_at and valid.end_at is None
 
 
-async def test_resolve_topic_from_original_announcement() -> None:
-    llm = _FakeLLM(_ev(title="Недостоверный заголовок", summary="Сохраняем описание"))
+async def test_title_cannot_override_the_subject_or_add_a_second_topic() -> None:
+    llm = _FakeLLM(_ev(topics=["Accessibility", "Testing", "qa"]))
+    normalizer = EventNormalizer(llm)
+    for title in ("Тестирование бэкенда на Python", "Go", "PostgreSQL", "Незнакомый инструмент"):
+        result = await normalizer.normalize(
+            title=title, raw_description="Две секции. DevOps и тестирование.", source_url=None
+        )
+        assert result.topics == ["accessibility", "qa"]
+        assert result.is_event
+        assert result.prompt_version == "normalizer-v5-canonical-v1"
+
+
+async def test_mentions_cannot_resurrect_rejected_event() -> None:
+    llm = _FakeLLM(_ev(topics=[], tech_stack=["Django"], event_type="webinar"))
     result = await EventNormalizer(llm).normalize(
-        title="Тестирование бэкенда на Python", raw_description="Доклад", source_url=None
-    )
-    assert result.topics == ["qa"]
-    assert result.summary == "Сохраняем описание"
-    assert result.prompt_version == "normalizer-v5-topics-v1"
-
-
-async def test_recover_only_with_literal_source_evidence() -> None:
-    missing = _ev(
-        topics=[], title="Сгенерировано", tech_stack=["Django"],
-        summary="Пример с .NET", target_audience="Финансисты", event_type="webinar",
-    )
-    normalizer = EventNormalizer(_FakeLLM(missing))
-    title = "Серверная разработка"
-    body = "Вебинар онлайн. Примеры с Django."
-    result = await normalizer.normalize(title=title, raw_description=body, source_url=None)
-    assert result.is_event and result.topics == ["backend"]
-    assert (result.title, result.description) == (title, body)
-    assert not result.summary and not result.target_audience
-    rejected = await normalizer.normalize(
-        title=title,
-        raw_description="Вебинар о наборе сотрудников. Вакансия Django.",
+        title="Серверная разработка", raw_description="Вебинар онлайн. Примеры с Django.",
         source_url=None,
     )
-    assert not rejected.is_event and not rejected.topics
+    assert not result.is_event and not result.topics

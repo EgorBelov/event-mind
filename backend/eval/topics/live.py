@@ -134,7 +134,7 @@ async def run(split: str, dest: Path) -> None:
             with (
                 get_usage_metadata_callback() as cb,
                 # Обе инструкции измеряем на прежней постобработке v5.
-                patch.object(normalizer, "apply_subject", lambda result, title, description: None),
+                patch.object(normalizer, "canonical", lambda topics: topics),
                 patch.object(normalizer, "_SYSTEM_PROMPT", prompts[arm]),
                 patch.object(
                     normalizer, "PROMPT_VERSION", "normalizer-v5" if arm == "base" else "q2-topics"

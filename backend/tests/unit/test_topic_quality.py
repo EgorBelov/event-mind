@@ -5,10 +5,9 @@ from pathlib import Path
 
 import pytest
 from eval.topics.accept import misses
+from eval.topics.legacy import canonical, focus, recover, subject
 from eval.topics.live import ROOT, dataset, schedule
 from eval.topics.metrics import prf, report
-
-from eventmind.domain.events.subjects import canonical, focus, recover, subject
 
 
 def test_plans_are_disjoint() -> None:
@@ -147,9 +146,10 @@ def test_canonical_keeps_other_topics_and_order() -> None:
 
 
 def test_normalization_matches_all_saved_predictions() -> None:
+    from eval.topics.legacy import apply_subject
     from eval.topics.metrics import topics
 
-    from eventmind.application.ingestion.normalizer import NormalizedResult, apply_subject
+    from eventmind.application.ingestion.normalizer import NormalizedResult
 
     data = json.loads((ROOT / "report.json").read_text())
     for split, result in data.items():

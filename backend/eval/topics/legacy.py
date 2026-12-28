@@ -1,6 +1,7 @@
-"""Уточнение предмета занятия по заголовку или явно названным направлениям."""
-
+"""Архив c44e568 только для измерений Q2. Не импортировать в приложение."""
 import re
+
+from eventmind.application.ingestion.normalizer import NormalizedResult
 
 # Узкие предметные маркеры. Отдельное упоминание технологии в описании
 # недостаточно, чтобы считать её ещё одной темой встречи.
@@ -164,3 +165,21 @@ def focus(topics: list[str], title: str, description: str) -> list[str]:
         }:
             return inferred
     return topics
+
+
+def apply_subject(result: NormalizedResult, title: str, description: str) -> None:
+    """Уточнять предмет по исходному анонсу, без повторного запроса к модели."""
+    if result.is_event:
+        topics = subject(result.topics, title, description)
+        result.topics = focus(canonical(topics), title, description)
+        return
+    topics = recover(title, description, result.tech_stack, result.event_type)
+    if not topics:
+        return
+    # Для пропущенного доклада или вебинара оставляем исходный текст.
+    result.is_event = True
+    result.topics = focus(canonical(topics), title, description)
+    result.title = title
+    result.description = description
+    result.summary = ""
+    result.target_audience = ""

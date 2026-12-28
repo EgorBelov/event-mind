@@ -11,9 +11,9 @@ from statistics import median
 from typing import Any
 
 from eval.topics.evidence import refine
+from eval.topics.legacy import canonical, focus, recover, subject
 from eval.topics.live import CONTROL, PAIRED, TRIAL, dataset, digest, schedule
 from eval.topics.specific import refine_topics
-from eventmind.domain.events.subjects import canonical, focus, recover, subject
 
 Row = dict[str, Any]
 WORDS = {
