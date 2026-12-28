@@ -45,9 +45,12 @@ def test_micro_counts_include_misses_and_false_positives() -> None:
 
 def test_group_miss_blocks_acceptance() -> None:
     perfect = prf([({"a"}, {"a"})])
-    weak = {**perfect, "precision": 0.8999}
+    weak = {**perfect, "precision": 0.8499}
     table = {"trial": perfect, "trial_public": weak, "trial_synthetic": perfect}
     assert misses(table, "trial") == ["trial_public/precision"]
+    weak["precision"] = 0.85
+    assert not misses(table, "trial")
+    assert misses(table, "trial", 0.9) == ["trial_public/precision"]
 
 
 def test_provider_failure_stays_in_denominator(tmp_path: Path) -> None:

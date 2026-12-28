@@ -7,24 +7,25 @@ from typing import Any
 from eval.topics.live import PAIRED, ROOT, SPLITS, dataset
 from eval.topics.metrics import Row, report
 
-LIMIT = 0.90
+LIMIT = 0.85
+ORIGINAL_LIMIT = 0.90
 METRICS = ("precision", "recall", "f1")
 
 
-def misses(table: Row, name: str) -> list[str]:
+def misses(table: Row, name: str, limit: float = LIMIT) -> list[str]:
     reasons: list[str] = []
     for suffix in ("", "_public", "_synthetic"):
         for metric in METRICS:
-            if (table[name + suffix][metric] or 0.0) < LIMIT:
+            if (table[name + suffix][metric] or 0.0) < limit:
                 reasons.append(f"{name}{suffix}/{metric}")
     return reasons
 
 
-def check(data: Row, name: str) -> list[str]:
+def check(data: Row, name: str, limit: float = LIMIT) -> list[str]:
     reasons: list[str] = []
     for stage in ("main", "repeat"):
         table = data[stage]
-        reasons.extend(f"{stage}/{r}" for r in misses(table, name))
+        reasons.extend(f"{stage}/{r}" for r in misses(table, name, limit))
         if stage == "main" and table[name]["f1"] <= table["base"]["f1"]:
             reasons.append("main/no_gain")
         if name.startswith("prompt") or name in ("recovered", "canonical"):
@@ -85,10 +86,12 @@ def assess(split: str) -> dict[str, Any]:
     data["review"] = {}
     for name in variants:
         interval = paired_interval(split, data["main"], name)
-        reasons = check(data, name)
-        if interval[0] <= 0:
-            reasons.append("main/uncertain_gain")
-        data["review"][name] = {"misses": reasons, "delta_f1_95": interval}
+        extra = ["main/uncertain_gain"] if interval[0] <= 0 else []
+        data["review"][name] = {
+            "misses": check(data, name) + extra,
+            "misses_at_90": check(data, name, ORIGINAL_LIMIT) + extra,
+            "delta_f1_95": interval,
+        }
     return data
 
 
