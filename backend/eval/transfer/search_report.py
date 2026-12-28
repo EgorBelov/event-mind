@@ -47,9 +47,21 @@ def report() -> Row:
             item["false_events"] = result["checks"]["false_events"]
             item["error_counts"] = [result["all"][k] for k in ("fp", "fn")]
         summary["versions"][name] = item
-    for path in HOME.glob("*-repeat.json"):
-        name = path.stem.removesuffix("-repeat")
-        pair = json.loads(path.read_text())
+    from eval.transfer.optimizer import control
+    from eval.transfer.repeat import details
+    from eval.transfer.search_io import flatten
+
+    baseline = details(rows, [control("transfer", i) + control("independent", i) for i in [0, 1]])
+    for name in summary["versions"]:
+        if name == "D2":
+            pair = {name: baseline}
+        else:
+            index = {a["key"]: a for a in groups[name]}
+            try:
+                passes = [[flatten(index[f"{name}/{i}/{r['id']}"]) for r in rows] for i in [0, 1]]
+            except KeyError:
+                continue
+            pair = {"D2": baseline, name: details(rows, passes)}
         summary["versions"][name]["stability"] = pair[name]["stability"]
         summary["versions"][name]["repeat_public"] = {
             m: pair[name]["all"][1]["public"][m] for m in METRICS
@@ -65,6 +77,14 @@ def report() -> Row:
             ]
             for g in GROUPS
         }
+    summary["external"] = json.loads((HOME / "external-report.json").read_text())
+    from eval.transfer.confirm import stability
+
+    trial_rows = json.loads((HOME / "external-inputs.json").read_text())["rows"]
+    baseline_index = {a["key"]: a for a in groups["D2"]}
+    summary["external"]["control_stability"] = stability(
+        trial_rows, [[baseline_index[f"D2/{i}/{r['id']}"] for r in trial_rows] for i in [0, 1]]
+    )
     return summary
 
 
@@ -133,7 +153,33 @@ def table(data: Row) -> None:
             *usage.get("tokens", [0, 0]),
             status,
         ]
-        writer.writerow([str(v).replace(".", ",") if isinstance(v, float) else v for v in row])
+        writer.writerow(
+            [str(round(v, 4)).replace(".", ",") if isinstance(v, float) else v for v in row]
+        )
+
+    for label, version in [("D2", "D2"), ("candidate", "v0066")]:
+        a, b = (part[label] for part in data["external"]["metrics"])
+        values = [a[g][m] for g in GROUPS for m in METRICS]
+        row = [
+            version + " (внешняя)",
+            "D2" if label != "D2" else "",
+            *values,
+            *[b["public"][m] for m in METRICS],
+            data["external"]["stability" if label != "D2" else "control_stability"]["public"],
+            a["all"]["fp"],
+            a["all"]["fn"],
+            len(a["checks"]["false_events"]),
+            a["checks"]["failures"],
+            a["checks"]["median"],
+            a["checks"]["p95"],
+            "",
+            "",
+            "",
+            "входит в расход версии",
+        ]
+        writer.writerow(
+            [str(round(v, 4)).replace(".", ",") if isinstance(v, float) else v for v in row]
+        )
 
 
 if __name__ == "__main__":
