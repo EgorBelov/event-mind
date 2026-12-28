@@ -1162,6 +1162,127 @@
         "public/precision",
         "public/f1"
       ]
+    },
+    {
+      "name": "v0064",
+      "parent": "v0053",
+      "hypothesis": [
+        "interpretation",
+        "topics",
+        "tech_stack"
+      ],
+      "errors": "{\"tp\": 45, \"fp\": 6, \"fn\": 6, \"extra_only\": 1, \"missing_only\": 1, \"false_events\": 0, \"groups\": {\"public\": [0.7692, 0.7692, 0.7692], \"synthetic\": [1.0, 1.0, 1.0]}}; extra + missing = 5",
+      "reject": [
+        "tech/precision",
+        "tech/recall",
+        "tech/f1"
+      ],
+      "below": [
+        "public/precision",
+        "public/recall",
+        "public/f1"
+      ]
+    },
+    {
+      "name": "v0065",
+      "parent": "v0053",
+      "hypothesis": "уровень области subject",
+      "errors": "{\"tp\": 44, \"fp\": 5, \"fn\": 7, \"extra_only\": 0, \"missing_only\": 2, \"false_events\": 0, \"groups\": {\"public\": [0.8333, 0.7692, 0.8], \"synthetic\": [0.96, 0.96, 0.96]}}; extra + missing = 5",
+      "reject": [
+        "tech/precision",
+        "tech/recall",
+        "tech/f1"
+      ],
+      "below": [
+        "public/recall"
+      ]
+    },
+    {
+      "name": "v0066",
+      "parent": "v0053",
+      "hypothesis": "уровень области lesson",
+      "errors": "{\"tp\": 45, \"fp\": 4, \"fn\": 6, \"extra_only\": 0, \"missing_only\": 2, \"false_events\": 0, \"groups\": {\"public\": [0.875, 0.8077, 0.84], \"synthetic\": [0.96, 0.96, 0.96]}}; extra + missing = 4",
+      "reject": [
+        "it/recall",
+        "it/f1",
+        "tech/precision",
+        "tech/recall",
+        "tech/f1",
+        "day/recall",
+        "day/f1"
+      ],
+      "below": [],
+      "diagnostics": {
+        "transfer": [
+          "0/public/recall",
+          "0/it/recall",
+          "0/it/f1",
+          "0/tech/recall",
+          "0/tech/f1",
+          "0/day/recall",
+          "0/day/f1",
+          "1/public/precision",
+          "1/public/recall",
+          "1/public/f1",
+          "1/tech/recall",
+          "stability/public"
+        ],
+        "independent": [],
+        "dev": [
+          "1/it/recall",
+          "1/it/f1",
+          "1/tech/recall",
+          "1/tech/f1",
+          "1/day/recall",
+          "1/day/f1",
+          "1/format/recall",
+          "1/format/f1",
+          "1/gain"
+        ]
+      }
+    },
+    {
+      "name": "v0067",
+      "parent": "v0053",
+      "hypothesis": "уровень области scope",
+      "errors": "{\"tp\": 44, \"fp\": 6, \"fn\": 7, \"extra_only\": 1, \"missing_only\": 2, \"false_events\": 0, \"groups\": {\"public\": [0.76, 0.7308, 0.7451], \"synthetic\": [1.0, 1.0, 1.0]}}; extra + missing = 5",
+      "reject": [
+        "tech/recall",
+        "rank"
+      ],
+      "below": [
+        "public/precision",
+        "public/recall",
+        "public/f1"
+      ]
+    },
+    {
+      "name": "v0068",
+      "parent": "v0053",
+      "hypothesis": "Проверяемая причина: неоднозначность снимается не перечнем отношений, а обязательным сопоставлением смысла предмета на двух языках до выбора темы. Если русское и английское описание дают разные уровни обобщения, выбирается уровень, который сохраняет один и тот же технический вопрос при переводе; метод, инструмент и функциональность не подменяют дисциплину, а технический разбор опыта сохраняется, когда назван конкретный вопрос.",
+      "errors": "{\"tp\": 42, \"fp\": 12, \"fn\": 9, \"extra_only\": 5, \"missing_only\": 3, \"false_events\": 1, \"groups\": {\"public\": [0.6667, 0.7692, 0.7143], \"synthetic\": [0.9167, 0.88, 0.898]}}; extra + missing = 6",
+      "reject": [
+        "false_events",
+        "failures",
+        "it/precision",
+        "it/recall",
+        "it/f1",
+        "tech/precision",
+        "tech/recall",
+        "tech/f1",
+        "day/recall",
+        "day/f1",
+        "format/recall",
+        "format/f1",
+        "f1",
+        "rank"
+      ],
+      "below": [
+        "all/precision",
+        "public/precision",
+        "public/recall",
+        "public/f1"
+      ]
     }
   ]
 }
