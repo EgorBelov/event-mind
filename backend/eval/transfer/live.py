@@ -110,7 +110,14 @@ def metadata(split: str) -> Row:
     }
 
 
-async def run(split: str, dest: Path) -> None:
+def retry_after(exc: BaseException) -> int:
+    """Сохраняем только число секунд, без заголовков и текста ошибки провайдера."""
+    response = getattr(exc, "response", None)
+    value = str(getattr(response, "headers", {}).get("retry-after", ""))
+    return int(value) if value.isascii() and value.isdigit() and len(value) <= 9 else 0
+
+
+async def run(split: str, dest: Path, spacing: float = 0) -> None:
     settings = Settings()
     if settings.llm_provider != "gigachat" or not settings.gigachat_api_key.get_secret_value():
         raise ValueError("Нужен GigaChat")
@@ -122,13 +129,17 @@ async def run(split: str, dest: Path) -> None:
         if data["meta"] != meta:
             raise ValueError("Условия изменились")
     index = {r["id"]: r for r in cases(split)}
+    next_start = perf_counter()
     for uid in schedule(split):
         key, arm, _ = uid.split("/")
         prior = [a for a in data["attempts"] if a["id"] == uid]
         if prior and prior[-1]["status"] == "ok":
             continue
         for retry in range(len(prior), 2):
+            await asyncio.sleep(max(0, next_start - perf_counter()))
             start = perf_counter()
+            next_start = start + spacing
+            delay = 0
             status = "ok"
             answer = None
             with get_usage_metadata_callback() as cb:
@@ -138,7 +149,9 @@ async def run(split: str, dest: Path) -> None:
                     )
                     answer = value.value.model_dump()
                 except Exception as exc:
-                    status = type(exc.__cause__ or exc).__name__
+                    cause = exc.__cause__ or exc
+                    status = type(cause).__name__
+                    delay = retry_after(cause)
             tokens = [
                 sum(m["input_tokens"] for m in cb.usage_metadata.values()) or None,
                 sum(m["output_tokens"] for m in cb.usage_metadata.values()) or None,
@@ -151,6 +164,7 @@ async def run(split: str, dest: Path) -> None:
                     "seconds": elapsed,
                     "tokens": tokens,
                     "answer": answer,
+                    **({"retry_after_seconds": delay} if delay else {}),
                 }
             )
             tmp = dest.with_suffix(".tmp")
@@ -161,13 +175,17 @@ async def run(split: str, dest: Path) -> None:
                 break
             if status in {"AuthenticationError", "PermissionDeniedError", "LLMUnavailable"}:
                 raise RuntimeError("Нет доступа к модели")
-            if not retry or status == "RateLimitError":
-                await asyncio.sleep(65 if status == "RateLimitError" else 3)
+            if status == "RateLimitError":
+                print("Пауза по частоте, секунд", max(65, delay), flush=True)
+                await asyncio.sleep(max(65, delay))
+            elif not retry:
+                await asyncio.sleep(max(3, delay))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("split", choices=["dev", "transfer"])
     parser.add_argument("output", type=Path)
+    parser.add_argument("--spacing", type=float, default=0, help="Секунд между началами попыток")
     args = parser.parse_args()
-    asyncio.run(run(args.split, args.output))
+    asyncio.run(run(args.split, args.output, args.spacing))

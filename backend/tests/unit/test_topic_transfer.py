@@ -105,3 +105,37 @@ def test_cannot_mix_data_or_retry_a_success() -> None:
     data["meta"]["data"] = "other"
     with pytest.raises(ValueError, match="условия"):
         checked("dev", data)
+
+
+def test_rate_limit_uses_only_numeric_wait() -> None:
+    from types import SimpleNamespace
+
+    from eval.transfer.live import retry_after
+
+    class Busy(Exception):
+        response = SimpleNamespace(headers={"retry-after": "77"})
+
+    exc = Busy()
+    assert retry_after(exc) == 77
+    exc.response.headers["retry-after"] = "text"
+    assert retry_after(exc) == 0
+    assert retry_after(ValueError()) == 0
+
+
+def test_observations_do_not_count_retries_as_examples() -> None:
+    from eval.topics.metrics import topics
+    from eval.transfer.diagnostics import cost, interval
+
+    rows = [{"id": "a", "topics": ["target"]}]
+    good = topics(rows, {"a": ["target"]})
+    bad = topics(rows, {"a": []})
+    assert interval(rows, bad, good) == [1.0, 1.0]
+    assert interval(rows, good, bad) == [-1.0, -1.0]
+    usage = cost(
+        [
+            {"status": "RateLimitError", "tokens": [None, None], "seconds": 1.0},
+            {"status": "ok", "tokens": [4, 5], "seconds": 3.0},
+        ]
+    )
+    assert usage["tokens"] == [4, 5] and usage["missing_usage"] == 1
+    assert usage["p50"] == 2 and usage["p95"] == 3
