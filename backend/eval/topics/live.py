@@ -32,8 +32,16 @@ TRIAL = CONTROL.replace(
 Язык или инструмент как средство работы — только в tech_stack. Не добавляй backend по умолчанию.""",
 )
 PAIRED = ("dev", "test")
-SPLITS = (*PAIRED, "fresh", "confirm", "cross")
+SPLITS = (*PAIRED, "fresh", "confirm", "cross", "verify")
 REPEAT = {
+    "m138",
+    "m4317",
+    "m6232",
+    "m4326",
+    "h1",
+    "h7",
+    "h10",
+    "h14",
     "u166",
     "u20011293",
     "u7431",

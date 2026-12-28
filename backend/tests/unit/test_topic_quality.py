@@ -18,6 +18,7 @@ def test_plans_are_disjoint() -> None:
         ("fresh", 32, 40),
         ("confirm", 40, 50),
         ("cross", 32, 40),
+        ("verify", 32, 40),
     ]:
         rows = json.loads(dataset(split).read_text())[split]
         assert len(rows) == size

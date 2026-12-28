@@ -12,6 +12,7 @@ from typing import Any
 
 from eval.topics.canonical import canonical
 from eval.topics.evidence import refine
+from eval.topics.focus import focus
 from eval.topics.live import CONTROL, PAIRED, TRIAL, dataset, digest, schedule
 from eval.topics.specific import refine_topics
 from eval.topics.subject import recover, subject
@@ -197,6 +198,15 @@ def report(path: Path) -> Row:
                         )
                 alternatives.append(("recovered", recovered))
                 alternatives.append(("canonical", {k: canonical(v) for k, v in recovered.items()}))
+                alternatives.append(
+                    (
+                        "focus",
+                        {
+                            r["id"]: focus(canonical(recovered[r["id"]]), r["title"], r["text"])
+                            for r in subset
+                        },
+                    )
+                )
                 table["recovered_checks"] = guardrails(
                     subset,
                     {

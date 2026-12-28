@@ -1,0 +1,445 @@
+{
+  "verify": [
+    {
+      "id": "m66",
+      "title": "Automatizando el Rendimiento de Código Python",
+      "text": "Доклад из программы конференции PyCon US 2025.",
+      "url": "https://us.pycon.org/2025/schedule/presentation/66/",
+      "topics": [
+        "python"
+      ],
+      "tech": [
+        "Python"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "m138",
+      "title": "When GPUs Make Python Slower: Patterns and Pitfalls",
+      "text": "Доклад из программы конференции PyCon US 2025.",
+      "url": "https://us.pycon.org/2025/schedule/presentation/138/",
+      "topics": [
+        "python"
+      ],
+      "tech": [
+        "Python"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "m128",
+      "title": "Dependency Injection in Python with Pydantic and Hydra",
+      "text": "Доклад из программы конференции PyCon US 2025.",
+      "url": "https://us.pycon.org/2025/schedule/presentation/128/",
+      "topics": [
+        "python"
+      ],
+      "tech": [
+        "Python",
+        "Pydantic",
+        "Hydra"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "m136",
+      "title": "Program Your Own Computer in Python",
+      "text": "Доклад из программы конференции PyCon US 2025.",
+      "url": "https://us.pycon.org/2025/schedule/presentation/136/",
+      "topics": [
+        "python"
+      ],
+      "tech": [
+        "Python"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "m20011593",
+      "title": "Рулетка кейсов: тестирование провалено",
+      "text": "Доклад из программы конференции Heisenbug 2026.",
+      "url": "https://heisenbug.ru/archive/2026%20Autumn/talks/20011593-case-roulette-testing-failed/",
+      "topics": [
+        "qa"
+      ],
+      "tech": [],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "m20010653",
+      "title": "Не просто покликать: как собрать инструменты для ручного мобильного тестирования — от Bash-скриптов до ИИ",
+      "text": "Доклад из программы конференции Heisenbug 2026.",
+      "url": "https://heisenbug.ru/archive/2026%20Autumn/talks/20010653-more-than-just-tapping-around-how-to-build-a-toolkit-for-manual-mobile-testing-from-bash-scripts-to/",
+      "topics": [
+        "qa"
+      ],
+      "tech": [
+        "Bash"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "m5743",
+      "title": "Distributed Databases: Essential or Optional?",
+      "text": "Доклад конференции FOSDEM 2025 в Брюсселе. In the era of distributed systems, many modern databases are designed to scale horizontally from the ground up.",
+      "url": "https://fosdem.org/2025/schedule/event/fosdem-2025-5743-distributed-databases-essential-or-optional-/",
+      "topics": [
+        "databases"
+      ],
+      "tech": [],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "m4317",
+      "title": "Writing safe PostgreSQL extensions in Rust: a practical guide",
+      "text": "Доклад конференции FOSDEM 2025 в Брюсселе. PostgreSQL's extensibility is legendary, and a revolution is brewing: Rust is emerging as the new gold standard for writing robust, performant database extensions, with the promise to make them safer, faster, and more maintainable than ever before.",
+      "url": "https://fosdem.org/2025/schedule/event/fosdem-2025-4317-writing-safe-postgresql-extensions-in-rust-a-practical-guide/",
+      "topics": [
+        "databases"
+      ],
+      "tech": [
+        "PostgreSQL",
+        "Rust"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "m5413",
+      "title": "Graph Databases after 15 Years – Where Are They Headed?",
+      "text": "Доклад конференции FOSDEM 2025 в Брюсселе. Neo4j had its first stable release in 2010 and soon became one of the defining NoSQL systems, establishing \"graph databases\" as a new category.",
+      "url": "https://fosdem.org/2025/schedule/event/fosdem-2025-5413-graph-databases-after-15-years-where-are-they-headed-/",
+      "topics": [
+        "databases"
+      ],
+      "tech": [
+        "Neo4j"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "m5956",
+      "title": "Tracing the Internals of a Cloud-Native Database",
+      "text": "Доклад конференции FOSDEM 2025 в Брюсселе. Have you ever wondered what happens inside a distributed database when you run a query? In this talk, we’ll explore the inner workings of ClickHouse using OpenTelemetry-compatible distributed tracing to analyze the internal workings of various ClickHouse clusters while we run a variety of queries.",
+      "url": "https://fosdem.org/2025/schedule/event/fosdem-2025-5956-tracing-the-internals-of-a-cloud-native-database/",
+      "topics": [
+        "databases"
+      ],
+      "tech": [
+        "ClickHouse",
+        "OpenTelemetry"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "m6232",
+      "title": "Unlocking the Power of Property-Based Testing",
+      "text": "Доклад конференции FOSDEM 2025 в Брюсселе. Most developers approach unit testing by manually defining specific examples to verify the expected behaviour.",
+      "url": "https://fosdem.org/2025/schedule/event/fosdem-2025-6232-unlocking-the-power-of-property-based-testing/",
+      "topics": [
+        "qa"
+      ],
+      "tech": [],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "m4489",
+      "title": "Concurrency Testing using Custom Linux Schedulers",
+      "text": "Доклад конференции FOSDEM 2025 в Брюсселе. Consider you want to have a concurrency bug that requires threads to run in a specific order.",
+      "url": "https://fosdem.org/2025/schedule/event/fosdem-2025-4489-concurrency-testing-using-custom-linux-schedulers/",
+      "topics": [
+        "qa"
+      ],
+      "tech": [
+        "Linux"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "m4807",
+      "title": "Streamlining package testing with Molecule and Jenkins",
+      "text": "Доклад конференции FOSDEM 2025 в Брюсселе. Testing packages across diverse environments often involves integrating legacy setups like bash scripts with modern frameworks such as testinfra.",
+      "url": "https://fosdem.org/2025/schedule/event/fosdem-2025-4807-streamlining-package-testing-with-molecule-and-jenkins/",
+      "topics": [
+        "qa"
+      ],
+      "tech": [
+        "Molecule",
+        "Jenkins",
+        "bash",
+        "testinfra"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "m4326",
+      "title": "State of Checkpoint/Restore in Kubernetes",
+      "text": "Доклад конференции FOSDEM 2025 в Брюсселе. In 2015 a ticket was opened asking for container migration support in Kubernetes.",
+      "url": "https://fosdem.org/2025/schedule/event/fosdem-2025-4326-state-of-checkpoint-restore-in-kubernetes/",
+      "topics": [
+        "devops"
+      ],
+      "tech": [
+        "Kubernetes"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "m4934",
+      "title": "Cache me if you can: P2P Image Sharing in Kubernetes with Spegel",
+      "text": "Доклад конференции FOSDEM 2025 в Брюсселе. The ability to pull container images quickly and reliably is critical for workload deployment and scaling.",
+      "url": "https://fosdem.org/2025/schedule/event/fosdem-2025-4934-cache-me-if-you-can-p2p-image-sharing-in-kubernetes-with-spegel/",
+      "topics": [
+        "devops"
+      ],
+      "tech": [
+        "Kubernetes",
+        "Spegel"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "m5649",
+      "title": "Automated testing for mobile images using GNOME",
+      "text": "Доклад конференции FOSDEM 2025 в Брюсселе. The GNOME project has some end-to-end tests running with openQA and os-autoinst.",
+      "url": "https://fosdem.org/2025/schedule/event/fosdem-2025-5649-automated-testing-for-mobile-images-using-gnome/",
+      "topics": [
+        "qa"
+      ],
+      "tech": [
+        "GNOME",
+        "openQA",
+        "os-autoinst"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "h0",
+      "title": "Восстановление резервной копии PostgreSQL",
+      "text": "Очный семинар в Москве. Как вернуть данные после сбоя.",
+      "url": "",
+      "topics": [
+        "databases"
+      ],
+      "tech": [
+        "PostgreSQL"
+      ],
+      "format": "offline",
+      "date": ""
+    },
+    {
+      "id": "h1",
+      "title": "Устройство SQLite",
+      "text": "Вебинар онлайн. Как устроены индексы и таблицы.",
+      "url": "",
+      "topics": [
+        "databases"
+      ],
+      "tech": [
+        "SQLite"
+      ],
+      "format": "online",
+      "date": ""
+    },
+    {
+      "id": "h2",
+      "title": "Коллекции в Java",
+      "text": "Очный семинар в Москве. Разберём устройство стандартной библиотеки языка.",
+      "url": "",
+      "topics": [
+        "java"
+      ],
+      "tech": [
+        "Java"
+      ],
+      "format": "offline",
+      "date": ""
+    },
+    {
+      "id": "h3",
+      "title": "Как работают итераторы в Python",
+      "text": "Вебинар онлайн. Генераторы и протокол итерации.",
+      "url": "",
+      "topics": [
+        "python"
+      ],
+      "tech": [
+        "Python"
+      ],
+      "format": "online",
+      "date": ""
+    },
+    {
+      "id": "h4",
+      "title": "Сложные запросы пользователей",
+      "text": "Очный семинар в Москве. Серверная разработка на Go. Разберём создание API.",
+      "url": "",
+      "topics": [
+        "backend"
+      ],
+      "tech": [
+        "Go"
+      ],
+      "format": "offline",
+      "date": ""
+    },
+    {
+      "id": "h5",
+      "title": "Управляем выпуском",
+      "text": "Вебинар онлайн. DevOps на практике с Docker и Kubernetes.",
+      "url": "",
+      "topics": [
+        "devops"
+      ],
+      "tech": [
+        "Docker",
+        "Kubernetes"
+      ],
+      "format": "online",
+      "date": ""
+    },
+    {
+      "id": "h6",
+      "title": "Проектирование форм",
+      "text": "Очный семинар в Москве. Разработка интерфейсов с TypeScript и React.",
+      "url": "",
+      "topics": [
+        "frontend"
+      ],
+      "tech": [
+        "React",
+        "TypeScript"
+      ],
+      "format": "offline",
+      "date": ""
+    },
+    {
+      "id": "h7",
+      "title": "Тестирование фронтенда на JavaScript",
+      "text": "Вебинар онлайн. Проверяем поведение браузера с Playwright.",
+      "url": "",
+      "topics": [
+        "qa"
+      ],
+      "tech": [
+        "JavaScript",
+        "Playwright"
+      ],
+      "format": "online",
+      "date": ""
+    },
+    {
+      "id": "h8",
+      "title": "Первый шаг в профессию",
+      "text": "Очный семинар в Москве. Знакомство с кибербезопасностью.",
+      "url": "",
+      "topics": [
+        "cybersecurity"
+      ],
+      "tech": [],
+      "format": "offline",
+      "date": ""
+    },
+    {
+      "id": "h9",
+      "title": "Прогноз погоды",
+      "text": "Вебинар онлайн. Практическое занятие по машинному обучению с PyTorch.",
+      "url": "",
+      "topics": [
+        "ai_ml"
+      ],
+      "tech": [
+        "PyTorch"
+      ],
+      "format": "online",
+      "date": ""
+    },
+    {
+      "id": "h10",
+      "title": "Программа инженерного дня",
+      "text": "Очный семинар в Москве. Две секции. Серверная разработка на Python и разработка интерфейсов на Vue.",
+      "url": "",
+      "topics": [
+        "frontend",
+        "backend"
+      ],
+      "tech": [
+        "Python",
+        "Vue"
+      ],
+      "format": "offline",
+      "date": ""
+    },
+    {
+      "id": "h11",
+      "title": "День качества",
+      "text": "Вебинар онлайн. Два направления. DevOps с Docker и тестирование сервисов на Go.",
+      "url": "",
+      "topics": [
+        "devops",
+        "qa"
+      ],
+      "tech": [
+        "Docker",
+        "Go"
+      ],
+      "format": "online",
+      "date": ""
+    },
+    {
+      "id": "h12",
+      "title": "Вечер танцев",
+      "text": "Научимся танцевать вальс в здании технопарка.",
+      "url": "",
+      "topics": [],
+      "tech": [],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "h13",
+      "title": "Как нанять специалиста",
+      "text": "Вебинар для рекрутеров про найм разработчиков на Python.",
+      "url": "",
+      "topics": [],
+      "tech": [],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "h14",
+      "title": "Тестирование интерфейсов на JavaScript",
+      "text": "Вакансия в Москве. Доклад на конференции будет плюсом.",
+      "url": "",
+      "topics": [],
+      "tech": [],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "h15",
+      "title": "Открылась подписка",
+      "text": "Реклама журнала о базах данных MySQL.",
+      "url": "",
+      "topics": [],
+      "tech": [],
+      "format": "",
+      "date": ""
+    }
+  ]
+}
