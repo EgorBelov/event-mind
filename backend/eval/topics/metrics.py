@@ -12,6 +12,7 @@ from typing import Any
 
 from eval.topics.evidence import refine
 from eval.topics.live import CONTROL, TRIAL, dataset, digest, schedule
+from eval.topics.specific import refine_topics
 
 Row = dict[str, Any]
 WORDS = {
@@ -156,7 +157,18 @@ def report(path: Path) -> Row:
             table[arm + "_checks"] = guardrails(subset, answers, attempts)
             predicted = {k: v.get("topics", []) for k, v in answers.items()}
             corrected = {r["id"]: refine(predicted[r["id"]], r["title"], r["text"]) for r in subset}
-            for name, mapping in ((arm, predicted), (arm + "_local", corrected)):
+            alternatives = [(arm, predicted), (arm + "_local", corrected)]
+            if arm == "base":
+                alternatives.append(
+                    (
+                        "specific",
+                        {
+                            r["id"]: refine_topics(predicted[r["id"]], r["title"], r["text"])
+                            for r in subset
+                        },
+                    )
+                )
+            for name, mapping in alternatives:
                 table[name] = topics(subset, mapping)
                 for public in (True, False):
                     group = [r for r in subset if bool(r["url"]) == public]
