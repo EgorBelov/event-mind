@@ -2,7 +2,8 @@
 
 import json
 
-from eval.transfer.iterate import HOME, SPLITS, Row, cases, measure, rank
+from eval.transfer.iterate import HOME, SPLITS, measure, rank
+from eval.transfer.live import Row, cases
 
 
 def report() -> Row:
