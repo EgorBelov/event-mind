@@ -1,0 +1,690 @@
+{
+  "meta": {
+    "split": "dev",
+    "temperature": 0.0,
+    "data": "00ca4a7095cbc114ea5ec4604d692d60c679105291c39e419519696ab21af7d8",
+    "order": "8a444b67e3b8529a8f9d001ca27f9b8b4ae253b87ff929a17baa4bb39a380217",
+    "user": "6c0e8a36e724bbf37d6e125a459c3f5fe3ee2b6ca0e0e53f4209c360c631a78e",
+    "arms": {
+      "base": [
+        "4a966a89c686088db59150b64f749515991de1e6803de684689441c3e1b61c0c",
+        "85aeb779528e7cba8523168d6a1c2fdd1005d377094b38d047ca3e6c13a66441"
+      ],
+      "trial": [
+        "b6c19ee93f8b925495829c31bd988d1b61d0b27c2bea26ddd8750e70e4e4d2f5",
+        "ad02ac7fcf645e0c607dc38379f64f5c7a712cf34e36c50716aa848a7b06c2a1"
+      ]
+    },
+    "model": "GigaChat/GigaChat-4-708B-A41"
+  },
+  "attempts": [
+    {
+      "id": "pg3/trial/0",
+      "status": "ok",
+      "seconds": 21.573,
+      "tokens": [
+        1831,
+        1859
+      ],
+      "answer": {
+        "title": "PGMeetup: SQL-tuning",
+        "description": "",
+        "summary": "Встреча сообщества PGConf, посвящённая настройке производительности SQL-запросов в PostgreSQL. Для разработчиков и администраторов баз данных.",
+        "format": "unknown",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "end_at": "",
+        "date_text": "",
+        "topics": [
+          "databases"
+        ],
+        "event_type": "meetup",
+        "target_audience": "",
+        "tech_stack": [
+          "PostgreSQL"
+        ],
+        "seniority": "any",
+        "quality_score": 3,
+        "hype_score": 5,
+        "topic_evidence": [
+          "SQL-tuning"
+        ]
+      }
+    },
+    {
+      "id": "d7/trial/0",
+      "status": "ok",
+      "seconds": 4.302,
+      "tokens": [
+        1818,
+        218
+      ],
+      "answer": {
+        "title": "Новый релиз PostgreSQL",
+        "description": "Вышла новая версия базы данных. Публикуем список изменений.",
+        "summary": "",
+        "format": "unknown",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "end_at": "",
+        "date_text": "",
+        "topics": [],
+        "event_type": "unknown",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "topic_evidence": []
+      }
+    },
+    {
+      "id": "d1/trial/0",
+      "status": "ok",
+      "seconds": 4.597,
+      "tokens": [
+        1815,
+        174
+      ],
+      "answer": {
+        "title": "Устройство языка Go",
+        "description": "",
+        "summary": "Онлайн-лекция о языке Go: устройство горутин и каналов, как они работают и применяются в программах на Go. Для разработчиков, изучающих или использующих Go.",
+        "format": "online",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "end_at": "",
+        "date_text": "",
+        "topics": [
+          "go"
+        ],
+        "event_type": "lecture",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "topic_evidence": [
+          "Онлайн-лекция о горутинах и каналах в Go."
+        ]
+      }
+    },
+    {
+      "id": "py2193/trial/0",
+      "status": "ok",
+      "seconds": 4.391,
+      "tokens": [
+        1848,
+        306
+      ],
+      "answer": {
+        "title": "",
+        "description": "",
+        "summary": "Конференция PyCon Austria 2027 в Айзенштадте (Австрия), посвящённая языку Python и его экосистеме. Для разработчиков и всех, кто работает с Python. Ключевые темы — сам язык Python и практические направления его применения.",
+        "format": "offline",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "2027-04-11",
+        "end_at": "",
+        "date_text": "11 April 2027 – 12 April 2027 Eisenstadt, Austria",
+        "topics": [
+          "python"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [
+          "Python"
+        ],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 7,
+        "topic_evidence": [
+          "PyCon Austria 2027"
+        ]
+      }
+    },
+    {
+      "id": "pg1/trial/0",
+      "status": "ok",
+      "seconds": 3.729,
+      "tokens": [
+        1831,
+        254
+      ],
+      "answer": {
+        "title": "PGMeetup: Шардирование больших баз данных",
+        "description": "",
+        "summary": "Встреча из календаря PGConf, посвящённая шардированию больших баз данных на PostgreSQL. Для разработчиков и администраторов баз данных, работающих с крупными инсталляциями PostgreSQL. Ключевая тема — горизонтальное масштабирование данных.",
+        "format": "unknown",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "end_at": "",
+        "date_text": "",
+        "topics": [
+          "databases"
+        ],
+        "event_type": "meetup",
+        "target_audience": "",
+        "tech_stack": [
+          "PostgreSQL"
+        ],
+        "seniority": "any",
+        "quality_score": 5,
+        "hype_score": 7,
+        "topic_evidence": []
+      }
+    },
+    {
+      "id": "pg2/trial/0",
+      "status": "ok",
+      "seconds": 7.296,
+      "tokens": [
+        1835,
+        711
+      ],
+      "answer": {
+        "title": "PGMeetup: Технологии хранения больших объектов в БД PostgreSQL \\ Postgres Pro",
+        "description": "Встреча из календаря PGConf по PostgreSQL.",
+        "summary": "Встреча из календаря PGConf, посвящённая технологиям хранения больших объектов в базах данных PostgreSQL и Postgres Pro. Для разработчиков и администраторов баз данных, работающих с PostgreSQL.",
+        "format": "unknown",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "end_at": "",
+        "date_text": "",
+        "topics": [
+          "databases"
+        ],
+        "event_type": "meetup",
+        "target_audience": "",
+        "tech_stack": [
+          "PostgreSQL",
+          "Postgres Pro"
+        ],
+        "seniority": "any",
+        "quality_score": 4,
+        "hype_score": 6,
+        "topic_evidence": [
+          "Технологии хранения больших объектов в БД PostgreSQL"
+        ]
+      }
+    },
+    {
+      "id": "d2/trial/0",
+      "status": "ok",
+      "seconds": 7.572,
+      "tokens": [
+        1819,
+        745
+      ],
+      "answer": {
+        "title": "",
+        "description": "",
+        "summary": "Онлайн-вебинар по серверной разработке: участники построят серверное приложение на Python с FastAPI. Для разработчиков, интересующихся backend.",
+        "format": "online",
+        "city": "any",
+        "level": "unknown",
+        "date": "",
+        "end_at": "",
+        "date_text": "",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "webinar",
+        "target_audience": "",
+        "tech_stack": [
+          "Python",
+          "FastAPI"
+        ],
+        "seniority": "any",
+        "quality_score": 7,
+        "hype_score": 7,
+        "topic_evidence": [
+          "Построим серверное приложение на Python с FastAPI."
+        ]
+      }
+    },
+    {
+      "id": "py2252/trial/0",
+      "status": "ok",
+      "seconds": 5.325,
+      "tokens": [
+        1857,
+        335
+      ],
+      "answer": {
+        "title": "PyCon CI 2027",
+        "description": "Python Events. 22 Jan. 2027 – 23 Jan. 2027 Abidjan, Côte d'Ivoire",
+        "summary": "Конференция PyCon CI 2027 в Абиджане (Кот-д'Ивуар), посвящённая языку Python и его экосистеме. Для разработчиков и всех, кто работает с Python. Ключевая тема — сам язык Python.",
+        "format": "offline",
+        "city": "abidjan",
+        "level": "unknown",
+        "date": "2027-01-22",
+        "end_at": "",
+        "date_text": "22 Jan. 2027 – 23 Jan. 2027 Abidjan, Côte d'Ivoire",
+        "topics": [
+          "python"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "topic_evidence": [
+          "PyCon CI 2027"
+        ]
+      }
+    },
+    {
+      "id": "d3/trial/0",
+      "status": "ok",
+      "seconds": 5.932,
+      "tokens": [
+        1822,
+        543
+      ],
+      "answer": {
+        "title": "",
+        "description": "",
+        "summary": "Онлайн-митап о разработке интерфейсов: компоненты и состояние в React. Для фронтенд-разработчиков; серверная часть не рассматривается. Ключевая технология — React.",
+        "format": "online",
+        "city": "any",
+        "level": "unknown",
+        "date": "",
+        "end_at": "",
+        "date_text": "",
+        "topics": [
+          "frontend"
+        ],
+        "event_type": "meetup",
+        "target_audience": "",
+        "tech_stack": [
+          "React"
+        ],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 7,
+        "topic_evidence": [
+          "Онлайн-митап про компоненты и состояние в React."
+        ]
+      }
+    },
+    {
+      "id": "py2196/trial/0",
+      "status": "ok",
+      "seconds": 4.553,
+      "tokens": [
+        1854,
+        332
+      ],
+      "answer": {
+        "title": "",
+        "description": "",
+        "summary": "Международная конференция PyCon Namibia 2027, посвящённая языку Python и его экосистеме. Офлайн-мероприятие в Виндхуке (Намибия) для разработчиков и всех, кто использует Python в работе.",
+        "format": "offline",
+        "city": "unknown",
+        "level": "any",
+        "date": "2027-02-26",
+        "end_at": "2027-03-04",
+        "date_text": "26 Feb. 2027 – 04 March 2027 Windhoek, Namibia",
+        "topics": [
+          "python"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": 5,
+        "hype_score": 6,
+        "topic_evidence": [
+          "PyCon Namibia 2027"
+        ]
+      }
+    },
+    {
+      "id": "d4/trial/0",
+      "status": "ok",
+      "seconds": 7.308,
+      "tokens": [
+        1821,
+        632
+      ],
+      "answer": {
+        "title": "",
+        "description": "",
+        "summary": "Онлайн-встреча DevOps-сообщества. Участники настраивают сборку и развёртывание приложений в Kubernetes. Для DevOps-инженеров и разработчиков, интересующихся контейнерной инфраструктурой.",
+        "format": "online",
+        "city": "any",
+        "level": "unknown",
+        "date": "",
+        "end_at": "",
+        "date_text": "",
+        "topics": [
+          "devops"
+        ],
+        "event_type": "meetup",
+        "target_audience": "",
+        "tech_stack": [
+          "Kubernetes"
+        ],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 8,
+        "topic_evidence": [
+          "Настроим сборку и развёртывание в Kubernetes."
+        ]
+      }
+    },
+    {
+      "id": "py2256/trial/0",
+      "status": "ok",
+      "seconds": 11.775,
+      "tokens": [
+        1851,
+        1243
+      ],
+      "answer": {
+        "title": "PyCon CZ 2027",
+        "description": "",
+        "summary": "PyCon CZ 2027 — конференция сообщества Python в Чехии, проходящая в Пльзене. Событие для разработчиков Python: доклады о языке Python, его экосистеме и практическом применении в разработке ПО.",
+        "format": "offline",
+        "city": "plzen",
+        "level": "unknown",
+        "date": "2027-04-16",
+        "end_at": "2027-04-18",
+        "date_text": "16 April 2027 – 18 April 2027 Pilsen, Czech Republic",
+        "topics": [
+          "python"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [
+          "Python"
+        ],
+        "seniority": "any",
+        "quality_score": 5,
+        "hype_score": 7,
+        "topic_evidence": [
+          "PyCon CZ 2027"
+        ]
+      }
+    },
+    {
+      "id": "pg0/trial/0",
+      "status": "RateLimitError",
+      "seconds": 1.035,
+      "tokens": [
+        null,
+        null
+      ],
+      "answer": null
+    },
+    {
+      "id": "pg0/trial/0",
+      "status": "ok",
+      "seconds": 5.402,
+      "tokens": [
+        1833,
+        313
+      ],
+      "answer": {
+        "title": "PGMeetup: Механизмы секционирования больших таблиц",
+        "description": "",
+        "summary": "Встреча из календаря PGConf, посвящённая механизмам секционирования больших таблиц в PostgreSQL. Для разработчиков и администраторов баз данных, работающих с PostgreSQL. Ключевая тема — секционирование таблиц.",
+        "format": "unknown",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "end_at": "",
+        "date_text": "",
+        "topics": [
+          "databases"
+        ],
+        "event_type": "meetup",
+        "target_audience": "",
+        "tech_stack": [
+          "PostgreSQL"
+        ],
+        "seniority": "any",
+        "quality_score": 5,
+        "hype_score": 5,
+        "topic_evidence": [
+          "Механизмы секционирования больших таблиц"
+        ]
+      }
+    },
+    {
+      "id": "d0/trial/0",
+      "status": "ok",
+      "seconds": 6.697,
+      "tokens": [
+        1819,
+        685
+      ],
+      "answer": {
+        "title": "",
+        "description": "",
+        "summary": "Онлайн-практикум о том, как ускорить запросы в MySQL: индексы и планы выполнения запросов. Для разработчиков и всех, кто работает с базами данных и хочет разбираться в производительности запросов.",
+        "format": "online",
+        "city": "any",
+        "level": "unknown",
+        "date": "",
+        "end_at": "",
+        "date_text": "",
+        "topics": [
+          "databases"
+        ],
+        "event_type": "workshop",
+        "target_audience": "",
+        "tech_stack": [
+          "MySQL"
+        ],
+        "seniority": "any",
+        "quality_score": 5,
+        "hype_score": 6,
+        "topic_evidence": [
+          "Изучим индексы и планы выполнения запросов в MySQL."
+        ]
+      }
+    },
+    {
+      "id": "d6/trial/0",
+      "status": "ok",
+      "seconds": 6.213,
+      "tokens": [
+        1814,
+        496
+      ],
+      "answer": {
+        "title": "",
+        "description": "",
+        "summary": "",
+        "format": "online",
+        "city": "any",
+        "level": "unknown",
+        "date": "",
+        "end_at": "",
+        "date_text": "",
+        "topics": [],
+        "event_type": "unknown",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "topic_evidence": []
+      }
+    },
+    {
+      "id": "d5/trial/0",
+      "status": "ok",
+      "seconds": 3.759,
+      "tokens": [
+        1826,
+        267
+      ],
+      "answer": {
+        "title": "",
+        "description": "",
+        "summary": "Онлайн-конференция из двух равных частей: машинное обучение с PyTorch и хранение данных в PostgreSQL. Для участников, интересующихся разработкой моделей и работой с базами данных.",
+        "format": "online",
+        "city": "any",
+        "level": "unknown",
+        "date": "",
+        "end_at": "",
+        "date_text": "",
+        "topics": [
+          "ai_ml",
+          "databases"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [
+          "PyTorch",
+          "PostgreSQL"
+        ],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 7,
+        "topic_evidence": [
+          "Две равные части — машинное обучение с PyTorch",
+          "хранение данных в PostgreSQL"
+        ]
+      }
+    },
+    {
+      "id": "d2/trial/1",
+      "status": "ok",
+      "seconds": 9.296,
+      "tokens": [
+        1819,
+        966
+      ],
+      "answer": {
+        "title": "",
+        "description": "",
+        "summary": "Вебинар по серверной разработке: участники построят серверное приложение на Python с фреймворком FastAPI. Событие для разработчиков, интересующихся backend и практическим созданием API.",
+        "format": "online",
+        "city": "any",
+        "level": "unknown",
+        "date": "",
+        "end_at": "",
+        "date_text": "",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "webinar",
+        "target_audience": "",
+        "tech_stack": [
+          "Python",
+          "FastAPI"
+        ],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 7,
+        "topic_evidence": [
+          "Построим серверное приложение на Python с FastAPI."
+        ]
+      }
+    },
+    {
+      "id": "py2196/trial/1",
+      "status": "ok",
+      "seconds": 4.373,
+      "tokens": [
+        1854,
+        353
+      ],
+      "answer": {
+        "title": "PyCon Namibia 2027",
+        "description": "Python Events. 26 Feb. 2027 – 04 March 2027 Windhoek, Namibia",
+        "summary": "Конференция PyCon Namibia 2027 в Виндхуке, Намибия, посвящённая языку Python и его применению. Событие для разработчиков и всех, кто работает с Python. Ключевая тема — сам язык Python.",
+        "format": "offline",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "2027-02-26",
+        "end_at": "2027-03-04",
+        "date_text": "26 Feb. 2027 – 04 March 2027 Windhoek, Namibia",
+        "topics": [
+          "python"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "topic_evidence": [
+          "PyCon Namibia 2027"
+        ]
+      }
+    },
+    {
+      "id": "pg0/trial/1",
+      "status": "ok",
+      "seconds": 11.251,
+      "tokens": [
+        1833,
+        367
+      ],
+      "answer": {
+        "title": "PGMeetup: Механизмы секционирования больших таблиц",
+        "description": "Встреча из календаря PGConf по PostgreSQL.",
+        "summary": "Встреча сообщества PGConf, посвящённая механизмам секционирования больших таблиц в PostgreSQL. Для разработчиков и администраторов баз данных, работающих с крупными таблицами. Ключевая тема — секционирование в PostgreSQL.",
+        "format": "unknown",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "end_at": "",
+        "date_text": "",
+        "topics": [
+          "databases"
+        ],
+        "event_type": "meetup",
+        "target_audience": "",
+        "tech_stack": [
+          "PostgreSQL"
+        ],
+        "seniority": "any",
+        "quality_score": 5,
+        "hype_score": 6,
+        "topic_evidence": [
+          "Механизмы секционирования больших таблиц"
+        ]
+      }
+    },
+    {
+      "id": "d6/trial/1",
+      "status": "ok",
+      "seconds": 10.172,
+      "tokens": [
+        1814,
+        973
+      ],
+      "answer": {
+        "title": "",
+        "description": "",
+        "summary": "Онлайн-встреча клуба продаж, посвящённая продвижению курсов по Python. Технической программы нет, содержание — продажи и маркетинг образовательных курсов. Не относится к разработке ПО, данным или IT-инфраструктуре.",
+        "format": "online",
+        "city": "any",
+        "level": "unknown",
+        "date": "",
+        "end_at": "",
+        "date_text": "",
+        "topics": [],
+        "event_type": "unknown",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": 1,
+        "hype_score": 1,
+        "topic_evidence": []
+      }
+    }
+  ]
+}
