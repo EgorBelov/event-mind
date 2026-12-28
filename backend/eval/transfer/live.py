@@ -140,8 +140,8 @@ async def run(split: str, dest: Path) -> None:
                 except Exception as exc:
                     status = type(exc.__cause__ or exc).__name__
             tokens = [
-                sum(m[k] for m in cb.usage_metadata.values()) or None
-                for k in ("input_tokens", "output_tokens")
+                sum(m["input_tokens"] for m in cb.usage_metadata.values()) or None,
+                sum(m["output_tokens"] for m in cb.usage_metadata.values()) or None,
             ]
             elapsed = round(perf_counter() - start, 3)
             data["attempts"].append(
