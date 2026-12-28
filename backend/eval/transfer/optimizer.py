@@ -82,6 +82,22 @@ def spec_key(a: Row) -> str:
     )
 
 
+def anchors(champ: Row) -> list[Row]:
+    """Абляция подсказки каталога без добавления или замены кодов."""
+    source = champ["prompt"]
+    start = source.find(" Ближайшая из")
+    end = source.find("tech_stack —", start)
+    if start == -1 or end == -1 or source.find("Возможные коды без приоритета:", start, end) < 0:
+        return []
+    listing = source[source.index("Возможные коды без приоритета:", start, end) : end]
+    neutral = source[:start] + "\n" + source[end:]
+    return [
+        {**champ, "prompt": neutral, "experiment": "без подсказки каталога"},
+        {**champ, "prompt": neutral + "\n" + listing, "experiment": "подсказка после инструкции"},
+        {**champ, "prompt": listing + neutral, "experiment": "подсказка в начале инструкции"},
+    ]
+
+
 async def propose(
     j: Journal,
     name: str,
@@ -99,6 +115,11 @@ async def propose(
         and len(history) >= 3
         and all(x.get("reject") or x.get("decision") for x in history[-3:])
     ):
+        if (HOME / f"{name}.json").exists():
+            return dict(json.loads((HOME / f"{name}.json").read_text()))
+        for candidate in anchors(champ):
+            if spec_key(candidate) not in seen:
+                return candidate
         for shape in SCHEMAS:
             variant = {**champ, "shape": shape}
             if spec_key(variant) not in seen:
@@ -114,8 +135,6 @@ async def propose(
             variant = {**champ, "order": order}
             if spec_key(variant) not in seen and not (HOME / f"{name}.json").exists():
                 return variant
-        if (HOME / f"{name}.json").exists():
-            return dict(json.loads((HOME / f"{name}.json").read_text()))
     recent = history[-8:]
     request = (
         "Ты исследователь методов семантической классификации. Сначала диагностируй ошибки "
@@ -286,7 +305,7 @@ async def search(j: Journal) -> None:
             "parent": leader if n > 2 else "D2",
             "hypothesis": j.done.get(name + "/editor", {})
             .get("answer", {})
-            .get("hypothesis", spec["shape"]),
+            .get("hypothesis", spec.get("experiment", spec.get("order", spec["shape"]))),
             "errors": describe(stats),
             "reject": reasons,
             "below": floor(stats),
