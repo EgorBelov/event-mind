@@ -1,0 +1,353 @@
+{
+  "all": {
+    "tp": 42,
+    "fp": 20,
+    "fn": 9,
+    "precision": 0.6774,
+    "recall": 0.8235,
+    "f1": 0.7434,
+    "n": 56,
+    "exact": 38,
+    "errors": {
+      "ccc71": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "devops"
+        ]
+      },
+      "dc127": {
+        "missing": [
+          "accessibility"
+        ],
+        "extra": [
+          "linux_distributions"
+        ]
+      },
+      "dc150": {
+        "missing": [],
+        "extra": [
+          "embedded"
+        ]
+      },
+      "dc155": {
+        "missing": [],
+        "extra": [
+          "linux"
+        ]
+      },
+      "dc159": {
+        "missing": [],
+        "extra": [
+          "devops",
+          "embedded"
+        ]
+      },
+      "dc163": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "backend"
+        ]
+      },
+      "de3": {
+        "missing": [
+          "databases"
+        ],
+        "extra": [
+          "backend"
+        ]
+      },
+      "ru6": {
+        "missing": [
+          "accessibility"
+        ],
+        "extra": [
+          "frontend"
+        ]
+      },
+      "ru9": {
+        "missing": [
+          "velora"
+        ],
+        "extra": [
+          "programming_languages"
+        ]
+      },
+      "conf15593": {
+        "missing": [],
+        "extra": [
+          "frontend"
+        ]
+      },
+      "conf14884": {
+        "missing": [],
+        "extra": [
+          "data_engineering",
+          "nlp"
+        ]
+      },
+      "conf14901": {
+        "missing": [],
+        "extra": [
+          "architecture"
+        ]
+      },
+      "sre4": {
+        "missing": [],
+        "extra": [
+          "databases"
+        ]
+      },
+      "sre6": {
+        "missing": [],
+        "extra": [
+          "sre"
+        ]
+      },
+      "sre10": {
+        "missing": [],
+        "extra": [
+          "devops"
+        ]
+      },
+      "sre28": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "devops"
+        ]
+      },
+      "freshds1": {
+        "missing": [
+          "accessibility"
+        ],
+        "extra": [
+          "web_development"
+        ]
+      },
+      "freshds14": {
+        "missing": [
+          "nerilo"
+        ],
+        "extra": [
+          "programming_languages"
+        ]
+      }
+    }
+  },
+  "public": {
+    "tp": 21,
+    "fp": 16,
+    "fn": 5,
+    "precision": 0.5676,
+    "recall": 0.8077,
+    "f1": 0.6667,
+    "n": 28,
+    "exact": 14,
+    "errors": {
+      "ccc71": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "devops"
+        ]
+      },
+      "dc127": {
+        "missing": [
+          "accessibility"
+        ],
+        "extra": [
+          "linux_distributions"
+        ]
+      },
+      "dc150": {
+        "missing": [],
+        "extra": [
+          "embedded"
+        ]
+      },
+      "dc155": {
+        "missing": [],
+        "extra": [
+          "linux"
+        ]
+      },
+      "dc159": {
+        "missing": [],
+        "extra": [
+          "devops",
+          "embedded"
+        ]
+      },
+      "dc163": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "backend"
+        ]
+      },
+      "de3": {
+        "missing": [
+          "databases"
+        ],
+        "extra": [
+          "backend"
+        ]
+      },
+      "conf15593": {
+        "missing": [],
+        "extra": [
+          "frontend"
+        ]
+      },
+      "conf14884": {
+        "missing": [],
+        "extra": [
+          "data_engineering",
+          "nlp"
+        ]
+      },
+      "conf14901": {
+        "missing": [],
+        "extra": [
+          "architecture"
+        ]
+      },
+      "sre4": {
+        "missing": [],
+        "extra": [
+          "databases"
+        ]
+      },
+      "sre6": {
+        "missing": [],
+        "extra": [
+          "sre"
+        ]
+      },
+      "sre10": {
+        "missing": [],
+        "extra": [
+          "devops"
+        ]
+      },
+      "sre28": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "devops"
+        ]
+      }
+    }
+  },
+  "synthetic": {
+    "tp": 21,
+    "fp": 4,
+    "fn": 4,
+    "precision": 0.84,
+    "recall": 0.84,
+    "f1": 0.84,
+    "n": 28,
+    "exact": 24,
+    "errors": {
+      "ru6": {
+        "missing": [
+          "accessibility"
+        ],
+        "extra": [
+          "frontend"
+        ]
+      },
+      "ru9": {
+        "missing": [
+          "velora"
+        ],
+        "extra": [
+          "programming_languages"
+        ]
+      },
+      "freshds1": {
+        "missing": [
+          "accessibility"
+        ],
+        "extra": [
+          "web_development"
+        ]
+      },
+      "freshds14": {
+        "missing": [
+          "nerilo"
+        ],
+        "extra": [
+          "programming_languages"
+        ]
+      }
+    }
+  },
+  "checks": {
+    "it": {
+      "tp": 45,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "false_events": [],
+    "tech": {
+      "tp": 52,
+      "fp": 11,
+      "fn": 3,
+      "precision": 0.8254,
+      "recall": 0.9455,
+      "f1": 0.8814
+    },
+    "format": {
+      "tp": 21,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "day": {
+      "tp": 38,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "extra_tech_in_summary": {
+      "dc77": [
+        "postgresql"
+      ],
+      "dc150": [
+        "linux"
+      ],
+      "de3": [
+        "python"
+      ],
+      "conf14901": [
+        "kubernetes"
+      ]
+    },
+    "missing_summary": [],
+    "attempts": 56,
+    "failures": 0,
+    "unknown_usage": 0,
+    "tokens": [
+      154811,
+      29073
+    ],
+    "median": 2.6005,
+    "p95": 3.586
+  }
+}

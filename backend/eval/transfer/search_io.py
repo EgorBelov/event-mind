@@ -7,6 +7,7 @@ from pathlib import Path
 from time import perf_counter
 from typing import Any
 
+import httpx
 from langchain_core.callbacks import get_usage_metadata_callback
 from pydantic import BaseModel, Field, create_model
 
@@ -48,7 +49,11 @@ def schema(base: type[BaseModel]) -> type[BaseModel]:
     return create_model("StructuredEvent", __base__=base, **fields)
 
 
-SCHEMAS: dict[str, type[BaseModel]] = {"D2": SupportedEvent, "plan": schema(Plan), "compact": schema(Compact)}
+SCHEMAS: dict[str, type[BaseModel]] = {
+    "D2": SupportedEvent,
+    "plan": schema(Plan),
+    "compact": schema(Compact),
+}
 
 
 def flatten(record: Row) -> Row:
@@ -76,9 +81,28 @@ class Pause(Exception):
     pass
 
 
+def ceiling(runs: list[Row]) -> float:
+    """Резерв по цене без кеша в часы пик. Неизвестный расход учитываем отдельно."""
+    return (
+        sum((2 * a["tokens"][0] + 8 * a["tokens"][1]) if all(a["tokens"]) else 40000 for a in runs)
+        / 1_000_000
+    )
+
+
+def response_type(spec: Row) -> type[BaseModel]:
+    base = SCHEMAS[spec["shape"]]
+    if "analysis_field" not in spec:
+        return base
+    fields: dict[str, Any] = {"interpretation": (str, Field(description=spec["analysis_field"]))}
+    fields.update({k: (f.annotation, f) for k, f in base.model_fields.items()})
+    return create_model("InterpretedEvent", **fields)
+
+
 class Journal:
-    def __init__(self, limit: int, home: Path = HOME) -> None:
+    def __init__(self, limit: int | None = None, home: Path = HOME) -> None:
         self.limit = limit
+        self.width = 28 if limit is None else 4
+        self.until = 0
         self.path = home / "calls.jsonl"
         self.done: dict[str, Row] = {}
         self.count = 0
@@ -94,10 +118,47 @@ class Journal:
         if self.count != len(self.done):
             raise Pause("Неизвестный исход отправки, требуется сверка журнала")
 
+    async def allow(self) -> None:
+        if (self.path.parent / ".pause").exists():
+            raise Pause("Контрольная точка")
+        if self.count < self.until:
+            return
+        key = self.settings.deepseek_api_key.get_secret_value()
+        async with httpx.AsyncClient(timeout=20) as client:
+            response = await client.get(
+                "https://api.deepseek.com/user/balance", headers={"Authorization": "Bearer " + key}
+            )
+            response.raise_for_status()
+            remaining = float(
+                next(
+                    x["total_balance"]
+                    for x in response.json()["balance_infos"]
+                    if x["currency"] == "CNY"
+                )
+            )
+        path = self.path.with_name("cost.jsonl")
+        # Дельты вместо записи персонального баланса.
+        reference = float(os.environ["Q2I_REFERENCE_CNY"])
+        delta = round(reference - remaining, 4)
+        old = (
+            json.loads(path.read_text().splitlines()[-1])
+            if path.exists()
+            else {"delta": 0, "charged": 0.50}
+        )
+        charged = round(old["charged"] + max(0, delta - old["delta"]), 4)
+        if old.get("count") != self.count or delta != old["delta"]:
+            append(path, {"delta": delta, "charged": charged, "count": self.count})
+        room = min(25 - max(charged, ceiling(list(self.done.values()))), remaining)
+        if room <= 0.10:
+            raise Pause("Остаток бюджета меньше резерва для безопасной отправки")
+        self.width = min(28, max(1, int((room - 0.06) / 0.04)))
+        self.until = self.count + self.width
+
     async def call(self, key: str, uid: str, msg: list[LLMMessage], model: type[Any]) -> None:
         if key in self.done:
             return
-        if self.count >= self.limit:
+        await self.allow()
+        if self.limit is not None and self.count >= self.limit:
             raise Pause("Лимит запросов")
         s = self.settings
         if (
@@ -139,7 +200,13 @@ class Journal:
         plan = {f"{name}/{repeat}/{r['id']}": r for r in rows}
         todo = [k for k in plan if k not in self.done]
         while todo:
-            keys = todo[: max(0, min(4, self.limit - self.count))]
+            await self.allow()
+            capacity = (
+                self.until - self.count
+                if self.limit is None
+                else min(self.until, self.limit) - self.count
+            )
+            keys = todo[: max(0, min(self.width, capacity))]
             if not keys:
                 raise Pause(f"Лимит запросов. Для конца {name} ещё {len(todo)}")
             await asyncio.gather(
@@ -151,7 +218,7 @@ class Journal:
                             LLMMessage(role="system", content=spec["prompt"]),
                             messages(plan[k], "trial", "D2")[1],
                         ],
-                        SCHEMAS[spec["shape"]],
+                        response_type(spec),
                     )
                     for k in keys
                 )

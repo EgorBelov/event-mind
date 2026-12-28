@@ -1,0 +1,443 @@
+{
+  "all": {
+    "tp": 49,
+    "fp": 36,
+    "fn": 2,
+    "precision": 0.5765,
+    "recall": 0.9608,
+    "f1": 0.7206,
+    "n": 56,
+    "exact": 29,
+    "errors": {
+      "ccc71": {
+        "missing": [],
+        "extra": [
+          "dns",
+          "sre"
+        ]
+      },
+      "ccc44": {
+        "missing": [],
+        "extra": [
+          "sustainability"
+        ]
+      },
+      "dc127": {
+        "missing": [],
+        "extra": [
+          "audio_stack",
+          "linux_distribution"
+        ]
+      },
+      "dc150": {
+        "missing": [],
+        "extra": [
+          "embedded"
+        ]
+      },
+      "dc155": {
+        "missing": [],
+        "extra": [
+          "ci_cd",
+          "linux_distribution"
+        ]
+      },
+      "dc159": {
+        "missing": [],
+        "extra": [
+          "devops",
+          "embedded"
+        ]
+      },
+      "dc163": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "email_protocols"
+        ]
+      },
+      "de3": {
+        "missing": [],
+        "extra": [
+          "backend"
+        ]
+      },
+      "de13": {
+        "missing": [],
+        "extra": [
+          "python"
+        ]
+      },
+      "ru6": {
+        "missing": [
+          "accessibility"
+        ],
+        "extra": [
+          "web_development"
+        ]
+      },
+      "ru9": {
+        "missing": [],
+        "extra": [
+          "programming_languages"
+        ]
+      },
+      "conf14111": {
+        "missing": [],
+        "extra": [
+          "gitops",
+          "kubernetes"
+        ]
+      },
+      "conf15605": {
+        "missing": [],
+        "extra": [
+          "web_development"
+        ]
+      },
+      "conf15593": {
+        "missing": [],
+        "extra": [
+          "frontend"
+        ]
+      },
+      "conf14364": {
+        "missing": [],
+        "extra": [
+          "backend"
+        ]
+      },
+      "conf14884": {
+        "missing": [],
+        "extra": [
+          "data_engineering",
+          "nlp"
+        ]
+      },
+      "conf14901": {
+        "missing": [],
+        "extra": [
+          "architecture",
+          "devops"
+        ]
+      },
+      "sre4": {
+        "missing": [],
+        "extra": [
+          "databases"
+        ]
+      },
+      "sre6": {
+        "missing": [],
+        "extra": [
+          "sre"
+        ]
+      },
+      "sre10": {
+        "missing": [],
+        "extra": [
+          "microservices",
+          "observability"
+        ]
+      },
+      "sre28": {
+        "missing": [],
+        "extra": [
+          "devops",
+          "observability"
+        ]
+      },
+      "sre30": {
+        "missing": [],
+        "extra": [
+          "chaos_engineering"
+        ]
+      },
+      "freshds1": {
+        "missing": [],
+        "extra": [
+          "web_development"
+        ]
+      },
+      "freshds2": {
+        "missing": [],
+        "extra": [
+          "zig"
+        ]
+      },
+      "freshds7": {
+        "missing": [],
+        "extra": [
+          "web_development"
+        ]
+      },
+      "freshds12": {
+        "missing": [],
+        "extra": [
+          "devops"
+        ]
+      },
+      "freshds14": {
+        "missing": [],
+        "extra": [
+          "programming_languages"
+        ]
+      }
+    }
+  },
+  "public": {
+    "tp": 25,
+    "fp": 29,
+    "fn": 1,
+    "precision": 0.463,
+    "recall": 0.9615,
+    "f1": 0.625,
+    "n": 28,
+    "exact": 8,
+    "errors": {
+      "ccc71": {
+        "missing": [],
+        "extra": [
+          "dns",
+          "sre"
+        ]
+      },
+      "ccc44": {
+        "missing": [],
+        "extra": [
+          "sustainability"
+        ]
+      },
+      "dc127": {
+        "missing": [],
+        "extra": [
+          "audio_stack",
+          "linux_distribution"
+        ]
+      },
+      "dc150": {
+        "missing": [],
+        "extra": [
+          "embedded"
+        ]
+      },
+      "dc155": {
+        "missing": [],
+        "extra": [
+          "ci_cd",
+          "linux_distribution"
+        ]
+      },
+      "dc159": {
+        "missing": [],
+        "extra": [
+          "devops",
+          "embedded"
+        ]
+      },
+      "dc163": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "email_protocols"
+        ]
+      },
+      "de3": {
+        "missing": [],
+        "extra": [
+          "backend"
+        ]
+      },
+      "de13": {
+        "missing": [],
+        "extra": [
+          "python"
+        ]
+      },
+      "conf14111": {
+        "missing": [],
+        "extra": [
+          "gitops",
+          "kubernetes"
+        ]
+      },
+      "conf15605": {
+        "missing": [],
+        "extra": [
+          "web_development"
+        ]
+      },
+      "conf15593": {
+        "missing": [],
+        "extra": [
+          "frontend"
+        ]
+      },
+      "conf14364": {
+        "missing": [],
+        "extra": [
+          "backend"
+        ]
+      },
+      "conf14884": {
+        "missing": [],
+        "extra": [
+          "data_engineering",
+          "nlp"
+        ]
+      },
+      "conf14901": {
+        "missing": [],
+        "extra": [
+          "architecture",
+          "devops"
+        ]
+      },
+      "sre4": {
+        "missing": [],
+        "extra": [
+          "databases"
+        ]
+      },
+      "sre6": {
+        "missing": [],
+        "extra": [
+          "sre"
+        ]
+      },
+      "sre10": {
+        "missing": [],
+        "extra": [
+          "microservices",
+          "observability"
+        ]
+      },
+      "sre28": {
+        "missing": [],
+        "extra": [
+          "devops",
+          "observability"
+        ]
+      },
+      "sre30": {
+        "missing": [],
+        "extra": [
+          "chaos_engineering"
+        ]
+      }
+    }
+  },
+  "synthetic": {
+    "tp": 24,
+    "fp": 7,
+    "fn": 1,
+    "precision": 0.7742,
+    "recall": 0.96,
+    "f1": 0.8571,
+    "n": 28,
+    "exact": 21,
+    "errors": {
+      "ru6": {
+        "missing": [
+          "accessibility"
+        ],
+        "extra": [
+          "web_development"
+        ]
+      },
+      "ru9": {
+        "missing": [],
+        "extra": [
+          "programming_languages"
+        ]
+      },
+      "freshds1": {
+        "missing": [],
+        "extra": [
+          "web_development"
+        ]
+      },
+      "freshds2": {
+        "missing": [],
+        "extra": [
+          "zig"
+        ]
+      },
+      "freshds7": {
+        "missing": [],
+        "extra": [
+          "web_development"
+        ]
+      },
+      "freshds12": {
+        "missing": [],
+        "extra": [
+          "devops"
+        ]
+      },
+      "freshds14": {
+        "missing": [],
+        "extra": [
+          "programming_languages"
+        ]
+      }
+    }
+  },
+  "checks": {
+    "it": {
+      "tp": 45,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.9783,
+      "recall": 1.0,
+      "f1": 0.989
+    },
+    "false_events": [
+      "ccc44"
+    ],
+    "tech": {
+      "tp": 52,
+      "fp": 8,
+      "fn": 3,
+      "precision": 0.8667,
+      "recall": 0.9455,
+      "f1": 0.9043
+    },
+    "format": {
+      "tp": 21,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "day": {
+      "tp": 38,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "extra_tech_in_summary": {
+      "dc77": [
+        "postgresql"
+      ],
+      "conf14901": [
+        "kubernetes"
+      ]
+    },
+    "missing_summary": [],
+    "attempts": 56,
+    "failures": 0,
+    "unknown_usage": 0,
+    "tokens": [
+      151283,
+      29299
+    ],
+    "median": 2.662,
+    "p95": 3.466
+  }
+}
