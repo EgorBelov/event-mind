@@ -110,17 +110,14 @@
       "date": ""
     },
     {
-      "id": "u9761",
-      "title": "PostgreSQL and MySQL, Two Databases, Three Perspectives",
-      "text": "Доклад конференции FOSDEM 2026 в Брюсселе. In this session, four seasoned database administrators with sound knowledge of both PostgreSQL and MySQL present an unbiased comparison of the two technologies.",
-      "url": "https://fosdem.org/2026/schedule/event/JWX9UM-postgres-mysql-two-databases-three-perspectives/",
+      "id": "u8530",
+      "title": "Working with Filesystem in Time Series Database",
+      "text": "Доклад конференции FOSDEM 2026 в Брюсселе. Time Series databases face the significant challenge of processing vast amounts of data.",
+      "url": "https://fosdem.org/2026/schedule/event/GVR7L8-working_with_filesystem_in_time_series_database/",
       "topics": [
         "databases"
       ],
-      "tech": [
-        "PostgreSQL",
-        "MySQL"
-      ],
+      "tech": [],
       "format": "",
       "date": ""
     },
