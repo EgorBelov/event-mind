@@ -90,9 +90,28 @@ def ceiling(runs: list[Row]) -> float:
     )
 
 
+class Subject(BaseModel):
+    subject: str = Field(description="Конкретный предмет самостоятельного разбора")
+    discipline: str = Field(description="Общая дисциплина этого предмета для каталога")
+
+
+class Lesson(BaseModel):
+    quote: str = Field(description="Фрагмент программы, обосновывающий самостоятельный результат")
+    outcome: str = Field(description="Чему посвящена эта часть по существу")
+    discipline: str = Field(description="Дисциплина для этого результата без частных деталей")
+
+
+class Scope(BaseModel):
+    content: str = Field(description="What question does the session address?")
+    field: str = Field(description="Which professional discipline studies that question?")
+
+
+SCALES: dict[str, Any] = {"subject": list[Subject], "lesson": list[Lesson], "scope": list[Scope]}
+
+
 def response_type(spec: Row) -> type[BaseModel]:
     base = SCHEMAS[spec["shape"]]
-    if "analysis_field" not in spec and "order" not in spec:
+    if "analysis_field" not in spec and "order" not in spec and "scale" not in spec:
         return base
     fields: dict[str, Any] = {}
     if "analysis_field" in spec:
@@ -101,6 +120,21 @@ def response_type(spec: Row) -> type[BaseModel]:
     if "order" in spec:
         front = spec["order"]
         fields = {**{k: fields[k] for k in front if k in fields}, **fields}
+    if "scale" in spec:
+        level = SCALES[spec["scale"]]
+        scale = (
+            level,
+            Field(
+                description="Для каждого самостоятельного результата отдели конкретное "
+                "содержание от области. В topics укажи коды областей."
+            ),
+        )
+        ordered = {}
+        for k, v in fields.items():
+            if k == "topics":
+                ordered["subjects"] = scale
+            ordered[k] = v
+        fields = ordered
     return create_model("InterpretedEvent", **fields)
 
 

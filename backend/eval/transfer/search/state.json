@@ -651,7 +651,12 @@
     {
       "name": "v0039",
       "parent": "v0018",
-      "hypothesis": "D2",
+      "hypothesis": [
+        "summary",
+        "interpretation",
+        "topics",
+        "topic_evidence"
+      ],
       "errors": "{\"tp\": 44, \"fp\": 7, \"fn\": 7, \"extra_only\": 2, \"missing_only\": 2, \"false_events\": 0, \"groups\": {\"public\": [0.8, 0.7692, 0.7843], \"synthetic\": [0.9231, 0.96, 0.9412]}}; extra + missing = 5",
       "reject": [
         "tech/recall"
@@ -664,7 +669,11 @@
     {
       "name": "v0040",
       "parent": "v0018",
-      "hypothesis": "D2",
+      "hypothesis": [
+        "interpretation",
+        "topic_evidence",
+        "topics"
+      ],
       "errors": "{\"tp\": 45, \"fp\": 7, \"fn\": 6, \"extra_only\": 2, \"missing_only\": 1, \"false_events\": 0, \"groups\": {\"public\": [0.7407, 0.7692, 0.7547], \"synthetic\": [1.0, 1.0, 1.0]}}; extra + missing = 5",
       "reject": [
         "it/recall",
@@ -684,7 +693,11 @@
     {
       "name": "v0041",
       "parent": "v0018",
-      "hypothesis": "D2",
+      "hypothesis": [
+        "interpretation",
+        "topics",
+        "tech_stack"
+      ],
       "errors": "{\"tp\": 44, \"fp\": 7, \"fn\": 7, \"extra_only\": 2, \"missing_only\": 2, \"false_events\": 0, \"groups\": {\"public\": [0.7692, 0.7692, 0.7692], \"synthetic\": [0.96, 0.96, 0.96]}}; extra + missing = 5",
       "reject": [
         "tech/recall"
@@ -698,7 +711,12 @@
     {
       "name": "v0042",
       "parent": "v0018",
-      "hypothesis": "D2",
+      "hypothesis": [
+        "tech_stack",
+        "target_audience",
+        "interpretation",
+        "topics"
+      ],
       "errors": "{\"tp\": 43, \"fp\": 7, \"fn\": 8, \"extra_only\": 1, \"missing_only\": 2, \"false_events\": 0, \"groups\": {\"public\": [0.76, 0.7308, 0.7451], \"synthetic\": [0.96, 0.96, 0.96]}}; extra + missing = 6",
       "reject": [],
       "below": [
@@ -767,7 +785,12 @@
     {
       "name": "v0046",
       "parent": "v0042",
-      "hypothesis": "plan",
+      "hypothesis": [
+        "tech_stack",
+        "target_audience",
+        "interpretation",
+        "topics"
+      ],
       "errors": "{\"tp\": 41, \"fp\": 7, \"fn\": 10, \"extra_only\": 0, \"missing_only\": 3, \"false_events\": 0, \"groups\": {\"public\": [0.7391, 0.6538, 0.6939], \"synthetic\": [0.96, 0.96, 0.96]}}; extra + missing = 7",
       "reject": [
         "it/recall",
@@ -789,7 +812,12 @@
     {
       "name": "v0047",
       "parent": "v0042",
-      "hypothesis": "compact",
+      "hypothesis": [
+        "tech_stack",
+        "target_audience",
+        "interpretation",
+        "topics"
+      ],
       "errors": "{\"tp\": 43, \"fp\": 8, \"fn\": 8, \"extra_only\": 2, \"missing_only\": 2, \"false_events\": 0, \"groups\": {\"public\": [0.7692, 0.7692, 0.7692], \"synthetic\": [0.92, 0.92, 0.92]}}; extra + missing = 5",
       "reject": [
         "tech/precision",
@@ -968,6 +996,171 @@
       ],
       "below": [
         "public/recall"
+      ]
+    },
+    {
+      "name": "v0057",
+      "parent": "v0053",
+      "hypothesis": [
+        "tech_stack",
+        "target_audience",
+        "interpretation",
+        "topics"
+      ],
+      "errors": "{\"tp\": 42, \"fp\": 6, \"fn\": 9, \"extra_only\": 0, \"missing_only\": 3, \"false_events\": 0, \"groups\": {\"public\": [0.7917, 0.7308, 0.76], \"synthetic\": [0.9583, 0.92, 0.9388]}}; extra + missing = 6",
+      "reject": [
+        "failures",
+        "it/recall",
+        "it/f1",
+        "tech/precision",
+        "tech/recall",
+        "tech/f1",
+        "day/recall",
+        "day/f1",
+        "format/recall",
+        "format/f1",
+        "f1",
+        "rank"
+      ],
+      "below": [
+        "public/precision",
+        "public/recall",
+        "public/f1"
+      ]
+    },
+    {
+      "name": "v0058",
+      "parent": "v0053",
+      "hypothesis": "без подсказки каталога",
+      "errors": "{\"tp\": 14, \"fp\": 42, \"fn\": 37, \"extra_only\": 2, \"missing_only\": 0, \"false_events\": 1, \"groups\": {\"public\": [0.1613, 0.1923, 0.1754], \"synthetic\": [0.36, 0.36, 0.36]}}; extra + missing = 33",
+      "reject": [
+        "false_events",
+        "it/precision",
+        "it/f1",
+        "tech/precision",
+        "tech/f1",
+        "f1",
+        "rank"
+      ],
+      "below": [
+        "all/precision",
+        "all/recall",
+        "all/f1",
+        "public/precision",
+        "public/recall",
+        "public/f1",
+        "synthetic/precision",
+        "synthetic/recall",
+        "synthetic/f1"
+      ]
+    },
+    {
+      "name": "v0059",
+      "parent": "v0053",
+      "hypothesis": "подсказка после инструкции",
+      "errors": "{\"tp\": 38, \"fp\": 12, \"fn\": 13, \"extra_only\": 0, \"missing_only\": 1, \"false_events\": 0, \"groups\": {\"public\": [0.68, 0.6538, 0.6667], \"synthetic\": [0.84, 0.84, 0.84]}}; extra + missing = 11",
+      "reject": [
+        "tech/precision",
+        "tech/recall",
+        "tech/f1",
+        "f1",
+        "rank"
+      ],
+      "below": [
+        "all/precision",
+        "all/recall",
+        "all/f1",
+        "public/precision",
+        "public/recall",
+        "public/f1"
+      ]
+    },
+    {
+      "name": "v0060",
+      "parent": "v0053",
+      "hypothesis": "подсказка в начале инструкции",
+      "errors": "{\"tp\": 46, \"fp\": 13, \"fn\": 5, \"extra_only\": 9, \"missing_only\": 1, \"false_events\": 0, \"groups\": {\"public\": [0.6562, 0.8077, 0.7241], \"synthetic\": [0.9259, 1.0, 0.9615]}}; extra + missing = 4",
+      "reject": [
+        "tech/precision",
+        "tech/recall",
+        "tech/f1",
+        "f1",
+        "rank"
+      ],
+      "below": [
+        "all/precision",
+        "public/precision",
+        "public/f1"
+      ]
+    },
+    {
+      "name": "v0061",
+      "parent": "v0053",
+      "hypothesis": [
+        "tech_stack",
+        "target_audience",
+        "interpretation",
+        "topics"
+      ],
+      "errors": "{\"tp\": 41, \"fp\": 9, \"fn\": 10, \"extra_only\": 1, \"missing_only\": 2, \"false_events\": 0, \"groups\": {\"public\": [0.72, 0.6923, 0.7059], \"synthetic\": [0.92, 0.92, 0.92]}}; extra + missing = 7",
+      "reject": [
+        "tech/precision",
+        "tech/recall",
+        "tech/f1",
+        "f1",
+        "rank"
+      ],
+      "below": [
+        "public/precision",
+        "public/recall",
+        "public/f1"
+      ]
+    },
+    {
+      "name": "v0062",
+      "parent": "v0053",
+      "hypothesis": [
+        "summary",
+        "interpretation",
+        "topics",
+        "topic_evidence"
+      ],
+      "errors": "{\"tp\": 43, \"fp\": 7, \"fn\": 8, \"extra_only\": 2, \"missing_only\": 3, \"false_events\": 0, \"groups\": {\"public\": [0.72, 0.6923, 0.7059], \"synthetic\": [1.0, 1.0, 1.0]}}; extra + missing = 5",
+      "reject": [
+        "it/recall",
+        "it/f1",
+        "tech/precision",
+        "tech/recall",
+        "tech/f1",
+        "day/recall",
+        "day/f1",
+        "f1",
+        "rank"
+      ],
+      "below": [
+        "public/precision",
+        "public/recall",
+        "public/f1"
+      ]
+    },
+    {
+      "name": "v0063",
+      "parent": "v0053",
+      "hypothesis": [
+        "interpretation",
+        "topic_evidence",
+        "topics"
+      ],
+      "errors": "{\"tp\": 46, \"fp\": 8, \"fn\": 5, \"extra_only\": 3, \"missing_only\": 1, \"false_events\": 0, \"groups\": {\"public\": [0.7241, 0.8077, 0.7636], \"synthetic\": [1.0, 1.0, 1.0]}}; extra + missing = 4",
+      "reject": [
+        "tech/precision",
+        "tech/recall",
+        "tech/f1",
+        "rank"
+      ],
+      "below": [
+        "public/precision",
+        "public/f1"
       ]
     }
   ]

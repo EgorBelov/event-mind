@@ -10,7 +10,7 @@ from pydantic import BaseModel
 from eval.topics.accept import METRICS
 from eval.transfer.iterate import feedback, measure, rank, save
 from eval.transfer.live import DISCIPLINE, ROOT, Row, cases, messages
-from eval.transfer.search_io import HOME, SCHEMAS, Journal, Pause
+from eval.transfer.search_io import HOME, SCALES, SCHEMAS, Journal, Pause
 from eventmind.application.ports.llm import LLMMessage
 
 BASE = {"shape": "D2", "prompt": DISCIPLINE}
@@ -75,6 +75,7 @@ def describe(a: Row) -> str:
 def spec_key(a: Row) -> str:
     return (
         str(a["shape"])
+        + str(a.get("scale", ""))
         + str(a.get("order", []))
         + str(a.get("analysis_field", ""))
         + " "
@@ -117,6 +118,10 @@ async def propose(
     ):
         if (HOME / f"{name}.json").exists():
             return dict(json.loads((HOME / f"{name}.json").read_text()))
+        for key in SCALES:
+            variant = {**champ, "scale": key, "experiment": "уровень области " + key}
+            if spec_key(variant) not in seen:
+                return variant
         for candidate in anchors(champ):
             if spec_key(candidate) not in seen:
                 return candidate

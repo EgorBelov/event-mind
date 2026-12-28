@@ -1,0 +1,667 @@
+{
+  "all": {
+    "tp": 14,
+    "fp": 42,
+    "fn": 37,
+    "precision": 0.25,
+    "recall": 0.2745,
+    "f1": 0.2617,
+    "n": 56,
+    "exact": 21,
+    "errors": {
+      "ccc71": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "dns"
+        ]
+      },
+      "ccc44": {
+        "missing": [],
+        "extra": [
+          "datacenter_resource_consumption",
+          "degrowth"
+        ]
+      },
+      "dc77": {
+        "missing": [
+          "nlp"
+        ],
+        "extra": [
+          "information_retrieval",
+          "stemming"
+        ]
+      },
+      "dc127": {
+        "missing": [],
+        "extra": [
+          "linux_audio"
+        ]
+      },
+      "dc150": {
+        "missing": [
+          "mobile"
+        ],
+        "extra": [
+          "embedded"
+        ]
+      },
+      "dc155": {
+        "missing": [
+          "devops"
+        ],
+        "extra": [
+          "ci_cd",
+          "infrastructure_as_code"
+        ]
+      },
+      "dc159": {
+        "missing": [
+          "qa"
+        ],
+        "extra": [
+          "embedded_testing"
+        ]
+      },
+      "dc163": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "jmap"
+        ]
+      },
+      "de3": {
+        "missing": [
+          "databases"
+        ],
+        "extra": [
+          "redis_caching"
+        ]
+      },
+      "de13": {
+        "missing": [
+          "ai_ml"
+        ],
+        "extra": [
+          "human_in_the_loop"
+        ]
+      },
+      "ru1": {
+        "missing": [
+          "qa"
+        ],
+        "extra": [
+          "contract_testing"
+        ]
+      },
+      "ru2": {
+        "missing": [
+          "qa"
+        ],
+        "extra": [
+          "software_testing"
+        ]
+      },
+      "ru4": {
+        "missing": [
+          "mobile"
+        ],
+        "extra": [
+          "wear_os_development"
+        ]
+      },
+      "ru5": {
+        "missing": [
+          "ai_ml",
+          "data_engineering"
+        ],
+        "extra": [
+          "machine_learning",
+          "stream_processing"
+        ]
+      },
+      "ru6": {
+        "missing": [
+          "accessibility",
+          "networking"
+        ],
+        "extra": [
+          "network_routing",
+          "web_accessibility"
+        ]
+      },
+      "ru7": {
+        "missing": [
+          "frontend"
+        ],
+        "extra": [
+          "solidjs"
+        ]
+      },
+      "conf14115": {
+        "missing": [
+          "sre"
+        ],
+        "extra": [
+          "chaos_engineering"
+        ]
+      },
+      "conf14103": {
+        "missing": [
+          "devops"
+        ],
+        "extra": [
+          "orchestration"
+        ]
+      },
+      "conf14111": {
+        "missing": [
+          "devops"
+        ],
+        "extra": [
+          "gitops"
+        ]
+      },
+      "conf15787": {
+        "missing": [
+          "qa"
+        ],
+        "extra": [
+          "unit_testing"
+        ]
+      },
+      "conf15593": {
+        "missing": [
+          "mobile"
+        ],
+        "extra": [
+          "mobile_development"
+        ]
+      },
+      "conf14364": {
+        "missing": [
+          "architecture"
+        ],
+        "extra": [
+          "software_architecture"
+        ]
+      },
+      "conf14884": {
+        "missing": [
+          "architecture"
+        ],
+        "extra": [
+          "summarization"
+        ]
+      },
+      "conf14901": {
+        "missing": [
+          "databases"
+        ],
+        "extra": [
+          "database_sharding"
+        ]
+      },
+      "sre4": {
+        "missing": [
+          "sre"
+        ],
+        "extra": [
+          "database_performance",
+          "site_reliability_engineering"
+        ]
+      },
+      "sre10": {
+        "missing": [
+          "sre"
+        ],
+        "extra": [
+          "observability"
+        ]
+      },
+      "sre28": {
+        "missing": [
+          "networking",
+          "sre"
+        ],
+        "extra": [
+          "http_proxies"
+        ]
+      },
+      "sre30": {
+        "missing": [
+          "sre"
+        ],
+        "extra": [
+          "chaos_engineering"
+        ]
+      },
+      "freshds3": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "network_routing"
+        ]
+      },
+      "freshds4": {
+        "missing": [
+          "databases",
+          "qa"
+        ],
+        "extra": [
+          "database_design",
+          "software_testing"
+        ]
+      },
+      "freshds5": {
+        "missing": [
+          "data_engineering"
+        ],
+        "extra": [
+          "data_pipelines"
+        ]
+      },
+      "freshds11": {
+        "missing": [
+          "sre"
+        ],
+        "extra": [
+          "site_reliability_engineering"
+        ]
+      },
+      "freshds12": {
+        "missing": [
+          "sre"
+        ],
+        "extra": [
+          "site_reliability_engineering"
+        ]
+      },
+      "freshds13": {
+        "missing": [
+          "ai_ml"
+        ],
+        "extra": [
+          "ml"
+        ]
+      },
+      "freshds15": {
+        "missing": [
+          "qa"
+        ],
+        "extra": [
+          "visual_regression_testing"
+        ]
+      }
+    }
+  },
+  "public": {
+    "tp": 5,
+    "fp": 26,
+    "fn": 21,
+    "precision": 0.1613,
+    "recall": 0.1923,
+    "f1": 0.1754,
+    "n": 28,
+    "exact": 6,
+    "errors": {
+      "ccc71": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "dns"
+        ]
+      },
+      "ccc44": {
+        "missing": [],
+        "extra": [
+          "datacenter_resource_consumption",
+          "degrowth"
+        ]
+      },
+      "dc77": {
+        "missing": [
+          "nlp"
+        ],
+        "extra": [
+          "information_retrieval",
+          "stemming"
+        ]
+      },
+      "dc127": {
+        "missing": [],
+        "extra": [
+          "linux_audio"
+        ]
+      },
+      "dc150": {
+        "missing": [
+          "mobile"
+        ],
+        "extra": [
+          "embedded"
+        ]
+      },
+      "dc155": {
+        "missing": [
+          "devops"
+        ],
+        "extra": [
+          "ci_cd",
+          "infrastructure_as_code"
+        ]
+      },
+      "dc159": {
+        "missing": [
+          "qa"
+        ],
+        "extra": [
+          "embedded_testing"
+        ]
+      },
+      "dc163": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "jmap"
+        ]
+      },
+      "de3": {
+        "missing": [
+          "databases"
+        ],
+        "extra": [
+          "redis_caching"
+        ]
+      },
+      "de13": {
+        "missing": [
+          "ai_ml"
+        ],
+        "extra": [
+          "human_in_the_loop"
+        ]
+      },
+      "conf14115": {
+        "missing": [
+          "sre"
+        ],
+        "extra": [
+          "chaos_engineering"
+        ]
+      },
+      "conf14103": {
+        "missing": [
+          "devops"
+        ],
+        "extra": [
+          "orchestration"
+        ]
+      },
+      "conf14111": {
+        "missing": [
+          "devops"
+        ],
+        "extra": [
+          "gitops"
+        ]
+      },
+      "conf15787": {
+        "missing": [
+          "qa"
+        ],
+        "extra": [
+          "unit_testing"
+        ]
+      },
+      "conf15593": {
+        "missing": [
+          "mobile"
+        ],
+        "extra": [
+          "mobile_development"
+        ]
+      },
+      "conf14364": {
+        "missing": [
+          "architecture"
+        ],
+        "extra": [
+          "software_architecture"
+        ]
+      },
+      "conf14884": {
+        "missing": [
+          "architecture"
+        ],
+        "extra": [
+          "summarization"
+        ]
+      },
+      "conf14901": {
+        "missing": [
+          "databases"
+        ],
+        "extra": [
+          "database_sharding"
+        ]
+      },
+      "sre4": {
+        "missing": [
+          "sre"
+        ],
+        "extra": [
+          "database_performance",
+          "site_reliability_engineering"
+        ]
+      },
+      "sre10": {
+        "missing": [
+          "sre"
+        ],
+        "extra": [
+          "observability"
+        ]
+      },
+      "sre28": {
+        "missing": [
+          "networking",
+          "sre"
+        ],
+        "extra": [
+          "http_proxies"
+        ]
+      },
+      "sre30": {
+        "missing": [
+          "sre"
+        ],
+        "extra": [
+          "chaos_engineering"
+        ]
+      }
+    }
+  },
+  "synthetic": {
+    "tp": 9,
+    "fp": 16,
+    "fn": 16,
+    "precision": 0.36,
+    "recall": 0.36,
+    "f1": 0.36,
+    "n": 28,
+    "exact": 15,
+    "errors": {
+      "ru1": {
+        "missing": [
+          "qa"
+        ],
+        "extra": [
+          "contract_testing"
+        ]
+      },
+      "ru2": {
+        "missing": [
+          "qa"
+        ],
+        "extra": [
+          "software_testing"
+        ]
+      },
+      "ru4": {
+        "missing": [
+          "mobile"
+        ],
+        "extra": [
+          "wear_os_development"
+        ]
+      },
+      "ru5": {
+        "missing": [
+          "ai_ml",
+          "data_engineering"
+        ],
+        "extra": [
+          "machine_learning",
+          "stream_processing"
+        ]
+      },
+      "ru6": {
+        "missing": [
+          "accessibility",
+          "networking"
+        ],
+        "extra": [
+          "network_routing",
+          "web_accessibility"
+        ]
+      },
+      "ru7": {
+        "missing": [
+          "frontend"
+        ],
+        "extra": [
+          "solidjs"
+        ]
+      },
+      "freshds3": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "network_routing"
+        ]
+      },
+      "freshds4": {
+        "missing": [
+          "databases",
+          "qa"
+        ],
+        "extra": [
+          "database_design",
+          "software_testing"
+        ]
+      },
+      "freshds5": {
+        "missing": [
+          "data_engineering"
+        ],
+        "extra": [
+          "data_pipelines"
+        ]
+      },
+      "freshds11": {
+        "missing": [
+          "sre"
+        ],
+        "extra": [
+          "site_reliability_engineering"
+        ]
+      },
+      "freshds12": {
+        "missing": [
+          "sre"
+        ],
+        "extra": [
+          "site_reliability_engineering"
+        ]
+      },
+      "freshds13": {
+        "missing": [
+          "ai_ml"
+        ],
+        "extra": [
+          "ml"
+        ]
+      },
+      "freshds15": {
+        "missing": [
+          "qa"
+        ],
+        "extra": [
+          "visual_regression_testing"
+        ]
+      }
+    }
+  },
+  "checks": {
+    "it": {
+      "tp": 45,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.9783,
+      "recall": 1.0,
+      "f1": 0.989
+    },
+    "false_events": [
+      "ccc44"
+    ],
+    "tech": {
+      "tp": 53,
+      "fp": 10,
+      "fn": 2,
+      "precision": 0.8413,
+      "recall": 0.9636,
+      "f1": 0.8983
+    },
+    "format": {
+      "tp": 21,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "day": {
+      "tp": 38,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "extra_tech_in_summary": {
+      "dc77": [
+        "postgresql"
+      ],
+      "de3": [
+        "python"
+      ]
+    },
+    "missing_summary": [],
+    "attempts": 56,
+    "failures": 0,
+    "unknown_usage": 0,
+    "tokens": [
+      157443,
+      35295
+    ],
+    "median": 3.1765,
+    "p95": 4.041
+  }
+}
