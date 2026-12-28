@@ -20,6 +20,9 @@ from eventmind.infrastructure.llm.providers import create_llm_chain
 
 ROOT = Path(__file__).parent
 Row = dict[str, Any]
+GIGA = "GigaChat/GigaChat-4-708B-A41"
+DEEPSEEK = "deepseek-v4-flash"
+MODELS = {"gigachat": GIGA, "deepseek": DEEPSEEK}
 
 
 class SupportedEvent(NormalizedEvent):
@@ -70,7 +73,7 @@ def cases(split: str) -> list[Row]:
     return list(json.loads((ROOT / "cases.json").read_text()))
 
 
-def schedule(split: str) -> list[str]:
+def schedule(split: str, model: str = GIGA) -> list[str]:
     keys = [r["id"] for r in cases(split)]
     random.Random(145).shuffle(keys)
     return [
@@ -78,7 +81,11 @@ def schedule(split: str) -> list[str]:
         for repeat in range(2)
         for i, key in enumerate(keys)
         if split != "dev" or not repeat or key in REPEAT
-        for arm in (["trial"] if split == "dev" else list(PROMPTS)[:: (-1) ** (i + repeat)])
+        for arm in (
+            ["trial"]
+            if split == "dev" and model == GIGA
+            else list(PROMPTS)[:: (-1) ** (i + repeat)]
+        )
     ]
 
 
@@ -96,12 +103,12 @@ def messages(row: Row, arm: str) -> list[LLMMessage]:
     ]
 
 
-def metadata(split: str) -> Row:
+def metadata(split: str, model: str = GIGA) -> Row:
     return {
         "split": split,
         "temperature": 0.0,
         "data": digest(json.dumps(cases(split), sort_keys=True)),
-        "order": digest(json.dumps(schedule(split))),
+        "order": digest(json.dumps(schedule(split, model))),
         "user": digest(norm._USER_PROMPT),
         "arms": {
             arm: [digest(p), digest(json.dumps(SCHEMAS[arm].model_json_schema()))]
@@ -117,12 +124,16 @@ def retry_after(exc: BaseException) -> int:
     return int(value) if value.isascii() and value.isdigit() and len(value) <= 9 else 0
 
 
-async def run(split: str, dest: Path, spacing: float = 0) -> None:
+async def run(split: str, dest: Path, spacing: float = 0, *, provider: str = "gigachat") -> None:
     settings = Settings()
-    if settings.llm_provider != "gigachat" or not settings.gigachat_api_key.get_secret_value():
-        raise ValueError("Нужен GigaChat")
+    if settings.llm_provider != provider or settings.llm_model != MODELS[provider]:
+        raise ValueError("Провайдер или модель не совпадают с протоколом")
+    key_value = settings.deepseek_api_key if provider == "deepseek" else settings.gigachat_api_key
+    if not key_value.get_secret_value().strip():
+        raise ValueError("Нет ключа выбранного провайдера")
     chain = create_llm_chain(settings)
-    meta = dict(metadata(split), model=settings.gigachat_model)
+    model = settings.llm_model
+    meta = dict(metadata(split, model), model=model)
     data: Row = {"meta": meta, "attempts": []}
     if dest.exists():
         data = json.loads(dest.read_text())
@@ -130,15 +141,18 @@ async def run(split: str, dest: Path, spacing: float = 0) -> None:
             raise ValueError("Условия изменились")
     index = {r["id"]: r for r in cases(split)}
     next_start = perf_counter()
-    for uid in schedule(split):
+
+    async def request(uid: str) -> None:
+        nonlocal next_start
         key, arm, _ = uid.split("/")
         prior = [a for a in data["attempts"] if a["id"] == uid]
         if prior and prior[-1]["status"] == "ok":
-            continue
+            return
         for retry in range(len(prior), 2):
-            await asyncio.sleep(max(0, next_start - perf_counter()))
+            slot = max(next_start, perf_counter())
+            next_start = slot + spacing
+            await asyncio.sleep(max(0, slot - perf_counter()))
             start = perf_counter()
-            next_start = start + spacing
             delay = 0
             status = "ok"
             answer = None
@@ -147,6 +161,8 @@ async def run(split: str, dest: Path, spacing: float = 0) -> None:
                     value = await chain.structured_output_result(
                         messages(index[key], arm), SCHEMAS[arm], temperature=0.0
                     )
+                    if value.provider != settings.llm_identity:
+                        raise ValueError("Ответ другого провайдера")
                     answer = value.value.model_dump()
                 except Exception as exc:
                     cause = exc.__cause__ or exc
@@ -164,6 +180,7 @@ async def run(split: str, dest: Path, spacing: float = 0) -> None:
                     "seconds": elapsed,
                     "tokens": tokens,
                     "answer": answer,
+                    **({"provider": settings.llm_identity} if provider == "deepseek" else {}),
                     **({"retry_after_seconds": delay} if delay else {}),
                 }
             )
@@ -181,11 +198,20 @@ async def run(split: str, dest: Path, spacing: float = 0) -> None:
             elif not retry:
                 await asyncio.sleep(max(3, delay))
 
+    # Пары одного прохода. Следующий пакет начинает работу после сохранения предыдущего.
+    width = 4 if provider == "deepseek" else 1
+    plan = schedule(split, model)
+    for i in range(0, len(plan), width):
+        async with asyncio.TaskGroup() as group:
+            for uid in plan[i : i + width]:
+                group.create_task(request(uid))
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("split", choices=["dev", "transfer"])
     parser.add_argument("output", type=Path)
     parser.add_argument("--spacing", type=float, default=0, help="Секунд между началами попыток")
+    parser.add_argument("--provider", choices=MODELS, default="gigachat")
     args = parser.parse_args()
-    asyncio.run(run(args.split, args.output, args.spacing))
+    asyncio.run(run(args.split, args.output, args.spacing, provider=args.provider))

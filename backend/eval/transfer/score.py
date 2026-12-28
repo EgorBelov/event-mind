@@ -1,13 +1,15 @@
 """Офлайн-проверка Q2R, включая неудачные попытки и расхождения по идентификаторам."""
 
+import argparse
 import json
 from dataclasses import asdict
+from pathlib import Path
 
 from eval.topics.accept import METRICS
 from eval.topics.legacy import apply_subject
 from eval.topics.live import ROOT as Q2
 from eval.topics.metrics import guardrails, topics
-from eval.transfer.live import ROOT, SCHEMAS, Row, cases, metadata, schedule
+from eval.transfer.live import DEEPSEEK, GIGA, ROOT, SCHEMAS, Row, cases, metadata, schedule
 from eventmind.application.ingestion import normalizer as norm
 
 VARIANTS = ("base", "legacy", "canonical", "prompt", "evidence")
@@ -45,19 +47,22 @@ def predict(row: Row, raw: Row | None, variant: str, *, saved: bool = False) -> 
 
 def checked(split: str, data: Row) -> list[Row]:
     meta = data["meta"]
-    if meta != dict(metadata(split), model="GigaChat/GigaChat-4-708B-A41"):
+    model = meta.get("model")
+    if model not in (GIGA, DEEPSEEK) or meta != dict(metadata(split, model), model=model):
         raise ValueError("Изменились условия опыта")
     attempts: list[Row] = data["attempts"]
-    if {a["id"] for a in attempts} != set(schedule(split)):
+    if {a["id"] for a in attempts} != set(schedule(split, model)):
         raise ValueError("Неполный набор попыток")
-    for uid in schedule(split):
+    for uid in schedule(split, model):
         series = [a for a in attempts if a["id"] == uid]
         if len(series) > 2 or any(a["status"] == "ok" for a in series[:-1]):
             raise ValueError(uid)
         for a in series:
+            if model == DEEPSEEK and a.get("provider") != f"deepseek:{model}":
+                raise ValueError("Ответ другой модели")
             if (a["status"] == "ok") != (a["answer"] is not None):
                 raise ValueError(uid)
-    if split == "dev":
+    if split == "dev" and model == GIGA:
         previous = json.loads((Q2 / "dev.json").read_text())
         if (
             previous["meta"]["model"] != meta["model"]
@@ -71,7 +76,8 @@ def checked(split: str, data: Row) -> list[Row]:
 def evaluate(split: str, data: Row) -> Row:
     attempts = checked(split, data)
     result: Row = {}
-    plan = set(schedule(split))
+    model = data["meta"]["model"]
+    plan = set(schedule(split, model))
     for variant in VARIANTS:
         pair: Row = {}
         arm = "trial" if variant in ("prompt", "evidence") else "base"
@@ -80,7 +86,12 @@ def evaluate(split: str, data: Row) -> Row:
             by_id = {a["id"].split("/")[0]: a["answer"] for a in runs}
             rows = [r for r in cases(split) if f'{r["id"]}/trial/{repeat}' in plan]
             answers = {
-                r["id"]: predict(r, by_id[r["id"]], variant, saved=split == "dev" and arm == "base")
+                r["id"]: predict(
+                    r,
+                    by_id[r["id"]],
+                    variant,
+                    saved=model == GIGA and split == "dev" and arm == "base",
+                )
                 for r in rows
             }
             pred = {k: a.get("topics", []) for k, a in answers.items()}
@@ -153,11 +164,11 @@ def failures(result: Row, variant: str, limit: float) -> list[str]:
     return reasons
 
 
-def report() -> Row:
-    scores = {
-        split: evaluate(split, json.loads((ROOT / f"{split}.json").read_text()))
-        for split in ("dev", "transfer")
-    }
+def report(directory: Path = ROOT) -> Row:
+    batches = {s: json.loads((directory / f"{s}.json").read_text()) for s in ("dev", "transfer")}
+    if batches["dev"]["meta"]["model"] != batches["transfer"]["meta"]["model"]:
+        raise ValueError("В двух частях разные модели")
+    scores = {split: evaluate(split, batches[split]) for split in ("dev", "transfer")}
     return {
         "scores": scores,
         "misses": {
@@ -167,4 +178,6 @@ def report() -> Row:
 
 
 if __name__ == "__main__":
-    print(json.dumps(report(), ensure_ascii=False, indent=2))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("directory", type=Path, nargs="?", default=ROOT)
+    print(json.dumps(report(parser.parse_args().directory), ensure_ascii=False, indent=2))
