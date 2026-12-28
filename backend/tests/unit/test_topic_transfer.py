@@ -7,19 +7,22 @@ from pathlib import Path
 import pytest
 from eval.topics.live import SPLITS, dataset
 from eval.transfer.blind import prepare
-from eval.transfer.live import ROOT, TRIAL, cases, messages, metadata, schedule
+from eval.transfer.live import DEEPSEEK, GIGA, ROOT, TRIAL, cases, messages, metadata, schedule
 from eval.transfer.score import checked, evaluate, failures, predict, supported
 
 
-def test_transfer_does_not_repeat_q1_or_q2_inputs() -> None:
+@pytest.mark.parametrize(("split", "size"), [("transfer", 24), ("independent", 32)])
+def test_transfer_does_not_repeat_q1_or_q2_inputs(split: str, size: int) -> None:
     old = [r for s in SPLITS for r in json.loads(dataset(s).read_text())[s]]
     audit = json.loads((ROOT.parent / "audit" / "cases.json").read_text())
     for batch in audit.values():
         for key, title, text, url, _ in batch["events"]:
             old.append({"id": key, "title": title, "text": text, "url": url})
-    rows = cases("transfer")
-    assert len(rows) == 24
-    assert sum(bool(r["url"]) for r in rows) == 12
+    if split == "independent":
+        old.extend(cases("transfer"))
+    rows = cases(split)
+    assert len(rows) == size
+    assert sum(bool(r["url"]) for r in rows) == size // 2
     for field in ("title", "text", "url", "id"):
         before = {r[field].strip().casefold() for r in old}
         now = [r[field].strip().casefold() for r in rows if r[field]]
@@ -48,15 +51,16 @@ def test_paired_protocol_is_blind_and_complete() -> None:
         assert messages(row, "base")[1] == messages(row, "trial")[1]
 
 
-def test_both_raters_see_all_sources_without_a_key(tmp_path: Path) -> None:
-    prepare(tmp_path)
+@pytest.mark.parametrize("split", ["transfer", "independent"])
+def test_both_raters_see_all_sources_without_a_key(tmp_path: Path, split: str) -> None:
+    prepare(tmp_path, split)
     orders = []
     for who in ("A", "B"):
         with (tmp_path / f"topics-{who}.csv").open(encoding="utf-8-sig", newline="") as f:
             items = list(csv.reader(f, delimiter=";"))[1:]
         assert all(not any(row[3:]) for row in items)
         assert sorted((r[1], r[2]) for r in items) == sorted(
-            (r["title"], r["text"]) for r in cases("transfer")
+            (r["title"], r["text"]) for r in cases(split)
         )
         orders.append([r[1] for r in items])
     assert orders[0] != orders[1]
@@ -187,3 +191,43 @@ def test_recall_ceiling_counts_all_lost_topics_without_reading_predictions() -> 
     assert bounds["base/0/public"]["max_recall"] == 1.0
     data["attempts"].pop()
     assert coverage(data)["recall_ceiling"]["trial/0/public"]["max_recall"] == 1.0
+
+
+def test_deepseek_never_imports_gigachat_controls() -> None:
+    assert len(schedule("dev", GIGA)) == 20
+    assert len(schedule("dev", DEEPSEEK)) == 40
+    data = json.loads((ROOT / "deepseek/dev.json").read_text())
+    assert len(checked("dev", data)) == 40
+    data["attempts"][0]["provider"] = "gigachat:" + GIGA
+    with pytest.raises(ValueError, match="модели"):
+        checked("dev", data)
+    data["meta"]["model"] = GIGA
+    with pytest.raises(ValueError, match="условия"):
+        checked("dev", data)
+
+
+def test_d2_only_changes_classification_prompt() -> None:
+    plan = schedule("independent", DEEPSEEK)
+    assert len(plan) == len(set(plan)) == 128
+    with pytest.raises(ValueError):
+        metadata("independent", GIGA, "D2")
+    old = metadata("dev", DEEPSEEK)
+    new = metadata("dev", DEEPSEEK, "D2")
+    assert old["arms"]["base"] == new["arms"]["base"]
+    assert old["arms"]["trial"][1] == new["arms"]["trial"][1]
+    assert old["arms"]["trial"][0] != new["arms"]["trial"][0]
+    for r in cases("independent"):
+        assert messages(r, "base") == messages(r, "base", "D2")
+        assert messages(r, "trial")[1] == messages(r, "trial", "D2")[1]
+        assert messages(r, "trial", "D2") == messages(
+            {k: r[k] for k in ("title", "text", "url")}, "trial", "D2"
+        )
+        assert all(f"{r['id']}/{arm}/{n}" in plan for n in (0, 1) for arm in ("trial", "base"))
+
+
+def test_replay_deepseek_preserves_giga_measurements() -> None:
+    from eval.transfer.progress import snapshot
+    from eval.transfer.score import report
+
+    assert snapshot() == json.loads((ROOT / "progress.json").read_text())
+    assert report(ROOT / "deepseek") == json.loads((ROOT / "deepseek/report.json").read_text())

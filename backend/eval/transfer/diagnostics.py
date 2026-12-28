@@ -1,9 +1,11 @@
 """Дополнительные измерения Q2R без изменения критериев приёмки."""
 
+import argparse
 import json
 import random
 from collections import Counter
 from math import ceil
+from pathlib import Path
 from statistics import median
 
 from eval.topics.metrics import topics
@@ -86,8 +88,10 @@ def diagnose(data: Row) -> Row:
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("data", type=Path, nargs="?", default=ROOT / "transfer.json")
     print(
         json.dumps(
-            diagnose(json.loads((ROOT / "transfer.json").read_text())), ensure_ascii=False, indent=2
+            diagnose(json.loads(parser.parse_args().data.read_text())), ensure_ascii=False, indent=2
         )
     )
