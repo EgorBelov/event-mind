@@ -1,0 +1,376 @@
+{
+  "cost": {
+    "base": {
+      "attempts": 48,
+      "status": {
+        "ok": 48
+      },
+      "missing_usage": 0,
+      "tokens": [
+        107346,
+        23580
+      ],
+      "p50": 2.022,
+      "p95": 2.688
+    },
+    "trial": {
+      "attempts": 48,
+      "status": {
+        "ok": 48
+      },
+      "missing_usage": 0,
+      "tokens": [
+        122946,
+        25291
+      ],
+      "p50": 2.076,
+      "p95": 2.616
+    }
+  },
+  "main": {
+    "v5_before_validation": {
+      "tp": 8,
+      "fp": 23,
+      "fn": 14,
+      "precision": 0.2581,
+      "recall": 0.3636,
+      "f1": 0.3019,
+      "n": 24,
+      "exact": 7,
+      "errors": {
+        "ccc71": {
+          "missing": [
+            "networking"
+          ],
+          "extra": [
+            "cybersecurity",
+            "devops"
+          ]
+        },
+        "ccc177": {
+          "missing": [],
+          "extra": [
+            "frontend"
+          ]
+        },
+        "ccc44": {
+          "missing": [],
+          "extra": [
+            "ai_ml",
+            "devops"
+          ]
+        },
+        "dc77": {
+          "missing": [
+            "nlp"
+          ],
+          "extra": [
+            "backend",
+            "data_science"
+          ]
+        },
+        "dc127": {
+          "missing": [
+            "accessibility"
+          ],
+          "extra": [
+            "devops"
+          ]
+        },
+        "dc150": {
+          "missing": [
+            "mobile"
+          ],
+          "extra": [
+            "backend"
+          ]
+        },
+        "dc155": {
+          "missing": [],
+          "extra": [
+            "backend"
+          ]
+        },
+        "dc159": {
+          "missing": [
+            "qa"
+          ],
+          "extra": [
+            "backend",
+            "devops"
+          ]
+        },
+        "dc163": {
+          "missing": [
+            "networking"
+          ],
+          "extra": [
+            "backend"
+          ]
+        },
+        "de3": {
+          "missing": [
+            "databases"
+          ],
+          "extra": [
+            "backend"
+          ]
+        },
+        "ru1": {
+          "missing": [
+            "qa"
+          ],
+          "extra": [
+            "backend"
+          ]
+        },
+        "ru2": {
+          "missing": [
+            "qa"
+          ],
+          "extra": [
+            "backend"
+          ]
+        },
+        "ru3": {
+          "missing": [
+            "databases"
+          ],
+          "extra": [
+            "backend",
+            "data_science"
+          ]
+        },
+        "ru5": {
+          "missing": [],
+          "extra": [
+            "data_science"
+          ]
+        },
+        "ru6": {
+          "missing": [
+            "accessibility",
+            "networking"
+          ],
+          "extra": [
+            "devops",
+            "frontend"
+          ]
+        },
+        "ru8": {
+          "missing": [
+            "sre"
+          ],
+          "extra": [
+            "devops"
+          ]
+        },
+        "ru9": {
+          "missing": [
+            "velora"
+          ],
+          "extra": [
+            "backend"
+          ]
+        }
+      }
+    },
+    "legacy_changes": [
+      "dc155",
+      "dc159"
+    ],
+    "delta_f1_95": {
+      "base_to_legacy": [
+        0.0,
+        0.1527
+      ],
+      "base_to_prompt": [
+        0.2598,
+        0.6062
+      ],
+      "legacy_to_prompt": [
+        0.1995,
+        0.5656
+      ],
+      "prompt_to_evidence": [
+        -0.091,
+        0.0
+      ]
+    }
+  },
+  "repeat": {
+    "v5_before_validation": {
+      "tp": 7,
+      "fp": 25,
+      "fn": 15,
+      "precision": 0.2188,
+      "recall": 0.3182,
+      "f1": 0.2593,
+      "n": 24,
+      "exact": 7,
+      "errors": {
+        "ccc71": {
+          "missing": [
+            "networking"
+          ],
+          "extra": [
+            "cybersecurity",
+            "devops"
+          ]
+        },
+        "ccc177": {
+          "missing": [],
+          "extra": [
+            "frontend"
+          ]
+        },
+        "ccc44": {
+          "missing": [],
+          "extra": [
+            "ai_ml",
+            "devops"
+          ]
+        },
+        "dc77": {
+          "missing": [
+            "nlp"
+          ],
+          "extra": [
+            "ai_ml",
+            "backend"
+          ]
+        },
+        "dc127": {
+          "missing": [
+            "accessibility"
+          ],
+          "extra": [
+            "devops"
+          ]
+        },
+        "dc150": {
+          "missing": [
+            "mobile"
+          ],
+          "extra": [
+            "backend"
+          ]
+        },
+        "dc155": {
+          "missing": [],
+          "extra": [
+            "backend"
+          ]
+        },
+        "dc159": {
+          "missing": [
+            "qa"
+          ],
+          "extra": [
+            "backend",
+            "devops"
+          ]
+        },
+        "dc163": {
+          "missing": [
+            "networking"
+          ],
+          "extra": [
+            "backend"
+          ]
+        },
+        "de3": {
+          "missing": [
+            "databases"
+          ],
+          "extra": [
+            "backend"
+          ]
+        },
+        "ru1": {
+          "missing": [
+            "qa"
+          ],
+          "extra": [
+            "backend",
+            "devops"
+          ]
+        },
+        "ru2": {
+          "missing": [
+            "qa"
+          ],
+          "extra": [
+            "backend",
+            "qa_testing"
+          ]
+        },
+        "ru3": {
+          "missing": [
+            "databases"
+          ],
+          "extra": [
+            "backend",
+            "data_science"
+          ]
+        },
+        "ru5": {
+          "missing": [
+            "data_engineering"
+          ],
+          "extra": [
+            "data_science"
+          ]
+        },
+        "ru6": {
+          "missing": [
+            "accessibility",
+            "networking"
+          ],
+          "extra": [
+            "devops",
+            "frontend"
+          ]
+        },
+        "ru8": {
+          "missing": [
+            "sre"
+          ],
+          "extra": [
+            "devops"
+          ]
+        },
+        "ru9": {
+          "missing": [
+            "velora"
+          ],
+          "extra": [
+            "backend"
+          ]
+        }
+      }
+    },
+    "legacy_changes": [
+      "dc155",
+      "dc159"
+    ],
+    "delta_f1_95": {
+      "base_to_legacy": [
+        0.0,
+        0.15
+      ],
+      "base_to_prompt": [
+        0.2568,
+        0.6121
+      ],
+      "legacy_to_prompt": [
+        0.1956,
+        0.5795
+      ],
+      "prompt_to_evidence": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}
