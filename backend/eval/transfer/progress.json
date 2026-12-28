@@ -1398,34 +1398,35 @@
       }
     },
     "planned": 96,
-    "answered": 7,
+    "answered": 8,
     "complete_pairs": 3,
-    "unattempted": 83,
+    "unattempted": 81,
     "retry_pending": [
-      "ru12/base/0"
+      "de13/trial/0"
     ],
     "exhausted": [
       "ru9/base/0",
       "ru9/trial/0",
       "dc150/trial/0",
       "dc150/base/0",
-      "ru1/trial/0"
+      "ru1/trial/0",
+      "ru12/base/0"
     ],
     "cost": {
-      "attempts": 19,
+      "attempts": 22,
       "status": {
-        "ok": 7,
-        "RateLimitError": 6,
+        "ok": 8,
+        "RateLimitError": 8,
         "LLMUnavailable": 2,
         "PermissionDeniedError": 4
       },
-      "missing_usage": 12,
+      "missing_usage": 14,
       "tokens": [
-        12222,
-        3232
+        14075,
+        3981
       ],
-      "p50": 3.278,
-      "p95": 13.169
+      "p50": 3.3675,
+      "p95": 9.639
     }
   }
 }

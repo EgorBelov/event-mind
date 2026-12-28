@@ -1,0 +1,51 @@
+{
+  "baseline": "0d93782",
+  "short": {
+    "message": "Ответь ОК",
+    "max_tokens": 8
+  },
+  "checks": [
+    {
+      "status": "RateLimitError",
+      "wait": 0,
+      "flags": [
+        "request"
+      ],
+      "rates": {},
+      "probe": "short",
+      "model": "GigaChat/GigaChat-4-708B-A41",
+      "utc": "2026-12-28T09:48:25+00:00"
+    },
+    {
+      "utc": "2026-12-28T09:49:40+00:00",
+      "model": "GigaChat/GigaChat-4-708B-A41",
+      "status": "ok",
+      "nonempty": false,
+      "tokens": [
+        11,
+        8
+      ],
+      "seconds": 4.723,
+      "probe": "short"
+    },
+    {
+      "utc": "2026-12-28T09:50:02+00:00",
+      "model": "GigaChat/GigaChat-4-708B-A41",
+      "status": "ok",
+      "probe": "normalization",
+      "is_event": true,
+      "topics": [
+        "backend"
+      ],
+      "date": "2027-05-14",
+      "format": "online",
+      "tokens": [
+        1568,
+        340
+      ],
+      "seconds": 8.365,
+      "title": "Практикум по тестированию",
+      "description": "Онлайн 14 мая 2027 года. Учимся писать модульные тесты и сравнивать результаты с ожидаемыми."
+    }
+  ]
+}

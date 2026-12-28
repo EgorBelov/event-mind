@@ -358,6 +358,54 @@
         null
       ],
       "answer": null
+    },
+    {
+      "id": "ru12/base/0",
+      "status": "RateLimitError",
+      "seconds": 3.457,
+      "tokens": [
+        null,
+        null
+      ],
+      "answer": null
+    },
+    {
+      "id": "ru12/trial/0",
+      "status": "ok",
+      "seconds": 9.639,
+      "tokens": [
+        1853,
+        749
+      ],
+      "answer": {
+        "title": "",
+        "description": "",
+        "summary": "",
+        "format": "online",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "2027-05-14",
+        "end_at": "",
+        "date_text": "Онлайн · 2027-05-14",
+        "topics": [],
+        "event_type": "unknown",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": 2,
+        "hype_score": 2,
+        "topic_evidence": []
+      }
+    },
+    {
+      "id": "de13/trial/0",
+      "status": "RateLimitError",
+      "seconds": 1.044,
+      "tokens": [
+        null,
+        null
+      ],
+      "answer": null
     }
   ]
 }
