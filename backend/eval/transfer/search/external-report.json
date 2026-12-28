@@ -1,0 +1,694 @@
+{
+  "metrics": [
+    {
+      "D2": {
+        "all": {
+          "tp": 16,
+          "fp": 10,
+          "fn": 1,
+          "precision": 0.6154,
+          "recall": 0.9412,
+          "f1": 0.7442,
+          "n": 20,
+          "exact": 12,
+          "errors": {
+            "external2": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external3": {
+              "missing": [],
+              "extra": [
+                "architecture",
+                "sre"
+              ]
+            },
+            "external4": {
+              "missing": [
+                "operating_systems"
+              ],
+              "extra": [
+                "architecture",
+                "sre"
+              ]
+            },
+            "external5": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external6": {
+              "missing": [],
+              "extra": [
+                "frontend"
+              ]
+            },
+            "external7": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external8": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external13": {
+              "missing": [],
+              "extra": [
+                "web_development"
+              ]
+            }
+          }
+        },
+        "public": {
+          "tp": 7,
+          "fp": 9,
+          "fn": 1,
+          "precision": 0.4375,
+          "recall": 0.875,
+          "f1": 0.5833,
+          "n": 10,
+          "exact": 3,
+          "errors": {
+            "external2": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external3": {
+              "missing": [],
+              "extra": [
+                "architecture",
+                "sre"
+              ]
+            },
+            "external4": {
+              "missing": [
+                "operating_systems"
+              ],
+              "extra": [
+                "architecture",
+                "sre"
+              ]
+            },
+            "external5": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external6": {
+              "missing": [],
+              "extra": [
+                "frontend"
+              ]
+            },
+            "external7": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external8": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            }
+          }
+        },
+        "synthetic": {
+          "tp": 9,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9,
+          "recall": 1.0,
+          "f1": 0.9474,
+          "n": 10,
+          "exact": 9,
+          "errors": {
+            "external13": {
+              "missing": [],
+              "extra": [
+                "web_development"
+              ]
+            }
+          }
+        },
+        "checks": {
+          "it": {
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "false_events": [],
+          "tech": {
+            "tp": 10,
+            "fp": 4,
+            "fn": 5,
+            "precision": 0.7143,
+            "recall": 0.6667,
+            "f1": 0.6897
+          },
+          "format": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "day": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "extra_tech_in_summary": {},
+          "missing_summary": [],
+          "attempts": 20,
+          "failures": 0,
+          "unknown_usage": 0,
+          "tokens": [
+            54694,
+            11076
+          ],
+          "median": 3.2285,
+          "p95": 4.61
+        }
+      },
+      "candidate": {
+        "all": {
+          "tp": 14,
+          "fp": 6,
+          "fn": 3,
+          "precision": 0.7,
+          "recall": 0.8235,
+          "f1": 0.7568,
+          "n": 20,
+          "exact": 15,
+          "errors": {
+            "external1": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "datacenter_networking"
+              ]
+            },
+            "external2": {
+              "missing": [
+                "sre"
+              ],
+              "extra": [
+                "distributed_systems"
+              ]
+            },
+            "external3": {
+              "missing": [],
+              "extra": [
+                "software_engineering"
+              ]
+            },
+            "external4": {
+              "missing": [
+                "operating_systems"
+              ],
+              "extra": [
+                "distributed_systems",
+                "memory_management"
+              ]
+            },
+            "external8": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            }
+          }
+        },
+        "public": {
+          "tp": 5,
+          "fp": 6,
+          "fn": 3,
+          "precision": 0.4545,
+          "recall": 0.625,
+          "f1": 0.5263,
+          "n": 10,
+          "exact": 5,
+          "errors": {
+            "external1": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "datacenter_networking"
+              ]
+            },
+            "external2": {
+              "missing": [
+                "sre"
+              ],
+              "extra": [
+                "distributed_systems"
+              ]
+            },
+            "external3": {
+              "missing": [],
+              "extra": [
+                "software_engineering"
+              ]
+            },
+            "external4": {
+              "missing": [
+                "operating_systems"
+              ],
+              "extra": [
+                "distributed_systems",
+                "memory_management"
+              ]
+            },
+            "external8": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            }
+          }
+        },
+        "synthetic": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 10,
+          "exact": 10,
+          "errors": {}
+        },
+        "checks": {
+          "it": {
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "false_events": [],
+          "tech": {
+            "tp": 9,
+            "fp": 4,
+            "fn": 6,
+            "precision": 0.6923,
+            "recall": 0.6,
+            "f1": 0.6429
+          },
+          "format": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "day": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "extra_tech_in_summary": {},
+          "missing_summary": [],
+          "attempts": 20,
+          "failures": 0,
+          "unknown_usage": 0,
+          "tokens": [
+            61694,
+            16470
+          ],
+          "median": 3.8085,
+          "p95": 5.294
+        }
+      }
+    },
+    {
+      "D2": {
+        "all": {
+          "tp": 15,
+          "fp": 10,
+          "fn": 2,
+          "precision": 0.6,
+          "recall": 0.8824,
+          "f1": 0.7143,
+          "n": 20,
+          "exact": 12,
+          "errors": {
+            "external2": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external3": {
+              "missing": [],
+              "extra": [
+                "architecture",
+                "sre"
+              ]
+            },
+            "external4": {
+              "missing": [
+                "operating_systems"
+              ],
+              "extra": [
+                "architecture",
+                "databases"
+              ]
+            },
+            "external5": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external6": {
+              "missing": [],
+              "extra": [
+                "frontend"
+              ]
+            },
+            "external7": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external8": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external13": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "web_accessibility"
+              ]
+            }
+          }
+        },
+        "public": {
+          "tp": 7,
+          "fp": 9,
+          "fn": 1,
+          "precision": 0.4375,
+          "recall": 0.875,
+          "f1": 0.5833,
+          "n": 10,
+          "exact": 3,
+          "errors": {
+            "external2": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external3": {
+              "missing": [],
+              "extra": [
+                "architecture",
+                "sre"
+              ]
+            },
+            "external4": {
+              "missing": [
+                "operating_systems"
+              ],
+              "extra": [
+                "architecture",
+                "databases"
+              ]
+            },
+            "external5": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external6": {
+              "missing": [],
+              "extra": [
+                "frontend"
+              ]
+            },
+            "external7": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external8": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            }
+          }
+        },
+        "synthetic": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.8889,
+          "recall": 0.8889,
+          "f1": 0.8889,
+          "n": 10,
+          "exact": 9,
+          "errors": {
+            "external13": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "web_accessibility"
+              ]
+            }
+          }
+        },
+        "checks": {
+          "it": {
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "false_events": [],
+          "tech": {
+            "tp": 10,
+            "fp": 5,
+            "fn": 5,
+            "precision": 0.6667,
+            "recall": 0.6667,
+            "f1": 0.6667
+          },
+          "format": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "day": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "extra_tech_in_summary": {},
+          "missing_summary": [],
+          "attempts": 20,
+          "failures": 0,
+          "unknown_usage": 0,
+          "tokens": [
+            54694,
+            10900
+          ],
+          "median": 2.6945,
+          "p95": 3.695
+        }
+      },
+      "candidate": {
+        "all": {
+          "tp": 15,
+          "fp": 4,
+          "fn": 2,
+          "precision": 0.7895,
+          "recall": 0.8824,
+          "f1": 0.8333,
+          "n": 20,
+          "exact": 17,
+          "errors": {
+            "external2": {
+              "missing": [
+                "sre"
+              ],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external4": {
+              "missing": [
+                "operating_systems"
+              ],
+              "extra": [
+                "distributed_systems",
+                "memory_management"
+              ]
+            },
+            "external8": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            }
+          }
+        },
+        "public": {
+          "tp": 6,
+          "fp": 4,
+          "fn": 2,
+          "precision": 0.6,
+          "recall": 0.75,
+          "f1": 0.6667,
+          "n": 10,
+          "exact": 7,
+          "errors": {
+            "external2": {
+              "missing": [
+                "sre"
+              ],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external4": {
+              "missing": [
+                "operating_systems"
+              ],
+              "extra": [
+                "distributed_systems",
+                "memory_management"
+              ]
+            },
+            "external8": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            }
+          }
+        },
+        "synthetic": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 10,
+          "exact": 10,
+          "errors": {}
+        },
+        "checks": {
+          "it": {
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "false_events": [],
+          "tech": {
+            "tp": 12,
+            "fp": 3,
+            "fn": 3,
+            "precision": 0.8,
+            "recall": 0.8,
+            "f1": 0.8
+          },
+          "format": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "day": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "extra_tech_in_summary": {},
+          "missing_summary": [],
+          "attempts": 20,
+          "failures": 0,
+          "unknown_usage": 0,
+          "tokens": [
+            61694,
+            16570
+          ],
+          "median": 3.472,
+          "p95": 5.139
+        }
+      }
+    }
+  ],
+  "stability": {
+    "all": 0.85,
+    "public": 0.7,
+    "synthetic": 1.0
+  },
+  "reasons": [
+    "0/all/precision",
+    "0/all/f1",
+    "0/public/precision",
+    "0/public/recall",
+    "0/public/f1",
+    "0/tech/precision",
+    "0/tech/recall",
+    "0/tech/f1",
+    "1/all/precision",
+    "1/public/precision",
+    "1/public/recall",
+    "1/public/f1",
+    "stability/public"
+  ]
+}
