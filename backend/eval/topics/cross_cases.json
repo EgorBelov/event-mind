@@ -1,0 +1,437 @@
+{
+  "cross": [
+    {
+      "id": "u166",
+      "title": "Rewind: Python Time-Travel Debugger",
+      "text": "Доклад из программы конференции PyCon US 2024.",
+      "url": "https://us.pycon.org/2024/schedule/presentation/166/index.html",
+      "topics": [
+        "python"
+      ],
+      "tech": [
+        "Python"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "u83",
+      "title": "Making Python safer than ever",
+      "text": "Доклад из программы конференции PyCon US 2024.",
+      "url": "https://us.pycon.org/2024/schedule/presentation/83/index.html",
+      "topics": [
+        "python"
+      ],
+      "tech": [
+        "Python"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "u129",
+      "title": "Supercharge your Python library using AST parsing",
+      "text": "Доклад из программы конференции PyCon US 2025.",
+      "url": "https://us.pycon.org/2025/schedule/presentation/129/",
+      "topics": [
+        "python"
+      ],
+      "tech": [
+        "Python"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "u169",
+      "title": "Iterando de forma eficiente en Python con Itertools",
+      "text": "Доклад из программы конференции PyCon US 2025.",
+      "url": "https://us.pycon.org/2025/schedule/presentation/169/",
+      "topics": [
+        "python"
+      ],
+      "tech": [
+        "Python",
+        "Itertools"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "u20011342",
+      "title": "Дорога как лаборатория: полевое тестирование базовых станций на автомобиле",
+      "text": "Доклад из программы конференции Heisenbug 2026.",
+      "url": "https://heisenbug.ru/archive/2026%20Autumn/talks/20011342-the-road-as-a-laboratory-field-testing-of-base-stations-in-a-vehicle/",
+      "topics": [
+        "qa"
+      ],
+      "tech": [],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "u20011293",
+      "title": "50 оттенков тестирования бэкенда на Python. Моя история боли",
+      "text": "Доклад из программы конференции Heisenbug 2026.",
+      "url": "https://heisenbug.ru/archive/2026%20Autumn/talks/20011293-fifty-shades-of-backend-testing-in-python-my-story-of-pain/",
+      "topics": [
+        "qa"
+      ],
+      "tech": [
+        "Python"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "u20011396",
+      "title": "Вам (не) нужны микрофронтенды",
+      "text": "Доклад из программы конференции HolyJS 2026.",
+      "url": "https://holyjs.ru/archive/2026%20Autumn/talks/20011396-you-don-t-need-micro-frontends/",
+      "topics": [
+        "frontend"
+      ],
+      "tech": [],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "u20011201",
+      "title": "От Аристотеля до runtime: формально доказуемый TypeScript и код, который ИИ проверяет сам",
+      "text": "Доклад из программы конференции HolyJS 2026.",
+      "url": "https://holyjs.ru/archive/2026%20Autumn/talks/20011201-from-aristotle-to-runtime-formally-provable-typescript-and-ai-that-verifies-its-own-code/",
+      "topics": [
+        "typescript"
+      ],
+      "tech": [
+        "TypeScript"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "u9761",
+      "title": "PostgreSQL and MySQL, Two Databases, Three Perspectives",
+      "text": "Доклад конференции FOSDEM 2026 в Брюсселе. In this session, four seasoned database administrators with sound knowledge of both PostgreSQL and MySQL present an unbiased comparison of the two technologies.",
+      "url": "https://fosdem.org/2026/schedule/event/JWX9UM-postgres-mysql-two-databases-three-perspectives/",
+      "topics": [
+        "databases"
+      ],
+      "tech": [
+        "PostgreSQL",
+        "MySQL"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "u7693",
+      "title": "Inverted database indexes: The why, the what, and the how.",
+      "text": "Доклад конференции FOSDEM 2026 в Брюсселе. Database usage in practice often involves heavy text processing.",
+      "url": "https://fosdem.org/2026/schedule/event/N38ZF9-inverted_database_indexes_the_why_the_what_and_the_how/",
+      "topics": [
+        "databases"
+      ],
+      "tech": [],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "u9798",
+      "title": "Load Testing Real React Applications for Production Performance",
+      "text": "Доклад конференции FOSDEM 2026 в Брюсселе. In this talk, we'll explore how we built comprehensive load testing for React applications at Mattermost, achieving 100,000 concurrent users in production-like environments.",
+      "url": "https://fosdem.org/2026/schedule/event/K7CWAV-load_testing_real_react_applications_for_production_performance/",
+      "topics": [
+        "qa"
+      ],
+      "tech": [
+        "React"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "u7431",
+      "title": "Going full IPv6 in Kubernetes: No limits, just 128 bits!",
+      "text": "Доклад конференции FOSDEM 2026 в Брюсселе. IPv6 is nothing new yet IPv4 remains the default for the majority, despite IPv6 being ideal for containerized workloads.",
+      "url": "https://fosdem.org/2026/schedule/event/DGRKSQ-going-full-ipv6-in-kubernetes/",
+      "topics": [
+        "devops"
+      ],
+      "tech": [
+        "Kubernetes",
+        "IPv6",
+        "IPv4"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "u2055",
+      "title": "Efficient Integration Testing in Go: A Case Study on Dapr",
+      "text": "Доклад конференции FOSDEM 2024 в Брюсселе. No one really loves testing, however it becomes the most critical part of any software project as the size and complexity grows.",
+      "url": "https://fosdem.org/2024/schedule/xml#2055",
+      "topics": [
+        "qa"
+      ],
+      "tech": [
+        "Go",
+        "Dapr"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "u1944",
+      "title": "Multi-network in Kubernetes: No batteries included",
+      "text": "Доклад конференции FOSDEM 2024 в Брюсселе. Kubernetes has historically taken a very hands-off approach to the multi-network topic.",
+      "url": "https://fosdem.org/2024/schedule/xml#1944",
+      "topics": [
+        "devops"
+      ],
+      "tech": [
+        "Kubernetes"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "u3750",
+      "title": "Open Discussion on AI and Machine Learning",
+      "text": "Доклад конференции FOSDEM 2024 в Брюсселе. This session will be an open discussion on AI, Machine Learning, and Open Source.",
+      "url": "https://fosdem.org/2024/schedule/xml#3750",
+      "topics": [
+        "ai_ml"
+      ],
+      "tech": [],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "u3606",
+      "title": "Build Your Own PostgreSQL DBA Out Of Available MySQL DBAs",
+      "text": "Доклад конференции FOSDEM 2024 в Брюсселе. Historically it has been able to find MySQL DBAs than their PostgreSQL counterparts.",
+      "url": "https://fosdem.org/2024/schedule/xml#3606",
+      "topics": [
+        "databases"
+      ],
+      "tech": [
+        "PostgreSQL",
+        "MySQL"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "w0",
+      "title": "Обновление MySQL без перерыва в работе",
+      "text": "Онлайн-вебинар. Практикум. Разберём смену версии СУБД.",
+      "url": "",
+      "topics": [
+        "databases"
+      ],
+      "tech": [
+        "MySQL"
+      ],
+      "format": "online",
+      "date": ""
+    },
+    {
+      "id": "w1",
+      "title": "Взаимные блокировки",
+      "text": "Очно в Москве. Митап. Мастер-класс по поиску зависших транзакций в PostgreSQL.",
+      "url": "",
+      "topics": [
+        "databases"
+      ],
+      "tech": [
+        "PostgreSQL"
+      ],
+      "format": "offline",
+      "date": ""
+    },
+    {
+      "id": "w2",
+      "title": "Лямбда-выражения в Kotlin",
+      "text": "Онлайн-вебинар. Особенности языка и функции высшего порядка.",
+      "url": "",
+      "topics": [
+        "kotlin"
+      ],
+      "tech": [
+        "Kotlin"
+      ],
+      "format": "online",
+      "date": ""
+    },
+    {
+      "id": "w3",
+      "title": "Практикум по Rust",
+      "text": "Очно в Москве. Митап. Заимствования и время жизни переменной.",
+      "url": "",
+      "topics": [
+        "rust"
+      ],
+      "tech": [
+        "Rust"
+      ],
+      "format": "offline",
+      "date": ""
+    },
+    {
+      "id": "w4",
+      "title": "Пишем свой сервер",
+      "text": "Онлайн-вебинар. Серверная разработка с помощью Java.",
+      "url": "",
+      "topics": [
+        "backend"
+      ],
+      "tech": [
+        "Java"
+      ],
+      "format": "online",
+      "date": ""
+    },
+    {
+      "id": "w5",
+      "title": "Как обновлять приложение",
+      "text": "Очно в Москве. Митап. Поговорим об автоматизации выпуска с точки зрения DevOps. Покажем Jenkins.",
+      "url": "",
+      "topics": [
+        "devops"
+      ],
+      "tech": [
+        "Jenkins"
+      ],
+      "format": "offline",
+      "date": ""
+    },
+    {
+      "id": "w6",
+      "title": "Сложные формы",
+      "text": "Онлайн-вебинар. Практикум по фронтенду. Сравним React и Vue.",
+      "url": "",
+      "topics": [
+        "frontend"
+      ],
+      "tech": [
+        "React",
+        "Vue"
+      ],
+      "format": "online",
+      "date": ""
+    },
+    {
+      "id": "w7",
+      "title": "Тестирование платёжных систем",
+      "text": "Очно в Москве. Митап. Как написать интеграционные тесты на Java.",
+      "url": "",
+      "topics": [
+        "qa"
+      ],
+      "tech": [
+        "Java"
+      ],
+      "format": "offline",
+      "date": ""
+    },
+    {
+      "id": "w8",
+      "title": "Защита данных",
+      "text": "Онлайн-вебинар. Вводное занятие по информационной безопасности. Рассмотрим типовые уязвимости.",
+      "url": "",
+      "topics": [
+        "cybersecurity"
+      ],
+      "tech": [],
+      "format": "online",
+      "date": ""
+    },
+    {
+      "id": "w9",
+      "title": "Первые модели",
+      "text": "Очно в Москве. Митап. Машинное обучение с помощью Python и TensorFlow.",
+      "url": "",
+      "topics": [
+        "ai_ml"
+      ],
+      "tech": [
+        "Python",
+        "TensorFlow"
+      ],
+      "format": "offline",
+      "date": ""
+    },
+    {
+      "id": "w10",
+      "title": "Два практикума",
+      "text": "Онлайн-вебинар. Два независимых занятия. Разработка интерфейсов с React и серверная разработка с Django.",
+      "url": "",
+      "topics": [
+        "frontend",
+        "backend"
+      ],
+      "tech": [
+        "React",
+        "Django"
+      ],
+      "format": "online",
+      "date": ""
+    },
+    {
+      "id": "w11",
+      "title": "Новые сервисы",
+      "text": "Очно в Москве. Митап. Две секции. Обсудим DevOps и тестирование с Playwright.",
+      "url": "",
+      "topics": [
+        "devops",
+        "qa"
+      ],
+      "tech": [
+        "Playwright"
+      ],
+      "format": "offline",
+      "date": ""
+    },
+    {
+      "id": "w12",
+      "title": "Как выбрать платформу для продаж",
+      "text": "Вебинар о рекламе курсов Python, без технической части.",
+      "url": "",
+      "topics": [],
+      "tech": [],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "w13",
+      "title": "Тестирование на Python",
+      "text": "Вакансия в отделе автоматизации. Сотрудник должен подготовить доклад на конференции.",
+      "url": "",
+      "topics": [],
+      "tech": [],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "w14",
+      "title": "Скидки на PostgreSQL",
+      "text": "Маркетинговая акция. За подписку дарим вебинар про базы данных.",
+      "url": "",
+      "topics": [],
+      "tech": [],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "w15",
+      "title": "Новая версия Java",
+      "text": "Вышла новая версия языка Java. Это новость, даты встречи нет.",
+      "url": "",
+      "topics": [],
+      "tech": [],
+      "format": "",
+      "date": ""
+    }
+  ]
+}

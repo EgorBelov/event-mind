@@ -11,7 +11,7 @@ from statistics import median
 from typing import Any
 
 from eval.topics.evidence import refine
-from eval.topics.live import CONTROL, TRIAL, dataset, digest, schedule
+from eval.topics.live import CONTROL, PAIRED, TRIAL, dataset, digest, schedule
 from eval.topics.specific import refine_topics
 from eval.topics.subject import recover, subject
 
@@ -81,11 +81,14 @@ def guardrails(rows: list[Row], answers: dict[str, Row], attempts: list[Row]) ->
     day = []
     ungrounded = {}
     missing = []
+    false_events = []
     for row in rows:
         key = row["id"]
         a = answers[key]
         event.append(({"it"} if row["topics"] else set(), {"it"} if a.get("is_event") else set()))
         if not row["topics"]:
+            if a.get("is_event"):
+                false_events.append(key)
             continue
         if not a.get("is_event"):
             a = {}
@@ -107,6 +110,7 @@ def guardrails(rows: list[Row], answers: dict[str, Row], attempts: list[Row]) ->
     totals = [sum(r["tokens"][i] or 0 for r in attempts) for i in [0, 1]]
     return {
         "it": prf(event),
+        "false_events": false_events,
         "tech": prf(tech),
         "format": prf(fmt),
         "day": prf(day),
@@ -133,8 +137,17 @@ def report(path: Path) -> Row:
     rows = json.loads(dataset(meta["split"]).read_text())[split]
     result: Row = {}
     last: dict[str, Row] = {}
+    versions = {"base": "normalizer-v5", "prompt": "q2-topics"}
     for attempt in data["attempts"]:
         uid = attempt["id"]
+        answer = attempt["answer"]
+        if (attempt["status"] == "ok") != bool(answer):
+            raise ValueError("Статус попытки не совпадает с наличием ответа")
+        if answer and (
+            answer["llm_provider"] != "gigachat:" + meta["model"]
+            or answer["prompt_version"] != versions[uid.split("/")[1]]
+        ):
+            raise ValueError("Ответ другой модели или версии инструкции")
         if uid in last and last[uid]["status"] == "ok":
             raise ValueError("Повтор успешного ответа")
         last[uid] = attempt
@@ -151,7 +164,7 @@ def report(path: Path) -> Row:
             for r in subset
         }
         table["literal"] = topics(subset, literal)
-        for arm in ("base",) if split in ("fresh", "confirm") else ("base", "prompt"):
+        for arm in ("base",) if split not in PAIRED else ("base", "prompt"):
             suffix = f"/{arm}/{repeat}"
             answers = {r["id"]: last[r["id"] + suffix]["answer"] or {} for r in subset}
             attempts = [r for r in data["attempts"] if r["id"].endswith(suffix)]

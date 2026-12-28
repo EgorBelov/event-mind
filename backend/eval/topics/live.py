@@ -31,7 +31,17 @@ TRIAL = CONTROL.replace(
 Серверная разработка → backend, интерфейсы → frontend, тестирование → qa.
 Язык или инструмент как средство работы — только в tech_stack. Не добавляй backend по умолчанию.""",
 )
+PAIRED = ("dev", "test")
+SPLITS = (*PAIRED, "fresh", "confirm", "cross")
 REPEAT = {
+    "u166",
+    "u20011293",
+    "u7431",
+    "u2055",
+    "w1",
+    "w4",
+    "w9",
+    "w13",
     "v78",
     "v20010426",
     "v20011194",
@@ -66,7 +76,7 @@ def digest(text: str) -> str:
 
 
 def dataset(split: str) -> Path:
-    return ROOT / f"{split}_cases.json" if split in ("fresh", "confirm") else CASES
+    return ROOT / f"{split}_cases.json" if split not in PAIRED else CASES
 
 
 def schedule(split: str) -> list[tuple[str, str, int]]:
@@ -77,7 +87,7 @@ def schedule(split: str) -> list[tuple[str, str, int]]:
         for i, row in enumerate(rows):
             if repeat and row["id"] not in REPEAT:
                 continue
-            arms = ["base"] if split in ("fresh", "confirm") else ["base", "prompt"]
+            arms = ["base"] if split not in PAIRED else ["base", "prompt"]
             if (i + repeat) % 2:
                 arms.reverse()
             calls.extend((row["id"], arm, repeat) for arm in arms)
@@ -156,7 +166,7 @@ async def run(split: str, dest: Path) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("split", choices=["dev", "test", "fresh", "confirm"])
+    parser.add_argument("split", choices=SPLITS)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     asyncio.run(run(args.split, args.output))

@@ -4,7 +4,7 @@ import json
 import random
 from typing import Any
 
-from eval.topics.live import ROOT, dataset
+from eval.topics.live import PAIRED, ROOT, SPLITS, dataset
 from eval.topics.metrics import Row, report
 
 LIMIT = 0.90
@@ -40,7 +40,7 @@ def check(data: Row, name: str) -> list[str]:
             for counter in ("failures", "unknown_usage"):
                 if after[counter] > before[counter]:
                     reasons.append(f"{stage}/{counter}")
-            for field in ("missing_summary", "extra_tech_in_summary"):
+            for field in ("missing_summary", "extra_tech_in_summary", "false_events"):
                 if set(after[field]) - set(before[field]):
                     reasons.append(f"{stage}/{field}")
             if after["p95"] > before["p95"] * 1.1:
@@ -78,17 +78,20 @@ def paired_interval(split: str, table: Row, name: str) -> list[float]:
 def assess(split: str) -> dict[str, Any]:
     data = report(ROOT / f"{split}.json")
     variants = ["base_local", "specific", "subject", "recovered"]
-    if split not in ("fresh", "confirm"):
+    if split in PAIRED:
         variants.extend(["prompt", "prompt_local"])
-    data["review"] = {
-        n: {"misses": check(data, n), "delta_f1_95": paired_interval(split, data["main"], n)}
-        for n in variants
-    }
+    data["review"] = {}
+    for name in variants:
+        interval = paired_interval(split, data["main"], name)
+        reasons = check(data, name)
+        if interval[0] <= 0:
+            reasons.append("main/uncertain_gain")
+        data["review"][name] = {"misses": reasons, "delta_f1_95": interval}
     return data
 
 
 def all_results() -> Row:
-    return {s: assess(s) for s in ("dev", "test", "fresh", "confirm")}
+    return {s: assess(s) for s in SPLITS}
 
 
 if __name__ == "__main__":
