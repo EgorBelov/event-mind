@@ -10,6 +10,7 @@ from pathlib import Path
 from statistics import median
 from typing import Any
 
+from eval.topics.canonical import canonical
 from eval.topics.evidence import refine
 from eval.topics.live import CONTROL, PAIRED, TRIAL, dataset, digest, schedule
 from eval.topics.specific import refine_topics
@@ -195,6 +196,7 @@ def report(path: Path) -> Row:
                             row["title"], row["text"], answer["tech_stack"], answer["event_type"]
                         )
                 alternatives.append(("recovered", recovered))
+                alternatives.append(("canonical", {k: canonical(v) for k, v in recovered.items()}))
                 table["recovered_checks"] = guardrails(
                     subset,
                     {

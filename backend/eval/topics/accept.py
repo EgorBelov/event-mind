@@ -27,10 +27,12 @@ def check(data: Row, name: str) -> list[str]:
         reasons.extend(f"{stage}/{r}" for r in misses(table, name))
         if stage == "main" and table[name]["f1"] <= table["base"]["f1"]:
             reasons.append("main/no_gain")
-        if name.startswith("prompt") or name == "recovered":
+        if name.startswith("prompt") or name in ("recovered", "canonical"):
             before, after = (
                 table["base_checks"],
-                table["recovered_checks" if name == "recovered" else "prompt_checks"],
+                table[
+                    "recovered_checks" if name in ("recovered", "canonical") else "prompt_checks"
+                ],
             )
             for field in ("it", "format", "day", "tech"):
                 for metric in METRICS:
@@ -77,7 +79,7 @@ def paired_interval(split: str, table: Row, name: str) -> list[float]:
 
 def assess(split: str) -> dict[str, Any]:
     data = report(ROOT / f"{split}.json")
-    variants = ["base_local", "specific", "subject", "recovered"]
+    variants = ["base_local", "specific", "subject", "recovered", "canonical"]
     if split in PAIRED:
         variants.extend(["prompt", "prompt_local"])
     data["review"] = {}
