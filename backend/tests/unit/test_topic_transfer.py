@@ -231,3 +231,16 @@ def test_replay_deepseek_preserves_giga_measurements() -> None:
 
     assert snapshot() == json.loads((ROOT / "progress.json").read_text())
     assert report(ROOT / "deepseek") == json.loads((ROOT / "deepseek/report.json").read_text())
+
+
+def test_development_metrics_cannot_be_submitted_for_independent_review(tmp_path: Path) -> None:
+    from eval.transfer.score import report
+
+    for split in ("dev", "transfer"):
+        (tmp_path / f"{split}.json").write_bytes((ROOT / "d2" / f"{split}.json").read_bytes())
+    with pytest.raises(FileNotFoundError):
+        report(tmp_path)
+    assert report(tmp_path, development_only=True)["development_only"]
+    (tmp_path / "transfer.json").write_bytes((ROOT / "deepseek/transfer.json").read_bytes())
+    with pytest.raises(ValueError, match="Смешаны опыты"):
+        report(tmp_path, development_only=True)

@@ -60,7 +60,9 @@ def checked(split: str, data: Row) -> list[Row]:
         if len(series) > 2 or any(a["status"] == "ok" for a in series[:-1]):
             raise ValueError(uid)
         for a in series:
-            if model == DEEPSEEK and a.get("provider") != f"deepseek:{model}":
+            if (model == DEEPSEEK and a.get("provider") != f"deepseek:{model}") or (
+                model == GIGA and "provider" in a
+            ):
                 raise ValueError("Ответ другой модели")
             if (a["status"] == "ok") != (a["answer"] is not None):
                 raise ValueError(uid)
@@ -166,14 +168,15 @@ def failures(result: Row, variant: str, limit: float) -> list[str]:
     return reasons
 
 
-def report(directory: Path = ROOT) -> Row:
+def report(directory: Path = ROOT, *, development_only: bool = False) -> Row:
     batches = {s: json.loads((directory / f"{s}.json").read_text()) for s in ("dev", "transfer")}
-    if (directory / "independent.json").exists():
+    if batches["dev"]["meta"].get("revision") and not development_only:
         batches["independent"] = json.loads((directory / "independent.json").read_text())
     if len({(d["meta"].get("revision"), d["meta"]["model"]) for d in batches.values()}) != 1:
         raise ValueError("Смешаны опыты")
     scores = {split: evaluate(split, batches[split]) for split in batches}
     return {
+        **({"development_only": True} if development_only else {}),
         "scores": scores,
         "misses": {
             v: {str(t): failures(scores, v, t) for t in (0.85, 0.9)} for v in ("prompt", "evidence")
@@ -184,4 +187,12 @@ def report(directory: Path = ROOT) -> Row:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("directory", type=Path, nargs="?", default=ROOT)
-    print(json.dumps(report(parser.parse_args().directory), ensure_ascii=False, indent=2))
+    parser.add_argument("--development-only", action="store_true")
+    args = parser.parse_args()
+    print(
+        json.dumps(
+            report(args.directory, development_only=args.development_only),
+            ensure_ascii=False,
+            indent=2,
+        )
+    )
