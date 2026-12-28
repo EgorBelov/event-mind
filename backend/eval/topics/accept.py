@@ -4,7 +4,7 @@ import json
 import random
 from typing import Any
 
-from eval.topics.live import PAIRED, ROOT, SPLITS, dataset
+from eval.topics.live import PAIRED, ROOT, SPLITS, dataset, schedule
 from eval.topics.metrics import Row, report
 
 LIMIT = 0.85
@@ -80,11 +80,29 @@ def paired_interval(split: str, table: Row, name: str) -> list[float]:
     return [round(deltas[i], 4) for i in (49, 1949)]
 
 
+def stability(split: str, data: Row, name: str) -> Row:
+    """Совпадение тем между двумя реальными ответами, отдельно от точности."""
+    rows = json.loads(dataset(split).read_text())[split]
+    repeated = {key for key, arm, n in schedule(split) if arm == "base" and n == 1}
+
+    def prediction(row: Row, stage: str) -> set[str]:
+        error = data[stage][name]["errors"].get(row["id"], {})
+        return (set(row["topics"]) - set(error.get("missing", []))) | set(error.get("extra", []))
+
+    changed = [
+        r["id"]
+        for r in rows
+        if r["id"] in repeated and prediction(r, "main") != prediction(r, "repeat")
+    ]
+    return {"n": len(repeated), "same": len(repeated) - len(changed), "changed": changed}
+
+
 def assess(split: str) -> dict[str, Any]:
     data = report(ROOT / f"{split}.json")
     variants = ["base_local", "specific", "subject", "recovered", "canonical", "focus"]
     if split in PAIRED:
         variants.extend(["prompt", "prompt_local"])
+    data["stability"] = {name: stability(split, data, name) for name in ["base", *variants]}
     data["review"] = {}
     for name in variants:
         interval = paired_interval(split, data["main"], name)

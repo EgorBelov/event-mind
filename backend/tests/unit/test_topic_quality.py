@@ -118,3 +118,15 @@ def test_recovery_needs_source_evidence() -> None:
     assert not recover("Язык Python", "Вебинар.", ["Java"], "webinar")
     assert not recover("Язык Python", "Вебинар.", ["Python"], "unknown")
     assert recover("Язык Python", "Вебинар.", ["Python"], "webinar") == ["python"]
+
+
+def test_stability_is_separate_from_correctness() -> None:
+    from eval.topics.accept import stability
+
+    wrong = {"py2196": {"missing": ["python"], "extra": ["backend"]}}
+    sample = {"trial": {"errors": wrong}}
+    stable = stability("dev", {"main": sample, "repeat": sample}, "trial")
+    assert stable == {"n": 4, "same": 4, "changed": []}
+    perfect = {"trial": {"errors": {}}}
+    changed = stability("dev", {"main": sample, "repeat": perfect}, "trial")
+    assert changed == {"n": 4, "same": 3, "changed": ["py2196"]}
