@@ -13,6 +13,7 @@ from typing import Any
 from eval.topics.evidence import refine
 from eval.topics.live import CONTROL, TRIAL, dataset, digest, schedule
 from eval.topics.specific import refine_topics
+from eval.topics.subject import recover, subject
 
 Row = dict[str, Any]
 WORDS = {
@@ -150,7 +151,7 @@ def report(path: Path) -> Row:
             for r in subset
         }
         table["literal"] = topics(subset, literal)
-        for arm in ("base",) if split == "fresh" else ("base", "prompt"):
+        for arm in ("base",) if split in ("fresh", "confirm") else ("base", "prompt"):
             suffix = f"/{arm}/{repeat}"
             answers = {r["id"]: last[r["id"] + suffix]["answer"] or {} for r in subset}
             attempts = [r for r in data["attempts"] if r["id"].endswith(suffix)]
@@ -167,6 +168,29 @@ def report(path: Path) -> Row:
                             for r in subset
                         },
                     )
+                )
+                focused = {
+                    r["id"]: subject(predicted[r["id"]], r["title"], r["text"]) for r in subset
+                }
+                alternatives.append(("subject", focused))
+                recovered = dict(focused)
+                for row in subset:
+                    key = row["id"]
+                    answer = answers[key]
+                    if answer and not recovered[key]:
+                        recovered[key] = recover(
+                            row["title"], row["text"], answer["tech_stack"], answer["event_type"]
+                        )
+                alternatives.append(("recovered", recovered))
+                table["recovered_checks"] = guardrails(
+                    subset,
+                    {
+                        k: {**v, "is_event": True, "summary": ""}
+                        if recovered[k] and not v.get("is_event")
+                        else v
+                        for k, v in answers.items()
+                    },
+                    attempts,
                 )
             for name, mapping in alternatives:
                 table[name] = topics(subset, mapping)

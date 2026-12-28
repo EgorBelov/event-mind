@@ -32,6 +32,16 @@ TRIAL = CONTROL.replace(
 Язык или инструмент как средство работы — только в tech_stack. Не добавляй backend по умолчанию.""",
 )
 REPEAT = {
+    "v78",
+    "v20010426",
+    "v20011194",
+    "z3342",
+    "z2129",
+    "b2",
+    "b6",
+    "b10",
+    "b14",
+    "b17",
     "p55",
     "n20010568",
     "x7409",
@@ -56,7 +66,7 @@ def digest(text: str) -> str:
 
 
 def dataset(split: str) -> Path:
-    return ROOT / "fresh_cases.json" if split == "fresh" else CASES
+    return ROOT / f"{split}_cases.json" if split in ("fresh", "confirm") else CASES
 
 
 def schedule(split: str) -> list[tuple[str, str, int]]:
@@ -67,7 +77,7 @@ def schedule(split: str) -> list[tuple[str, str, int]]:
         for i, row in enumerate(rows):
             if repeat and row["id"] not in REPEAT:
                 continue
-            arms = ["base"] if split == "fresh" else ["base", "prompt"]
+            arms = ["base"] if split in ("fresh", "confirm") else ["base", "prompt"]
             if (i + repeat) % 2:
                 arms.reverse()
             calls.extend((row["id"], arm, repeat) for arm in arms)
@@ -146,7 +156,7 @@ async def run(split: str, dest: Path) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("split", choices=["dev", "test", "fresh"])
+    parser.add_argument("split", choices=["dev", "test", "fresh", "confirm"])
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     asyncio.run(run(args.split, args.output))

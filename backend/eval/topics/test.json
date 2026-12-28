@@ -1,0 +1,1453 @@
+{
+  "meta": {
+    "split": "test",
+    "model": "GigaChat/GigaChat-4-708B-A41",
+    "data": "dd12d0c81715720f097c5cf6f4367bb2ca3108c401b2f5c2b6de0411bce7d4d3",
+    "prompts": {
+      "base": "4a966a89c686088db59150b64f749515991de1e6803de684689441c3e1b61c0c",
+      "prompt": "24325341cab7d1f83167a8f167a0d5427bb3c043417e6b5e37533a6ddddb6c32"
+    }
+  },
+  "attempts": [
+    {
+      "id": "t7/base/0",
+      "status": "ok",
+      "seconds": 5.128,
+      "tokens": [
+        1379,
+        168
+      ],
+      "answer": {
+        "is_event": false,
+        "title": "Бизнес-завтрак",
+        "description": "Очная встреча в Москве. Как продавать обучение JavaScript. Технической части нет.",
+        "format": "offline",
+        "city": "moscow",
+        "level": "unknown",
+        "date": "",
+        "topics": [],
+        "event_type": "unknown",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Очная встреча в Москве о продажах обучения по JavaScript. Технической части в программе нет, событие не относится к разработке ПО.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "t7/prompt/0",
+      "status": "ok",
+      "seconds": 18.67,
+      "tokens": [
+        1646,
+        126
+      ],
+      "answer": {
+        "is_event": false,
+        "title": "Бизнес-завтрак",
+        "description": "Очная встреча в Москве. Как продавать обучение JavaScript. Технической части нет.",
+        "format": "offline",
+        "city": "moscow",
+        "level": "unknown",
+        "date": "",
+        "topics": [],
+        "event_type": "unknown",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "f4603/prompt/0",
+      "status": "ok",
+      "seconds": 3.764,
+      "tokens": [
+        172,
+        289
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Anatomy of Table-Level Locks in PostgreSQL",
+        "description": "",
+        "format": "offline",
+        "city": "unknown",
+        "level": "middle",
+        "date": "",
+        "topics": [
+          "databases"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [
+          "PostgreSQL"
+        ],
+        "seniority": "any",
+        "quality_score": 7,
+        "hype_score": 6,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Доклад конференции FOSDEM 2025 о табличных блокировках в PostgreSQL: какие типы блокировок существуют и почему почти все DDL-операции требуют их получения. Полезно разработчикам и администраторам баз данных, работающим с PostgreSQL.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "f4603/base/0",
+      "status": "ok",
+      "seconds": 3.082,
+      "tokens": [
+        1633,
+        275
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Anatomy of Table-Level Locks in PostgreSQL",
+        "description": "",
+        "format": "offline",
+        "city": "brussels",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "lecture",
+        "target_audience": "",
+        "tech_stack": [
+          "PostgreSQL"
+        ],
+        "seniority": "any",
+        "quality_score": 7,
+        "hype_score": 6,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Доклад конференции FOSDEM 2025 о табличных блокировках в PostgreSQL: какие типы блокировок существуют, как они работают и почему почти все DDL-операции требуют их получения. Полезно для разработчиков и администраторов баз данных, работающих с Postgres.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "t4/base/0",
+      "status": "ok",
+      "seconds": 5.485,
+      "tokens": [
+        1554,
+        517
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "",
+        "description": "",
+        "format": "offline",
+        "city": "samara",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "testing"
+        ],
+        "event_type": "workshop",
+        "target_audience": "",
+        "tech_stack": [
+          "Playwright"
+        ],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 5,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Очный практикум по автоматизации тестирования на Playwright: участники на практике осваивают написание и поддержку автотестов для веб-приложений. Событие ориентировано на тестировщиков и разработчиков, интересующихся автоматизацией.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "t4/prompt/0",
+      "status": "ok",
+      "seconds": 12.726,
+      "tokens": [
+        1629,
+        1446
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Проверка качества",
+        "description": "Очный практикум в Самаре по автоматизации тестирования с помощью Playwright.",
+        "format": "offline",
+        "city": "samara",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "qa"
+        ],
+        "event_type": "workshop",
+        "target_audience": "",
+        "tech_stack": [
+          "Playwright"
+        ],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 5,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Очный практикум в Самаре по автоматизации тестирования с помощью Playwright. Для тестировщиков и разработчиков, осваивающих автоматизацию. Ключевая технология: Playwright.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "t2/prompt/0",
+      "status": "ok",
+      "seconds": 3.831,
+      "tokens": [
+        98,
+        263
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Серверные приложения",
+        "description": "Очный митап в Томске. Разработка серверной части интернет-магазина на Go.",
+        "format": "offline",
+        "city": "tomsk",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "backend",
+          "go"
+        ],
+        "event_type": "meetup",
+        "target_audience": "",
+        "tech_stack": [
+          "Go"
+        ],
+        "seniority": "any",
+        "quality_score": 5,
+        "hype_score": 6,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Очный митап в Томске о разработке серверной части интернет-магазина на языке Go. Для разработчиков, интересующихся серверной разработкой и Go.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "t2/base/0",
+      "status": "ok",
+      "seconds": 4.135,
+      "tokens": [
+        1559,
+        433
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "",
+        "description": "",
+        "format": "offline",
+        "city": "tomsk",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "meetup",
+        "target_audience": "",
+        "tech_stack": [
+          "Go"
+        ],
+        "seniority": "any",
+        "quality_score": 5,
+        "hype_score": 6,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Очный митап в Томске, посвящённый разработке серверной части интернет-магазина. Участники разбирают backend-разработку на Go: построение серверной логики, работу с данными и архитектуру приложения. Событие ориентировано на разработчиков, интересующихся серверными технологиями.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "f4609/base/0",
+      "status": "ok",
+      "seconds": 3.807,
+      "tokens": [
+        140,
+        237
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Go Lightning Talks",
+        "description": "",
+        "format": "offline",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 6,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Сессия коротких пятиминутных докладов в рамках Go-деврума на конференции FOSDEM 2025. Открыта для всех желающих выступить и послушать. Ключевая тема — разработка на языке Go.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "f4609/prompt/0",
+      "status": "ok",
+      "seconds": 8.919,
+      "tokens": [
+        1687,
+        951
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Go Lightning Talks",
+        "description": "",
+        "format": "offline",
+        "city": "brussels",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "go"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [
+          "Go"
+        ],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 7,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Сессия коротких докладов (lightning talks) в Go Devroom на конференции FOSDEM 2025 в Брюсселе: любой участник может выступить с 5-минутным докладом о языке Go и экосистеме вокруг него. Для разработчиков, интересующихся Go.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "t0/prompt/0",
+      "status": "ok",
+      "seconds": 3.806,
+      "tokens": [
+        1634,
+        237
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Транзакции и восстановление",
+        "description": "В Москве пройдёт очный семинар о резервных копиях и восстановлении баз данных SQLite.",
+        "format": "offline",
+        "city": "moscow",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "databases"
+        ],
+        "event_type": "workshop",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 5,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Очный семинар в Москве о резервных копиях и восстановлении баз данных SQLite. Разбираются транзакции и механизмы восстановления данных. Полезен разработчикам и администраторам, работающим с SQLite.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "t0/base/0",
+      "status": "ok",
+      "seconds": 2.467,
+      "tokens": [
+        1559,
+        270
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Транзакции и восстановление",
+        "description": "В Москве пройдёт очный семинар о резервных копиях и восстановлении баз данных SQLite.",
+        "format": "offline",
+        "city": "moscow",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "workshop",
+        "target_audience": "Разработчики и специалисты, работающие с базами данных SQLite",
+        "tech_stack": [
+          "SQLite"
+        ],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Очный семинар в Москве посвящён резервному копированию и восстановлению баз данных SQLite, включая работу с транзакциями. Мероприятие ориентировано на разработчиков и специалистов, работающих с базами данных. Ключевая технология — SQLite.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "f4387/base/0",
+      "status": "ok",
+      "seconds": 13.308,
+      "tokens": [
+        1625,
+        1470
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "",
+        "description": "",
+        "format": "offline",
+        "city": "brussels",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "devops"
+        ],
+        "event_type": "lecture",
+        "target_audience": "",
+        "tech_stack": [
+          "Kubernetes"
+        ],
+        "seniority": "any",
+        "quality_score": 5,
+        "hype_score": 7,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "FOSDEM 2025",
+        "start_at": null,
+        "summary": "Доклад конференции FOSDEM 2025 о практическом опыте запуска Kubernetes вне управляемых облачных сервисов по итогам трёх лет эксплуатации. Полезен инженерам инфраструктуры и DevOps-специалистам, которые разворачивают и сопровождают Kubernetes на собственных серверах. Ключевая тема — эксплуатация Kubernetes за пределами облака.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "f4387/prompt/0",
+      "status": "ok",
+      "seconds": 2.816,
+      "tokens": [
+        1700,
+        265
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Kubernetes outside of the cloud: Lessons learned after 3 years",
+        "description": "",
+        "format": "offline",
+        "city": "brussels",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "devops"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 7,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Доклад конференции FOSDEM 2025 о трёхлетнем опыте запуска Kubernetes вне облака: как эксплуатировать кластеры на собственном оборудовании, с какими проблемами сталкиваются команды и какие уроки вынесены за три года. Для инженеров инфраструктуры и DevOps, работающих с Kubernetes в on-premise-средах.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "t5/prompt/0",
+      "status": "ok",
+      "seconds": 2.735,
+      "tokens": [
+        1445,
+        219
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Полный цикл разработки",
+        "description": "",
+        "format": "offline",
+        "city": "moscow",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "frontend",
+          "backend"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [
+          "Vue",
+          "Java"
+        ],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 6,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Очная конференция в Москве с двумя направлениями: разработка интерфейсов на Vue и серверная разработка на Java. Для разработчиков, интересующихся frontend и backend.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "t5/base/0",
+      "status": "ok",
+      "seconds": 2.668,
+      "tokens": [
+        1562,
+        236
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Полный цикл разработки",
+        "description": "",
+        "format": "offline",
+        "city": "moscow",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "frontend",
+          "backend"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [
+          "Vue",
+          "Java"
+        ],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 5,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Очная конференция в Москве с двумя направлениями: разработка интерфейсов на Vue и серверная разработка на Java. Для разработчиков, интересующихся frontend и backend технологиями.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "f4397/base/0",
+      "status": "ok",
+      "seconds": 8.673,
+      "tokens": [
+        1643,
+        943
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Demystifying Temporal: A Deep Dive into JavaScript New Temporal API",
+        "description": "",
+        "format": "offline",
+        "city": "brussels",
+        "level": "middle",
+        "date": "",
+        "topics": [
+          "frontend"
+        ],
+        "event_type": "lecture",
+        "target_audience": "",
+        "tech_stack": [
+          "JavaScript",
+          "Temporal"
+        ],
+        "seniority": "any",
+        "quality_score": 5,
+        "hype_score": 6,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Доклад на конференции FOSDEM 2025, посвящённый новому API Temporal в JavaScript. Разбираются базовые принципы работы: неизменяемые объекты, расширенный диапазон и точность дат, улучшенная поддержка часовых поясов. Полезен разработчикам, работающим с датами и временем в JavaScript.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "f4397/prompt/0",
+      "status": "ok",
+      "seconds": 2.38,
+      "tokens": [
+        1718,
+        257
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Demystifying Temporal: A Deep Dive into JavaScript New Temporal API",
+        "description": "",
+        "format": "offline",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "javascript"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": 7,
+        "hype_score": 6,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Доклад конференции FOSDEM 2025 о новом Temporal API в JavaScript: принципы работы, неизменяемые объекты, расширенный диапазон и точность, улучшенная поддержка часовых поясов. Для разработчиков, работающих с датами и временем в JavaScript.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "f4711/prompt/0",
+      "status": "ok",
+      "seconds": 4.286,
+      "tokens": [
+        1703,
+        291
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Upgrading to MySQL 8.4 at Booking.com",
+        "description": "Доклад конференции FOSDEM 2025 в Брюсселе. A discussion of how we handle upgrades to major new versions of MySQL and the challenges we have to do this at scale.",
+        "format": "offline",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "databases"
+        ],
+        "event_type": "conference",
+        "target_audience": "инженеры баз данных, бэкенд-разработчики",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Доклад конференции FOSDEM 2025 о том, как в Booking.com проводят обновления до новых крупных версий MySQL и с какими сложностями сталкиваются при этом в масштабе. Для инженеров баз данных и бэкенд-разработчиков, работающих с MySQL.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "f4711/base/0",
+      "status": "ok",
+      "seconds": 4.856,
+      "tokens": [
+        1628,
+        249
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Upgrading to MySQL 8.4 at Booking.com",
+        "description": "",
+        "format": "offline",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": 7,
+        "hype_score": 5,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Доклад конференции FOSDEM 2025 о том, как в Booking.com проводят обновления до новых крупных версий MySQL и с какими сложностями сталкиваются при этом в масштабе. Для разработчиков и администраторов баз данных, работающих с MySQL.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "t6/base/0",
+      "status": "ok",
+      "seconds": 1.933,
+      "tokens": [
+        1558,
+        168
+      ],
+      "answer": {
+        "is_event": false,
+        "title": "Набор в команду",
+        "description": "Вакансия администратора MySQL. Пришлите резюме до конца месяца.",
+        "format": "unknown",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [],
+        "event_type": "unknown",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "t6/prompt/0",
+      "status": "ok",
+      "seconds": 5.937,
+      "tokens": [
+        1633,
+        626
+      ],
+      "answer": {
+        "is_event": false,
+        "title": "Набор в команду",
+        "description": "Вакансия администратора MySQL. Пришлите резюме до конца месяца.",
+        "format": "unknown",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [],
+        "event_type": "unknown",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "t3/prompt/0",
+      "status": "ok",
+      "seconds": 10.334,
+      "tokens": [
+        1644,
+        1186
+      ],
+      "answer": {
+        "is_event": false,
+        "title": "Безопасность веб-приложений",
+        "description": "Очная лекция в Перми по кибербезопасности. Обсудим защиту данных и разграничение прав. Python не понадобится.",
+        "format": "offline",
+        "city": "perm",
+        "level": "unknown",
+        "date": "",
+        "topics": [],
+        "event_type": "lecture",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": 2,
+        "hype_score": 4,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Очная лекция в Перми по кибербезопасности: защита данных и разграничение прав доступа. Без привязки к конкретным технологиям и датам.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "t3/base/0",
+      "status": "ok",
+      "seconds": 4.621,
+      "tokens": [
+        1569,
+        469
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Безопасность веб-приложений",
+        "description": "",
+        "format": "offline",
+        "city": "perm",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "cybersecurity"
+        ],
+        "event_type": "lecture",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 8,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Очная лекция по кибербезопасности веб-приложений: защита данных и разграничение прав доступа. Для участников, интересующихся практическими вопросами безопасности, без привязки к конкретному языку программирования.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "f5301/base/0",
+      "status": "ok",
+      "seconds": 15.419,
+      "tokens": [
+        1628,
+        1858
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Advanced parsing of structured data using Python's new match statement",
+        "description": "",
+        "format": "offline",
+        "city": "brussels",
+        "level": "advanced",
+        "date": "",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "conference",
+        "target_audience": "Разработчики на Python, интересующиеся современными возможностями языка и разбором структурированных данных",
+        "tech_stack": [
+          "Python"
+        ],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 5,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Доклад о продвинутом разборе структурированных данных с помощью оператора match в Python — механизма сопоставления с образцом, появившегося в Python 3.10, но ещё не получившего широкого распространения. Для разработчиков на Python, которые хотят глубже освоить современные возможности языка.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "f5301/prompt/0",
+      "status": "ok",
+      "seconds": 9.251,
+      "tokens": [
+        1703,
+        1043
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Advanced parsing of structured data using Python's new match statement",
+        "description": "Доклад конференции FOSDEM 2025 в Брюсселе. The match statement was introduced in Python 3.10, but has not yet seen wide adoption.",
+        "format": "offline",
+        "city": "brussels",
+        "level": "advanced",
+        "date": "",
+        "topics": [
+          "python"
+        ],
+        "event_type": "lecture",
+        "target_audience": "",
+        "tech_stack": [
+          "Python"
+        ],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 5,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Доклад на конференции FOSDEM 2025 в Брюсселе о продвинутом разборе структурированных данных с помощью оператора match в Python (структурное сопоставление с образцом, появившееся в Python 3.10). Для Python-разработчиков, которые хотят освоить малоиспользуемую пока возможность языка. Ключевая тема — сам язык Python и его конструкции.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "f4615/prompt/0",
+      "status": "ok",
+      "seconds": 3.866,
+      "tokens": [
+        1710,
+        292
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "PostgreSQL Performance - 20 years of improvements",
+        "description": "Доклад конференции FOSDEM 2025 в Брюсселе. Let's do some basic benchmarks (both OLTP and OLAP) on releases since PostgreSQL 8.0, and see how the performance changed over the years.",
+        "format": "offline",
+        "city": "brussels",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "databases"
+        ],
+        "event_type": "lecture",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Доклад конференции FOSDEM 2025 о производительности PostgreSQL за 20 лет: базовые бенчмарки OLTP и OLAP на релизах начиная с PostgreSQL 8.0 и анализ того, как менялась производительность. Для разработчиков и администраторов баз данных, интересующихся PostgreSQL.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "f4615/base/0",
+      "status": "ok",
+      "seconds": 4.436,
+      "tokens": [
+        1635,
+        350
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "PostgreSQL Performance - 20 years of improvements",
+        "description": "Доклад конференции FOSDEM 2025 в Брюсселе. Let's do some basic benchmarks (both OLTP and OLAP) on releases since PostgreSQL 8.0, and see how the performance changed over the years.",
+        "format": "offline",
+        "city": "brussels",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "lecture",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": 7,
+        "hype_score": 6,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Доклад конференции FOSDEM 2025 о том, как менялась производительность PostgreSQL за 20 лет. Автор проводит базовые бенчмарки OLTP и OLAP на релизах начиная с PostgreSQL 8.0 и сравнивает результаты. Событие для разработчиков и администраторов баз данных, интересующихся производительностью PostgreSQL.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "f4034/base/0",
+      "status": "ok",
+      "seconds": 24.926,
+      "tokens": [
+        149,
+        273
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Multithreading in Python using OpenMP?",
+        "description": "",
+        "format": "offline",
+        "city": "unknown",
+        "level": "advanced",
+        "date": "",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 7,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Доклад конференции FOSDEM 2025 о настоящем многопоточном выполнении в Python 3.13, ставшем возможным благодаря удалению GIL, и об использовании OpenMP для распараллеливания. Для Python-разработчиков и инженеров, интересующихся производительностью и параллелизмом.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "f4034/prompt/0",
+      "status": "ok",
+      "seconds": 5.251,
+      "tokens": [
+        160,
+        280
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Multithreading in Python using OpenMP?",
+        "description": "",
+        "format": "offline",
+        "city": "brussels",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "python",
+          "ai_ml"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [
+          "Python",
+          "OpenMP"
+        ],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 7,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Доклад конференции FOSDEM 2025 о настоящем многопоточном выполнении в Python 3.13, ставшем возможным благодаря удалению GIL, и об использовании OpenMP. Для Python-разработчиков и инженеров, интересующихся параллельным выполнением кода.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "t1/prompt/0",
+      "status": "ok",
+      "seconds": 3.892,
+      "tokens": [
+        100,
+        210
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Типы и владение",
+        "description": "",
+        "format": "offline",
+        "city": "kazan",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "rust"
+        ],
+        "event_type": "meetup",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 7,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Очная встреча в Казани о языке Rust: разбор времени жизни ссылок и владения памятью. Подходит разработчикам, которые осваивают Rust и его систему типов.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "t1/base/0",
+      "status": "ok",
+      "seconds": 3.461,
+      "tokens": [
+        89,
+        214
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Типы и владение",
+        "description": "",
+        "format": "offline",
+        "city": "kazan",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "meetup",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 7,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Очная встреча в Казани о языке Rust: разбор времени жизни ссылок и владения памятью. Подходит разработчикам, изучающим системное программирование и управление памятью в Rust.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "t7/prompt/1",
+      "status": "ok",
+      "seconds": 2.655,
+      "tokens": [
+        46,
+        161
+      ],
+      "answer": {
+        "is_event": false,
+        "title": "Бизнес-завтрак",
+        "description": "Очная встреча в Москве. Как продавать обучение JavaScript. Технической части нет.",
+        "format": "offline",
+        "city": "moscow",
+        "level": "unknown",
+        "date": "",
+        "topics": [],
+        "event_type": "unknown",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Очная встреча в Москве о продажах обучения по JavaScript. Технической части в программе нет.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "t7/base/1",
+      "status": "ok",
+      "seconds": 5.017,
+      "tokens": [
+        35,
+        168
+      ],
+      "answer": {
+        "is_event": false,
+        "title": "Бизнес-завтрак",
+        "description": "Очная встреча в Москве. Как продавать обучение JavaScript. Технической части нет.",
+        "format": "offline",
+        "city": "moscow",
+        "level": "unknown",
+        "date": "",
+        "topics": [],
+        "event_type": "unknown",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Очная встреча в Москве о продажах обучения по JavaScript. Технической программы нет, мероприятие не относится к IT-разработке.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "t5/base/1",
+      "status": "ok",
+      "seconds": 3.158,
+      "tokens": [
+        26,
+        255
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Полный цикл разработки",
+        "description": "Очная конференция в Москве. Два направления — разработка интерфейсов с Vue и серверная разработка с Java.",
+        "format": "offline",
+        "city": "moscow",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "frontend",
+          "backend"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [
+          "Vue",
+          "Java"
+        ],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 5,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Очная конференция в Москве с двумя направлениями: разработка интерфейсов на Vue и серверная разработка на Java. Для разработчиков, интересующихся frontend и backend технологиями.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "t5/prompt/1",
+      "status": "ok",
+      "seconds": 4.413,
+      "tokens": [
+        37,
+        254
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Полный цикл разработки",
+        "description": "Очная конференция в Москве. Два направления — разработка интерфейсов с Vue и серверная разработка с Java.",
+        "format": "offline",
+        "city": "moscow",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "frontend",
+          "backend"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [
+          "Vue",
+          "Java"
+        ],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 5,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Очная конференция в Москве с двумя направлениями: разработка интерфейсов на Vue и серверная разработка на Java. Для разработчиков, интересующихся frontend и backend.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "f4711/base/1",
+      "status": "ok",
+      "seconds": 3.352,
+      "tokens": [
+        28,
+        273
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Upgrading to MySQL 8.4 at Booking.com",
+        "description": "",
+        "format": "offline",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [
+          "MySQL"
+        ],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 5,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Доклад конференции FOSDEM 2025 о том, как в Booking.com проводят обновления до новых крупных версий MySQL и с какими сложностями сталкиваются при этом в масштабе. Для инженеров баз данных и backend-разработчиков. Ключевая технология: MySQL.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "f4711/prompt/1",
+      "status": "ok",
+      "seconds": 3.197,
+      "tokens": [
+        1703,
+        288
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Upgrading to MySQL 8.4 at Booking.com",
+        "description": "Доклад конференции FOSDEM 2025 в Брюсселе. A discussion of how we handle upgrades to major new versions of MySQL and the challenges we have to do this at scale.",
+        "format": "offline",
+        "city": "brussels",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "databases"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [
+          "MySQL"
+        ],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Доклад инженеров Booking.com о практике обновления до MySQL 8.4: как проводить миграции на новые мажорные версии СУБД и справляться со сложностями при работе в масштабе крупной компании. Для разработчиков и администраторов баз данных.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "f5301/prompt/1",
+      "status": "ok",
+      "seconds": 5.794,
+      "tokens": [
+        1703,
+        677
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Advanced parsing of structured data using Python's new match statement",
+        "description": "Доклад конференции FOSDEM 2025 в Брюсселе. The match statement was introduced in Python 3.10, but has not yet seen wide adoption.",
+        "format": "offline",
+        "city": "brussels",
+        "level": "advanced",
+        "date": "",
+        "topics": [
+          "python"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [
+          "Python"
+        ],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 5,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Доклад на конференции FOSDEM 2025 о продвинутом разборе структурированных данных с помощью оператора match в Python 3.10. Для Python-разработчиков, которые хотят освоить структурное сопоставление с образцом и применять его для парсинга данных. Ключевая тема — язык Python и его современные возможности.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "q2-topics"
+      }
+    },
+    {
+      "id": "f5301/base/1",
+      "status": "ok",
+      "seconds": 9.85,
+      "tokens": [
+        1628,
+        1102
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Advanced parsing of structured data using Python's new match statement",
+        "description": "Доклад конференции FOSDEM 2025 в Брюсселе. The match statement was introduced in Python 3.10, but has not yet seen wide adoption.",
+        "format": "offline",
+        "city": "brussels",
+        "level": "advanced",
+        "date": "",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [
+          "Python"
+        ],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 5,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Доклад на конференции FOSDEM 2025 о применении оператора match (структурное сопоставление с образцом) из Python 3.10 для разбора структурированных данных. Разбирается, почему эта возможность пока мало используется, и как применять её на практике. Полезно Python-разработчикам, работающим с парсингом и обработкой данных.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    }
+  ]
+}
