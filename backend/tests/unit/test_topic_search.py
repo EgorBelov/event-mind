@@ -90,3 +90,42 @@ def test_replay_search_and_historical_control():
         expected = json.loads(path.read_text())
         if expected["all"]["n"] == len(rows):
             assert measure(rows, runs) == expected
+
+
+def test_reserve_is_locked_after_development_and_retired_on_failure(tmp_path, monkeypatch):
+    from eval.transfer import confirm
+
+    monkeypatch.setattr(confirm, "HOME", tmp_path)
+    monkeypatch.setattr(confirm, "ROOT", tmp_path)
+    datasets = {"transfer": cases("transfer")}
+    failed = True
+
+    async def fake_check(j, name, spec, split, rows, fresh):
+        if fresh:
+            assert (tmp_path / f"{name}-frozen.json").exists()
+        return {"reasons": ["below"] if failed or fresh else []}
+
+    monkeypatch.setattr(confirm, "check", fake_check)
+
+    def run(name):
+        return asyncio.run(confirm.confirm(None, name, BASE, datasets))
+
+    assert run("bad")["result"] == "dev_failed"
+    assert not (tmp_path / "bad-frozen.json").exists()
+    failed = False
+    data = [{"id": "fresh", "url": "", "text": "отдельный материал"}]
+    locked(tmp_path / "reserve.json", data)
+    assert run("candidate")["result"] == "validation_failed"
+    assert datasets["reserve"] == data
+    with pytest.raises(Pause, match="новый"):
+        run("next")
+
+
+def test_reserve_covers_delayed_debits():
+    from eval.transfer.search_io import reserved
+
+    calls = [{"tokens": [1000, 1000]}] * 20
+    history = [{"count": i, "delta": i / 100, "charged": 0.5 + i / 100} for i in range(0, 20, 2)]
+    assert reserved(history[:2], calls) == 0.52
+    assert reserved(history, calls) == pytest.approx(0.68 + 0.10)
+    assert reserved(history + [history[-1]] * 10, calls) == pytest.approx(0.68 + 0.10)

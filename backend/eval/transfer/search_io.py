@@ -3,6 +3,7 @@
 import asyncio
 import json
 import os
+from itertools import pairwise
 from pathlib import Path
 from time import perf_counter
 from typing import Any
@@ -91,11 +92,24 @@ def ceiling(runs: list[Row]) -> float:
 
 def response_type(spec: Row) -> type[BaseModel]:
     base = SCHEMAS[spec["shape"]]
-    if "analysis_field" not in spec:
+    if "analysis_field" not in spec and "order" not in spec:
         return base
-    fields: dict[str, Any] = {"interpretation": (str, Field(description=spec["analysis_field"]))}
+    fields: dict[str, Any] = {}
+    if "analysis_field" in spec:
+        fields["interpretation"] = (str, Field(description=spec["analysis_field"]))
     fields.update({k: (f.annotation, f) for k, f in base.model_fields.items()})
+    if "order" in spec:
+        front = spec["order"]
+        fields = {**{k: fields[k] for k in front if k in fields}, **fields}
     return create_model("InterpretedEvent", **fields)
+
+
+def reserved(history: list[Row], runs: list[Row]) -> float:
+    """Списания плюс резерв без кеша с запасом на задержку четырёх обновлений."""
+    debits = [b["count"] for a, b in pairwise(history) if b["delta"] > a["delta"]]
+    if len(debits) < 5:
+        return max(float(history[-1]["charged"]), ceiling(runs))
+    return float(history[-1]["charged"]) + ceiling(runs[debits[-5] :])
 
 
 class Journal:
@@ -148,7 +162,8 @@ class Journal:
         charged = round(old["charged"] + max(0, delta - old["delta"]), 4)
         if old.get("count") != self.count or delta != old["delta"]:
             append(path, {"delta": delta, "charged": charged, "count": self.count})
-        room = min(25 - max(charged, ceiling(list(self.done.values()))), remaining)
+        history = [json.loads(line) for line in path.read_text().splitlines()]
+        room = min(25 - reserved(history, list(self.done.values())), remaining)
         if room <= 0.10:
             raise Pause("Остаток бюджета меньше резерва для безопасной отправки")
         self.width = min(28, max(1, int((room - 0.06) / 0.04)))

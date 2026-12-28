@@ -75,6 +75,7 @@ def describe(a: Row) -> str:
 def spec_key(a: Row) -> str:
     return (
         str(a["shape"])
+        + str(a.get("order", []))
         + str(a.get("analysis_field", ""))
         + " "
         + " ".join(a["prompt"].casefold().split())
@@ -82,7 +83,14 @@ def spec_key(a: Row) -> str:
 
 
 async def propose(
-    j: Journal, name: str, champ: Row, best: Row, history: list[Row], seen: set[str]
+    j: Journal,
+    name: str,
+    champ: Row,
+    best: Row,
+    history: list[Row],
+    seen: set[str],
+    leader: str,
+    rows: list[Row],
 ) -> Row | None:
     # После серии отклонений пробуем ещё не проверенные формы для того же лидера.
     path = HOME / f"{name}-editor.json"
@@ -95,6 +103,19 @@ async def propose(
             variant = {**champ, "shape": shape}
             if spec_key(variant) not in seen:
                 return variant
+        # После проверки структур изолируем порядок извлечения связанных полей.
+        orders = [
+            ["summary", "interpretation", "topics", "topic_evidence"],
+            ["interpretation", "topic_evidence", "topics"],
+            ["interpretation", "topics", "tech_stack"],
+            ["tech_stack", "target_audience", "interpretation", "topics"],
+        ]
+        for order in orders:
+            variant = {**champ, "order": order}
+            if spec_key(variant) not in seen and not (HOME / f"{name}.json").exists():
+                return variant
+        if (HOME / f"{name}.json").exists():
+            return dict(json.loads((HOME / f"{name}.json").read_text()))
     recent = history[-8:]
     request = (
         "Ты исследователь методов семантической классификации. Сначала диагностируй ошибки "
@@ -164,6 +185,7 @@ async def propose(
             "Сохрани их при наличии конкретного технического вопроса, избегая расширения "
             "числа соседних дисциплин. Стабильность требует одинаковой глубины рубрик."
         )
+        request += "\nИзмени способ решения задачи, не перефразируй старые гипотезы."
         if mode == "field":
             request = request.replace(
                 "только короткую новую вставку на русском в начало правил определения "
@@ -180,6 +202,13 @@ async def propose(
             )
         request = request.replace("до 500 знаков", "очень кратко, не указывай объём ответа")
         request += "\nТекущая форма: " + str(champ.get("analysis_field", champ["shape"]))
+        from eval.transfer.error_roles import diagnose
+
+        counts = await diagnose(j, leader, best, rows)
+        request += "\nПредварительная группировка причин моделью: " + json.dumps(
+            counts, ensure_ascii=False
+        )
+        request += "\nНе меняй метки. Рассмотри причины, которые текущая инструкция не устранила."
         save(path, {"request": request, "mode": mode})
 
     await j.call(name + "/editor", "editor", [LLMMessage(role="user", content=request)], Edit)
@@ -242,7 +271,7 @@ async def search(j: Journal) -> None:
         if n <= 2:
             spec = {**BASE, "shape": name}
         else:
-            spec = await propose(j, name, champ, best, history, seen)
+            spec = await propose(j, name, champ, best, history, seen, leader, rows)
         if spec is None:
             history.append({"name": name, "decision": "повтор или нарушение формата"})
             continue
