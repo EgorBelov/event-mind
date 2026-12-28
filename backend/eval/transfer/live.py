@@ -88,6 +88,23 @@ DISCIPLINE = TRIAL.replace(f"topics: {_DIRECTIONS}", "").replace(
     + _DIRECTIONS
     + ".\n",
 )
+OUTCOME = DISCIPLINE.replace(
+    DISCIPLINE[DISCIPLINE.index("Сначала оцени содержание") : DISCIPLINE.index("tech_stack —")],
+    """Какая одна техническая задача объединяет программу?
+Если ИТ только фон для нетехнического разговора, верни topics=[].
+Иначе назови в topics учебную дисциплину, к которой относится сама задача.
+Опирайся на обещанный результат для участника. Убери из рассмотрения место
+работы, аудиторию, платформу, средство, объект упражнения и отвергнутые варианты.
+Если изучают сам язык программирования или это встреча его сообщества без более
+узкой программы, укажи название языка в нижнем регистре.
+Только при явном разделении на самостоятельные занятия с разными целями
+дай по одной теме на занятие. Для каждой приведи отдельную цитату о цели.
+Код — краткое английское название области в snake_case. Не подгоняй ответ
+под список, дополни его, если нужной дисциплины нет:
+"""
+    + _DIRECTIONS
+    + ".\n",
+)
 PROMPTS = {"base": CONTROL, "trial": TRIAL}
 SCHEMAS: dict[str, type[NormalizedEvent]] = {"base": NormalizedEvent, "trial": SupportedEvent}
 
@@ -121,6 +138,8 @@ def schedule(split: str, model: str = GIGA) -> list[str]:
 def prompts(revision: str) -> dict[str, str]:
     if revision == "C":
         return PROMPTS
+    if revision == "D3":
+        return {"base": CONTROL, "trial": OUTCOME}
     if revision == "D2":
         return {"base": CONTROL, "trial": DISCIPLINE}
     raise ValueError(revision)
@@ -141,7 +160,7 @@ def messages(row: Row, arm: str, revision: str = "C") -> list[LLMMessage]:
 
 
 def metadata(split: str, model: str = GIGA, revision: str = "C") -> Row:
-    if revision == "D2" and model != DEEPSEEK or split == "independent" and revision != "D2":
+    if revision != "C" and model != DEEPSEEK or split == "independent" and revision == "C":
         raise ValueError("Эта комбинация не была запланирована")
     return {
         **({"revision": revision} if revision != "C" else {}),
@@ -181,7 +200,7 @@ async def run(
         data = json.loads(dest.read_text())
         if data["meta"] != meta:
             raise ValueError("Условия изменились")
-    elif revision == "D2" and split != "independent":
+    elif revision != "C" and split != "independent":
         # Только сохранённый контроль той же модели с неизменными входами и v5.
         old = json.loads((ROOT / "deepseek" / f"{split}.json").read_text())
         if old["meta"] != dict(metadata(split, model), model=model):
@@ -261,7 +280,7 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--spacing", type=float, default=0, help="Секунд между началами попыток")
     parser.add_argument("--provider", choices=MODELS, default="gigachat")
-    parser.add_argument("--revision", choices=["C", "D2"], default="C")
+    parser.add_argument("--revision", choices=["C", "D2", "D3"], default="C")
     args = parser.parse_args()
     asyncio.run(
         run(args.split, args.output, args.spacing, provider=args.provider, revision=args.revision)

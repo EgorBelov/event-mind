@@ -168,7 +168,7 @@ def failures(result: Row, variant: str, limit: float) -> list[str]:
 
 def report(directory: Path = ROOT) -> Row:
     batches = {s: json.loads((directory / f"{s}.json").read_text()) for s in ("dev", "transfer")}
-    if batches["dev"]["meta"].get("revision") == "D2":
+    if (directory / "independent.json").exists():
         batches["independent"] = json.loads((directory / "independent.json").read_text())
     if len({(d["meta"].get("revision"), d["meta"]["model"]) for d in batches.values()}) != 1:
         raise ValueError("Смешаны опыты")
