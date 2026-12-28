@@ -244,3 +244,42 @@ def test_development_metrics_cannot_be_submitted_for_independent_review(tmp_path
     (tmp_path / "transfer.json").write_bytes((ROOT / "deepseek/transfer.json").read_bytes())
     with pytest.raises(ValueError, match="Смешаны опыты"):
         report(tmp_path, development_only=True)
+
+
+def test_d2_and_d3_stay_separate_and_replay_all_calls() -> None:
+    from eval.transfer.diagnostics import diagnose
+    from eval.transfer.score import report
+
+    def controls(directory: str, part: str) -> list[dict[str, object]]:
+        data = json.loads((ROOT / directory / f"{part}.json").read_text())
+        return [a for a in data["attempts"] if "/base/" in a["id"]]
+
+    folder = ROOT / "d2"
+    assert report(folder) == json.loads((folder / "report.json").read_text())
+    assert diagnose(json.loads((folder / "independent.json").read_text())) == json.loads(
+        (folder / "diagnostics.json").read_text()
+    )
+    for name in ("d2", "d3"):
+        assert report(ROOT / name, development_only=True) == json.loads(
+            (ROOT / name / "development.json").read_text()
+        )
+        for split in ("dev", "transfer"):
+            assert controls(name, split) == controls("deepseek", split)
+
+
+def test_second_round_is_separate_and_hides_provider_and_expected_answers(tmp_path: Path) -> None:
+    from eval.transfer.review_quotes import prepare_quotes, proposals
+
+    prepare_quotes(tmp_path)
+    assert not list(tmp_path.glob("topics-*.csv"))
+    batches = []
+    for person in ("A", "B"):
+        with (tmp_path / f"quotes-{person}.csv").open(encoding="utf-8-sig", newline="") as f:
+            rows = list(csv.reader(f, delimiter=";"))[1:]
+        assert all(not any(r[5:]) for r in rows)
+        assert all(not v.lstrip().startswith(("=", "+", "-", "@")) for r in rows for v in r)
+        items = [tuple(r[1:5]) for r in rows]
+        assert sorted(items) == proposals()
+        assert all("_" not in label and label != "Другая тема" for _, _, label, _ in items)
+        batches.append(items)
+    assert batches[0] != batches[1]

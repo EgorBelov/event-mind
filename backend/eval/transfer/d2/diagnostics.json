@@ -1,0 +1,494 @@
+{
+  "cost": {
+    "base": {
+      "attempts": 64,
+      "status": {
+        "ok": 64
+      },
+      "missing_usage": 0,
+      "tokens": [
+        142020,
+        30350
+      ],
+      "p50": 1.935,
+      "p95": 2.614
+    },
+    "trial": {
+      "attempts": 64,
+      "status": {
+        "ok": 64
+      },
+      "missing_usage": 0,
+      "tokens": [
+        172228,
+        32712
+      ],
+      "p50": 1.9815,
+      "p95": 2.494
+    }
+  },
+  "main": {
+    "v5_before_validation": {
+      "tp": 7,
+      "fp": 37,
+      "fn": 22,
+      "precision": 0.1591,
+      "recall": 0.2414,
+      "f1": 0.1918,
+      "n": 32,
+      "exact": 9,
+      "errors": {
+        "conf14115": {
+          "missing": [
+            "sre"
+          ],
+          "extra": [
+            "devops"
+          ]
+        },
+        "conf15787": {
+          "missing": [
+            "qa"
+          ],
+          "extra": [
+            "frontend"
+          ]
+        },
+        "conf15593": {
+          "missing": [
+            "mobile"
+          ],
+          "extra": [
+            "frontend"
+          ]
+        },
+        "conf16364": {
+          "missing": [],
+          "extra": [
+            "frontend"
+          ]
+        },
+        "conf14364": {
+          "missing": [
+            "architecture"
+          ],
+          "extra": [
+            "backend",
+            "devops"
+          ]
+        },
+        "conf14884": {
+          "missing": [
+            "architecture"
+          ],
+          "extra": [
+            "ai_ml",
+            "backend",
+            "devops"
+          ]
+        },
+        "conf14901": {
+          "missing": [
+            "databases"
+          ],
+          "extra": [
+            "backend",
+            "data_science",
+            "devops"
+          ]
+        },
+        "sre4": {
+          "missing": [
+            "sre"
+          ],
+          "extra": [
+            "backend",
+            "devops"
+          ]
+        },
+        "sre6": {
+          "missing": [
+            "mlops"
+          ],
+          "extra": [
+            "ai_ml",
+            "devops"
+          ]
+        },
+        "sre10": {
+          "missing": [
+            "sre"
+          ],
+          "extra": [
+            "backend",
+            "devops"
+          ]
+        },
+        "sre28": {
+          "missing": [
+            "networking",
+            "sre"
+          ],
+          "extra": [
+            "backend",
+            "devops"
+          ]
+        },
+        "sre30": {
+          "missing": [
+            "sre"
+          ],
+          "extra": [
+            "backend",
+            "devops"
+          ]
+        },
+        "freshds1": {
+          "missing": [
+            "accessibility"
+          ],
+          "extra": [
+            "frontend"
+          ]
+        },
+        "freshds2": {
+          "missing": [],
+          "extra": [
+            "backend"
+          ]
+        },
+        "freshds3": {
+          "missing": [
+            "networking"
+          ],
+          "extra": [
+            "devops"
+          ]
+        },
+        "freshds4": {
+          "missing": [
+            "databases",
+            "qa"
+          ],
+          "extra": [
+            "backend",
+            "data_science"
+          ]
+        },
+        "freshds5": {
+          "missing": [
+            "data_engineering"
+          ],
+          "extra": [
+            "backend",
+            "data_science"
+          ]
+        },
+        "freshds6": {
+          "missing": [
+            "algorithms"
+          ],
+          "extra": [
+            "backend"
+          ]
+        },
+        "freshds11": {
+          "missing": [
+            "sre"
+          ],
+          "extra": [
+            "backend",
+            "devops"
+          ]
+        },
+        "freshds12": {
+          "missing": [
+            "sre"
+          ],
+          "extra": [
+            "backend",
+            "devops"
+          ]
+        },
+        "freshds13": {
+          "missing": [],
+          "extra": [
+            "data_science"
+          ]
+        },
+        "freshds14": {
+          "missing": [
+            "nerilo"
+          ],
+          "extra": [
+            "backend"
+          ]
+        },
+        "freshds15": {
+          "missing": [
+            "qa"
+          ],
+          "extra": [
+            "frontend"
+          ]
+        }
+      }
+    },
+    "legacy_changes": [
+      "conf15787",
+      "conf14901",
+      "sre30"
+    ],
+    "delta_f1_95": {
+      "base_to_legacy": [
+        0.0,
+        0.1617
+      ],
+      "base_to_prompt": [
+        0.4709,
+        0.7583
+      ],
+      "legacy_to_prompt": [
+        0.3984,
+        0.7109
+      ],
+      "prompt_to_evidence": [
+        -0.0649,
+        0.0
+      ]
+    }
+  },
+  "repeat": {
+    "v5_before_validation": {
+      "tp": 8,
+      "fp": 36,
+      "fn": 21,
+      "precision": 0.1818,
+      "recall": 0.2759,
+      "f1": 0.2192,
+      "n": 32,
+      "exact": 8,
+      "errors": {
+        "conf14115": {
+          "missing": [
+            "sre"
+          ],
+          "extra": [
+            "devops"
+          ]
+        },
+        "conf15787": {
+          "missing": [
+            "qa"
+          ],
+          "extra": [
+            "frontend"
+          ]
+        },
+        "conf15880": {
+          "missing": [],
+          "extra": [
+            "ai_ml"
+          ]
+        },
+        "conf15593": {
+          "missing": [
+            "mobile"
+          ],
+          "extra": [
+            "frontend"
+          ]
+        },
+        "conf16364": {
+          "missing": [],
+          "extra": [
+            "frontend"
+          ]
+        },
+        "conf14364": {
+          "missing": [
+            "architecture"
+          ],
+          "extra": [
+            "backend"
+          ]
+        },
+        "conf14884": {
+          "missing": [
+            "architecture"
+          ],
+          "extra": [
+            "ai_ml",
+            "backend",
+            "data_science"
+          ]
+        },
+        "conf14901": {
+          "missing": [
+            "databases"
+          ],
+          "extra": [
+            "backend",
+            "data_science",
+            "devops"
+          ]
+        },
+        "sre4": {
+          "missing": [
+            "sre"
+          ],
+          "extra": [
+            "backend",
+            "devops"
+          ]
+        },
+        "sre6": {
+          "missing": [
+            "mlops"
+          ],
+          "extra": [
+            "ai_ml",
+            "devops"
+          ]
+        },
+        "sre10": {
+          "missing": [
+            "sre"
+          ],
+          "extra": [
+            "backend",
+            "devops"
+          ]
+        },
+        "sre28": {
+          "missing": [
+            "networking",
+            "sre"
+          ],
+          "extra": [
+            "backend",
+            "devops"
+          ]
+        },
+        "sre30": {
+          "missing": [
+            "sre"
+          ],
+          "extra": [
+            "backend",
+            "devops"
+          ]
+        },
+        "freshds1": {
+          "missing": [],
+          "extra": [
+            "frontend"
+          ]
+        },
+        "freshds2": {
+          "missing": [],
+          "extra": [
+            "backend"
+          ]
+        },
+        "freshds3": {
+          "missing": [
+            "networking"
+          ],
+          "extra": [
+            "devops"
+          ]
+        },
+        "freshds4": {
+          "missing": [
+            "databases",
+            "qa"
+          ],
+          "extra": [
+            "backend",
+            "data_science"
+          ]
+        },
+        "freshds5": {
+          "missing": [
+            "data_engineering"
+          ],
+          "extra": [
+            "backend",
+            "data_science"
+          ]
+        },
+        "freshds6": {
+          "missing": [
+            "algorithms"
+          ],
+          "extra": [
+            "backend"
+          ]
+        },
+        "freshds11": {
+          "missing": [
+            "sre"
+          ],
+          "extra": [
+            "devops"
+          ]
+        },
+        "freshds12": {
+          "missing": [
+            "sre"
+          ],
+          "extra": [
+            "backend",
+            "devops"
+          ]
+        },
+        "freshds13": {
+          "missing": [],
+          "extra": [
+            "data_science"
+          ]
+        },
+        "freshds14": {
+          "missing": [
+            "nerilo"
+          ],
+          "extra": [
+            "backend"
+          ]
+        },
+        "freshds15": {
+          "missing": [
+            "qa"
+          ],
+          "extra": [
+            "frontend"
+          ]
+        }
+      }
+    },
+    "legacy_changes": [
+      "conf15787",
+      "conf14901",
+      "sre30"
+    ],
+    "delta_f1_95": {
+      "base_to_legacy": [
+        0.0,
+        0.1658
+      ],
+      "base_to_prompt": [
+        0.4392,
+        0.7624
+      ],
+      "legacy_to_prompt": [
+        0.3651,
+        0.718
+      ],
+      "prompt_to_evidence": [
+        -0.0649,
+        0.0
+      ]
+    }
+  }
+}

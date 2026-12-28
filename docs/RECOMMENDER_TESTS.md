@@ -408,3 +408,45 @@ for part in dev transfer; do
 done
 uv run python -m eval.transfer.score "$out"
 ```
+
+## № 49–50. Проверка двух инструкций и новой выборки DeepSeek
+
+Данные independent и критерии закреплены в a0b0d78. Инструкции D2 и D3 зафиксированы в 946f925 и 14be341, правило выбора в 01b5cd0. Выбор D2 опубликован в 9988c20 до первого запроса по independent. Сценарии разработки dev и transfer используют неизменные ответы контроля № 48 в каждом файле. Их токены и время нельзя суммировать повторно.
+
+Для пересчёта без сети из backend выполнить команды ниже. Укороченный отчёт допускается только при явном выборе режима разработки. Для проверки переноса обязательно наличие полного independent.
+
+```bash
+for variant in d2 d3; do
+  uv run python -m eval.transfer.score "eval/transfer/$variant" --development-only > "/tmp/$variant-development.json"
+  cmp "/tmp/$variant-development.json" "eval/transfer/$variant/development.json"
+done
+uv run python -m eval.transfer.score eval/transfer/d2 > /tmp/d2-report.json
+cmp /tmp/d2-report.json eval/transfer/d2/report.json
+uv run python -m eval.transfer.diagnostics eval/transfer/d2/independent.json > /tmp/d2-diagnostics.json
+cmp /tmp/d2-diagnostics.json eval/transfer/d2/diagnostics.json
+uv run python -m eval.transfer.blind "$(mktemp -d)" --split independent
+```
+
+[Инструкция разметчикам](../backend/eval/transfer/REVIEW.md). Для новой выборки каждый из двух участников независимо размечает темы и доказательства по 32 текстам. Формы не содержат прогнозов и эталонных ответов. Разногласия разбираем до раскрытия версий. После измерения изменённый вариант нельзя проверять на independent как на новом наборе.
+
+Для повторного сетевого опыта D2 с ключом DeepSeek в окружении. Для D3 использовать только dev и transfer с аргументом --revision D3 и отдельной папкой. Ошибки сохраняются. Новые ответы могут отличаться при нулевой температуре.
+
+```bash
+out=$(mktemp -d)
+for part in dev transfer independent; do
+  LLM_PROVIDER=deepseek GIGACHAT_API_KEY= uv run python -m eval.transfer.live "$part" "$out/$part.json" --provider deepseek --revision D2 || break
+done
+uv run python -m eval.transfer.score "$out"
+```
+
+## № 51. Итоговый прогон DeepSeek и материалы для людей
+
+На 32 новых записях получены все 128 ответов. [Показатели и решение](QUALITY.md#итог-d2-на-32-новых-анонсах--приёмка-не-пройдена). В двух сериях разработки D2 и D3 по 68 новых запросов сверх 136 первого опыта. Суммарно 400 запросов без дублирования сохранённых контролей. В отдельной диагностической пробе 2144 входных и 403 выходных токена, 3,681 с. В [записи пробы](../backend/eval/transfer/deepseek/availability.json) сохранена ошибочная подпись вспомогательного скрипта вместе с фактической настройкой. Все 400 основных записей содержат проверенный идентификатор провайдера.
+
+Первый тур включает обе таблицы анонсов для каждого участника. Только после сдачи самостоятельных оценок выдайте каждому участнику его таблицу второго тура. Следующая команда без сети готовит вторую пару файлов из сохранённых данных. Обозначения в этих таблицах служат только для чтения и не участвуют в присвоении тем. Порядок тем, версия, номер прогона и ожидаемые ответы скрыты.
+
+```bash
+uv run python -m eval.transfer.review_quotes "$(mktemp -d)"
+```
+
+Прошли 465 модульных тестов, Ruff, mypy и три проверки границ слоёв. Предыдущие отчёты Q2 и Q2R воспроизвелись. Продуктовый код, схемы БД и клиенты не менялись. Интеграционные проверки и сборку сайта для этих изменений стенда не запускали.
