@@ -31,22 +31,43 @@ TRIAL = CONTROL.replace(
 Серверная разработка → backend, интерфейсы → frontend, тестирование → qa.
 Язык или инструмент как средство работы — только в tech_stack. Не добавляй backend по умолчанию.""",
 )
-REPEAT = {"pg0", "py2196", "d2", "d6", "f4711", "f5301", "t5", "t7"}
+REPEAT = {
+    "p55",
+    "n20010568",
+    "x7409",
+    "x8577",
+    "c3",
+    "c7",
+    "c12",
+    "c14",
+    "pg0",
+    "py2196",
+    "d2",
+    "d6",
+    "f4711",
+    "f5301",
+    "t5",
+    "t7",
+}
 
 
 def digest(text: str) -> str:
     return hashlib.sha256(text.encode()).hexdigest()
 
 
+def dataset(split: str) -> Path:
+    return ROOT / "fresh_cases.json" if split == "fresh" else CASES
+
+
 def schedule(split: str) -> list[tuple[str, str, int]]:
-    rows = json.loads(CASES.read_text())[split]
+    rows = json.loads(dataset(split).read_text())[split]
     random.Random(217).shuffle(rows)
     calls: list[tuple[str, str, int]] = []
     for repeat in range(2):
         for i, row in enumerate(rows):
             if repeat and row["id"] not in REPEAT:
                 continue
-            arms = ["base", "prompt"]
+            arms = ["base"] if split == "fresh" else ["base", "prompt"]
             if (i + repeat) % 2:
                 arms.reverse()
             calls.extend((row["id"], arm, repeat) for arm in arms)
@@ -60,11 +81,11 @@ async def run(split: str, dest: Path) -> None:
     chain = create_llm_chain(settings)
     service = normalizer.EventNormalizer(chain)
     prompts = {"base": CONTROL, "prompt": TRIAL}
-    cases = {r["id"]: r for r in json.loads(CASES.read_text())[split]}
+    cases = {r["id"]: r for r in json.loads(dataset(split).read_text())[split]}
     meta = {
         "split": split,
         "model": settings.gigachat_model,
-        "data": digest(CASES.read_text()),
+        "data": digest(dataset(split).read_text()),
         "prompts": {k: digest(v) for k, v in prompts.items()},
     }
     data: dict[str, Any] = {"meta": meta, "attempts": []}
@@ -125,7 +146,7 @@ async def run(split: str, dest: Path) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("split", choices=["dev", "test"])
+    parser.add_argument("split", choices=["dev", "test", "fresh"])
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     asyncio.run(run(args.split, args.output))

@@ -1,0 +1,450 @@
+{
+  "fresh": [
+    {
+      "id": "p55",
+      "title": "Intuition vs. Reality: Surprising Truths in Python Performance",
+      "text": "Доклад из программы конференции PyCon US 2025.",
+      "url": "https://us.pycon.org/2025/schedule/presentation/55/",
+      "topics": [
+        "python"
+      ],
+      "tech": [
+        "Python"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "p100",
+      "title": "Reinventing the Wheel:  A Community-Driven Roadmap for Python Packaging",
+      "text": "Доклад из программы конференции PyCon US 2025.",
+      "url": "https://us.pycon.org/2025/schedule/presentation/100/",
+      "topics": [
+        "python"
+      ],
+      "tech": [
+        "Python"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "p102",
+      "title": "Unlocking Python's Power: A Practical Guide to Metaprogramming with Decorators, Metaclasses, and Dynamic Code Generation",
+      "text": "Доклад из программы конференции PyCon US 2025.",
+      "url": "https://us.pycon.org/2025/schedule/presentation/102/",
+      "topics": [
+        "python"
+      ],
+      "tech": [
+        "Python"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "p167",
+      "title": "Unlearning SQL",
+      "text": "Доклад из программы конференции PyCon US 2025.",
+      "url": "https://us.pycon.org/2025/schedule/presentation/167/",
+      "topics": [
+        "databases"
+      ],
+      "tech": [
+        "SQL"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "n20010643",
+      "title": "Как шардировать базу данных и не пожалеть об этом",
+      "text": "Доклад из программы конференции DotNext 2026.",
+      "url": "https://dotnext.ru/archive/2026/talks/20010643-how-to-shard-your-database-so-as-not-to-regret-it-later/",
+      "topics": [
+        "databases"
+      ],
+      "tech": [],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "n20010553",
+      "title": "Полнотекстовый поиск PostgreSQL — используем в .NET",
+      "text": "Доклад из программы конференции DotNext 2026.",
+      "url": "https://dotnext.ru/archive/2026/talks/20010553-postgresql-full-text-search-used-in-net/",
+      "topics": [
+        "databases"
+      ],
+      "tech": [
+        "PostgreSQL",
+        ".NET"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "n20010568",
+      "title": "Очень быстрые интеграционные тесты на EF Core + PostgreSQL (и другие SQL БД)",
+      "text": "Доклад из программы конференции DotNext 2026.",
+      "url": "https://dotnext.ru/archive/2026/talks/20010568-very-fast-integration-tests-on-ef-core-postgresql-and-other-sql-databases/",
+      "topics": [
+        "qa"
+      ],
+      "tech": [
+        "EF Core",
+        "PostgreSQL",
+        "SQL"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "n20010635",
+      "title": "RAG на стероидах: от семантического поиска до автономного агента и цифрового двойника",
+      "text": "Доклад из программы конференции DotNext 2026.",
+      "url": "https://dotnext.ru/archive/2026/talks/20010635-rag-on-steroids-from-semantic-search-to-an-autonomous-agent-and-a-digital-twin/",
+      "topics": [
+        "ai_ml"
+      ],
+      "tech": [
+        "RAG"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "x7409",
+      "title": "Zero-Downtime Upgrades: PostgreSQL and OS/glibc at Global Scale",
+      "text": "Доклад конференции FOSDEM 2026 в Брюсселе. Upgrading high load PostgreSQL databases is a challenge on its own.",
+      "url": "https://fosdem.org/2026/schedule/event/ZF8ZLX-zero-downtime-postgresql-upgrades/",
+      "topics": [
+        "databases"
+      ],
+      "tech": [
+        "PostgreSQL"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "x9761",
+      "title": "PostgreSQL and MySQL, Two Databases, Three Perspectives",
+      "text": "Доклад конференции FOSDEM 2026 в Брюсселе. In this session, four seasoned database administrators with sound knowledge of both PostgreSQL and MySQL present an unbiased comparison of the two technologies.",
+      "url": "https://fosdem.org/2026/schedule/event/JWX9UM-postgres-mysql-two-databases-three-perspectives/",
+      "topics": [
+        "databases"
+      ],
+      "tech": [
+        "PostgreSQL",
+        "MySQL"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "x9508",
+      "title": "Delegating SQL Parsing to PostgreSQL",
+      "text": "Доклад конференции FOSDEM 2026 в Брюсселе. PostgreSQL already knows how to parse SQL, track object dependencies, and understand your schema.",
+      "url": "https://fosdem.org/2026/schedule/event/VNWTY3-delegating_sql_parsing_to_postgresql/",
+      "topics": [
+        "databases"
+      ],
+      "tech": [
+        "SQL",
+        "PostgreSQL"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "x9008",
+      "title": "A Performance Comparison of Kubernetes Multi-Cluster Networking",
+      "text": "Доклад конференции FOSDEM 2026 в Брюсселе. Driven by application, compliance, and end-user requirements, companies opt to deploy multiple Kubernetes clusters across public and private clouds.",
+      "url": "https://fosdem.org/2026/schedule/event/FGMRSG-a_performance_comparison_of_kubernetes_multi-cluster_networking/",
+      "topics": [
+        "devops"
+      ],
+      "tech": [
+        "Kubernetes"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "x8401",
+      "title": "Unit Testing in Fortran",
+      "text": "Доклад конференции FOSDEM 2026 в Брюсселе. Testing is central to modern software quality, yet many widely used Fortran codebases still lack automated tests.",
+      "url": "https://fosdem.org/2026/schedule/event/QMWWPB-unit-testing-in-fortran/",
+      "topics": [
+        "qa"
+      ],
+      "tech": [
+        "Fortran"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "x8577",
+      "title": "Automated Testing of VoIP Infrastructure: Lessons from the Field",
+      "text": "Доклад конференции FOSDEM 2026 в Брюсселе. Testing VoIP infrastructure at scale is far from straightforward.",
+      "url": "https://fosdem.org/2026/schedule/event/EL9VFR-automated_testing_of_voip_infrastructure_lessons_from_the_field/",
+      "topics": [
+        "qa"
+      ],
+      "tech": [
+        "VoIP"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "x9460",
+      "title": "Machine Learning in GStreamer: Frameworks, Tensors, and Analytics",
+      "text": "Доклад конференции FOSDEM 2026 в Брюсселе. Machine learning in GStreamer is evolving rapidly, with major recent advances such as a dedicated analytics framework in the core library and new elements for integrating popular ML runtimes.",
+      "url": "https://fosdem.org/2026/schedule/event/RCTDG3-machine_learning_in_gstreamer_frameworks_tensors_and_analytics/",
+      "topics": [
+        "ai_ml"
+      ],
+      "tech": [
+        "GStreamer"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "x8956",
+      "title": "Learn Python with Execubot",
+      "text": "Доклад конференции FOSDEM 2026 в Брюсселе. Execubot (execubot.fr) is an open-source serious game designed to help students learn Python.",
+      "url": "https://fosdem.org/2026/schedule/event/ABKYMT-execubot/",
+      "topics": [
+        "python"
+      ],
+      "tech": [
+        "Python",
+        "Execubot"
+      ],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "c0",
+      "title": "Куда уходит время запроса",
+      "text": "Очный митап в Москве. Индексы в ClickHouse. Разбираем планы выполнения запросов.",
+      "url": "",
+      "topics": [
+        "databases"
+      ],
+      "tech": [
+        "ClickHouse"
+      ],
+      "format": "offline",
+      "date": ""
+    },
+    {
+      "id": "c1",
+      "title": "Хранение данных",
+      "text": "Вебинар онлайн. Репликация и резервные копии в MongoDB.",
+      "url": "",
+      "topics": [
+        "databases"
+      ],
+      "tech": [
+        "MongoDB"
+      ],
+      "format": "online",
+      "date": ""
+    },
+    {
+      "id": "c2",
+      "title": "Внутреннее устройство Kotlin",
+      "text": "Очный митап в Москве. Изучим свойства языка и отличия корутин от потоков.",
+      "url": "",
+      "topics": [
+        "kotlin"
+      ],
+      "tech": [
+        "Kotlin"
+      ],
+      "format": "offline",
+      "date": ""
+    },
+    {
+      "id": "c3",
+      "title": "Новое в TypeScript",
+      "text": "Вебинар онлайн. Разберём систему типов языка, выведение и ограничения дженериков.",
+      "url": "",
+      "topics": [
+        "typescript"
+      ],
+      "tech": [
+        "TypeScript"
+      ],
+      "format": "online",
+      "date": ""
+    },
+    {
+      "id": "c4",
+      "title": "От запроса до ответа",
+      "text": "Очный митап в Москве. Серверная разработка на Java. Пишем сервис и обработчики запросов.",
+      "url": "",
+      "topics": [
+        "backend"
+      ],
+      "tech": [
+        "Java"
+      ],
+      "format": "offline",
+      "date": ""
+    },
+    {
+      "id": "c5",
+      "title": "Как построить службу уведомлений",
+      "text": "Вебинар онлайн. Разработка серверной части с помощью Python и Django.",
+      "url": "",
+      "topics": [
+        "backend"
+      ],
+      "tech": [
+        "Python",
+        "Django"
+      ],
+      "format": "online",
+      "date": ""
+    },
+    {
+      "id": "c6",
+      "title": "Доступные интерфейсы",
+      "text": "Очный митап в Москве. Разработка интерфейсов с React, навигация с клавиатуры.",
+      "url": "",
+      "topics": [
+        "frontend"
+      ],
+      "tech": [
+        "React"
+      ],
+      "format": "offline",
+      "date": ""
+    },
+    {
+      "id": "c7",
+      "title": "Автоматизация выпуска",
+      "text": "Вебинар онлайн. Развёртывание в Kubernetes и настройка конвейера DevOps.",
+      "url": "",
+      "topics": [
+        "devops"
+      ],
+      "tech": [
+        "Kubernetes"
+      ],
+      "format": "online",
+      "date": ""
+    },
+    {
+      "id": "c8",
+      "title": "Как оценить качество приложения",
+      "text": "Очный митап в Москве. Разберём автоматизацию тестирования и напишем интеграционные тесты на Java.",
+      "url": "",
+      "topics": [
+        "qa"
+      ],
+      "tech": [
+        "Java"
+      ],
+      "format": "offline",
+      "date": ""
+    },
+    {
+      "id": "c9",
+      "title": "Кибербезопасность в облаке",
+      "text": "Вебинар онлайн. Обсудим разграничение прав доступа к данным в облачных сервисах.",
+      "url": "",
+      "topics": [
+        "cybersecurity"
+      ],
+      "tech": [],
+      "format": "online",
+      "date": ""
+    },
+    {
+      "id": "c10",
+      "title": "Классификация изображений",
+      "text": "Очный митап в Москве. Обучение нейронных сетей с PyTorch на Python.",
+      "url": "",
+      "topics": [
+        "ai_ml"
+      ],
+      "tech": [
+        "Python",
+        "PyTorch"
+      ],
+      "format": "offline",
+      "date": ""
+    },
+    {
+      "id": "c11",
+      "title": "Приложение с нуля",
+      "text": "Вебинар онлайн. Две равные части — разработка интерфейсов с React и разработка серверной части с Go.",
+      "url": "",
+      "topics": [
+        "frontend",
+        "backend"
+      ],
+      "tech": [
+        "React",
+        "Go"
+      ],
+      "format": "online",
+      "date": ""
+    },
+    {
+      "id": "c12",
+      "title": "Разработка и выпуск сервиса",
+      "text": "Очный митап в Москве. Два направления — серверная разработка на Java и DevOps с Kubernetes.",
+      "url": "",
+      "topics": [
+        "backend",
+        "devops"
+      ],
+      "tech": [
+        "Java",
+        "Kubernetes"
+      ],
+      "format": "offline",
+      "date": ""
+    },
+    {
+      "id": "c13",
+      "title": "Управление продуктом",
+      "text": "Вебинар онлайн. Приоритизация функций программного продукта на основе обратной связи.",
+      "url": "",
+      "topics": [
+        "product"
+      ],
+      "tech": [],
+      "format": "online",
+      "date": ""
+    },
+    {
+      "id": "c14",
+      "title": "Рекрутинг разработчиков",
+      "text": "Очный митап в Москве. Найм специалистов по Python и Rust, советы HR, без технических докладов.",
+      "url": "",
+      "topics": [],
+      "tech": [],
+      "format": "",
+      "date": ""
+    },
+    {
+      "id": "c15",
+      "title": "Бухгалтерский учёт",
+      "text": "Вебинар онлайн. Ведение отчётности малого бизнеса, теория без программирования.",
+      "url": "",
+      "topics": [],
+      "tech": [],
+      "format": "",
+      "date": ""
+    }
+  ]
+}

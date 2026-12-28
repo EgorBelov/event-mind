@@ -11,7 +11,7 @@ from statistics import median
 from typing import Any
 
 from eval.topics.evidence import refine
-from eval.topics.live import CASES, CONTROL, TRIAL, digest, schedule
+from eval.topics.live import CONTROL, TRIAL, dataset, digest, schedule
 
 Row = dict[str, Any]
 WORDS = {
@@ -122,13 +122,13 @@ def guardrails(rows: list[Row], answers: dict[str, Row], attempts: list[Row]) ->
 def report(path: Path) -> Row:
     data = json.loads(path.read_text())
     meta = data["meta"]
-    if meta["data"] != digest(CASES.read_text()) or meta["prompts"] != {
+    if meta["data"] != digest(dataset(meta["split"]).read_text()) or meta["prompts"] != {
         "base": digest(CONTROL),
         "prompt": digest(TRIAL),
     }:
         raise ValueError("Изменены входы или инструкции")
     split = meta["split"]
-    rows = json.loads(CASES.read_text())[split]
+    rows = json.loads(dataset(meta["split"]).read_text())[split]
     result: Row = {}
     last: dict[str, Row] = {}
     for attempt in data["attempts"]:
@@ -149,7 +149,7 @@ def report(path: Path) -> Row:
             for r in subset
         }
         table["literal"] = topics(subset, literal)
-        for arm in ("base", "prompt"):
+        for arm in ("base",) if split == "fresh" else ("base", "prompt"):
             suffix = f"/{arm}/{repeat}"
             answers = {r["id"]: last[r["id"] + suffix]["answer"] or {} for r in subset}
             attempts = [r for r in data["attempts"] if r["id"].endswith(suffix)]
