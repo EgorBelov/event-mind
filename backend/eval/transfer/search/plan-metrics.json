@@ -1,0 +1,241 @@
+{
+  "all": {
+    "tp": 46,
+    "fp": 10,
+    "fn": 5,
+    "precision": 0.8214,
+    "recall": 0.902,
+    "f1": 0.8598,
+    "n": 56,
+    "exact": 45,
+    "errors": {
+      "ccc71": {
+        "missing": [],
+        "extra": [
+          "devops"
+        ]
+      },
+      "ccc44": {
+        "missing": [],
+        "extra": [
+          "sustainability"
+        ]
+      },
+      "dc127": {
+        "missing": [],
+        "extra": [
+          "linux_desktop"
+        ]
+      },
+      "dc150": {
+        "missing": [
+          "mobile"
+        ],
+        "extra": [
+          "embedded"
+        ]
+      },
+      "dc159": {
+        "missing": [],
+        "extra": [
+          "devops"
+        ]
+      },
+      "dc163": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "backend"
+        ]
+      },
+      "de3": {
+        "missing": [],
+        "extra": [
+          "backend"
+        ]
+      },
+      "ru6": {
+        "missing": [
+          "accessibility"
+        ],
+        "extra": [
+          "web_accessibility"
+        ]
+      },
+      "sre4": {
+        "missing": [],
+        "extra": [
+          "databases"
+        ]
+      },
+      "sre28": {
+        "missing": [
+          "networking"
+        ],
+        "extra": []
+      },
+      "freshds1": {
+        "missing": [
+          "accessibility"
+        ],
+        "extra": [
+          "web_accessibility"
+        ]
+      }
+    }
+  },
+  "public": {
+    "tp": 23,
+    "fp": 8,
+    "fn": 3,
+    "precision": 0.7419,
+    "recall": 0.8846,
+    "f1": 0.807,
+    "n": 28,
+    "exact": 19,
+    "errors": {
+      "ccc71": {
+        "missing": [],
+        "extra": [
+          "devops"
+        ]
+      },
+      "ccc44": {
+        "missing": [],
+        "extra": [
+          "sustainability"
+        ]
+      },
+      "dc127": {
+        "missing": [],
+        "extra": [
+          "linux_desktop"
+        ]
+      },
+      "dc150": {
+        "missing": [
+          "mobile"
+        ],
+        "extra": [
+          "embedded"
+        ]
+      },
+      "dc159": {
+        "missing": [],
+        "extra": [
+          "devops"
+        ]
+      },
+      "dc163": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "backend"
+        ]
+      },
+      "de3": {
+        "missing": [],
+        "extra": [
+          "backend"
+        ]
+      },
+      "sre4": {
+        "missing": [],
+        "extra": [
+          "databases"
+        ]
+      },
+      "sre28": {
+        "missing": [
+          "networking"
+        ],
+        "extra": []
+      }
+    }
+  },
+  "synthetic": {
+    "tp": 23,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.92,
+    "recall": 0.92,
+    "f1": 0.92,
+    "n": 28,
+    "exact": 26,
+    "errors": {
+      "ru6": {
+        "missing": [
+          "accessibility"
+        ],
+        "extra": [
+          "web_accessibility"
+        ]
+      },
+      "freshds1": {
+        "missing": [
+          "accessibility"
+        ],
+        "extra": [
+          "web_accessibility"
+        ]
+      }
+    }
+  },
+  "checks": {
+    "it": {
+      "tp": 45,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.9783,
+      "recall": 1.0,
+      "f1": 0.989
+    },
+    "false_events": [
+      "ccc44"
+    ],
+    "tech": {
+      "tp": 51,
+      "fp": 12,
+      "fn": 4,
+      "precision": 0.8095,
+      "recall": 0.9273,
+      "f1": 0.8644
+    },
+    "format": {
+      "tp": 21,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "day": {
+      "tp": 38,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "extra_tech_in_summary": {
+      "dc77": [
+        "postgresql"
+      ],
+      "conf14901": [
+        "kubernetes"
+      ]
+    },
+    "missing_summary": [],
+    "attempts": 56,
+    "failures": 0,
+    "unknown_usage": 0,
+    "tokens": [
+      157275,
+      38300
+    ],
+    "median": 2.613,
+    "p95": 4.028
+  }
+}
