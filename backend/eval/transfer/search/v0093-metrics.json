@@ -1,0 +1,253 @@
+{
+  "all": {
+    "tp": 42,
+    "fp": 9,
+    "fn": 9,
+    "precision": 0.8235,
+    "recall": 0.8235,
+    "f1": 0.8235,
+    "n": 56,
+    "exact": 45,
+    "errors": {
+      "ccc71": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "devops"
+        ]
+      },
+      "ccc177": {
+        "missing": [
+          "accessibility"
+        ],
+        "extra": [
+          "web_development"
+        ]
+      },
+      "dc127": {
+        "missing": [
+          "accessibility"
+        ],
+        "extra": []
+      },
+      "dc150": {
+        "missing": [
+          "mobile"
+        ],
+        "extra": [
+          "embedded"
+        ]
+      },
+      "dc163": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "backend"
+        ]
+      },
+      "de3": {
+        "missing": [],
+        "extra": [
+          "backend"
+        ]
+      },
+      "conf14884": {
+        "missing": [],
+        "extra": [
+          "nlp"
+        ]
+      },
+      "sre4": {
+        "missing": [
+          "sre"
+        ],
+        "extra": [
+          "databases"
+        ]
+      },
+      "sre28": {
+        "missing": [
+          "networking"
+        ],
+        "extra": []
+      },
+      "freshds1": {
+        "missing": [
+          "accessibility"
+        ],
+        "extra": [
+          "web_development"
+        ]
+      },
+      "freshds3": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "devops"
+        ]
+      }
+    }
+  },
+  "public": {
+    "tp": 19,
+    "fp": 7,
+    "fn": 7,
+    "precision": 0.7308,
+    "recall": 0.7308,
+    "f1": 0.7308,
+    "n": 28,
+    "exact": 19,
+    "errors": {
+      "ccc71": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "devops"
+        ]
+      },
+      "ccc177": {
+        "missing": [
+          "accessibility"
+        ],
+        "extra": [
+          "web_development"
+        ]
+      },
+      "dc127": {
+        "missing": [
+          "accessibility"
+        ],
+        "extra": []
+      },
+      "dc150": {
+        "missing": [
+          "mobile"
+        ],
+        "extra": [
+          "embedded"
+        ]
+      },
+      "dc163": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "backend"
+        ]
+      },
+      "de3": {
+        "missing": [],
+        "extra": [
+          "backend"
+        ]
+      },
+      "conf14884": {
+        "missing": [],
+        "extra": [
+          "nlp"
+        ]
+      },
+      "sre4": {
+        "missing": [
+          "sre"
+        ],
+        "extra": [
+          "databases"
+        ]
+      },
+      "sre28": {
+        "missing": [
+          "networking"
+        ],
+        "extra": []
+      }
+    }
+  },
+  "synthetic": {
+    "tp": 23,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.92,
+    "recall": 0.92,
+    "f1": 0.92,
+    "n": 28,
+    "exact": 26,
+    "errors": {
+      "freshds1": {
+        "missing": [
+          "accessibility"
+        ],
+        "extra": [
+          "web_development"
+        ]
+      },
+      "freshds3": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "devops"
+        ]
+      }
+    }
+  },
+  "checks": {
+    "it": {
+      "tp": 44,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9778,
+      "f1": 0.9888
+    },
+    "false_events": [],
+    "tech": {
+      "tp": 47,
+      "fp": 7,
+      "fn": 8,
+      "precision": 0.8704,
+      "recall": 0.8545,
+      "f1": 0.8624
+    },
+    "format": {
+      "tp": 21,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "day": {
+      "tp": 37,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9737,
+      "f1": 0.9867
+    },
+    "extra_tech_in_summary": {
+      "dc77": [
+        "postgresql"
+      ],
+      "de3": [
+        "python"
+      ]
+    },
+    "missing_summary": [
+      "dc127"
+    ],
+    "attempts": 56,
+    "failures": 0,
+    "unknown_usage": 0,
+    "tokens": [
+      164219,
+      34688
+    ],
+    "median": 3.028,
+    "p95": 3.985
+  }
+}

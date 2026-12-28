@@ -129,3 +129,38 @@ def test_reserve_covers_delayed_debits():
     assert reserved(history[:2], calls) == 0.52
     assert reserved(history, calls) == pytest.approx(0.68 + 0.10)
     assert reserved(history + [history[-1]] * 10, calls) == pytest.approx(0.68 + 0.10)
+
+
+def test_scope_and_catalog_ablation_preserve_original():
+    from eval.transfer.optimizer import anchors
+
+    original = BASE.copy()
+    options = anchors(BASE)
+    assert len({v["prompt"] for v in options}) == 3
+    for v in options:
+        assert v["shape"] == BASE["shape"]
+    assert original == BASE
+    for scale in ("subject", "scope", "lesson"):
+        schema = response_type({**BASE, "scale": scale}).model_json_schema()
+        fields = list(schema["properties"])
+        assert fields.index("subjects") + 1 == fields.index("topics")
+        assert "maxItems" not in schema["properties"]["topics"]
+
+
+def test_external_diagnostic_includes_every_response():
+    from eval.transfer.live import ROOT
+
+    rows = json.loads((ROOT / "external.json").read_text())
+    assert len(rows) == 20 and sum(bool(r["url"]) for r in rows) == 10
+    records = [json.loads(line) for line in (HOME / "calls.jsonl").read_text().splitlines()]
+    saved = {r["key"]: r for r in records if "status" in r}
+    external = json.loads((HOME / "external-report.json").read_text())
+    for name, version in [("candidate", "v0066"), ("D2", "D2")]:
+        passes = []
+        for i in [0, 1]:
+            runs = [flatten(saved[f"{version}/{i}/{r['id']}"]) for r in rows]
+            passes.append(runs)
+            assert measure(rows, runs) == external["metrics"][i][name]
+        if name == "candidate":
+            assert stability(rows, passes) == external["stability"]
+    assert external["reasons"]

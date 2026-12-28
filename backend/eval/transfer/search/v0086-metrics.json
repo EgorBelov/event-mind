@@ -1,0 +1,207 @@
+{
+  "all": {
+    "tp": 45,
+    "fp": 6,
+    "fn": 6,
+    "precision": 0.8824,
+    "recall": 0.8824,
+    "f1": 0.8824,
+    "n": 56,
+    "exact": 48,
+    "errors": {
+      "ccc71": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "devops"
+        ]
+      },
+      "dc127": {
+        "missing": [
+          "accessibility"
+        ],
+        "extra": []
+      },
+      "dc150": {
+        "missing": [
+          "mobile"
+        ],
+        "extra": [
+          "embedded"
+        ]
+      },
+      "dc159": {
+        "missing": [],
+        "extra": [
+          "devops"
+        ]
+      },
+      "dc163": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "backend"
+        ]
+      },
+      "de3": {
+        "missing": [
+          "databases"
+        ],
+        "extra": [
+          "backend"
+        ]
+      },
+      "conf14884": {
+        "missing": [],
+        "extra": [
+          "backend"
+        ]
+      },
+      "sre28": {
+        "missing": [
+          "networking"
+        ],
+        "extra": []
+      }
+    }
+  },
+  "public": {
+    "tp": 20,
+    "fp": 6,
+    "fn": 6,
+    "precision": 0.7692,
+    "recall": 0.7692,
+    "f1": 0.7692,
+    "n": 28,
+    "exact": 20,
+    "errors": {
+      "ccc71": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "devops"
+        ]
+      },
+      "dc127": {
+        "missing": [
+          "accessibility"
+        ],
+        "extra": []
+      },
+      "dc150": {
+        "missing": [
+          "mobile"
+        ],
+        "extra": [
+          "embedded"
+        ]
+      },
+      "dc159": {
+        "missing": [],
+        "extra": [
+          "devops"
+        ]
+      },
+      "dc163": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "backend"
+        ]
+      },
+      "de3": {
+        "missing": [
+          "databases"
+        ],
+        "extra": [
+          "backend"
+        ]
+      },
+      "conf14884": {
+        "missing": [],
+        "extra": [
+          "backend"
+        ]
+      },
+      "sre28": {
+        "missing": [
+          "networking"
+        ],
+        "extra": []
+      }
+    }
+  },
+  "synthetic": {
+    "tp": 25,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "n": 28,
+    "exact": 28,
+    "errors": {}
+  },
+  "checks": {
+    "it": {
+      "tp": 44,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9778,
+      "f1": 0.9888
+    },
+    "false_events": [],
+    "tech": {
+      "tp": 47,
+      "fp": 7,
+      "fn": 8,
+      "precision": 0.8704,
+      "recall": 0.8545,
+      "f1": 0.8624
+    },
+    "format": {
+      "tp": 21,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "day": {
+      "tp": 37,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9737,
+      "f1": 0.9867
+    },
+    "extra_tech_in_summary": {
+      "dc77": [
+        "postgresql"
+      ],
+      "de3": [
+        "python"
+      ],
+      "conf14901": [
+        "kubernetes"
+      ]
+    },
+    "missing_summary": [
+      "dc127"
+    ],
+    "attempts": 56,
+    "failures": 0,
+    "unknown_usage": 0,
+    "tokens": [
+      165563,
+      34259
+    ],
+    "median": 2.826,
+    "p95": 3.486
+  }
+}

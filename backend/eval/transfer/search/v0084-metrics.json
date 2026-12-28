@@ -1,0 +1,325 @@
+{
+  "all": {
+    "tp": 39,
+    "fp": 14,
+    "fn": 12,
+    "precision": 0.7358,
+    "recall": 0.7647,
+    "f1": 0.75,
+    "n": 56,
+    "exact": 40,
+    "errors": {
+      "ccc71": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "devops"
+        ]
+      },
+      "ccc44": {
+        "missing": [],
+        "extra": [
+          "green_it"
+        ]
+      },
+      "dc127": {
+        "missing": [],
+        "extra": [
+          "linux_audio"
+        ]
+      },
+      "dc150": {
+        "missing": [
+          "mobile"
+        ],
+        "extra": []
+      },
+      "dc159": {
+        "missing": [],
+        "extra": [
+          "devops"
+        ]
+      },
+      "dc163": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "email_protocols"
+        ]
+      },
+      "de3": {
+        "missing": [
+          "databases"
+        ],
+        "extra": [
+          "backend"
+        ]
+      },
+      "de13": {
+        "missing": [
+          "ai_ml"
+        ],
+        "extra": [
+          "ai_agents"
+        ]
+      },
+      "ru4": {
+        "missing": [
+          "mobile"
+        ],
+        "extra": [
+          "wearable"
+        ]
+      },
+      "ru6": {
+        "missing": [
+          "accessibility"
+        ],
+        "extra": [
+          "web_accessibility"
+        ]
+      },
+      "conf14884": {
+        "missing": [],
+        "extra": [
+          "mlops"
+        ]
+      },
+      "sre10": {
+        "missing": [
+          "sre"
+        ],
+        "extra": [
+          "observability"
+        ]
+      },
+      "sre28": {
+        "missing": [
+          "networking"
+        ],
+        "extra": []
+      },
+      "freshds1": {
+        "missing": [
+          "accessibility"
+        ],
+        "extra": [
+          "web_accessibility"
+        ]
+      },
+      "freshds13": {
+        "missing": [
+          "frontend"
+        ],
+        "extra": [
+          "web_development"
+        ]
+      },
+      "freshds14": {
+        "missing": [
+          "nerilo"
+        ],
+        "extra": [
+          "programming_languages"
+        ]
+      }
+    }
+  },
+  "public": {
+    "tp": 19,
+    "fp": 9,
+    "fn": 7,
+    "precision": 0.6786,
+    "recall": 0.7308,
+    "f1": 0.7037,
+    "n": 28,
+    "exact": 17,
+    "errors": {
+      "ccc71": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "devops"
+        ]
+      },
+      "ccc44": {
+        "missing": [],
+        "extra": [
+          "green_it"
+        ]
+      },
+      "dc127": {
+        "missing": [],
+        "extra": [
+          "linux_audio"
+        ]
+      },
+      "dc150": {
+        "missing": [
+          "mobile"
+        ],
+        "extra": []
+      },
+      "dc159": {
+        "missing": [],
+        "extra": [
+          "devops"
+        ]
+      },
+      "dc163": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "email_protocols"
+        ]
+      },
+      "de3": {
+        "missing": [
+          "databases"
+        ],
+        "extra": [
+          "backend"
+        ]
+      },
+      "de13": {
+        "missing": [
+          "ai_ml"
+        ],
+        "extra": [
+          "ai_agents"
+        ]
+      },
+      "conf14884": {
+        "missing": [],
+        "extra": [
+          "mlops"
+        ]
+      },
+      "sre10": {
+        "missing": [
+          "sre"
+        ],
+        "extra": [
+          "observability"
+        ]
+      },
+      "sre28": {
+        "missing": [
+          "networking"
+        ],
+        "extra": []
+      }
+    }
+  },
+  "synthetic": {
+    "tp": 20,
+    "fp": 5,
+    "fn": 5,
+    "precision": 0.8,
+    "recall": 0.8,
+    "f1": 0.8,
+    "n": 28,
+    "exact": 23,
+    "errors": {
+      "ru4": {
+        "missing": [
+          "mobile"
+        ],
+        "extra": [
+          "wearable"
+        ]
+      },
+      "ru6": {
+        "missing": [
+          "accessibility"
+        ],
+        "extra": [
+          "web_accessibility"
+        ]
+      },
+      "freshds1": {
+        "missing": [
+          "accessibility"
+        ],
+        "extra": [
+          "web_accessibility"
+        ]
+      },
+      "freshds13": {
+        "missing": [
+          "frontend"
+        ],
+        "extra": [
+          "web_development"
+        ]
+      },
+      "freshds14": {
+        "missing": [
+          "nerilo"
+        ],
+        "extra": [
+          "programming_languages"
+        ]
+      }
+    }
+  },
+  "checks": {
+    "it": {
+      "tp": 45,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.9783,
+      "recall": 1.0,
+      "f1": 0.989
+    },
+    "false_events": [
+      "ccc44"
+    ],
+    "tech": {
+      "tp": 51,
+      "fp": 11,
+      "fn": 4,
+      "precision": 0.8226,
+      "recall": 0.9273,
+      "f1": 0.8718
+    },
+    "format": {
+      "tp": 21,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "day": {
+      "tp": 38,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "extra_tech_in_summary": {
+      "dc77": [
+        "postgresql"
+      ],
+      "conf14901": [
+        "kubernetes"
+      ]
+    },
+    "missing_summary": [],
+    "attempts": 56,
+    "failures": 0,
+    "unknown_usage": 0,
+    "tokens": [
+      161923,
+      33912
+    ],
+    "median": 2.833,
+    "p95": 3.679
+  }
+}
