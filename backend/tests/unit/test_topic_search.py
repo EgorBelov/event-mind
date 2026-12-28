@@ -1,0 +1,92 @@
+"""Дешёвые локальные проверки Q2I, без отправки анонсов."""
+
+import asyncio
+import copy
+import json
+
+import pytest
+from eval.transfer.confirm import stability
+from eval.transfer.iterate import measure
+from eval.transfer.live import cases
+from eval.transfer.optimizer import BASE, control, floor, guard, locked, reject
+from eval.transfer.search_io import HOME, Journal, Pause, append, ceiling, flatten, response_type
+
+
+def test_flatten_keeps_multiple_results_and_preserves_input():
+    item = {
+        "answer": {
+            "goal": "Занятия",
+            "topics": [{"quote": str(i), "code": str(i), "outcome": "урок"} for i in range(4)],
+            "tech_stack": ["Example"],
+        }
+    }
+    answer = flatten(item)["answer"]
+    assert answer["topics"] == answer["topic_evidence"] == ["0", "1", "2", "3"]
+    assert answer["tech_stack"] == ["Example"]
+    assert "goal" in item["answer"]
+    assert flatten({"answer": None})["answer"] is None
+    assert (
+        next(iter(response_type({**BASE, "analysis_field": "Краткое описание"}).model_fields))
+        == "interpretation"
+    )
+
+
+def test_ledger_no_resend_even_without_api_key(tmp_path, monkeypatch):
+    monkeypatch.delenv("DEEPSEEK_API_KEY", raising=False)
+    path = tmp_path / "calls.jsonl"
+    r = cases("transfer")[0]
+    key = f"version/0/{r['id']}"
+    append(path, {"key": key})
+    with pytest.raises(Pause):
+        Journal(home=tmp_path)
+    completed = {"key": key, "status": "ok", "tokens": [50, 100], "answer": {}}
+    append(path, completed)
+    journal = Journal(home=tmp_path)
+    assert asyncio.run(journal.run("version", BASE, [r])) == [completed]
+    assert journal.count == 1
+    assert len(path.read_text().splitlines()) == 2
+    assert ceiling([completed]) == 0.0009
+    assert ceiling([{"tokens": [None, None]}]) >= 0.04
+    locked(tmp_path / "input.json", BASE)
+    with pytest.raises(Pause):
+        locked(tmp_path / "input.json", {"prompt": "другой"})
+
+
+def test_full_criteria_and_regressions():
+    report = json.loads((HOME / "D2-metrics.json").read_text())
+    trial = copy.deepcopy(report)
+    for group in ("all", "synthetic", "public"):
+        for m in ("precision", "recall", "f1"):
+            trial[group][m] = 0.80
+    assert not floor(trial)
+    assert "f1" in reject(trial, report)
+    trial["public"]["precision"] = 0.7999
+    assert floor(trial) == ["public/precision"]
+    trial["checks"]["false_events"] = ["one"]
+    trial["checks"]["tech"]["recall"] -= 0.02
+    assert {"false_events", "tech/recall"} <= set(guard(trial, report))
+
+
+def test_stability_counts_failures_even_in_both_runs():
+    rows = cases("transfer")
+    trial = control("transfer", 0)
+    assert set(stability(rows, [trial, trial]).values()) == {1.0}
+    bad = [{**a, "answer": None} for a in trial]
+    assert set(stability(rows, [bad, bad]).values()) == {0.0}
+
+
+def test_replay_search_and_historical_control():
+    rows = cases("transfer") + cases("independent")
+    baseline = control("transfer", 0) + control("independent", 0)
+    assert measure(rows, baseline) == json.loads((HOME / "D2-metrics.json").read_text())
+    records = [json.loads(line) for line in (HOME / "calls.jsonl").read_text().splitlines()]
+    saved = {r["key"]: r for r in records if "status" in r}
+    assert len(saved) == sum("status" in r for r in records)
+    for path in HOME.glob("*-metrics.json"):
+        name = path.stem.removesuffix("-metrics")
+        if name == "D2":
+            continue
+        runs = [flatten(saved[f"{name}/0/{r['id']}"]) for r in rows]
+        expected = json.loads(path.read_text())
+        if expected["all"]["n"] == len(rows):
+            assert measure(rows, runs) == expected
