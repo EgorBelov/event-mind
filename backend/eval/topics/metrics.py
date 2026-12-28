@@ -10,12 +10,10 @@ from pathlib import Path
 from statistics import median
 from typing import Any
 
-from eval.topics.canonical import canonical
 from eval.topics.evidence import refine
-from eval.topics.focus import focus
 from eval.topics.live import CONTROL, PAIRED, TRIAL, dataset, digest, schedule
 from eval.topics.specific import refine_topics
-from eval.topics.subject import recover, subject
+from eventmind.domain.events.subjects import canonical, focus, recover, subject
 
 Row = dict[str, Any]
 WORDS = {

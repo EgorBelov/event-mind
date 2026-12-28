@@ -141,3 +141,33 @@ def test_never_invent_year_even_with_exact_time() -> None:
         assert result.start_at is result.end_at is None
     valid = postprocess(raw, source="14 марта 2025 17:00–18:00")
     assert valid.start_at and valid.end_at is None
+
+
+async def test_resolve_topic_from_original_announcement() -> None:
+    llm = _FakeLLM(_ev(title="Недостоверный заголовок", summary="Сохраняем описание"))
+    result = await EventNormalizer(llm).normalize(
+        title="Тестирование бэкенда на Python", raw_description="Доклад", source_url=None
+    )
+    assert result.topics == ["qa"]
+    assert result.summary == "Сохраняем описание"
+    assert result.prompt_version == "normalizer-v5-topics-v1"
+
+
+async def test_recover_only_with_literal_source_evidence() -> None:
+    missing = _ev(
+        topics=[], title="Сгенерировано", tech_stack=["Django"],
+        summary="Пример с .NET", target_audience="Финансисты", event_type="webinar",
+    )
+    normalizer = EventNormalizer(_FakeLLM(missing))
+    title = "Серверная разработка"
+    body = "Вебинар онлайн. Примеры с Django."
+    result = await normalizer.normalize(title=title, raw_description=body, source_url=None)
+    assert result.is_event and result.topics == ["backend"]
+    assert (result.title, result.description) == (title, body)
+    assert not result.summary and not result.target_audience
+    rejected = await normalizer.normalize(
+        title=title,
+        raw_description="Вебинар о наборе сотрудников. Вакансия Django.",
+        source_url=None,
+    )
+    assert not rejected.is_event and not rejected.topics

@@ -1,0 +1,1478 @@
+{
+  "meta": {
+    "split": "verify",
+    "model": "GigaChat/GigaChat-4-708B-A41",
+    "data": "e2d4625e94374cf760d361ad5fb3fa07e8f493dfa15735ccfb67c6cd48a44a8e",
+    "prompts": {
+      "base": "4a966a89c686088db59150b64f749515991de1e6803de684689441c3e1b61c0c",
+      "prompt": "24325341cab7d1f83167a8f167a0d5427bb3c043417e6b5e37533a6ddddb6c32"
+    }
+  },
+  "attempts": [
+    {
+      "id": "h10/base/0",
+      "status": "ok",
+      "seconds": 9.705,
+      "tokens": [
+        1563,
+        597
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Программа инженерного дня",
+        "description": "Очный семинар в Москве. Две секции. Серверная разработка на Python и разработка интерфейсов на Vue.",
+        "format": "offline",
+        "city": "moscow",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "backend",
+          "frontend"
+        ],
+        "event_type": "workshop",
+        "target_audience": "",
+        "tech_stack": [
+          "Python",
+          "Vue"
+        ],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 6,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Очный семинар в Москве с двумя секциями: серверная разработка на Python и разработка интерфейсов на Vue. Для инженеров, интересующихся backend и frontend.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "h9/base/0",
+      "status": "ok",
+      "seconds": 3.648,
+      "tokens": [
+        84,
+        262
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Прогноз погоды",
+        "description": "Вебинар онлайн. Практическое занятие по машинному обучению с PyTorch.",
+        "format": "online",
+        "city": "any",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "ai_ml"
+        ],
+        "event_type": "webinar",
+        "target_audience": "",
+        "tech_stack": [
+          "PyTorch"
+        ],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Онлайн-вебинар с практическим занятием по машинному обучению на базе PyTorch. Разбор прикладных приёмов работы с моделями для разработчиков и специалистов по данным.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "h5/base/0",
+      "status": "ok",
+      "seconds": 3.362,
+      "tokens": [
+        82,
+        246
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Управляем выпуском",
+        "description": "Вебинар онлайн. DevOps на практике с Docker и Kubernetes.",
+        "format": "online",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "devops"
+        ],
+        "event_type": "unknown",
+        "target_audience": "",
+        "tech_stack": [
+          "Docker",
+          "Kubernetes"
+        ],
+        "seniority": "any",
+        "quality_score": 5,
+        "hype_score": 7,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Онлайн-вебинар о практическом применении DevOps-подходов с использованием Docker и Kubernetes. Для специалистов, интересующихся контейнеризацией и оркестрацией в повседневной разработке и эксплуатации.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "m4489/base/0",
+      "status": "ok",
+      "seconds": 3.709,
+      "tokens": [
+        146,
+        263
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Concurrency Testing using Custom Linux Schedulers",
+        "description": "",
+        "format": "offline",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "backend",
+          "devops"
+        ],
+        "event_type": "lecture",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": 7,
+        "hype_score": 6,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Доклад конференции FOSDEM 2025 о тестировании конкурентности с помощью пользовательских планировщиков Linux. Для разработчиков и инженеров, интересующихся низкоуровневым тестированием многопоточности и ядром Linux. Ключевые темы: конкурентные ошибки, порядок выполнения потоков, кастомные планировщики Linux.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "m5649/base/0",
+      "status": "ok",
+      "seconds": 4.419,
+      "tokens": [
+        149,
+        282
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Automated testing for mobile images using GNOME",
+        "description": "",
+        "format": "offline",
+        "city": "brussels",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "devops",
+          "backend"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [
+          "GNOME",
+          "openQA",
+          "os-autoinst"
+        ],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 5,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Доклад конференции FOSDEM 2025 о сквозном автоматизированном тестировании мобильных образов проекта GNOME с помощью openQA и os-autoinst. Для разработчиков и инженеров по качеству, интересующихся автоматизацией тестирования и инфраструктурой свободного ПО.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "m5956/base/0",
+      "status": "ok",
+      "seconds": 9.199,
+      "tokens": [
+        185,
+        1043
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Tracing the Internals of a Cloud-Native Database",
+        "description": "",
+        "format": "offline",
+        "city": "brussels",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [
+          "ClickHouse",
+          "OpenTelemetry"
+        ],
+        "seniority": "any",
+        "quality_score": 7,
+        "hype_score": 7,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Доклад на конференции FOSDEM 2025 о внутреннем устройстве облачной распределённой базы данных. На примере ClickHouse показывается, что происходит внутри кластера при выполнении запросов, с помощью распределённой трассировки, совместимой с OpenTelemetry. Полезен backend-разработчикам и инженерам, работающим с базами данных и наблюдаемостью систем.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "h0/base/0",
+      "status": "ok",
+      "seconds": 3.415,
+      "tokens": [
+        85,
+        234
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Восстановление резервной копии PostgreSQL",
+        "description": "Очный семинар в Москве. Как вернуть данные после сбоя.",
+        "format": "offline",
+        "city": "moscow",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "workshop",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": 5,
+        "hype_score": 4,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Очный семинар о восстановлении данных PostgreSQL после сбоя: разбор процесса возврата из резервной копии и типовых сценариев потери данных. Для администраторов баз данных и разработчиков, работающих с PostgreSQL.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "h13/base/0",
+      "status": "ok",
+      "seconds": 3.57,
+      "tokens": [
+        82,
+        165
+      ],
+      "answer": {
+        "is_event": false,
+        "title": "Как нанять специалиста",
+        "description": "Вебинар для рекрутеров про найм разработчиков на Python.",
+        "format": "online",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [],
+        "event_type": "unknown",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "h11/base/0",
+      "status": "ok",
+      "seconds": 3.493,
+      "tokens": [
+        84,
+        237
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "День качества",
+        "description": "",
+        "format": "online",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "devops",
+          "backend"
+        ],
+        "event_type": "webinar",
+        "target_audience": "",
+        "tech_stack": [
+          "Docker",
+          "Go"
+        ],
+        "seniority": "any",
+        "quality_score": 5,
+        "hype_score": 6,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Онлайн-вебинар «День качества» с двумя направлениями: практики DevOps с Docker и тестирование сервисов на языке Go. Для специалистов, интересующихся автоматизацией и качеством разработки.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "m66/base/0",
+      "status": "ok",
+      "seconds": 2.642,
+      "tokens": [
+        109,
+        253
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Automatizando el Rendimiento de Código Python",
+        "description": "Доклад из программы конференции PyCon US 2025.",
+        "format": "unknown",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "conference",
+        "target_audience": "Python-разработчики",
+        "tech_stack": [
+          "Python"
+        ],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Доклад о методах автоматизации повышения производительности Python-кода. Для разработчиков, интересующихся оптимизацией и ускорением своих программ. Ключевая тема — производительность Python.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "m4934/base/0",
+      "status": "ok",
+      "seconds": 13.784,
+      "tokens": [
+        161,
+        298
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Cache me if you can: P2P Image Sharing in Kubernetes with Spegel",
+        "description": "",
+        "format": "offline",
+        "city": "brussels",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "devops"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [
+          "Kubernetes",
+          "Spegel"
+        ],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 7,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Доклад конференции FOSDEM 2025 о быстром и надёжном получении контейнерных образов для развёртывания и масштабирования рабочих нагрузок. Рассматривается P2P-распространение образов в Kubernetes с помощью инструмента Spegel. Для инженеров платформы, DevOps и разработчиков, работающих с контейнерной инфраструктурой.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "h7/base/0",
+      "status": "ok",
+      "seconds": 2.475,
+      "tokens": [
+        1365,
+        187
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "",
+        "description": "",
+        "format": "online",
+        "city": "any",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "frontend"
+        ],
+        "event_type": "webinar",
+        "target_audience": "",
+        "tech_stack": [
+          "JavaScript",
+          "Playwright"
+        ],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Онлайн-вебинар о тестировании фронтенда на JavaScript: проверка поведения браузера с помощью Playwright. Для фронтенд-разработчиков и тестировщиков, работающих с веб-приложениями.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "m4807/base/0",
+      "status": "ok",
+      "seconds": 8.711,
+      "tokens": [
+        1622,
+        954
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Streamlining package testing with Molecule and Jenkins",
+        "description": "",
+        "format": "offline",
+        "city": "brussels",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "devops"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [
+          "Molecule",
+          "Jenkins",
+          "testinfra",
+          "bash"
+        ],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 5,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Доклад конференции FOSDEM 2025 о том, как упростить тестирование пакетов в разных окружениях, сочетая устаревшие bash-скрипты с современными фреймворками вроде testinfra. Рассматриваются инструменты Molecule и Jenkins для автоматизации проверки пакетов. Полезно инженерам DevOps и разработчикам, занимающимся инфраструктурой и тестированием.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "h4/base/0",
+      "status": "ok",
+      "seconds": 7.394,
+      "tokens": [
+        88,
+        769
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Сложные запросы пользователей",
+        "description": "Очный семинар в Москве. Серверная разработка на Go. Разберём создание API.",
+        "format": "offline",
+        "city": "moscow",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "workshop",
+        "target_audience": "",
+        "tech_stack": [
+          "Go"
+        ],
+        "seniority": "any",
+        "quality_score": 5,
+        "hype_score": 6,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Очный семинар по серверной разработке на Go: разбор создания API. Для backend-разработчиков, интересующихся Go и построением серверных интерфейсов.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "m138/base/0",
+      "status": "ok",
+      "seconds": 12.005,
+      "tokens": [
+        1583,
+        1304
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "When GPUs Make Python Slower: Patterns and Pitfalls",
+        "description": "Доклад из программы конференции PyCon US 2025.",
+        "format": "unknown",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "ai_ml"
+        ],
+        "event_type": "lecture",
+        "target_audience": "",
+        "tech_stack": [
+          "Python"
+        ],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 7,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Доклад о случаях, когда использование GPU в Python замедляет выполнение кода вместо ускорения. Разбираются типичные паттерны и подводные камни производительности при работе с GPU. Полезен Python-разработчикам и специалистам по машинному обучению, которые нагружают GPU в своих задачах.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "m128/base/0",
+      "status": "ok",
+      "seconds": 12.804,
+      "tokens": [
+        1582,
+        1360
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Dependency Injection in Python with Pydantic and Hydra",
+        "description": "",
+        "format": "unknown",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "lecture",
+        "target_audience": "",
+        "tech_stack": [
+          "Python",
+          "Pydantic",
+          "Hydra"
+        ],
+        "seniority": "any",
+        "quality_score": 5,
+        "hype_score": 6,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Доклад о внедрении зависимостей (dependency injection) в Python с помощью библиотек Pydantic и Hydra. Для Python-разработчиков, интересующихся архитектурой приложений, валидацией данных и управлением конфигурацией. Ключевые темы: проектирование кода, конфигурация приложений, типизированные модели данных.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "m5743/base/0",
+      "status": "ok",
+      "seconds": 4.099,
+      "tokens": [
+        143,
+        328
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Distributed Databases: Essential or Optional?",
+        "description": "Доклад конференции FOSDEM 2025 в Брюсселе. In the era of distributed systems, many modern databases are designed to scale horizontally from the ground up.",
+        "format": "offline",
+        "city": "brussels",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "conference",
+        "target_audience": "Разработчики и инженеры, работающие с распределёнными системами и базами данных",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Доклад на конференции FOSDEM 2025 о распределённых базах данных: зачем они нужны и когда без них можно обойтись. Для разработчиков и инженеров, работающих с распределёнными системами и горизонтальным масштабированием. Ключевые темы — архитектура распределённых систем и проектирование баз данных.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "h3/base/0",
+      "status": "ok",
+      "seconds": 10.884,
+      "tokens": [
+        84,
+        1278
+      ],
+      "answer": {
+        "is_event": false,
+        "title": "Как работают итераторы в Python",
+        "description": "Вебинар онлайн. Генераторы и протокол итерации.",
+        "format": "online",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [],
+        "event_type": "webinar",
+        "target_audience": "",
+        "tech_stack": [
+          "Python"
+        ],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "h15/base/0",
+      "status": "ok",
+      "seconds": 3.288,
+      "tokens": [
+        1551,
+        194
+      ],
+      "answer": {
+        "is_event": false,
+        "title": "",
+        "description": "",
+        "format": "unknown",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [],
+        "event_type": "unknown",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "h1/base/0",
+      "status": "ok",
+      "seconds": 3.303,
+      "tokens": [
+        79,
+        256
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Устройство SQLite",
+        "description": "Вебинар онлайн. Как устроены индексы и таблицы.",
+        "format": "online",
+        "city": "any",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "webinar",
+        "target_audience": "",
+        "tech_stack": [
+          "SQLite"
+        ],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Онлайн-вебинар о внутреннем устройстве SQLite: как устроены индексы и таблицы. Для разработчиков, интересующихся работой баз данных на низком уровне. Ключевая технология — SQLite.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "m4326/base/0",
+      "status": "ok",
+      "seconds": 14.35,
+      "tokens": [
+        141,
+        1731
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "State of Checkpoint/Restore in Kubernetes",
+        "description": "Доклад конференции FOSDEM 2025 в Брюсселе. In 2015 a ticket was opened asking for container migration support in Kubernetes.",
+        "format": "offline",
+        "city": "brussels",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "devops"
+        ],
+        "event_type": "lecture",
+        "target_audience": "DevOps-инженеры и разработчики, работающие с Kubernetes и контейнерной инфраструктурой",
+        "tech_stack": [
+          "Kubernetes"
+        ],
+        "seniority": "any",
+        "quality_score": 5,
+        "hype_score": 6,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Доклад на конференции FOSDEM 2025 о текущем состоянии механизмов checkpoint/restore в Kubernetes: история запроса на поддержку миграции контейнеров с 2015 года и современный статус этой возможности. Для инженеров инфраструктуры и разработчиков, работающих с оркестрацией контейнеров. Ключевая технология — Kubernetes.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "h8/base/0",
+      "status": "ok",
+      "seconds": 3.24,
+      "tokens": [
+        84,
+        211
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Первый шаг в профессию",
+        "description": "Очный семинар в Москве. Знакомство с кибербезопасностью.",
+        "format": "offline",
+        "city": "moscow",
+        "level": "beginner",
+        "date": "",
+        "topics": [
+          "cybersecurity"
+        ],
+        "event_type": "lecture",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Очный семинар в Москве, посвящённый знакомству с профессией в сфере кибербезопасности. Подходит начинающим, которые хотят понять основы направления и первые шаги в специальности.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "h12/base/0",
+      "status": "ok",
+      "seconds": 4.25,
+      "tokens": [
+        80,
+        176
+      ],
+      "answer": {
+        "is_event": false,
+        "title": "Вечер танцев",
+        "description": "Научимся танцевать вальс в здании технопарка.",
+        "format": "unknown",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [],
+        "event_type": "unknown",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Вечер танцев: обучение вальсу в здании технопарка. Не относится к разработке ПО, данным, инфраструктуре или кибербезопасности.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "m20011593/base/0",
+      "status": "ok",
+      "seconds": 4.862,
+      "tokens": [
+        126,
+        225
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Рулетка кейсов: тестирование провалено",
+        "description": "Доклад из программы конференции Heisenbug 2026.",
+        "format": "unknown",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "testing"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Доклад из программы конференции Heisenbug 2026 о тестировании, посвящённый разбору проваленных кейсов и практическим выводам для инженеров по качеству.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "m6232/base/0",
+      "status": "ok",
+      "seconds": 3.275,
+      "tokens": [
+        141,
+        236
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Unlocking the Power of Property-Based Testing",
+        "description": "",
+        "format": "offline",
+        "city": "brussels",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 5,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Доклад конференции FOSDEM 2025 о property-based testing: как вместо ручного подбора конкретных примеров проверять свойства поведения кода. Для разработчиков, интересующихся практиками тестирования и качеством ПО.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "m136/base/0",
+      "status": "ok",
+      "seconds": 3.062,
+      "tokens": [
+        104,
+        222
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Program Your Own Computer in Python",
+        "description": "Доклад из программы конференции PyCon US 2025.",
+        "format": "unknown",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Доклад из программы конференции PyCon US 2025 о программировании собственного компьютера на языке Python. Событие ориентировано на разработчиков и энтузиастов Python, интересующихся низкоуровневым программированием и устройством вычислительных систем.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "h14/base/0",
+      "status": "ok",
+      "seconds": 2.025,
+      "tokens": [
+        87,
+        172
+      ],
+      "answer": {
+        "is_event": false,
+        "title": "Тестирование интерфейсов на JavaScript",
+        "description": "Вакансия в Москве. Доклад на конференции будет плюсом.",
+        "format": "unknown",
+        "city": "moscow",
+        "level": "unknown",
+        "date": "",
+        "topics": [],
+        "event_type": "unknown",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "h6/base/0",
+      "status": "ok",
+      "seconds": 2.599,
+      "tokens": [
+        84,
+        239
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Проектирование форм",
+        "description": "Очный семинар в Москве. Разработка интерфейсов с TypeScript и React.",
+        "format": "offline",
+        "city": "moscow",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "frontend"
+        ],
+        "event_type": "workshop",
+        "target_audience": "",
+        "tech_stack": [
+          "TypeScript",
+          "React"
+        ],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Очный семинар по проектированию форм и разработке интерфейсов на TypeScript и React. Участники разбирают практические подходы к построению форм в веб-приложениях. Событие ориентировано на frontend-разработчиков.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "m5413/base/0",
+      "status": "ok",
+      "seconds": 3.907,
+      "tokens": [
+        175,
+        289
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Graph Databases after 15 Years – Where Are They Headed?",
+        "description": "",
+        "format": "offline",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "lecture",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 5,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Доклад конференции FOSDEM 2025 о графовых базах данных спустя 15 лет после первого стабильного выпуска Neo4j в 2010 году. Рассматривается, как Neo4j стала одной из определяющих NoSQL-систем и закрепила графовые базы данных как отдельную категорию, а также направления развития этой технологии. Для разработчиков и инженеров, интересующихся базами данных и NoSQL-системами.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "m20010653/base/0",
+      "status": "ok",
+      "seconds": 17.792,
+      "tokens": [
+        1634,
+        2065
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Не просто покликать: как собрать инструменты для ручного мобильного тестирования — от Bash-скриптов до ИИ",
+        "description": "Доклад из программы конференции Heisenbug 2026.",
+        "format": "unknown",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "qa"
+        ],
+        "event_type": "lecture",
+        "target_audience": "QA-инженеры, тестировщики мобильных приложений",
+        "tech_stack": [
+          "Bash"
+        ],
+        "seniority": "any",
+        "quality_score": 5,
+        "hype_score": 6,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Доклад о том, как собрать набор инструментов для ручного мобильного тестирования — от Bash-скриптов до ИИ-инструментов. Разбираются практические подходы к построению инструментария, который ускоряет рутинные проверки и помогает находить баги быстрее. Для QA-инженеров и тестировщиков мобильных приложений.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "m4317/base/0",
+      "status": "ok",
+      "seconds": 4.371,
+      "tokens": [
+        182,
+        378
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Writing safe PostgreSQL extensions in Rust: a practical guide",
+        "description": "Доклад конференции FOSDEM 2025 в Брюсселе. PostgreSQL's extensibility is legendary, and a revolution is brewing: Rust is emerging as the new gold standard for writing robust, performant database extensions, with the promise to make them safer, faster, and more maintainable than ever before.",
+        "format": "offline",
+        "city": "brussels",
+        "level": "advanced",
+        "date": "",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [
+          "PostgreSQL",
+          "Rust"
+        ],
+        "seniority": "any",
+        "quality_score": 8,
+        "hype_score": 7,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Доклад конференции FOSDEM 2025 о разработке расширений для PostgreSQL на языке Rust. Рассматривается, как Rust становится стандартом для создания безопасных, быстрых и поддерживаемых расширений базы данных. Для разработчиков, интересующихся низкоуровневой разработкой и внутренностями PostgreSQL.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "h2/base/0",
+      "status": "ok",
+      "seconds": 5.886,
+      "tokens": [
+        84,
+        544
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Коллекции в Java",
+        "description": "Очный семинар в Москве. Разберём устройство стандартной библиотеки языка.",
+        "format": "offline",
+        "city": "moscow",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "workshop",
+        "target_audience": "Java-разработчики",
+        "tech_stack": [
+          "Java"
+        ],
+        "seniority": "any",
+        "quality_score": 5,
+        "hype_score": 5,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Очный семинар по устройству стандартной библиотеки Java: как устроены и работают коллекции языка. Для разработчиков, которые хотят глубже понять внутреннее устройство коллекций и применять их осознанно. Ключевая технология — Java.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "h10/base/1",
+      "status": "ok",
+      "seconds": 4.918,
+      "tokens": [
+        1563,
+        494
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "",
+        "description": "",
+        "format": "offline",
+        "city": "moscow",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "backend",
+          "frontend"
+        ],
+        "event_type": "workshop",
+        "target_audience": "",
+        "tech_stack": [
+          "Python",
+          "Vue"
+        ],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 6,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Очный семинар в Москве с двумя секциями: серверная разработка на Python и разработка интерфейсов на Vue. Для разработчиков, интересующихся backend и frontend.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "h7/base/1",
+      "status": "ok",
+      "seconds": 3.01,
+      "tokens": [
+        85,
+        256
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Тестирование фронтенда на JavaScript",
+        "description": "",
+        "format": "online",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "frontend"
+        ],
+        "event_type": "webinar",
+        "target_audience": "",
+        "tech_stack": [
+          "JavaScript",
+          "Playwright"
+        ],
+        "seniority": "any",
+        "quality_score": 5,
+        "hype_score": 6,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Онлайн-вебинар о тестировании фронтенда на JavaScript: проверка поведения браузера с помощью Playwright. Для разработчиков, интересующихся автоматизацией тестирования пользовательских интерфейсов.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "m138/base/1",
+      "status": "ok",
+      "seconds": 9.935,
+      "tokens": [
+        1583,
+        1086
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "When GPUs Make Python Slower: Patterns and Pitfalls",
+        "description": "",
+        "format": "unknown",
+        "city": "unknown",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "ai_ml"
+        ],
+        "event_type": "lecture",
+        "target_audience": "",
+        "tech_stack": [
+          "Python",
+          "GPU"
+        ],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 8,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Доклад из программы PyCon US 2025 о ситуациях, когда использование GPU замедляет выполнение кода на Python. Разбираются типичные паттерны и подводные камни при переносе вычислений на видеокарту. Полезен Python-разработчикам и специалистам по данным, работающим с ускорением вычислений.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "h1/base/1",
+      "status": "ok",
+      "seconds": 3.057,
+      "tokens": [
+        79,
+        260
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Устройство SQLite",
+        "description": "Вебинар онлайн. Как устроены индексы и таблицы.",
+        "format": "online",
+        "city": "any",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "webinar",
+        "target_audience": "",
+        "tech_stack": [
+          "SQLite"
+        ],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Онлайн-вебинар о внутреннем устройстве SQLite: как устроены индексы и таблицы. Для разработчиков и всех, кто работает с базами данных. Ключевая тема — устройство реляционной базы данных SQLite.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "m4326/base/1",
+      "status": "ok",
+      "seconds": 16.796,
+      "tokens": [
+        141,
+        1945
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "State of Checkpoint/Restore in Kubernetes",
+        "description": "Доклад конференции FOSDEM 2025 в Брюсселе. In 2015 a ticket was opened asking for container migration support in Kubernetes.",
+        "format": "offline",
+        "city": "brussels",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "devops"
+        ],
+        "event_type": "lecture",
+        "target_audience": "",
+        "tech_stack": [
+          "Kubernetes",
+          "CRIU"
+        ],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 6,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Доклад о текущем состоянии поддержки checkpoint/restore — сохранения и восстановления состояния контейнеров — в Kubernetes. Разбирается развитие механизма миграции контейнеров, начатое с заявки 2015 года. Для инженеров инфраструктуры, DevOps и разработчиков, работающих с контейнерными рантаймами.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "m6232/base/1",
+      "status": "ok",
+      "seconds": 3.249,
+      "tokens": [
+        141,
+        240
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Unlocking the Power of Property-Based Testing",
+        "description": "",
+        "format": "offline",
+        "city": "brussels",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "testing"
+        ],
+        "event_type": "conference",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": 6,
+        "hype_score": 5,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Доклад конференции FOSDEM 2025 о property-based testing: как проверять поведение кода не на отдельных примерах, а на общих свойствах. Для разработчиков, интересующихся практиками тестирования и качеством ПО.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "h14/base/1",
+      "status": "ok",
+      "seconds": 1.714,
+      "tokens": [
+        87,
+        121
+      ],
+      "answer": {
+        "is_event": false,
+        "title": "",
+        "description": "",
+        "format": "unknown",
+        "city": "moscow",
+        "level": "unknown",
+        "date": "",
+        "topics": [],
+        "event_type": "unknown",
+        "target_audience": "",
+        "tech_stack": [],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    },
+    {
+      "id": "m4317/base/1",
+      "status": "ok",
+      "seconds": 2.843,
+      "tokens": [
+        182,
+        245
+      ],
+      "answer": {
+        "is_event": true,
+        "title": "Writing safe PostgreSQL extensions in Rust: a practical guide",
+        "description": "",
+        "format": "offline",
+        "city": "brussels",
+        "level": "unknown",
+        "date": "",
+        "topics": [
+          "backend"
+        ],
+        "event_type": "lecture",
+        "target_audience": "",
+        "tech_stack": [
+          "PostgreSQL",
+          "Rust"
+        ],
+        "seniority": "any",
+        "quality_score": null,
+        "hype_score": null,
+        "end_at": null,
+        "date_only": false,
+        "utc_offset_minutes": null,
+        "date_text": "",
+        "start_at": null,
+        "summary": "Доклад конференции FOSDEM 2025 о написании расширений для PostgreSQL на языке Rust. Практическое руководство по созданию безопасных, быстрых и поддерживаемых расширений базы данных. Для разработчиков, интересующихся расширяемостью PostgreSQL и системным программированием.",
+        "llm_provider": "gigachat:GigaChat/GigaChat-4-708B-A41",
+        "prompt_version": "normalizer-v5"
+      }
+    }
+  ]
+}

@@ -15,6 +15,7 @@ from dataclasses import dataclass
 from eventmind.application.ingestion.schedule import parse_schedule
 from eventmind.application.ingestion.schemas import NormalizedEvent
 from eventmind.application.ports.llm import LLMGateway, LLMMessage
+from eventmind.domain.events.subjects import canonical, focus, recover, subject
 from eventmind.domain.events.taxonomy import (
     SEED_CITY_LABELS,
     SEED_FORMAT_LABELS,
@@ -260,8 +261,26 @@ _USER_PROMPT = (
 )
 # Версия промпта нормализатора — пишется с событием (провенанс): при правке
 # промпта видно, какие события извлечены старой версией.
-PROMPT_VERSION = "normalizer-v5"
+PROMPT_VERSION = "normalizer-v5-topics-v1"
 _RAW_MAX_LEN = 8000
+
+
+def apply_subject(result: NormalizedResult, title: str, description: str) -> None:
+    """Уточнять предмет по исходному анонсу, без повторного запроса к модели."""
+    if result.is_event:
+        topics = subject(result.topics, title, description)
+        result.topics = focus(canonical(topics), title, description)
+        return
+    topics = recover(title, description, result.tech_stack, result.event_type)
+    if not topics:
+        return
+    # Для пропущенного доклада или вебинара оставляем исходный текст.
+    result.is_event = True
+    result.topics = focus(canonical(topics), title, description)
+    result.title = title
+    result.description = description
+    result.summary = ""
+    result.target_audience = ""
 
 
 class EventNormalizer:
@@ -291,6 +310,7 @@ class EventNormalizer:
         result = postprocess(
             extracted.value, source=f"{title[:500]}\n{raw_description[:_RAW_MAX_LEN]}"
         )
+        apply_subject(result, title[:500], raw_description[:_RAW_MAX_LEN])
         result.llm_provider = extracted.provider
         result.prompt_version = PROMPT_VERSION
         return result
