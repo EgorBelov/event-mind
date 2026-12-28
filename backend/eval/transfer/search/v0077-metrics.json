@@ -1,0 +1,266 @@
+{
+  "all": {
+    "tp": 42,
+    "fp": 10,
+    "fn": 9,
+    "precision": 0.8077,
+    "recall": 0.8235,
+    "f1": 0.8155,
+    "n": 56,
+    "exact": 44,
+    "errors": {
+      "ccc71": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "devops"
+        ]
+      },
+      "dc127": {
+        "missing": [
+          "accessibility"
+        ],
+        "extra": [
+          "linux_audio"
+        ]
+      },
+      "dc150": {
+        "missing": [
+          "mobile"
+        ],
+        "extra": []
+      },
+      "dc159": {
+        "missing": [],
+        "extra": [
+          "embedded"
+        ]
+      },
+      "dc163": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "email_protocols"
+        ]
+      },
+      "de3": {
+        "missing": [],
+        "extra": [
+          "backend"
+        ]
+      },
+      "ru6": {
+        "missing": [
+          "accessibility"
+        ],
+        "extra": [
+          "frontend"
+        ]
+      },
+      "conf14901": {
+        "missing": [],
+        "extra": [
+          "architecture"
+        ]
+      },
+      "sre4": {
+        "missing": [
+          "sre"
+        ],
+        "extra": [
+          "databases"
+        ]
+      },
+      "sre10": {
+        "missing": [
+          "sre"
+        ],
+        "extra": [
+          "observability"
+        ]
+      },
+      "sre28": {
+        "missing": [
+          "networking"
+        ],
+        "extra": []
+      },
+      "sre30": {
+        "missing": [
+          "sre"
+        ],
+        "extra": [
+          "chaos_engineering"
+        ]
+      }
+    }
+  },
+  "public": {
+    "tp": 18,
+    "fp": 9,
+    "fn": 8,
+    "precision": 0.6667,
+    "recall": 0.6923,
+    "f1": 0.6792,
+    "n": 28,
+    "exact": 17,
+    "errors": {
+      "ccc71": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "devops"
+        ]
+      },
+      "dc127": {
+        "missing": [
+          "accessibility"
+        ],
+        "extra": [
+          "linux_audio"
+        ]
+      },
+      "dc150": {
+        "missing": [
+          "mobile"
+        ],
+        "extra": []
+      },
+      "dc159": {
+        "missing": [],
+        "extra": [
+          "embedded"
+        ]
+      },
+      "dc163": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "email_protocols"
+        ]
+      },
+      "de3": {
+        "missing": [],
+        "extra": [
+          "backend"
+        ]
+      },
+      "conf14901": {
+        "missing": [],
+        "extra": [
+          "architecture"
+        ]
+      },
+      "sre4": {
+        "missing": [
+          "sre"
+        ],
+        "extra": [
+          "databases"
+        ]
+      },
+      "sre10": {
+        "missing": [
+          "sre"
+        ],
+        "extra": [
+          "observability"
+        ]
+      },
+      "sre28": {
+        "missing": [
+          "networking"
+        ],
+        "extra": []
+      },
+      "sre30": {
+        "missing": [
+          "sre"
+        ],
+        "extra": [
+          "chaos_engineering"
+        ]
+      }
+    }
+  },
+  "synthetic": {
+    "tp": 24,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.96,
+    "recall": 0.96,
+    "f1": 0.96,
+    "n": 28,
+    "exact": 27,
+    "errors": {
+      "ru6": {
+        "missing": [
+          "accessibility"
+        ],
+        "extra": [
+          "frontend"
+        ]
+      }
+    }
+  },
+  "checks": {
+    "it": {
+      "tp": 45,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "false_events": [],
+    "tech": {
+      "tp": 52,
+      "fp": 8,
+      "fn": 3,
+      "precision": 0.8667,
+      "recall": 0.9455,
+      "f1": 0.9043
+    },
+    "format": {
+      "tp": 21,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "day": {
+      "tp": 38,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "extra_tech_in_summary": {
+      "dc77": [
+        "postgresql"
+      ],
+      "de3": [
+        "python"
+      ],
+      "conf14901": [
+        "kubernetes"
+      ]
+    },
+    "missing_summary": [],
+    "attempts": 56,
+    "failures": 0,
+    "unknown_usage": 0,
+    "tokens": [
+      165227,
+      35754
+    ],
+    "median": 3.0165,
+    "p95": 3.822
+  }
+}

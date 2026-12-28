@@ -1,0 +1,230 @@
+{
+  "all": {
+    "tp": 44,
+    "fp": 8,
+    "fn": 7,
+    "precision": 0.8462,
+    "recall": 0.8627,
+    "f1": 0.8544,
+    "n": 56,
+    "exact": 46,
+    "errors": {
+      "ccc71": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "devops"
+        ]
+      },
+      "dc150": {
+        "missing": [
+          "mobile"
+        ],
+        "extra": []
+      },
+      "dc163": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "backend"
+        ]
+      },
+      "de3": {
+        "missing": [
+          "databases"
+        ],
+        "extra": [
+          "backend"
+        ]
+      },
+      "conf14115": {
+        "missing": [
+          "sre"
+        ],
+        "extra": [
+          "chaos_engineering"
+        ]
+      },
+      "conf14884": {
+        "missing": [],
+        "extra": [
+          "backend"
+        ]
+      },
+      "sre4": {
+        "missing": [
+          "sre"
+        ],
+        "extra": [
+          "databases"
+        ]
+      },
+      "sre6": {
+        "missing": [],
+        "extra": [
+          "sre"
+        ]
+      },
+      "sre10": {
+        "missing": [],
+        "extra": [
+          "devops"
+        ]
+      },
+      "sre28": {
+        "missing": [
+          "networking"
+        ],
+        "extra": []
+      }
+    }
+  },
+  "public": {
+    "tp": 19,
+    "fp": 8,
+    "fn": 7,
+    "precision": 0.7037,
+    "recall": 0.7308,
+    "f1": 0.717,
+    "n": 28,
+    "exact": 18,
+    "errors": {
+      "ccc71": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "devops"
+        ]
+      },
+      "dc150": {
+        "missing": [
+          "mobile"
+        ],
+        "extra": []
+      },
+      "dc163": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "backend"
+        ]
+      },
+      "de3": {
+        "missing": [
+          "databases"
+        ],
+        "extra": [
+          "backend"
+        ]
+      },
+      "conf14115": {
+        "missing": [
+          "sre"
+        ],
+        "extra": [
+          "chaos_engineering"
+        ]
+      },
+      "conf14884": {
+        "missing": [],
+        "extra": [
+          "backend"
+        ]
+      },
+      "sre4": {
+        "missing": [
+          "sre"
+        ],
+        "extra": [
+          "databases"
+        ]
+      },
+      "sre6": {
+        "missing": [],
+        "extra": [
+          "sre"
+        ]
+      },
+      "sre10": {
+        "missing": [],
+        "extra": [
+          "devops"
+        ]
+      },
+      "sre28": {
+        "missing": [
+          "networking"
+        ],
+        "extra": []
+      }
+    }
+  },
+  "synthetic": {
+    "tp": 25,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "n": 28,
+    "exact": 28,
+    "errors": {}
+  },
+  "checks": {
+    "it": {
+      "tp": 45,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "false_events": [],
+    "tech": {
+      "tp": 51,
+      "fp": 10,
+      "fn": 4,
+      "precision": 0.8361,
+      "recall": 0.9273,
+      "f1": 0.8793
+    },
+    "format": {
+      "tp": 21,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "day": {
+      "tp": 38,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "extra_tech_in_summary": {
+      "dc77": [
+        "postgresql"
+      ],
+      "de3": [
+        "python"
+      ]
+    },
+    "missing_summary": [],
+    "attempts": 56,
+    "failures": 0,
+    "unknown_usage": 0,
+    "tokens": [
+      165115,
+      34570
+    ],
+    "median": 3.014,
+    "p95": 3.59
+  }
+}

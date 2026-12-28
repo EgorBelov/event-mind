@@ -1,13 +1,15 @@
 """Офлайн-сводка расхода, раннего отсева и устойчивости. Никаких запросов."""
 
+import csv
 import json
+import sys
 from collections import defaultdict
 
 from eval.topics.accept import METRICS
 from eval.transfer.diagnostics import cost, interval
 from eval.transfer.live import Row, cases
 from eval.transfer.optimizer import GROUPS
-from eval.transfer.search_io import HOME, ceiling
+from eval.transfer.search_io import HOME, ceiling, reserved
 
 
 def report() -> Row:
@@ -18,22 +20,29 @@ def report() -> Row:
     groups: dict[str, list[Row]] = defaultdict(list)
     for r in calls:
         groups[r["key"].split("/")[0]].append(r)
-    spent = json.loads((HOME / "cost.jsonl").read_text().splitlines()[-1])
+    history = [json.loads(line) for line in (HOME / "cost.jsonl").read_text().splitlines()]
+    spent = history[-1]
     summary: Row = {
         "leader": state["leader"],
         "cost": cost(calls),
         "pending": len(events) - 2 * len(calls),
         "peak_estimate_cny": ceiling(calls),
+        "reserved_with_debits": reserved(history, calls),
+        "roles": {k: sum(r["id"] == k for r in calls) for k in ("editor", "diagnosis")},
+        "versions_screened": len(list(HOME.glob("*-metrics.json"))) - 1,
         "latest_balance_check": spent,
         "versions": {},
     }
-    for name in ["D2", *groups]:
+    for name in dict.fromkeys(["D2", *groups]):
         item: Row = {}
-        if name != "D2":
+        if name in groups:
             item["usage_with_editor"] = cost(groups[name])
         path = HOME / f"{name}-metrics.json"
         if path.exists():
             result = json.loads(path.read_text())
+            item["screening"] = {
+                k: result["checks"][k] for k in ("tokens", "attempts", "failures", "median", "p95")
+            }
             item["metrics"] = {g: {m: result[g][m] for m in METRICS} for g in GROUPS}
             item["false_events"] = result["checks"]["false_events"]
             item["error_counts"] = [result["all"][k] for k in ("fp", "fn")]
@@ -41,6 +50,10 @@ def report() -> Row:
     for path in HOME.glob("*-repeat.json"):
         name = path.stem.removesuffix("-repeat")
         pair = json.loads(path.read_text())
+        summary["versions"][name]["stability"] = pair[name]["stability"]
+        summary["versions"][name]["repeat_public"] = {
+            m: pair[name]["all"][1]["public"][m] for m in METRICS
+        }
         summary["versions"][name]["delta_f1_95"] = {
             g: [
                 interval(
@@ -55,5 +68,76 @@ def report() -> Row:
     return summary
 
 
+def table(data: Row) -> None:
+    writer = csv.writer(sys.stdout, delimiter=";", lineterminator="\n")
+    writer.writerow(
+        [
+            "Версия",
+            "Сравнение с",
+            "Точность",
+            "Полнота",
+            "F1",
+            "Реальные, точность",
+            "Реальные, полнота",
+            "Реальные, F1",
+            "Вымышленные, точность",
+            "Вымышленные, полнота",
+            "Вымышленные, F1",
+            "Реальные, точность повторно",
+            "Реальные, полнота повторно",
+            "Реальные, F1 повторно",
+            "Реальные, устойчивость",
+            "Лишние темы",
+            "Пропущенные темы",
+            "Ложные включения",
+            "Ошибки первого прохода",
+            "Медиана, с",
+            "95-й процентиль, с",
+            "Все новые вызовы",
+            "Токены входа",
+            "Токены выхода",
+            "Состояние",
+        ]
+    )
+    state = json.loads((HOME / "state.json").read_text())
+    steps = {v["name"]: v for v in state["history"]}
+    for name, item in data["versions"].items():
+        step = steps.get(name, {})
+        usage = item.get("usage_with_editor", {})
+        group = item.get("metrics", {})
+        checks = item.get("screening", {})
+        status = (
+            "контроль"
+            if name == "D2"
+            else "отклонён"
+            if step.get("reject")
+            else "пропущен до измерения"
+            if step.get("decision")
+            else "промежуточный лидер"
+            if step
+            else "прерван"
+        )
+        values = [group.get(g, {}).get(m, "") for g in GROUPS for m in METRICS]
+        row = [
+            name,
+            step.get("parent", ""),
+            *values,
+            *[item.get("repeat_public", {}).get(m, "") for m in METRICS],
+            item.get("stability", {}).get("public", ""),
+            *item.get("error_counts", ["", ""]),
+            len(item.get("false_events", [])) if checks else "",
+            checks.get("failures", ""),
+            checks.get("median", ""),
+            checks.get("p95", ""),
+            usage.get("attempts", 0),
+            *usage.get("tokens", [0, 0]),
+            status,
+        ]
+        writer.writerow([str(v).replace(".", ",") if isinstance(v, float) else v for v in row])
+
+
 if __name__ == "__main__":
-    print(json.dumps(report(), ensure_ascii=False, indent=2))
+    if "--csv" in sys.argv:
+        table(report())
+    else:
+        print(json.dumps(report(), ensure_ascii=False, indent=2))
