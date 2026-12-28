@@ -48,7 +48,9 @@ def predict(row: Row, raw: Row | None, variant: str, *, saved: bool = False) -> 
 def checked(split: str, data: Row) -> list[Row]:
     meta = data["meta"]
     model = meta.get("model")
-    if model not in (GIGA, DEEPSEEK) or meta != dict(metadata(split, model), model=model):
+    if model not in (GIGA, DEEPSEEK) or meta != dict(
+        metadata(split, model, meta.get("revision", "C")), model=model
+    ):
         raise ValueError("Изменились условия опыта")
     attempts: list[Row] = data["attempts"]
     if {a["id"] for a in attempts} != set(schedule(split, model)):
@@ -166,9 +168,11 @@ def failures(result: Row, variant: str, limit: float) -> list[str]:
 
 def report(directory: Path = ROOT) -> Row:
     batches = {s: json.loads((directory / f"{s}.json").read_text()) for s in ("dev", "transfer")}
-    if batches["dev"]["meta"]["model"] != batches["transfer"]["meta"]["model"]:
-        raise ValueError("В двух частях разные модели")
-    scores = {split: evaluate(split, batches[split]) for split in ("dev", "transfer")}
+    if batches["dev"]["meta"].get("revision") == "D2":
+        batches["independent"] = json.loads((directory / "independent.json").read_text())
+    if len({(d["meta"].get("revision"), d["meta"]["model"]) for d in batches.values()}) != 1:
+        raise ValueError("Смешаны опыты")
+    scores = {split: evaluate(split, batches[split]) for split in batches}
     return {
         "scores": scores,
         "misses": {

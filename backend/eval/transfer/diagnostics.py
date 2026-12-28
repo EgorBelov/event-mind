@@ -46,9 +46,12 @@ def cost(runs: list[Row]) -> Row:
 
 
 def diagnose(data: Row) -> Row:
-    rows = cases("transfer")
-    attempts = checked("transfer", data)
-    results = evaluate("transfer", data)
+    split = data["meta"]["split"]
+    if split not in ("transfer", "independent"):
+        raise ValueError(split)
+    rows = cases(split)
+    attempts = checked(split, data)
+    results = evaluate(split, data)
     out: Row = {
         "cost": {
             arm: cost([a for a in attempts if a["id"].split("/")[1] == arm])

@@ -61,6 +61,33 @@ topic_evidence — подтверждение каждой темы на язы�
 точную цитату о содержании. Если опоры нет, не добавляй тему. Для не-событий
 и не-IT верни пустые topics и topic_evidence.""",
 )
+# D2 меняет только указание о выборе тем. Форму ответа, остальную задачу и
+# извлечение технологий оставляем как в C. Нет соответствий между словами и кодами.
+_SECTION = "Для IT-события выдели самостоятельные предметы обучения."
+_DIRECTIONS = TRIAL.split("topics: ", 1)[1].splitlines()[0]
+DISCIPLINE = TRIAL.replace(f"topics: {_DIRECTIONS}", "").replace(
+    TRIAL[TRIAL.index(_SECTION) : TRIAL.index("tech_stack —")],
+    """Сначала оцени содержание программы без оглядки на рубрики каталога.
+Чему конкретно учат, какой технический навык или принцип объясняют? Если есть
+только общественный, экономический или организационный разговор о технологиях,
+но нет технического содержания и не учат создавать ИТ-продукт, оставь topics пустым.
+Для каждого самостоятельного результата обучения мысленно подбери дисциплину
+университетского курса. Определи её по действиям слушателя, даже когда название
+дисциплины прямо не написано. Фон, аудитория, объект работы, платформа, метод,
+примеры и смежные эффекты сами по себе не являются результатами обучения.
+Выбери одну область, которая лучше всего объясняет программу целиком. Вторая
+допустима только если для неё обещано отдельное обучение и можно привести
+другой фрагмент о нём. Несколько шагов одной работы остаются одной темой.
+Если весь курс посвящён самому языку программирования или сообществу языка,
+его название в нижнем регистре и есть тема. Язык примеров темой не является.
+Не добавляй того, что автор исключил или лишь сравнил с предметом встречи.
+Теперь укажи для выбранного предмета краткий общепринятый английский код
+области в snake_case. Если подходящей рубрики нет, создай её. Ближайшая из
+перечисленных не годится, если она меняет предмет. Возможные коды без приоритета:
+"""
+    + _DIRECTIONS
+    + ".\n",
+)
 PROMPTS = {"base": CONTROL, "trial": TRIAL}
 SCHEMAS: dict[str, type[NormalizedEvent]] = {"base": NormalizedEvent, "trial": SupportedEvent}
 
@@ -68,6 +95,8 @@ SCHEMAS: dict[str, type[NormalizedEvent]] = {"base": NormalizedEvent, "trial": S
 def cases(split: str) -> list[Row]:
     if split == "dev":
         return list(json.loads(CASES.read_text())["dev"])
+    if split == "independent":
+        return list(json.loads((ROOT / "independent.json").read_text()))
     if split != "transfer":
         raise ValueError(split)
     return list(json.loads((ROOT / "cases.json").read_text()))
@@ -89,9 +118,17 @@ def schedule(split: str, model: str = GIGA) -> list[str]:
     ]
 
 
-def messages(row: Row, arm: str) -> list[LLMMessage]:
+def prompts(revision: str) -> dict[str, str]:
+    if revision == "C":
+        return PROMPTS
+    if revision == "D2":
+        return {"base": CONTROL, "trial": DISCIPLINE}
+    raise ValueError(revision)
+
+
+def messages(row: Row, arm: str, revision: str = "C") -> list[LLMMessage]:
     return [
-        LLMMessage(role="system", content=PROMPTS[arm]),
+        LLMMessage(role="system", content=prompts(revision)[arm]),
         LLMMessage(
             role="user",
             content=norm._USER_PROMPT.format(
@@ -103,8 +140,11 @@ def messages(row: Row, arm: str) -> list[LLMMessage]:
     ]
 
 
-def metadata(split: str, model: str = GIGA) -> Row:
+def metadata(split: str, model: str = GIGA, revision: str = "C") -> Row:
+    if revision == "D2" and model != DEEPSEEK or split == "independent" and revision != "D2":
+        raise ValueError("Эта комбинация не была запланирована")
     return {
+        **({"revision": revision} if revision != "C" else {}),
         "split": split,
         "temperature": 0.0,
         "data": digest(json.dumps(cases(split), sort_keys=True)),
@@ -112,7 +152,7 @@ def metadata(split: str, model: str = GIGA) -> Row:
         "user": digest(norm._USER_PROMPT),
         "arms": {
             arm: [digest(p), digest(json.dumps(SCHEMAS[arm].model_json_schema()))]
-            for arm, p in PROMPTS.items()
+            for arm, p in prompts(revision).items()
         },
     }
 
@@ -124,7 +164,9 @@ def retry_after(exc: BaseException) -> int:
     return int(value) if value.isascii() and value.isdigit() and len(value) <= 9 else 0
 
 
-async def run(split: str, dest: Path, spacing: float = 0, *, provider: str = "gigachat") -> None:
+async def run(
+    split: str, dest: Path, spacing: float = 0, *, provider: str = "gigachat", revision: str = "C"
+) -> None:
     settings = Settings()
     if settings.llm_provider != provider or settings.llm_model != MODELS[provider]:
         raise ValueError("Провайдер или модель не совпадают с протоколом")
@@ -133,12 +175,18 @@ async def run(split: str, dest: Path, spacing: float = 0, *, provider: str = "gi
         raise ValueError("Нет ключа выбранного провайдера")
     chain = create_llm_chain(settings)
     model = settings.llm_model
-    meta = dict(metadata(split, model), model=model)
+    meta = dict(metadata(split, model, revision), model=model)
     data: Row = {"meta": meta, "attempts": []}
     if dest.exists():
         data = json.loads(dest.read_text())
         if data["meta"] != meta:
             raise ValueError("Условия изменились")
+    elif revision == "D2" and split != "independent":
+        # Только сохранённый контроль той же модели с неизменными входами и v5.
+        old = json.loads((ROOT / "deepseek" / f"{split}.json").read_text())
+        if old["meta"] != dict(metadata(split, model), model=model):
+            raise ValueError("Изменился исходный опыт")
+        data["attempts"] = [a for a in old["attempts"] if "/base/" in a["id"]]
     index = {r["id"]: r for r in cases(split)}
     next_start = perf_counter()
 
@@ -159,7 +207,7 @@ async def run(split: str, dest: Path, spacing: float = 0, *, provider: str = "gi
             with get_usage_metadata_callback() as cb:
                 try:
                     value = await chain.structured_output_result(
-                        messages(index[key], arm), SCHEMAS[arm], temperature=0.0
+                        messages(index[key], arm, revision), SCHEMAS[arm], temperature=0.0
                     )
                     if value.provider != settings.llm_identity:
                         raise ValueError("Ответ другого провайдера")
@@ -209,9 +257,12 @@ async def run(split: str, dest: Path, spacing: float = 0, *, provider: str = "gi
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("split", choices=["dev", "transfer"])
+    parser.add_argument("split", choices=["dev", "transfer", "independent"])
     parser.add_argument("output", type=Path)
     parser.add_argument("--spacing", type=float, default=0, help="Секунд между началами попыток")
     parser.add_argument("--provider", choices=MODELS, default="gigachat")
+    parser.add_argument("--revision", choices=["C", "D2"], default="C")
     args = parser.parse_args()
-    asyncio.run(run(args.split, args.output, args.spacing, provider=args.provider))
+    asyncio.run(
+        run(args.split, args.output, args.spacing, provider=args.provider, revision=args.revision)
+    )
