@@ -1,0 +1,202 @@
+{
+  "all": {
+    "tp": 44,
+    "fp": 6,
+    "fn": 7,
+    "precision": 0.88,
+    "recall": 0.8627,
+    "f1": 0.8713,
+    "n": 56,
+    "exact": 48,
+    "errors": {
+      "dc127": {
+        "missing": [
+          "accessibility"
+        ],
+        "extra": []
+      },
+      "dc150": {
+        "missing": [
+          "mobile"
+        ],
+        "extra": []
+      },
+      "dc163": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "backend"
+        ]
+      },
+      "de3": {
+        "missing": [
+          "databases"
+        ],
+        "extra": [
+          "backend"
+        ]
+      },
+      "ru6": {
+        "missing": [
+          "accessibility",
+          "networking"
+        ],
+        "extra": [
+          "network_routing",
+          "web_accessibility"
+        ]
+      },
+      "conf14884": {
+        "missing": [],
+        "extra": [
+          "mlops"
+        ]
+      },
+      "conf14901": {
+        "missing": [],
+        "extra": [
+          "architecture"
+        ]
+      },
+      "sre28": {
+        "missing": [
+          "networking"
+        ],
+        "extra": []
+      }
+    }
+  },
+  "public": {
+    "tp": 21,
+    "fp": 4,
+    "fn": 5,
+    "precision": 0.84,
+    "recall": 0.8077,
+    "f1": 0.8235,
+    "n": 28,
+    "exact": 21,
+    "errors": {
+      "dc127": {
+        "missing": [
+          "accessibility"
+        ],
+        "extra": []
+      },
+      "dc150": {
+        "missing": [
+          "mobile"
+        ],
+        "extra": []
+      },
+      "dc163": {
+        "missing": [
+          "networking"
+        ],
+        "extra": [
+          "backend"
+        ]
+      },
+      "de3": {
+        "missing": [
+          "databases"
+        ],
+        "extra": [
+          "backend"
+        ]
+      },
+      "conf14884": {
+        "missing": [],
+        "extra": [
+          "mlops"
+        ]
+      },
+      "conf14901": {
+        "missing": [],
+        "extra": [
+          "architecture"
+        ]
+      },
+      "sre28": {
+        "missing": [
+          "networking"
+        ],
+        "extra": []
+      }
+    }
+  },
+  "synthetic": {
+    "tp": 23,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.92,
+    "recall": 0.92,
+    "f1": 0.92,
+    "n": 28,
+    "exact": 27,
+    "errors": {
+      "ru6": {
+        "missing": [
+          "accessibility",
+          "networking"
+        ],
+        "extra": [
+          "network_routing",
+          "web_accessibility"
+        ]
+      }
+    }
+  },
+  "checks": {
+    "it": {
+      "tp": 44,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9778,
+      "f1": 0.9888
+    },
+    "false_events": [],
+    "tech": {
+      "tp": 47,
+      "fp": 9,
+      "fn": 8,
+      "precision": 0.8393,
+      "recall": 0.8545,
+      "f1": 0.8468
+    },
+    "format": {
+      "tp": 21,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "day": {
+      "tp": 37,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9737,
+      "f1": 0.9867
+    },
+    "extra_tech_in_summary": {
+      "conf14901": [
+        "kubernetes"
+      ]
+    },
+    "missing_summary": [
+      "dc127"
+    ],
+    "attempts": 56,
+    "failures": 0,
+    "unknown_usage": 0,
+    "tokens": [
+      159963,
+      35423
+    ],
+    "median": 3.0255,
+    "p95": 3.886
+  }
+}

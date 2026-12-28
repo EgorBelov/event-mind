@@ -158,6 +158,12 @@ async def propose(
                 "чрезмерно узких подразделов и слишком широких зонтичных терминов",
             )
 
+        request += (
+            "\nПроблема на повторах: чрезмерно строгий критерий отдельного обучения "
+            "снижает полноту и отбрасывает технические дискуссии и разборы опыта. "
+            "Сохрани их при наличии конкретного технического вопроса, избегая расширения "
+            "числа соседних дисциплин. Стабильность требует одинаковой глубины рубрик."
+        )
         if mode == "field":
             request = request.replace(
                 "только короткую новую вставку на русском в начало правил определения "
@@ -256,6 +262,17 @@ async def search(j: Journal) -> None:
             "reject": reasons,
             "below": floor(stats),
         }
+        if not floor(stats) and reasons:
+            from eval.transfer.confirm import check
+            from eval.transfer.repeat import repeat
+
+            await repeat(j, name)
+            reports = {
+                s: await check(j, name, spec, s, part, False)
+                for s, part in {**datasets, "dev": cases("dev")}.items()
+            }
+            locked(HOME / f"{name}-dev.json", reports)
+            entry["diagnostics"] = {s: v["reasons"] for s, v in reports.items()}
         if not reasons and not floor(stats):
             from eval.transfer.confirm import confirm
 
