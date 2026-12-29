@@ -35,6 +35,7 @@ def ledger(home: Path = DIR) -> Row:
         seen.add(key)
         if req["role"] == "editor":
             name = key.split("/")[2]
+        name = req.get("version", name)
         data = versions.setdefault(
             name,
             {
@@ -121,7 +122,7 @@ def comparison(home: Path = DIR) -> None:
         for item in data["history"]:
             name = item["name"]
             for path in sorted(home.glob(f"{name}-*.json")):
-                if path.stem.endswith("-frozen"):
+                if path.stem.endswith(("-frozen", "-idea")):
                     continue
                 report = json.loads(path.read_text())
                 for n, m in enumerate(report["metrics"]):

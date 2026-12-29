@@ -39,6 +39,8 @@ def cost(item: Row, multiplier: int = 2) -> int:
 
 
 class Session(Journal):
+    version: str = "s0000"
+
     def __init__(self) -> None:
         super().__init__(home=DIR)
         # Общий потолок журнала не пересчитывается при повторных запусках.
@@ -133,6 +135,7 @@ class Session(Journal):
                         **signature,
                         "user": payloads[uid],
                         "utc": now.isoformat(),
+                        "version": self.version,
                         "multiplier": multiplier,
                     },
                 )

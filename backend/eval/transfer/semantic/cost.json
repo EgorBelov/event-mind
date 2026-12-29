@@ -300,15 +300,116 @@
       "failures": [],
       "upper_micro_cny": 118786,
       "median_seconds": 1.168
+    },
+    "s0019": {
+      "calls": {
+        "editor": 1,
+        "extract": 40,
+        "map": 40,
+        "judge": 46
+      },
+      "tokens": [
+        188287,
+        46947
+      ],
+      "failures": [],
+      "upper_micro_cny": 376075,
+      "median_seconds": 2.251
+    },
+    "s0020": {
+      "calls": {
+        "editor": 1,
+        "map": 40,
+        "isolated": 40,
+        "judge": 4
+      },
+      "tokens": [
+        61139,
+        5770
+      ],
+      "failures": [],
+      "upper_micro_cny": 84219,
+      "median_seconds": 1.02
+    },
+    "s0021": {
+      "calls": {
+        "editor": 1,
+        "extract": 40,
+        "map": 34,
+        "judge": 39
+      },
+      "tokens": [
+        174285,
+        42813
+      ],
+      "failures": [],
+      "upper_micro_cny": 345537,
+      "median_seconds": 2.295
+    },
+    "s0022": {
+      "calls": {
+        "editor": 1,
+        "map": 40,
+        "isolated": 40
+      },
+      "tokens": [
+        64040,
+        8437
+      ],
+      "failures": [],
+      "upper_micro_cny": 97788,
+      "median_seconds": 1.038
+    },
+    "s0023": {
+      "calls": {
+        "map": 33
+      },
+      "tokens": [
+        22376,
+        1522
+      ],
+      "failures": [],
+      "upper_micro_cny": 28464,
+      "median_seconds": 0.999
+    },
+    "s0024": {
+      "calls": {
+        "editor": 1,
+        "extract": 40,
+        "map": 40,
+        "judge": 46
+      },
+      "tokens": [
+        188465,
+        44317
+      ],
+      "failures": [],
+      "upper_micro_cny": 365733,
+      "median_seconds": 2.156
+    },
+    "s0025": {
+      "calls": {
+        "editor": 1,
+        "extract": 40,
+        "map": 39,
+        "judge": 20
+      },
+      "tokens": [
+        172684,
+        45286
+      ],
+      "failures": [],
+      "upper_micro_cny": 353828,
+      "median_seconds": 2.3765
     }
   },
-  "calls": 2348,
+  "calls": 3015,
   "pending": [],
   "tokens": [
-    2457970,
-    871221
+    3329246,
+    1066313
   ],
-  "upper_micro_cny": 6182854,
+  "upper_micro_cny": 7834498,
   "rejected_against_parent": {
     "s0001": [
       "0/tech/precision",
@@ -450,6 +551,27 @@
     ],
     "s0018": [
       "0/isolated/f1",
+      "1/isolated/f1"
+    ],
+    "s0019": [
+      "0/tech/recall",
+      "1/tech/recall"
+    ],
+    "s0020": [
+      "0/isolated/f1",
+      "1/isolated/f1"
+    ],
+    "s0021": [
+      "0/tech/recall",
+      "1/tech/recall"
+    ],
+    "s0022": [
+      "0/isolated/f1"
+    ],
+    "s0023": [
+      "0/tech/recall",
+      "0/isolated/f1",
+      "1/tech/recall",
       "1/isolated/f1"
     ]
   }

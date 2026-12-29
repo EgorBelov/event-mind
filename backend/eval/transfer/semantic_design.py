@@ -172,3 +172,40 @@ DESIGN.update(
     card="Сначала определи объект инженерной работы, затем предмет и отдельные занятия.",
     spotlight="Вынеси главный предмет и самостоятельные занятия перед деталями программы.",
 )
+
+IDENTITY = """
+tech_stack — собственные короткие названия технологий. Учитывай также представленные
+в работе авторские системы. При наличии полного имени и сокращения используй краткое
+авторское обозначение. Функции, внутренние детали системы, подходы и просто обсуждавшиеся
+альтернативы не добавляй. Отделяй имена от пояснений. Для предмета занятия опиши общую
+задачу своими словами, без собственных имён, оставь конкретные детали в discussion.
+"""
+
+
+class Identity(BaseModel):
+    goal: str
+    program: LessonPlan | None = Field(description="Программа именно ИТ-мероприятия, иначе null")
+    discussion: list[str]
+    tools: list[str]
+
+
+class Protocol(BaseModel):
+    engineering_object: str | None
+    goal: str
+    discussion: list[str]
+    program: LessonPlan | None
+    tools: list[str]
+
+
+class Syllabus(BaseModel):
+    topics: list[FieldChoice] = Field(
+        description="Коды дисциплин, для которых это занятие входит в основную программу"
+    )
+
+
+EXTRA.update(identity=Identity, protocol=Protocol, syllabus=Syllabus)
+DESIGN.update(
+    identity="Вынеси названия технологий в отдельный список и опиши предмет независимо от них.",
+    protocol="Раздели доказательства результата и сведения о средствах работы.",
+    syllabus="Выбирай дисциплину по тому, какие задачи ожидаются от выпускника курса.",
+)

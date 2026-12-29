@@ -111,7 +111,68 @@ def better(new: Row, old: Row) -> bool:
     return rank(new) > rank(old)
 
 
+def cross(state: Row) -> Row | None:
+    """Проверка взаимодействия. Не подменяет сравнение с лидером и D2."""
+    if state["problem"] != "external" or not state["stale"] or state["history"][-1].get("cross"):
+        return None
+    history = state["history"]
+    trials = {
+        v["name"]: load(DIR / f"{v['name']}-external.json")
+        for v in history
+        if v["reasons"] != ["duplicate"]
+    }
+    eligible = {k: r for k, r in trials.items() if not any(d["failed"] for d in r["details"])}
+    clean = {
+        k: r
+        for k, r in eligible.items()
+        if not any(d["final"]["checks"]["false_events"] for d in r["details"])
+    }
+    if not clean:
+        return None
+
+    def worst_f1(r: Row, stage: str) -> float:
+        return min(float(m[stage][g]["f1"] or 0) for m in r["metrics"] for g in GROUPS)
+
+    if not any(h["spec"].get("map_catalog") for h in history):
+        base = max(clean, key=lambda k: worst_f1(clean[k], "final"))
+        return {
+            "spec": {**load(DIR / f"{base}.json"), "map_catalog": True},
+            "cross": [base],
+            "stage": "interaction",
+            "mechanism": "Открытая иерархия дисциплин вместо плоского списка",
+            "hypothesis": "Сопоставимый масштаб областей при сохранении инструкции и содержания",
+        }
+    first = max(clean, key=lambda k: (minimum(clean[k], "extract"), worst_f1(clean[k], "extract")))
+    for criterion in ("final", "isolated"):
+        second = max(
+            eligible,
+            key=lambda k: (worst_f1(eligible[k], criterion), minimum(eligible[k], criterion)),
+        )
+        a, b = (load(DIR / f"{v}.json") for v in (first, second))
+        spec = {
+            **{k: v for k, v in a.items() if k.startswith("extract")},
+            **{k: v for k, v in b.items() if k.startswith("map")},
+        }
+        if not any(h["spec"] == spec for h in history):
+            return {
+                "spec": spec,
+                "cross": [first, second],
+                "stage": "interaction",
+                "mechanism": "Проверка взаимодействия двух измеренных компонентов",
+                "hypothesis": "Замена рубрикатора при неизменном извлечении: " + criterion,
+            }
+    return None
+
+
 async def propose(j: Session, state: Row, name: str) -> Row:
+    path = DIR / f"{name}-idea.json"
+    if path.exists():
+        return dict(load(path))
+    if not (DIR / f"{name}.json").exists():
+        paired = cross(state)
+        if paired:
+            locked(path, paired)
+            return paired
     leader = state["leader"]
     current = load(DIR / f"{leader}.json")
     r = load(DIR / f"{leader}-{state['problem']}.json")
@@ -120,7 +181,7 @@ async def propose(j: Session, state: Row, name: str) -> Row:
         if minimum(r, "extract") <= minimum(r, "isolated") or "false_events" in r["reasons"]
         else "map"
     )
-    if state["stale"] % 2:
+    if sum(not h.get("cross") for h in state["history"][-state["stale"] :]) % 2 and state["stale"]:
         stage = "map" if stage == "extract" else "extract"
     past = [x for x in state["history"] if x.get("stage") == stage]
     methods = MECHANISMS[stage]
@@ -132,97 +193,63 @@ async def propose(j: Session, state: Row, name: str) -> Row:
         "diagnostics": summary(r),
         "guards": [s for s in r["reasons"] if "/" not in s],
     }
-    mode = ""
+    # Смена представления не зависит от номера эксперимента.
+    modes = (
+        ["identity", "protocol", "card", "spotlight"]
+        if stage == "extract"
+        else ["syllabus", "discipline", "index", "course"]
+    )
+    recent = [v["spec"].get(stage + "_mode") for v in reversed(past)]
+    mode = max(modes, key=lambda m: recent.index(m) if m in recent else len(recent))
+    task["structure"] = DESIGN[mode]
     if past:
-        modes = (
-            ("program", "curriculum", "brief")
-            if stage == "extract"
-            else ("hierarchy", "contract", "projection")
-        )
-        mode = modes[(len(past) - 1) % len(modes)]
-        if len(past) >= 3:
-            task["last_rejected_or_tried"] = (
-                summary(load(DIR / f"{past[-1]['name']}-{state['problem']}.json"))
-                if (DIR / f"{past[-1]['name']}-{state['problem']}.json").exists()
-                else {}
-            )
-            task["requirements"] = (
-                "Сначала проверь технический характер встречи. Не дроби решение на части. "
-                "Объясни, почему предыдущее решение ошибалось."
-            )
-        task["structure"] = {
-            "brief": "Сначала дата, формат, tech_stack и краткое содержание, "
-            "затем техническая программа technical_agenda. Различай "
-            "самостоятельные занятия и шаги одного занятия.",
-            "projection": "Только предметы и результаты, без деталей и инструментов. "
-            "Верни unit и code. Определи масштаб по месту в учебном плане.",
-            "program": "Внутри самостоятельных блоков units есть "
-            "supporting_details для шагов. До них проверь technical_result.",
-            "curriculum": "Отдели промежуточные вопросы discussion "
-            "от самостоятельных результатов units.",
-            "hierarchy": "Для группы связанных вопросов строится "
-            "путь specialization, code дисциплины, parent.",
-            "contract": "Сопоставь навык с ближайшей областью каталога. "
-            "Обоснуй новую область расхождением с каталогом.",
-        }[mode]
-    if len(state["history"]) >= 14:
-        trials = [v for v in state["history"][14:] if v.get("stage") == stage]
-        options: tuple[str, ...] = (
-            ("agenda", "abstract", "sections") if stage == "extract" else ("index", "course")
-        )
-        mode = options[len(trials) % len(options)]
-        task["structure"] = DESIGN[mode]
-        task["requirements"] = (
-            "Нужен новый принцип. Избегай условий о смене состояния, повторных мысленных "
-            "проходах и перечисления кандидатов. Важнее предмет всего занятия, чем "
-            "способ рассказа. Не смешивай техническое и организационное. Сформулируй "
-            "короткую инструкцию. Без analysis, в topics только unit и code. "
-            "Размер дисциплины должен быть сопоставим с областью учебного курса."
-        )
-    if len(state["history"]) >= 17:
-        trials = [v for v in state["history"][17:] if v.get("stage") == stage]
-        options = (
-            ("outline", "contribution", "abstract", "sections")
-            if stage == "extract"
-            else ("discipline", "index", "course")
-        )
-        mode = options[len(trials) % len(options)]
-        task["structure"] = DESIGN[mode]
-        if mode in {"outline", "contribution"}:
-            task["requirements"] = (
-                "Новая схема: вместо units есть program (null вне технической встречи), "
-                "main (предмет всего доклада) и additional (самостоятельные занятия). "
-                "Сохрани многотемные программы. Предварительный список кандидатов не нужен. "
-                "Дай короткое операционное определение самостоятельной части."
-            )
-        elif mode == "discipline":
-            task["requirements"] = (
-                "Дисциплина между общим полем broad_field и "
-                "частным вопросом particular_question. В code ставь общепринятый код дисциплины. "
-                "Укажи, как различать близкие области."
-            )
-    if len(state["history"]) >= 19 and stage == "extract":
-        variants = [v for v in state["history"][19:] if v.get("stage") == stage]
-        mode = ("card", "spotlight")[len(variants) % 2]
-        task["structure"] = DESIGN[mode]
+        previous = DIR / f"{past[-1]['name']}-{state['problem']}.json"
+        if previous.exists():
+            task["last_rejected_or_tried"] = summary(load(previous))
+    if stage == "extract":
         task["requirements"] = (
             "Контракт изменён. Вместо units укажи program с main (общий предмет встречи) "
             "и additional (другие самостоятельные занятия) либо null для не-ИТ или не-событий. "
-            "Предмет передай как обобщённую инженерную задачу, без названий конкретных решений. "
-            "Результат объясняет задачу. Инструменты и детали уже есть в других полях. "
-            "Уточни, как проверить существование технического содержания и отделить "
-            "исследование от его частей. Предложи новый принцип, не повторяй прошлые гипотезы."
+            "Сама задача формулируется независимо от подхода. Выбери новый способ отделить "
+            "самостоятельные предметы от деталей и проверить достаточность доказательств. "
+            "Сохрани названия изучаемых или используемых технологий в tech_stack. "
+            "Не требуй дополнительных полей."
         )
+    else:
+        task["requirements"] = (
+            "Код обозначает область университетского курса, классифицируй по сути задачи. "
+            "Различай близкие области. Не вводи условие об изменении состояния. "
+            "Нужны только поля unit и code, никакой фиксированной кратности."
+        )
+    # При возобновлении текущей заявки восстанавливаем из журнала точный запрос редактора.
+    stored = next(
+        (v for k, v in j.done.items() if k.startswith(f"editor/0/{name}/") and v["answer"]), None
+    )
+    if stored and (DIR / f"{name}.json").exists():
+        spec = load(DIR / f"{name}.json")
+        changed = [
+            s
+            for s in ("extract", "map")
+            if any(spec.get(s + x) != current.get(s + x) for x in ("", "_mode", "_view"))
+        ]
+        if len(changed) != 1:
+            raise Pause("Изменились оба компонента либо повторена схема")
+        return {
+            "spec": spec,
+            "stage": changed[0],
+            "mechanism": stored["answer"]["mechanism"],
+            "hypothesis": stored["answer"]["diagnosis"],
+        }
     result = (
         await j.batch("editor", 0, EDITOR, Idea, {name: json.dumps(task, ensure_ascii=False)})
     )[name]["answer"]
     if not result:
         raise Pause("Редактор не вернул гипотезу")
     spec = {**current, stage: result["instruction"], stage + "_view": result["view"]}
-    if mode in DESIGN:
-        spec[stage + "_view"] = ""
-    if mode:
-        spec[stage + "_mode"] = mode
+    if stage == "map":
+        spec["map_catalog"] = True
+    spec[stage + "_view"] = ""
+    spec[stage + "_mode"] = mode
     return {
         "spec": spec,
         "stage": stage,
@@ -304,8 +331,10 @@ async def search(j: Session) -> None:
         if state.get("pending_human"):
             raise Pause("Нужна независимая оценка людей")
         name = f"s{len(state['history']):04}"
+        j.version = name
         leader = state["leader"]
         idea = await propose(j, state, name) if leader else {"spec": BASE}
+        locked(DIR / f"{name}-idea.json", idea)
         spec = idea["spec"]
         locked(DIR / f"{name}.json", spec)
         record = {"name": name, "parent": leader, **idea}

@@ -7,7 +7,8 @@ from pydantic import BaseModel, Field, create_model
 
 from eval.transfer.iterate import INTRO
 from eval.transfer.live import _DIRECTIONS, DISCIPLINE, Row, SupportedEvent, messages
-from eval.transfer.semantic_design import CONTENT, ENGINEERING, EXTRA, PROGRAM
+from eval.transfer.semantic_catalog import OPEN, build
+from eval.transfer.semantic_design import CONTENT, ENGINEERING, EXTRA, IDENTITY, PROGRAM
 from eval.transfer.semantic_io import Session
 
 
@@ -171,7 +172,7 @@ def shape(stage: str, view: str, mode: str = "") -> type[BaseModel]:
                 if k not in ("topics", "topic_evidence")
             }
         )
-    if mode in {"brief", "agenda"}:
+    if mode in {"brief", "agenda", "identity"}:
         first_keys = ["date", "format", "tech_stack", "summary"]
         fields = {**{k: fields[k] for k in first_keys}, **fields}
     return create_model("Content" if first else "Catalog", **fields)
@@ -212,6 +213,8 @@ async def run(j: Session, rows: list[Row], refs: Row, spec: Row, n: int) -> Row:
         intro = PROGRAM
     if spec.get("extract_mode") in ("card", "spotlight"):
         intro = PROGRAM + ENGINEERING
+    if spec.get("extract_mode") in ("identity", "protocol"):
+        intro = PROGRAM + ENGINEERING.split("tech_stack:")[0] + IDENTITY
     a = await j.batch(
         "extract",
         n,
@@ -221,17 +224,21 @@ async def run(j: Session, rows: list[Row], refs: Row, spec: Row, n: int) -> Row:
     )
     content = {r["id"]: clean(r, a[r["id"]]["answer"] or {}) for r in rows}
 
+    catalog = SECOND
+    if spec.get("map_catalog"):
+        catalog = OPEN + await build(j) + "\n"
+
     async def classify(role: str, values: Row) -> Row:
         return await j.batch(
             role,
             n,
-            SECOND + spec["map"],
+            catalog + spec["map"],
             shape("map", spec["map_view"], spec.get("map_mode", "")),
             {k: json.dumps(v, ensure_ascii=False) for k, v in values.items()},
         )
 
     material = content
-    if spec.get("map_mode") == "index":
+    if spec.get("map_mode") in {"index", "syllabus"}:
         material = {
             k: {"units": [{"subject": u["subject"]} for u in a["units"]]}
             for k, a in content.items()
