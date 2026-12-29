@@ -99,6 +99,14 @@ async def compute(j: Session, rows: list[Row], spec: Row, n: int) -> Row:
     texts = inputs(rows)
     base = await j.batch("D2", n, DISCIPLINE, SupportedEvent, texts)
     method = spec["method"]
+    from eval.transfer.teaching import METHOD, teach_predict
+
+    if method == "stack":
+        from eval.transfer.stacking import stack
+
+        return await stack(j, rows, spec, n)
+    if method in METHOD:
+        return await teach_predict(j, texts, base, spec, n, rows)
     if method == "appeal":
         from eval.transfer.appeal import appeal
 

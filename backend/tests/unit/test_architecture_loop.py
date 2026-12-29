@@ -95,7 +95,9 @@ async def test_replay_architectures(monkeypatch):
 
     for h in load(DIR / "research.json")["history"]:
         name = h["name"]
-        if "retriev" in h["method"] and not os.getenv("Q2I_ENCODER"):
+        if ("retriev" in h["method"] or h["method"] == "neighbors") and not os.getenv(
+            "Q2I_ENCODER"
+        ):
             continue
         report = load(DIR / f"{name}-wide.json")
         runs = [
@@ -140,3 +142,23 @@ def test_audit_has_no_model_identifiers_or_scores():
             assert set(json.loads(r["user"])) == {"source", "meaning", "options"}
             seen += 1
     assert seen >= 44
+
+
+def test_reference_and_teaching_folds():
+    from eval.transfer.teaching import folds, training
+
+    left, right = folds()
+    assert len(left) == 44 and len(right) == 48
+    for target, expected in [(left, right), (right, left)]:
+        for row in target:
+            assert training(row) == expected
+    labels = load(DIR / "reference-ru.json")["items"]
+    audit = load(DIR / "uncertainty.json")
+    assert set(labels) == set(audit["rejected"] + audit["unstable_reference"])
+
+
+def test_weight_features_independent_of_names():
+    from eval.transfer.stacking import features
+
+    for mode in ("agreement", "rank", "size"):
+        assert features([["x", "y"], ["y"]], "y", mode) == features([["a", "b"], ["b"]], "b", mode)

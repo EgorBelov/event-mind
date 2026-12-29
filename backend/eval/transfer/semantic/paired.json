@@ -43,6 +43,28 @@
       "fraction_at_least_three_points": 0.2681
     }
   },
+  "a0058": {
+    "development": {
+      "size": 46,
+      "resamples": 10000,
+      "seed": 42,
+      "worst_gain_95": [
+        -0.10266377614722286,
+        0.10468045112781947
+      ],
+      "fraction_at_least_three_points": 0.2975
+    },
+    "wide": {
+      "size": 22,
+      "resamples": 10000,
+      "seed": 42,
+      "worst_gain_95": [
+        -0.04749743974476621,
+        0.27202162970042254
+      ],
+      "fraction_at_least_three_points": 0.8399
+    }
+  },
   "s0023": {
     "development": {
       "size": 46,

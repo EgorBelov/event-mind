@@ -16,8 +16,11 @@ from eval.transfer.semantic_graph import choose, graphs
 from eval.transfer.semantic_io import DIR, Session, digest
 from eval.transfer.semantic_loop import check, load, sealed
 from eval.transfer.semantic_score import score
+from eval.transfer.teaching import METHOD
 
 EXTENSIONS = {
+    **METHOD,
+    "stack": "Обучаемое объединение прогнозов трёх экспертов",
     "gated": "Классификация после независимого допуска технических программ",
     "contrast": "Сопоставь исходную программу с независимым заданием и конкурирующим занятием",
     "dispatch": "Маршрутизация кратких карточек, исследований и разных занятий",
@@ -103,6 +106,41 @@ async def proposal(j: Session, state: Row, name: str, method: str) -> Row:
         "instruction_goal": "Напиши новую инструкцию специально для experiment и "
         "method. Объясни, когда анонс не технический.",
     }
+    if method == "stack":
+        used = [load(DIR / (h["name"] + ".json"))["mode"] for h in history if h["method"] == method]
+        options = [mode for mode in ("agreement", "rank", "size") if mode not in used]
+        if not options:
+            raise Pause("Проверены признаки объединения")
+        task["experiment"] = "Выбери признаки из вариантов: " + ", ".join(options)
+        instruction = """Проанализируй ошибки классификации. Выбери признаки логистической
+регрессии для объединения предложенных дисциплин по оценкам трёх семантических
+моделей, объясни гипотезу. В instruction верни только выбранный вариант из experiment.
+agreement — совпадение голосов, rank дополнительно учитывает позиции тем, size также
+учитывает размеры списков. Начинай с наиболее простых вариантов."""
+        a = (
+            await j.batch(
+                "editor", 0, instruction, Proposal, {name: json.dumps(task, ensure_ascii=False)}
+            )
+        )[name]["answer"]
+        if not a:
+            raise Pause("Нет решения")
+        mode = a["instruction"] if a["instruction"] in options else options[0]
+
+        def best_instruction(m: str) -> str:
+            candidate = max(
+                (h for h in history if h["method"] == m and h["full"]), key=lambda h: h["worst"]
+            )
+            return str(load(DIR / (candidate["name"] + ".json"))["instruction"])
+
+        spec = {
+            "method": method,
+            **a,
+            "mode": mode,
+            "subject": best_instruction("gated"),
+            "routed": best_instruction("dispatch"),
+        }
+        locked(path, spec)
+        return spec
     idea = (
         await j.batch("editor", 0, EDITOR, Proposal, {name: json.dumps(task, ensure_ascii=False)})
     )[name]["answer"]
@@ -224,7 +262,14 @@ async def explore(j: Session) -> None:
         state["history"].append(record)
         if improved:
             state["leader"] = name
-        if record.get("duplicate") or retire(state["history"]):
+        if (
+            record.get("duplicate")
+            or retire(state["history"])
+            or (
+                method == "stack"
+                and len({h["name"] for h in state["history"] if h["method"] == "stack"}) == 3
+            )
+        ):
             record["retired"] = True
             state["index"] += 1
         save(path, state)

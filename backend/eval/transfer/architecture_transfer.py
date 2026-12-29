@@ -35,6 +35,20 @@ async def compare(j: Session) -> None:
         best = max(routing, key=lambda h: (h["full"], h["worst"]))
         locked(DIR / "diagnostic-routing.json", {"candidate": best["name"], "paired": best["full"]})
         choices.append(best["name"])
+    from eval.transfer.optimizer import guard
+    from eval.transfer.teaching import METHOD
+
+    eligible = []
+    for h in load(DIR / "research.json")["history"]:
+        if h["method"] in METHOD and h["full"]:
+            result = load(DIR / (h["name"] + "-wide.json"))
+            if not any(d["failed"] or guard(d["final"], d["D2"]) for d in result["details"]):
+                eligible.append(h)
+    teach = DIR / "diagnostic-learning.json"
+    if eligible and not teach.exists():
+        locked(teach, {"candidate": max(eligible, key=lambda h: h["worst"])["name"]})
+    if teach.exists():
+        choices.append(load(teach)["candidate"])
     for candidate in choices:
         j.version = candidate + "-development"
         await trial(j, candidate, load(DIR / f"{candidate}.json"), "development", rows)
