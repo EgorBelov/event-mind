@@ -14,6 +14,7 @@ from eval.transfer.iterate import save
 from eval.transfer.live import ROOT, Row, cases
 from eval.transfer.optimizer import GROUPS, guard, locked
 from eval.transfer.search_io import Pause
+from eval.transfer.semantic_design import DESIGN
 from eval.transfer.semantic_io import DIR, Session, digest
 from eval.transfer.semantic_score import evaluate
 from eval.transfer.semantic_steps import BASE, inputs, run
@@ -164,12 +165,62 @@ async def propose(j: Session, state: Row, name: str) -> Row:
             "contract": "Сопоставь навык с ближайшей областью каталога. "
             "Обоснуй новую область расхождением с каталогом.",
         }[mode]
+    if len(state["history"]) >= 14:
+        trials = [v for v in state["history"][14:] if v.get("stage") == stage]
+        options: tuple[str, ...] = (
+            ("agenda", "abstract", "sections") if stage == "extract" else ("index", "course")
+        )
+        mode = options[len(trials) % len(options)]
+        task["structure"] = DESIGN[mode]
+        task["requirements"] = (
+            "Нужен новый принцип. Избегай условий о смене состояния, повторных мысленных "
+            "проходах и перечисления кандидатов. Важнее предмет всего занятия, чем "
+            "способ рассказа. Не смешивай техническое и организационное. Сформулируй "
+            "короткую инструкцию. Без analysis, в topics только unit и code. "
+            "Размер дисциплины должен быть сопоставим с областью учебного курса."
+        )
+    if len(state["history"]) >= 17:
+        trials = [v for v in state["history"][17:] if v.get("stage") == stage]
+        options = (
+            ("outline", "contribution", "abstract", "sections")
+            if stage == "extract"
+            else ("discipline", "index", "course")
+        )
+        mode = options[len(trials) % len(options)]
+        task["structure"] = DESIGN[mode]
+        if mode in {"outline", "contribution"}:
+            task["requirements"] = (
+                "Новая схема: вместо units есть program (null вне технической встречи), "
+                "main (предмет всего доклада) и additional (самостоятельные занятия). "
+                "Сохрани многотемные программы. Предварительный список кандидатов не нужен. "
+                "Дай короткое операционное определение самостоятельной части."
+            )
+        elif mode == "discipline":
+            task["requirements"] = (
+                "Дисциплина между общим полем broad_field и "
+                "частным вопросом particular_question. В code ставь общепринятый код дисциплины. "
+                "Укажи, как различать близкие области."
+            )
+    if len(state["history"]) >= 19 and stage == "extract":
+        variants = [v for v in state["history"][19:] if v.get("stage") == stage]
+        mode = ("card", "spotlight")[len(variants) % 2]
+        task["structure"] = DESIGN[mode]
+        task["requirements"] = (
+            "Контракт изменён. Вместо units укажи program с main (общий предмет встречи) "
+            "и additional (другие самостоятельные занятия) либо null для не-ИТ или не-событий. "
+            "Предмет передай как обобщённую инженерную задачу, без названий конкретных решений. "
+            "Результат объясняет задачу. Инструменты и детали уже есть в других полях. "
+            "Уточни, как проверить существование технического содержания и отделить "
+            "исследование от его частей. Предложи новый принцип, не повторяй прошлые гипотезы."
+        )
     result = (
         await j.batch("editor", 0, EDITOR, Idea, {name: json.dumps(task, ensure_ascii=False)})
     )[name]["answer"]
     if not result:
         raise Pause("Редактор не вернул гипотезу")
     spec = {**current, stage: result["instruction"], stage + "_view": result["view"]}
+    if mode in DESIGN:
+        spec[stage + "_view"] = ""
     if mode:
         spec[stage + "_mode"] = mode
     return {

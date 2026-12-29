@@ -2,16 +2,20 @@
 
 import asyncio
 import json
+import os
 from datetime import UTC, datetime
+from decimal import Decimal
 from hashlib import sha256
 from typing import Any
 
+import httpx
 from pydantic import BaseModel
 
 from eval.transfer.live import DEEPSEEK, ROOT, Row
 from eval.transfer.search_io import Journal, Pause, append
 from eventmind.application.ports.llm import LLMMessage
 
+TEMPORARY = {"InternalServerError", "APITimeoutError", "APIConnectionError", "TimeoutError"}
 DIR = ROOT / "semantic"
 # 25 минус резерв при остановке search на вызове 5815, округлено вниз.
 CAP = 4_550_000
@@ -37,6 +41,9 @@ def cost(item: Row, multiplier: int = 2) -> int:
 class Session(Journal):
     def __init__(self) -> None:
         super().__init__(home=DIR)
+        # Общий потолок журнала не пересчитывается при повторных запусках.
+        self.cap = int(os.getenv("Q2I_SEMANTIC_CAP_MICRO", str(CAP)))
+        self.checked = -100
         requests = DIR / "requests.jsonl"
         prices = (
             {
@@ -53,8 +60,27 @@ class Session(Journal):
         model: Any = self.chain._links[0].model()
         model.max_tokens = 1600
 
+    async def room(self) -> int:
+        if self.count - self.checked >= 100:
+            key = self.settings.deepseek_api_key.get_secret_value()
+            async with httpx.AsyncClient(timeout=30) as client:
+                response = await client.get(
+                    "https://api.deepseek.com/user/balance",
+                    headers={"Authorization": "Bearer " + key},
+                )
+                response.raise_for_status()
+                balance = next(
+                    Decimal(x["total_balance"])
+                    for x in response.json()["balance_infos"]
+                    if x["currency"] == "CNY"
+                )
+            self.checked = self.count
+            self.available = int(balance * 1_000_000)
+            self.at_check = self.spent
+        return min(self.cap - self.spent, self.available - (self.spent - self.at_check))
+
     async def allow(self) -> None:
-        if (DIR / ".pause").exists() or self.spent + HOLD > CAP:
+        if (DIR / ".pause").exists() or self.spent + HOLD > getattr(self, "cap", CAP):
             raise Pause(f"Пауза. Верхняя оценка {self.spent/1e6:.6f} CNY")
 
     async def batch(
@@ -68,12 +94,23 @@ class Session(Journal):
         }
 
         def key(uid: str) -> str:
-            return f"{role}/{repeat}/{uid}/" + digest([signature, payloads[uid]])
+            suffix = digest([signature, payloads[uid]])
+            prefix = f"{role}/{repeat}/{uid}/"
+            original = prefix + suffix
+            if (
+                role in {"judge", "editor", "preliminary"}
+                and self.done.get(original, {}).get("status") in TEMPORARY
+            ):
+                return prefix + "retry/" + suffix
+            return original
 
         tasks = {key(uid): uid for uid in payloads if key(uid) not in self.done}
         while tasks:
             await self.allow()
-            keys = list(tasks)[: min(20, (CAP - self.spent) // HOLD)]
+            room = await self.room()
+            if room < HOLD:
+                raise Pause("Недостаточно средств на счёте для безопасной отправки")
+            keys = list(tasks)[: min(20, room // HOLD)]
             now = datetime.now(UTC)
             multiplier = rate(now.hour)
             for k in keys:
@@ -116,8 +153,20 @@ class Session(Journal):
             for k in keys:
                 self.spent += cost(self.done[k], multiplier)
                 tasks.pop(k)
+            transient = [k for k in keys if self.done[k]["status"] in TEMPORARY]
+            if transient and len(transient) < len(keys) / 2:
+                if role in {"judge", "editor", "preliminary"}:
+                    for k in transient:
+                        uid = self.done[k]["id"]
+                        if key(uid) == k:
+                            raise Pause("Повторный отказ служебного запроса")
+                        tasks[key(uid)] = uid
+                    await asyncio.sleep(3)
+            elif transient:
+                raise Pause("Проверить отказ API")
             if any(
-                self.done[k]["status"] not in ("ok", "ValidationError", "OutputParserException")
+                self.done[k]["status"]
+                not in {"ok", "ValidationError", "OutputParserException", *TEMPORARY}
                 for k in keys
             ):
                 raise Pause("Проверить отказ API")

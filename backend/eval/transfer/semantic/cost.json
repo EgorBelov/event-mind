@@ -204,24 +204,111 @@
     },
     "s0013": {
       "calls": {
-        "editor": 1
+        "editor": 1,
+        "extract": 40,
+        "map": 39,
+        "judge": 55
       },
       "tokens": [
-        4070,
-        868
+        160246,
+        63977
+      ],
+      "failures": [
+        "extract/0/external3/a0c999f75c1d38ae38467068ac86c0c9b3dc6d1529de0a72f85ff3ecb9065ab4",
+        "judge/0/3b88935fd93fb6d9226947200c3b3c30264890b40e328d4356d569407147ae4a/e40605cddbc9559da20a984f7506efd5f06d1b2a62a28a79c9003a89bdac192e"
+      ],
+      "upper_micro_cny": 476154,
+      "median_seconds": 2.69
+    },
+    "s0014": {
+      "calls": {
+        "editor": 1,
+        "map": 40,
+        "isolated": 40,
+        "judge": 20
+      },
+      "tokens": [
+        65642,
+        6783
+      ],
+      "failures": [
+        "map/0/external20/a7ae94a793349d398994b48dbe2a75921b2f9aac3130700b6277043e6418db3a"
+      ],
+      "upper_micro_cny": 152774,
+      "median_seconds": 1.095
+    },
+    "s0015": {
+      "calls": {
+        "editor": 1,
+        "extract": 40,
+        "map": 40,
+        "judge": 55
+      },
+      "tokens": [
+        174377,
+        52817
+      ],
+      "failures": [
+        "extract/0/external5/c908bda5c0f802f15afa9db672a6ebda49b083161f729bd2d5ee8147b330a26b"
+      ],
+      "upper_micro_cny": 445645,
+      "median_seconds": 2.312
+    },
+    "s0016": {
+      "calls": {
+        "editor": 1,
+        "map": 40,
+        "isolated": 40,
+        "judge": 8
+      },
+      "tokens": [
+        64299,
+        5808
       ],
       "failures": [],
-      "upper_micro_cny": 7542,
-      "median_seconds": 4.694
+      "upper_micro_cny": 87531,
+      "median_seconds": 1.465
+    },
+    "s0017": {
+      "calls": {
+        "editor": 1,
+        "extract": 40,
+        "map": 40,
+        "judge": 43
+      },
+      "tokens": [
+        174548,
+        45577
+      ],
+      "failures": [
+        "extract/0/external11/62b85ebf9ec836a5b1d66bd91918101229c5f003c36c90dfd211d83bece79cd3"
+      ],
+      "upper_micro_cny": 416856,
+      "median_seconds": 2.2925
+    },
+    "s0018": {
+      "calls": {
+        "editor": 1,
+        "map": 40,
+        "isolated": 40,
+        "judge": 4
+      },
+      "tokens": [
+        74566,
+        11055
+      ],
+      "failures": [],
+      "upper_micro_cny": 118786,
+      "median_seconds": 1.168
     }
   },
-  "calls": 1679,
+  "calls": 2348,
   "pending": [],
   "tokens": [
-    1748362,
-    686072
+    2457970,
+    871221
   ],
-  "upper_micro_cny": 4492650,
+  "upper_micro_cny": 6182854,
   "rejected_against_parent": {
     "s0001": [
       "0/tech/precision",
@@ -317,6 +404,51 @@
       "rank"
     ],
     "s0012": [
+      "0/isolated/f1",
+      "1/isolated/f1"
+    ],
+    "s0013": [
+      "failure",
+      "0/failures",
+      "0/it/recall",
+      "0/tech/precision",
+      "0/tech/f1",
+      "1/tech/precision",
+      "1/tech/f1",
+      "rank"
+    ],
+    "s0014": [
+      "failure",
+      "0/failures",
+      "0/isolated/f1",
+      "rank"
+    ],
+    "s0015": [
+      "failure",
+      "0/failures",
+      "0/it/recall",
+      "0/tech/recall",
+      "0/day/recall",
+      "0/day/f1",
+      "0/final/f1",
+      "1/tech/recall",
+      "rank"
+    ],
+    "s0016": [
+      "0/isolated/f1",
+      "1/isolated/f1"
+    ],
+    "s0017": [
+      "failure",
+      "0/failures",
+      "0/it/recall",
+      "0/tech/recall",
+      "0/day/recall",
+      "0/day/f1",
+      "1/tech/recall",
+      "rank"
+    ],
+    "s0018": [
       "0/isolated/f1",
       "1/isolated/f1"
     ]

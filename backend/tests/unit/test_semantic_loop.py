@@ -130,3 +130,60 @@ def test_editor_does_not_read_examples():
             assert set(task["diagnostics"]) == {"extract", "isolated", "final"}
             for stage in task["diagnostics"].values():
                 assert set(stage) == {"scores", "errors", "stability"}
+
+
+def test_sensitivity_bounds_preserve_one_to_one():
+    from eval.transfer.semantic_audit import interval
+
+    rows = [{"id": "a", "topics": ["x", "y"]}]
+    votes = {("x", "z"): {True, False}, ("y", "z"): {True, False}}
+    result = interval(rows, {"a": ["z"]}, votes)
+    assert result["correct"] == [0, 1]
+    assert result["f1"] == [0, 0.6667]
+
+
+async def test_remaining_never_resets():
+    j = object.__new__(Session)
+    j.count = j.checked = 200
+    j.spent = 800_000
+    j.cap = 1_000_000
+    j.available = 2_000_000
+    j.at_check = 760_000
+    assert await j.room() == 200_000
+    j.available = 60_000
+    assert await j.room() == 20_000
+
+
+async def test_retry_only_failed_service(tmp_path, monkeypatch):
+    from eval.transfer import semantic_io
+    from eval.transfer.semantic_score import Alignment
+
+    j = object.__new__(Session)
+    j.done = {}
+    j.spent = 0
+    monkeypatch.setattr(semantic_io, "DIR", tmp_path)
+
+    async def room():
+        return 2 * HOLD
+
+    async def call(key, uid, *args):
+        j.done[key] = {
+            "key": key,
+            "id": uid,
+            "status": "ok" if "/retry/" in key else "InternalServerError",
+            "tokens": [None, None],
+        }
+
+    monkeypatch.setattr(j, "room", room)
+    monkeypatch.setattr(j, "call", call)
+    args = (0, "test", Alignment, {"a": "text"})
+    with pytest.raises(Pause):
+        await j.batch("judge", *args)
+    assert (await j.batch("judge", *args))["a"]["status"] == "ok"
+    await j.batch("judge", *args)
+    assert len(j.done) == 2
+    with pytest.raises(Pause):
+        await j.batch("extract", *args)
+    assert (await j.batch("extract", *args))["a"]["status"] == "InternalServerError"
+    assert len(j.done) == 3
+    assert j.spent == 3 * HOLD

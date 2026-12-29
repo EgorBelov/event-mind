@@ -1,0 +1,2605 @@
+{
+  "metrics": [
+    {
+      "D2": {
+        "errors": {
+          "external2": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external3": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 0,
+            "why": "same"
+          },
+          "external4": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "external5": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external6": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external7": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external8": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external13": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          }
+        },
+        "all": {
+          "tp": 15,
+          "fp": 10,
+          "fn": 2,
+          "precision": 0.6,
+          "recall": 0.8824,
+          "f1": 0.7143
+        },
+        "public": {
+          "tp": 7,
+          "fp": 9,
+          "fn": 1,
+          "precision": 0.4375,
+          "recall": 0.875,
+          "f1": 0.5833
+        },
+        "synthetic": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.8889,
+          "recall": 0.8889,
+          "f1": 0.8889
+        }
+      },
+      "extract": {
+        "errors": {
+          "external1": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 1,
+            "why": "scope"
+          },
+          "external2": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 0,
+            "why": "same"
+          },
+          "external3": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 0,
+            "why": "same"
+          },
+          "external4": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "why": "scope"
+          },
+          "external5": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "external6": {
+            "tp": 1,
+            "fp": 3,
+            "fn": 0,
+            "why": "same"
+          },
+          "external7": {
+            "tp": 1,
+            "fp": 4,
+            "fn": 0,
+            "why": "same"
+          },
+          "external8": {
+            "tp": 0,
+            "fp": 5,
+            "fn": 1,
+            "why": "missing"
+          },
+          "external10": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "why": "extra"
+          },
+          "external11": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external13": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external17": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 1,
+            "why": "scope"
+          },
+          "external18": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          }
+        },
+        "all": {
+          "tp": 12,
+          "fp": 30,
+          "fn": 5,
+          "precision": 0.2857,
+          "recall": 0.7059,
+          "f1": 0.4068
+        },
+        "public": {
+          "tp": 4,
+          "fp": 24,
+          "fn": 4,
+          "precision": 0.1429,
+          "recall": 0.5,
+          "f1": 0.2222
+        },
+        "synthetic": {
+          "tp": 8,
+          "fp": 6,
+          "fn": 1,
+          "precision": 0.5714,
+          "recall": 0.8889,
+          "f1": 0.6957
+        }
+      },
+      "isolated": {
+        "errors": {
+          "external4": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "scope"
+          },
+          "external6": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "scope"
+          }
+        },
+        "all": {
+          "tp": 15,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.8824,
+          "recall": 0.8824,
+          "f1": 0.8824
+        },
+        "public": {
+          "tp": 6,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75
+        },
+        "synthetic": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "final": {
+        "errors": {
+          "external1": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "why": "scope"
+          },
+          "external2": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "external3": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external4": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 1,
+            "why": "scope"
+          },
+          "external5": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "external6": {
+            "tp": 0,
+            "fp": 4,
+            "fn": 1,
+            "why": "scope"
+          },
+          "external7": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 0,
+            "why": "same"
+          },
+          "external8": {
+            "tp": 0,
+            "fp": 5,
+            "fn": 1,
+            "why": "scope"
+          },
+          "external10": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "why": "extra"
+          },
+          "external11": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "why": "scope"
+          },
+          "external17": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "external18": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "scope"
+          }
+        },
+        "all": {
+          "tp": 8,
+          "fp": 26,
+          "fn": 9,
+          "precision": 0.2353,
+          "recall": 0.4706,
+          "f1": 0.3137
+        },
+        "public": {
+          "tp": 2,
+          "fp": 20,
+          "fn": 6,
+          "precision": 0.0909,
+          "recall": 0.25,
+          "f1": 0.1333
+        },
+        "synthetic": {
+          "tp": 6,
+          "fp": 6,
+          "fn": 3,
+          "precision": 0.5,
+          "recall": 0.6667,
+          "f1": 0.5714
+        }
+      }
+    },
+    {
+      "D2": {
+        "errors": {
+          "external2": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external3": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 0,
+            "why": "same"
+          },
+          "external4": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "external5": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external6": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external7": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external8": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external13": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          }
+        },
+        "all": {
+          "tp": 15,
+          "fp": 10,
+          "fn": 2,
+          "precision": 0.6,
+          "recall": 0.8824,
+          "f1": 0.7143
+        },
+        "public": {
+          "tp": 7,
+          "fp": 9,
+          "fn": 1,
+          "precision": 0.4375,
+          "recall": 0.875,
+          "f1": 0.5833
+        },
+        "synthetic": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.8889,
+          "recall": 0.8889,
+          "f1": 0.8889
+        }
+      },
+      "extract": {
+        "errors": {
+          "external1": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 0,
+            "why": "same"
+          },
+          "external2": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "why": "missing"
+          },
+          "external3": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 0,
+            "why": "same"
+          },
+          "external4": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 1,
+            "why": "missing"
+          },
+          "external5": {
+            "tp": 1,
+            "fp": 3,
+            "fn": 0,
+            "why": "same"
+          },
+          "external6": {
+            "tp": 1,
+            "fp": 3,
+            "fn": 0,
+            "why": "same"
+          },
+          "external7": {
+            "tp": 1,
+            "fp": 4,
+            "fn": 0,
+            "why": "same"
+          },
+          "external8": {
+            "tp": 1,
+            "fp": 5,
+            "fn": 0,
+            "why": "same"
+          },
+          "external10": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "why": "extra"
+          },
+          "external11": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external13": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external17": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 1,
+            "why": "scope"
+          },
+          "external18": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 0,
+            "why": "same"
+          }
+        },
+        "all": {
+          "tp": 14,
+          "fp": 34,
+          "fn": 3,
+          "precision": 0.2917,
+          "recall": 0.8235,
+          "f1": 0.4308
+        },
+        "public": {
+          "tp": 6,
+          "fp": 27,
+          "fn": 2,
+          "precision": 0.1818,
+          "recall": 0.75,
+          "f1": 0.2927
+        },
+        "synthetic": {
+          "tp": 8,
+          "fp": 7,
+          "fn": 1,
+          "precision": 0.5333,
+          "recall": 0.8889,
+          "f1": 0.6667
+        }
+      },
+      "isolated": {
+        "errors": {
+          "external4": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "scope"
+          },
+          "external6": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "scope"
+          },
+          "external13": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          }
+        },
+        "all": {
+          "tp": 14,
+          "fp": 3,
+          "fn": 3,
+          "precision": 0.8235,
+          "recall": 0.8235,
+          "f1": 0.8235
+        },
+        "public": {
+          "tp": 6,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75
+        },
+        "synthetic": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.8889,
+          "recall": 0.8889,
+          "f1": 0.8889
+        }
+      },
+      "final": {
+        "errors": {
+          "external1": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 1,
+            "why": "scope"
+          },
+          "external2": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "external3": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external4": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "external5": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "external6": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external7": {
+            "tp": 1,
+            "fp": 3,
+            "fn": 0,
+            "why": "same"
+          },
+          "external10": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "why": "extra"
+          },
+          "external19": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 1,
+            "why": "same"
+          }
+        },
+        "all": {
+          "tp": 12,
+          "fp": 18,
+          "fn": 5,
+          "precision": 0.4,
+          "recall": 0.7059,
+          "f1": 0.5106
+        },
+        "public": {
+          "tp": 4,
+          "fp": 17,
+          "fn": 4,
+          "precision": 0.1905,
+          "recall": 0.5,
+          "f1": 0.2759
+        },
+        "synthetic": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.8889,
+          "recall": 0.8889,
+          "f1": 0.8889
+        }
+      }
+    }
+  ],
+  "stability": {
+    "D2": {
+      "all": 1.0,
+      "public": 1.0,
+      "synthetic": 1.0
+    },
+    "extract": {
+      "all": 0.6,
+      "public": 0.4,
+      "synthetic": 0.8
+    },
+    "isolated": {
+      "all": 0.85,
+      "public": 0.9,
+      "synthetic": 0.8
+    },
+    "final": {
+      "all": 0.3,
+      "public": 0.1,
+      "synthetic": 0.5
+    }
+  },
+  "reasons": [
+    "0/extract/all/f1",
+    "0/extract/all/precision",
+    "0/extract/all/recall",
+    "0/extract/public/f1",
+    "0/extract/public/precision",
+    "0/extract/public/recall",
+    "0/extract/synthetic/f1",
+    "0/extract/synthetic/precision",
+    "0/final/all/f1",
+    "0/final/all/precision",
+    "0/final/all/recall",
+    "0/final/public/f1",
+    "0/final/public/precision",
+    "0/final/public/recall",
+    "0/final/synthetic/f1",
+    "0/final/synthetic/precision",
+    "0/final/synthetic/recall",
+    "0/isolated/public/f1",
+    "0/isolated/public/precision",
+    "0/isolated/public/recall",
+    "1/extract/all/f1",
+    "1/extract/all/precision",
+    "1/extract/public/f1",
+    "1/extract/public/precision",
+    "1/extract/public/recall",
+    "1/extract/synthetic/f1",
+    "1/extract/synthetic/precision",
+    "1/final/all/f1",
+    "1/final/all/precision",
+    "1/final/all/recall",
+    "1/final/public/f1",
+    "1/final/public/precision",
+    "1/final/public/recall",
+    "1/isolated/public/f1",
+    "1/isolated/public/precision",
+    "1/isolated/public/recall",
+    "day/f1",
+    "day/recall",
+    "extract/stability/all",
+    "extract/stability/public",
+    "failure",
+    "failures",
+    "false_events",
+    "final/stability/all",
+    "final/stability/public",
+    "final/stability/synthetic",
+    "gain",
+    "it/f1",
+    "it/precision",
+    "it/recall",
+    "tech/f1",
+    "tech/precision",
+    "tech/recall"
+  ],
+  "details": [
+    {
+      "pred": {
+        "D2": {
+          "external1": [
+            "networking"
+          ],
+          "external2": [
+            "architecture",
+            "sre"
+          ],
+          "external3": [
+            "qa",
+            "sre",
+            "architecture"
+          ],
+          "external4": [
+            "architecture",
+            "sre"
+          ],
+          "external5": [
+            "frontend",
+            "architecture"
+          ],
+          "external6": [
+            "cybersecurity",
+            "frontend"
+          ],
+          "external7": [
+            "data_engineering",
+            "architecture"
+          ],
+          "external8": [
+            "data_engineering",
+            "architecture"
+          ],
+          "external9": [],
+          "external10": [],
+          "external11": [
+            "algorithms"
+          ],
+          "external12": [],
+          "external13": [
+            "web_development"
+          ],
+          "external14": [
+            "data_engineering",
+            "frontend"
+          ],
+          "external15": [],
+          "external16": [
+            "sre"
+          ],
+          "external17": [
+            "gleam"
+          ],
+          "external18": [
+            "networking"
+          ],
+          "external19": [
+            "qa",
+            "databases"
+          ],
+          "external20": []
+        },
+        "extract": {
+          "external1": [
+            {
+              "subject": "Автоматическая стабильная настройка параметров RED в коммутаторах дата-центров",
+              "outcome": "Понять, почему статические пороги RED проигрывают при динамичных нагрузках и как PRED подстраивает параметры в реальном времени",
+              "quote": "we propose PRED, a novel system that enables automatic and stable RED parameter adjustment in response to traffic dynamics"
+            },
+            {
+              "subject": "Архитектура PRED: Flow Concurrent Stabilizer и Queue Length Adjuster",
+              "outcome": "Разобраться, как два слабосвязанных компонента совместно решают задачу динамической настройки порогов RED",
+              "quote": "PRED uses two loosely coupled systems, Flow Concurrent Stabilizer (FCS) and Queue Length Adjuster (QLA), to overcome the challenges of dynamically setting RED parameters"
+            },
+            {
+              "subject": "Оценка PRED на физическом стенде и в крупномасштабном моделировании",
+              "outcome": "Оценить выигрыш по длине очереди коммутатора и времени завершения потоков, включая хвостовое FCT",
+              "quote": "compared with the static-threshold-based methods, PRED keeps 66%lower switch queue length and obtains up to 80% lower Flow Completion Time (FCT)"
+            }
+          ],
+          "external2": [
+            {
+              "subject": "Децентрализованное управление перегрузкой микросервисов на основе токенов и цен",
+              "outcome": "Понять, как распределённое ограничение скорости и сброс нагрузки по токенам и ценам защищают граф микросервисов от перегрузки",
+              "quote": "RAJOMON controls overload through distributed rate-limiting and load shedding. Clients attach tokens to requests and services charge a price for each API, dropping requests with insufficient tokens."
+            },
+            {
+              "subject": "Распространение токенов и цен по графу вызовов",
+              "outcome": "Понять, как токены и цены передаются по всему графу вызовов вместе с запросами и ответами",
+              "quote": "Tokens and prices propagate through the entire call graph, piggybacking on requests and responses."
+            },
+            {
+              "subject": "Оценка влияния на хвостовую задержку и полезную пропускную способность",
+              "outcome": "Узнать, насколько система снижает хвостовую задержку и повышает полезную пропускную способность при высокой нагрузке",
+              "quote": "For high-load scenarios, RAJOMON reduces tail latency by 78% and increases goodput by 45% when compared against state-of-the-art overload control for microservices."
+            }
+          ],
+          "external3": [
+            {
+              "subject": "Вывод семантических проверок из системных тестов (фреймворк T2C)",
+              "outcome": "Понять, как статический и динамический анализ превращают системный тест в проверку во время работы и насколько это эффективно на практике",
+              "quote": "we develop T2C, a framework that uses static and dynamic analysis to transform and generalize a test into a runtime checker"
+            },
+            {
+              "subject": "Крупное исследование существующих системных тест-кейсов",
+              "outcome": "Узнать, что показало исследование существующих системных тестов и как его результаты определили подход",
+              "quote": "We first present a large-scale study on existing system test cases. Guided by the study findings"
+            },
+            {
+              "subject": "Обнаружение «тихих» отказов в распределённых системах",
+              "outcome": "Понять, почему «тихие» нарушения семантики трудно обнаруживать и какие последствия они вызывают",
+              "quote": "various defects can cause a system to silently violate its semantics without explicit errors"
+            }
+          ],
+          "external4": [
+            {
+              "subject": "Мелкогранулярное выделение удалённой памяти по RDMA",
+              "outcome": "Понять, как FineMem снижает задержку выделения удалённой памяти и потери памяти за счёт предварительной регистрации областей памяти, окон RDMA и одностороннего протокола выделения блоков",
+              "quote": "We introduce FineMem, an RDMA-connected remote memory management system that enables high-performance, fine-grained memory allocation."
+            },
+            {
+              "subject": "Согласованность метаданных при отказах вычислительных узлов",
+              "outcome": "Понять, как журналирование сохраняет согласованность метаданных при отказе вычислительного узла",
+              "quote": "maintains metadata consistency during compute node failures via logging"
+            }
+          ],
+          "external5": [],
+          "external6": [
+            {
+              "subject": "Техники веб-скрапинга и злоупотреблений",
+              "outcome": "Понимать, как на практике выглядят атаки ботов — от прямых запросов к API до эмуляции браузеров и обхода ограничений",
+              "quote": "какие бывают техники скрапинга и злоупотребления, с которыми сталкиваются фронтендеры: от прямых запросов к API до эмуляции браузеров и обхода ограничений"
+            },
+            {
+              "subject": "Метрики и обнаружение подозрительной активности",
+              "outcome": "Уметь распознавать признаки атаки ботов по метрикам, трафику и паттернам запросов, в том числе с антибот-системами",
+              "quote": "какие метрики могут подсказать, что ваше приложение под атакой ботов"
+            },
+            {
+              "subject": "Защита и детекция ботов на фронтенде",
+              "outcome": "Знать способы защиты и детекции ботов на фронтенде — от простых приёмов до готовых инструментов",
+              "quote": "какие есть способы защиты и детекции ботов на фронтенде — от простых приемов до готовых тулов"
+            },
+            {
+              "subject": "Границы допустимого и этика взаимодействия с сервисом",
+              "outcome": "Понимать, где заканчивается нормальное взаимодействие с сервисом и начинается атака",
+              "quote": "почему важно понимать, где заканчивается «нормальное» взаимодействие с вашим сервисом и начинается атака"
+            }
+          ],
+          "external7": [
+            {
+              "subject": "Сбор и обработка данных из множества внешних систем",
+              "outcome": "Понять, как выстроить сбор данных из большого числа внешних источников и их обработку",
+              "quote": "О проекте с большим количеством внешних систем для сбора данных. Решаем, как будем собирать данные и как их обрабатывать."
+            },
+            {
+              "subject": "Систематизация и хранение данных на готовых импортозамещённых инструментах",
+              "outcome": "Узнать, как организовать систематизацию и хранение данных с помощью готовых импортозамещённых инструментов",
+              "quote": "Систематизация и хранение данных: готовые импортозамещенные инструменты."
+            },
+            {
+              "subject": "Безопасность системы сбора данных",
+              "outcome": "Понять, почему в таком проекте не стоит чрезмерно беспокоиться о безопасности",
+              "quote": "Расскажу и покажу, почему не стоит париться из-за безопасности."
+            },
+            {
+              "subject": "Мониторинг проекта в реальном времени для бизнеса",
+              "outcome": "Понять, зачем бизнесу следить за проектом в реальном времени и принимать решения на основе данных",
+              "quote": "Почему бизнесу важно следить за проектом в реальном времени и принимать решения."
+            },
+            {
+              "subject": "Реальный кейс построения системы на петабайт данных",
+              "outcome": "Разобрать реальный опыт сборки такой системы и её результат для бизнеса и разработчиков",
+              "quote": "Реальный кейс о том, как я собрал такую систему и в итоге все были счастливы"
+            }
+          ],
+          "external8": [
+            {
+              "subject": "Потоковая доставка событий в DataLake вместо CDC",
+              "outcome": "Понять, почему отказались от Postgres WAL и Debezium и какие инструменты выбрали",
+              "quote": "почему отказались от общепринятого CDC (Postgres WAL / Debezium), какие инструменты были выбраны и почему"
+            },
+            {
+              "subject": "Хранение и согласование схем данных",
+              "outcome": "Узнать, где и по какому принципу хранят данные и согласуют схемы",
+              "quote": "где и по какому принципу хранили сначала, храним сейчас и согласуем схемы данных"
+            },
+            {
+              "subject": "Кросс-ДЦ распространение схем и данных",
+              "outcome": "Понять, как организовано распространение схем и данных между дата-центрами",
+              "quote": "как организовывали кросс-ДЦ-распространение схем и данных"
+            },
+            {
+              "subject": "Адаптация подхода после критики продуктовых команд",
+              "outcome": "Узнать, как подход изменили с учётом замечаний команд",
+              "quote": "как мы адаптировали подход после сбора критики"
+            },
+            {
+              "subject": "Ограничения EventStreaming и стратегии мягкого внедрения",
+              "outcome": "Оценить, когда потоковая передача событий не подходит и как внедрять её постепенно",
+              "quote": "почему EventStreaming может быть не лучшим вариантом для вашего продукта, какие есть стратегии мягкого внедрения или замещения"
+            }
+          ],
+          "external9": [],
+          "external10": [
+            {
+              "subject": "Глобальная и локальная оптимизация затрат и процессов",
+              "outcome": "Участник различит глобальную и локальную оптимизацию и увидит, почему локальное улучшение может ухудшить общий результат.",
+              "quote": "в чем разница между глобальной и локальной оптимизацией затрат и процессов"
+            },
+            {
+              "subject": "Теория ограничений: простой, оценка трудозатрат в часах и эффект оптимизации",
+              "outcome": "Участник разберёт с позиции теории ограничений, почему простой вреден, чем опасна оценка трудозатрат в часах и как оптимизация может сделать хуже.",
+              "quote": "С позиции Теории Ограничений мы с вами подумаем о следующих вопросах"
+            },
+            {
+              "subject": "Перенос модельного анализа на повседневную работу",
+              "outcome": "Участник сопоставит теоретический анализ с собственным практическим опытом и увидит сходства и различия.",
+              "quote": "начнем проводить параллели с вашей повседневной работой и смотреть на сходства и различия между теоретическим анализом и практическим опытом"
+            }
+          ],
+          "external11": [
+            {
+              "subject": "Сравнение поиска в ширину и поиска с эвристикой",
+              "outcome": "Понять, чем поиск с эвристикой отличается от поиска в ширину и когда он выигрывает",
+              "quote": "сравним поиск пути в ширину и с эвристикой"
+            },
+            {
+              "subject": "Оценка числа посещённых вершин и границы применимости",
+              "outcome": "Научиться оценивать эффективность поиска по числу посещённых вершин и определять границы применимости подходов",
+              "quote": "оценим число посещённых вершин и границы применимости"
+            }
+          ],
+          "external12": [],
+          "external13": [
+            {
+              "subject": "Заполнение формы без мыши",
+              "outcome": "Проверить, можно ли пройти анкету только с клавиатуры",
+              "quote": "Проверим, можно ли заполнить анкету без мыши"
+            },
+            {
+              "subject": "Оповещение об ошибках для незрячих пользователей",
+              "outcome": "Научиться обозначать ошибки формы так, чтобы их воспринимали незрячие пользователи",
+              "quote": "научимся обозначать ошибки для незрячих пользователей"
+            }
+          ],
+          "external14": [
+            {
+              "subject": "Распознавание дубликатов записей и витрины данных",
+              "outcome": "Научиться выявлять дубликаты записей и собирать витрины данных",
+              "quote": "На первой части занятия научимся распознавать дубликаты записей и собирать витрины данных."
+            },
+            {
+              "subject": "Интерфейс веб-страницы на Svelte",
+              "outcome": "Написать интерфейс веб-страницы на Svelte",
+              "quote": "Во второй независимо от первой напишем интерфейс веб-страницы на Svelte."
+            }
+          ],
+          "external15": [],
+          "external16": [
+            {
+              "subject": "Измерение бюджетов ошибок и остановка выкладок при частичных сбоях",
+              "outcome": "Понять, как считать бюджет ошибок по метрикам и когда останавливать выкладки",
+              "quote": "We will measure error budgets and decide when to halt deployments during partial outages."
+            }
+          ],
+          "external17": [
+            {
+              "subject": "Сопоставление с образцом в Gleam",
+              "outcome": "Научиться применять сопоставление с образцом в коде на Gleam",
+              "quote": "Explore pattern matching"
+            },
+            {
+              "subject": "Неизменяемые значения",
+              "outcome": "Понять, как работа с неизменяемыми значениями влияет на код",
+              "quote": "immutable values"
+            },
+            {
+              "subject": "Система типов Gleam",
+              "outcome": "Разобраться в устройстве системы типов языка",
+              "quote": "the type system"
+            }
+          ],
+          "external18": [
+            {
+              "subject": "Пересылка пакетов между подсетями и политики выбора маршрута",
+              "outcome": "Понимать, как пакеты пересылаются между подсетями, и уметь сравнивать политики выбора маршрута",
+              "quote": "Tutorial on forwarding packets across subnets. Compare route selection policies"
+            },
+            {
+              "subject": "Поведение сети при отказе канала связи",
+              "outcome": "Понимать, что происходит с маршрутизацией при отказе канала",
+              "quote": "study what happens during a link failure"
+            }
+          ],
+          "external19": [
+            {
+              "subject": "Проектирование автоматизированных приёмочных тестов",
+              "outcome": "Научиться проектировать автоматизированные приёмочные тесты",
+              "quote": "First design automated acceptance tests."
+            },
+            {
+              "subject": "Ключи партиционирования и индексы в ScyllaDB",
+              "outcome": "Научиться выбирать ключи партиционирования и проектировать индексы в ScyllaDB",
+              "quote": "Then learn to choose partition keys and design indexes in ScyllaDB."
+            }
+          ],
+          "external20": []
+        },
+        "isolated": {
+          "external1": [
+            "computer_networking"
+          ],
+          "external2": [
+            "sre"
+          ],
+          "external3": [
+            "qa"
+          ],
+          "external4": [
+            "memory_management"
+          ],
+          "external5": [
+            "frontend"
+          ],
+          "external6": [
+            "web_application_security"
+          ],
+          "external7": [
+            "data_engineering"
+          ],
+          "external8": [
+            "data_engineering"
+          ],
+          "external9": [],
+          "external10": [],
+          "external11": [
+            "algorithms"
+          ],
+          "external12": [],
+          "external13": [
+            "web_accessibility"
+          ],
+          "external14": [
+            "data_engineering",
+            "frontend"
+          ],
+          "external15": [],
+          "external16": [
+            "sre"
+          ],
+          "external17": [
+            "programming_languages"
+          ],
+          "external18": [
+            "computer_networking"
+          ],
+          "external19": [
+            "qa",
+            "databases"
+          ],
+          "external20": []
+        },
+        "final": {
+          "external1": [
+            "congestion_control",
+            "network_performance_evaluation"
+          ],
+          "external2": [
+            "distributed_systems",
+            "performance_evaluation"
+          ],
+          "external3": [
+            "software_testing",
+            "distributed_systems"
+          ],
+          "external4": [
+            "remote_memory_management",
+            "rdma_one_sided_protocol",
+            "crash_consistency_logging"
+          ],
+          "external5": [],
+          "external6": [
+            "web_scraping_abuse",
+            "bot_detection",
+            "frontend_bot_mitigation",
+            "abuse_policy"
+          ],
+          "external7": [
+            "data_engineering",
+            "databases",
+            "business_analytics"
+          ],
+          "external8": [
+            "data_streaming",
+            "schema_management",
+            "cross_dc_replication",
+            "data_platform_adoption",
+            "data_integration_strategy"
+          ],
+          "external9": [],
+          "external10": [
+            "theory_of_constraints"
+          ],
+          "external11": [
+            "search_algorithms",
+            "heuristic_search"
+          ],
+          "external12": [],
+          "external13": [
+            "web_accessibility"
+          ],
+          "external14": [
+            "data_engineering",
+            "frontend"
+          ],
+          "external15": [],
+          "external16": [
+            "sre"
+          ],
+          "external17": [
+            "pattern_matching",
+            "immutability",
+            "static_type_systems"
+          ],
+          "external18": [
+            "routing"
+          ],
+          "external19": [
+            "acceptance_testing",
+            "scylladb_data_modeling"
+          ],
+          "external20": []
+        }
+      },
+      "D2": {
+        "all": {
+          "tp": 15,
+          "fp": 10,
+          "fn": 2,
+          "precision": 0.6,
+          "recall": 0.8824,
+          "f1": 0.7143,
+          "n": 20,
+          "exact": 12,
+          "errors": {
+            "external2": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external3": {
+              "missing": [],
+              "extra": [
+                "architecture",
+                "sre"
+              ]
+            },
+            "external4": {
+              "missing": [
+                "operating_systems"
+              ],
+              "extra": [
+                "architecture",
+                "sre"
+              ]
+            },
+            "external5": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external6": {
+              "missing": [],
+              "extra": [
+                "frontend"
+              ]
+            },
+            "external7": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external8": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external13": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "web_development"
+              ]
+            }
+          }
+        },
+        "public": {
+          "tp": 7,
+          "fp": 9,
+          "fn": 1,
+          "precision": 0.4375,
+          "recall": 0.875,
+          "f1": 0.5833,
+          "n": 10,
+          "exact": 3,
+          "errors": {
+            "external2": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external3": {
+              "missing": [],
+              "extra": [
+                "architecture",
+                "sre"
+              ]
+            },
+            "external4": {
+              "missing": [
+                "operating_systems"
+              ],
+              "extra": [
+                "architecture",
+                "sre"
+              ]
+            },
+            "external5": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external6": {
+              "missing": [],
+              "extra": [
+                "frontend"
+              ]
+            },
+            "external7": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external8": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            }
+          }
+        },
+        "synthetic": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.8889,
+          "recall": 0.8889,
+          "f1": 0.8889,
+          "n": 10,
+          "exact": 9,
+          "errors": {
+            "external13": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "web_development"
+              ]
+            }
+          }
+        },
+        "checks": {
+          "it": {
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "false_events": [],
+          "tech": {
+            "tp": 10,
+            "fp": 5,
+            "fn": 5,
+            "precision": 0.6667,
+            "recall": 0.6667,
+            "f1": 0.6667
+          },
+          "format": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "day": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "extra_tech_in_summary": {},
+          "missing_summary": [],
+          "attempts": 20,
+          "failures": 0,
+          "unknown_usage": 0,
+          "tokens": [
+            54694,
+            10929
+          ],
+          "median": 3.4,
+          "p95": 5.423
+        }
+      },
+      "final": {
+        "all": {
+          "tp": 4,
+          "fp": 30,
+          "fn": 13,
+          "precision": 0.1176,
+          "recall": 0.2353,
+          "f1": 0.1569,
+          "n": 20,
+          "exact": 6,
+          "errors": {
+            "external1": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "congestion_control",
+                "network_performance_evaluation"
+              ]
+            },
+            "external2": {
+              "missing": [
+                "sre"
+              ],
+              "extra": [
+                "distributed_systems",
+                "performance_evaluation"
+              ]
+            },
+            "external3": {
+              "missing": [
+                "qa"
+              ],
+              "extra": [
+                "distributed_systems",
+                "software_testing"
+              ]
+            },
+            "external4": {
+              "missing": [
+                "operating_systems"
+              ],
+              "extra": [
+                "crash_consistency_logging",
+                "rdma_one_sided_protocol",
+                "remote_memory_management"
+              ]
+            },
+            "external5": {
+              "missing": [
+                "frontend"
+              ],
+              "extra": []
+            },
+            "external6": {
+              "missing": [
+                "cybersecurity"
+              ],
+              "extra": [
+                "abuse_policy",
+                "bot_detection",
+                "frontend_bot_mitigation",
+                "web_scraping_abuse"
+              ]
+            },
+            "external7": {
+              "missing": [],
+              "extra": [
+                "business_analytics",
+                "databases"
+              ]
+            },
+            "external8": {
+              "missing": [
+                "data_engineering"
+              ],
+              "extra": [
+                "cross_dc_replication",
+                "data_integration_strategy",
+                "data_platform_adoption",
+                "data_streaming",
+                "schema_management"
+              ]
+            },
+            "external10": {
+              "missing": [],
+              "extra": [
+                "theory_of_constraints"
+              ]
+            },
+            "external11": {
+              "missing": [
+                "algorithms"
+              ],
+              "extra": [
+                "heuristic_search",
+                "search_algorithms"
+              ]
+            },
+            "external13": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "web_accessibility"
+              ]
+            },
+            "external17": {
+              "missing": [
+                "gleam"
+              ],
+              "extra": [
+                "immutability",
+                "pattern_matching",
+                "static_type_systems"
+              ]
+            },
+            "external18": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "routing"
+              ]
+            },
+            "external19": {
+              "missing": [
+                "databases",
+                "qa"
+              ],
+              "extra": [
+                "acceptance_testing",
+                "scylladb_data_modeling"
+              ]
+            }
+          }
+        },
+        "public": {
+          "tp": 1,
+          "fp": 21,
+          "fn": 7,
+          "precision": 0.0455,
+          "recall": 0.125,
+          "f1": 0.0667,
+          "n": 10,
+          "exact": 1,
+          "errors": {
+            "external1": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "congestion_control",
+                "network_performance_evaluation"
+              ]
+            },
+            "external2": {
+              "missing": [
+                "sre"
+              ],
+              "extra": [
+                "distributed_systems",
+                "performance_evaluation"
+              ]
+            },
+            "external3": {
+              "missing": [
+                "qa"
+              ],
+              "extra": [
+                "distributed_systems",
+                "software_testing"
+              ]
+            },
+            "external4": {
+              "missing": [
+                "operating_systems"
+              ],
+              "extra": [
+                "crash_consistency_logging",
+                "rdma_one_sided_protocol",
+                "remote_memory_management"
+              ]
+            },
+            "external5": {
+              "missing": [
+                "frontend"
+              ],
+              "extra": []
+            },
+            "external6": {
+              "missing": [
+                "cybersecurity"
+              ],
+              "extra": [
+                "abuse_policy",
+                "bot_detection",
+                "frontend_bot_mitigation",
+                "web_scraping_abuse"
+              ]
+            },
+            "external7": {
+              "missing": [],
+              "extra": [
+                "business_analytics",
+                "databases"
+              ]
+            },
+            "external8": {
+              "missing": [
+                "data_engineering"
+              ],
+              "extra": [
+                "cross_dc_replication",
+                "data_integration_strategy",
+                "data_platform_adoption",
+                "data_streaming",
+                "schema_management"
+              ]
+            },
+            "external10": {
+              "missing": [],
+              "extra": [
+                "theory_of_constraints"
+              ]
+            }
+          }
+        },
+        "synthetic": {
+          "tp": 3,
+          "fp": 9,
+          "fn": 6,
+          "precision": 0.25,
+          "recall": 0.3333,
+          "f1": 0.2857,
+          "n": 10,
+          "exact": 5,
+          "errors": {
+            "external11": {
+              "missing": [
+                "algorithms"
+              ],
+              "extra": [
+                "heuristic_search",
+                "search_algorithms"
+              ]
+            },
+            "external13": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "web_accessibility"
+              ]
+            },
+            "external17": {
+              "missing": [
+                "gleam"
+              ],
+              "extra": [
+                "immutability",
+                "pattern_matching",
+                "static_type_systems"
+              ]
+            },
+            "external18": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "routing"
+              ]
+            },
+            "external19": {
+              "missing": [
+                "databases",
+                "qa"
+              ],
+              "extra": [
+                "acceptance_testing",
+                "scylladb_data_modeling"
+              ]
+            }
+          }
+        },
+        "checks": {
+          "it": {
+            "tp": 14,
+            "fp": 1,
+            "fn": 1,
+            "precision": 0.9333,
+            "recall": 0.9333,
+            "f1": 0.9333
+          },
+          "false_events": [
+            "external10"
+          ],
+          "tech": {
+            "tp": 8,
+            "fp": 7,
+            "fn": 7,
+            "precision": 0.5333,
+            "recall": 0.5333,
+            "f1": 0.5333
+          },
+          "format": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "day": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.9091,
+            "f1": 0.9524
+          },
+          "extra_tech_in_summary": {},
+          "missing_summary": [
+            "external5"
+          ],
+          "attempts": 20,
+          "failures": 1,
+          "unknown_usage": 0,
+          "tokens": [
+            63361,
+            23862
+          ],
+          "median": 6.887,
+          "p95": 11.843
+        }
+      },
+      "failed": [
+        "extract/0/external5/c908bda5c0f802f15afa9db672a6ebda49b083161f729bd2d5ee8147b330a26b"
+      ]
+    },
+    {
+      "pred": {
+        "D2": {
+          "external1": [
+            "networking"
+          ],
+          "external2": [
+            "architecture",
+            "sre"
+          ],
+          "external3": [
+            "qa",
+            "sre",
+            "architecture"
+          ],
+          "external4": [
+            "architecture",
+            "sre"
+          ],
+          "external5": [
+            "frontend",
+            "architecture"
+          ],
+          "external6": [
+            "cybersecurity",
+            "frontend"
+          ],
+          "external7": [
+            "data_engineering",
+            "architecture"
+          ],
+          "external8": [
+            "data_engineering",
+            "architecture"
+          ],
+          "external9": [],
+          "external10": [],
+          "external11": [
+            "algorithms"
+          ],
+          "external12": [],
+          "external13": [
+            "web_development"
+          ],
+          "external14": [
+            "data_engineering",
+            "frontend"
+          ],
+          "external15": [],
+          "external16": [
+            "sre"
+          ],
+          "external17": [
+            "gleam"
+          ],
+          "external18": [
+            "networking"
+          ],
+          "external19": [
+            "qa",
+            "databases"
+          ],
+          "external20": []
+        },
+        "extract": {
+          "external1": [
+            {
+              "subject": "Автоматическая стабильная настройка параметров RED в коммутаторах дата-центров",
+              "outcome": "Понять, как система PRED адаптирует пороги RED к динамике трафика и почему это устойчивее статических порогов и обучения с подкреплением",
+              "quote": "we propose PRED, a novel system that enables automatic and stable RED parameter adjustment in response to traffic dynamics"
+            },
+            {
+              "subject": "Двухкомпонентная архитектура PRED: стабилизатор потоков и регулятор длины очереди",
+              "outcome": "Разобраться, как разделение на два слабо связанных компонента решает задачу динамической настройки RED",
+              "quote": "PRED uses two loosely coupled systems, Flow Concurrent Stabilizer (FCS) and Queue Length Adjuster (QLA)"
+            },
+            {
+              "subject": "Оценка PRED на физическом стенде и в крупномасштабном моделировании",
+              "outcome": "Увидеть, насколько PRED снижает длину очереди и время завершения потоков, включая хвостовое",
+              "quote": "compared with the static-threshold-based methods, PRED keeps 66%lower switch queue length and obtains up to 80% lower Flow Completion Time (FCT)"
+            }
+          ],
+          "external2": [
+            {
+              "subject": "Рыночный механизм контроля перегрузки в графах микросервисов",
+              "outcome": "Понять, как токены и цены на API распространяются по графу вызовов и обеспечивают сквозное ограничение скорости и сброс нагрузки",
+              "quote": "RAJOMON controls overload through distributed rate-limiting and load shedding. Clients attach tokens to requests and services charge a price for each API, dropping requests with insufficient tokens."
+            },
+            {
+              "subject": "Оценка RAJOMON на стенде и реальных приложениях",
+              "outcome": "Узнать, насколько система снижает хвостовую задержку и повышает полезную пропускную способность при всплесках спроса",
+              "quote": "For high-load scenarios, RAJOMON reduces tail latency by 78% and increases goodput by 45% when compared against state-of-the-art overload control for microservices."
+            }
+          ],
+          "external3": [
+            {
+              "subject": "Вывод семантических проверок из системных тестов",
+              "outcome": "Понять, как из кода системных тестов автоматически получать проверки семантики для рантайма",
+              "quote": "we explore a novel approach that directly derives semantic checkers from system test code"
+            },
+            {
+              "subject": "Фреймворк T2C",
+              "outcome": "Узнать, как статический и динамический анализ превращают тест в проверку времени выполнения",
+              "quote": "we develop T2C, a framework that uses static and dynamic analysis to transform and generalize a test into a runtime checker"
+            },
+            {
+              "subject": "Оценка на реальных распределённых системах",
+              "outcome": "Оценить, сколько «тихих» отказов обнаруживают выведенные проверки и какова их нагрузка",
+              "quote": "These checkers detect 15 out of 20 real-world silent failures we reproduce and incur small runtime overhead"
+            }
+          ],
+          "external4": [
+            {
+              "subject": "Мелкогранулярное выделение удалённой памяти по RDMA",
+              "outcome": "Понять, как устроено выделение блоков памяти (4 КБ, 2 МБ) без участия процессора узла памяти и почему это снижает задержку до 95%",
+              "quote": "It employs a lock-free, one-sided RDMA-based protocol to allocate memory chunks (e.g., 4KB, 2MB) without involving the memory node's CPU"
+            },
+            {
+              "subject": "Устранение затрат на регистрацию областей памяти и изоляция удалённой памяти",
+              "outcome": "Понять, как предварительная регистрация MR на вычислительных узлах и окна памяти RDMA обеспечивают изоляцию без накладных расходов в пути выделения",
+              "quote": "It removes RDMA memory region (MR) registration costs from allocation paths through per-compute node MR pre-registration, while ensuring remote memory isolation using RDMA memory windows and a trusted allocation service on each compute node."
+            },
+            {
+              "subject": "Согласованность метаданных при отказах вычислительных узлов",
+              "outcome": "Понять, как журналирование сохраняет согласованность метаданных при сбоях вычислительных узлов",
+              "quote": "maintains metadata consistency during compute node failures via logging"
+            }
+          ],
+          "external5": [
+            {
+              "subject": "EventBroker как эволюция EventBus в микрофронтендах",
+              "outcome": "Понять, какие ограничения простого EventBus снимает EventBroker и как он оркестрирует события между модулями",
+              "quote": "каким образом EventBus может эволюционировать в EventBroker — более мощный инструмент для оркестрации событий между микрофронтами"
+            },
+            {
+              "subject": "Peer-to-peer и broadcast-коммуникации между микрофронтами",
+              "outcome": "Различать схемы адресной и широковещательной доставки событий и понимать, как их реализовать через EventBroker",
+              "quote": "EventBroker позволяет реализовать как peer-to-peer, так и broadcast-коммуникации"
+            },
+            {
+              "subject": "Синхронизация событий между вкладками",
+              "outcome": "Понимать подход к согласованию событийного состояния между несколькими вкладками браузера",
+              "quote": "синхронизировать события между вкладками"
+            },
+            {
+              "subject": "Расширение событийной шины через хуки",
+              "outcome": "Научиться подключать сквозную логику — логирование, ACL и аналитику — без изменения самих модулей",
+              "quote": "легко внедрять дополнительную логику через хуки (логирование, ACL и др.)"
+            }
+          ],
+          "external6": [
+            {
+              "subject": "Техники скрапинга и злоупотреблений против веб-приложений",
+              "outcome": "Понимать, как выглядят атаки ботов: от прямых запросов к API до эмуляции браузеров и обхода ограничений",
+              "quote": "какие бывают техники скрапинга и злоупотребления, с которыми сталкиваются фронтендеры: от прямых запросов к API до эмуляции браузеров и обхода ограничений"
+            },
+            {
+              "subject": "Метрики и обнаружение ботовой активности",
+              "outcome": "Знать, какие метрики сигнализируют об атаке ботов и как обнаруживать подозрительную активность по трафику и паттернам запросов",
+              "quote": "какие метрики могут подсказать, что ваше приложение под атакой ботов"
+            },
+            {
+              "subject": "Защита и детекция ботов на фронтенде",
+              "outcome": "Уметь выбирать приёмы и готовые инструменты для защиты и детекции ботов на стороне фронтенда",
+              "quote": "какие есть способы защиты и детекции ботов на фронтенде — от простых приемов до готовых тулов, которые можно интегрировать в ваши проекты"
+            },
+            {
+              "subject": "Этика и границы допустимого при работе с ботами",
+              "outcome": "Различать нормальное взаимодействие с сервисом и атаку с точки зрения этики и допустимости",
+              "quote": "почему важно понимать, где заканчивается «нормальное» взаимодействие с вашим сервисом и начинается атака"
+            }
+          ],
+          "external7": [
+            {
+              "subject": "Сбор и обработка данных из множества внешних систем",
+              "outcome": "Понять, как выстроить сбор данных из большого числа внешних источников и их обработку",
+              "quote": "О проекте с большим количеством внешних систем для сбора данных. Решаем, как будем собирать данные и как их обрабатывать."
+            },
+            {
+              "subject": "Систематизация и хранение данных на готовых импортозамещённых инструментах",
+              "outcome": "Узнать, как организовать систематизацию и хранение данных, используя готовые импортозамещённые инструменты",
+              "quote": "Систематизация и хранение данных: готовые импортозамещенные инструменты."
+            },
+            {
+              "subject": "Безопасность системы сбора данных",
+              "outcome": "Понять, какие риски безопасности реально значимы, а на каких не стоит зацикливаться",
+              "quote": "Расскажу и покажу, почему не стоит париться из-за безопасности."
+            },
+            {
+              "subject": "Мониторинг проекта в реальном времени для бизнес-решений",
+              "outcome": "Понять, зачем бизнесу наблюдать за проектом в реальном времени и принимать решения на основе данных",
+              "quote": "Почему бизнесу важно следить за проектом в реальном времени и принимать решения."
+            },
+            {
+              "subject": "Реальный кейс построения системы на петабайт данных",
+              "outcome": "Разобрать практический опыт создания такой системы и его результат для бизнеса и разработчиков",
+              "quote": "Реальный кейс о том, как я собрал такую систему и в итоге все были счастливы — бизнес, разработчики и я"
+            }
+          ],
+          "external8": [
+            {
+              "subject": "Потоковая передача событий для наполнения даталейка",
+              "outcome": "Понять, зачем переходить к потоковой передаче событий и какие проблемы это решает",
+              "quote": "опыт внедрения распространения данных по паттерну EventStreaming для наполнения DataLake в ecom.tech"
+            },
+            {
+              "subject": "Отказ от классического захвата изменений данных",
+              "outcome": "Понять, почему отказались от Postgres WAL и Debezium и какие инструменты выбрали",
+              "quote": "почему отказались от общепринятого CDC (Postgres WAL / Debezium), какие инструменты были выбраны и почему"
+            },
+            {
+              "subject": "Хранение данных и согласование схем",
+              "outcome": "Узнать, где и по какому принципу хранят данные и согласуют схемы",
+              "quote": "где и по какому принципу хранили сначала, храним сейчас и согласуем схемы данных"
+            },
+            {
+              "subject": "Распространение схем и данных между дата-центрами",
+              "outcome": "Понять, как организовано кросс-ДЦ-распространение схем и данных",
+              "quote": "как организовывали кросс-ДЦ-распространение схем и данных"
+            },
+            {
+              "subject": "Адаптация подхода после критики продуктовых команд",
+              "outcome": "Узнать, как подход скорректировали с учётом обратной связи команд",
+              "quote": "как мы адаптировали подход после сбора критики"
+            },
+            {
+              "subject": "Ограничения потоковой передачи событий и мягкое внедрение",
+              "outcome": "Оценить, когда потоковая передача событий не подходит и как внедрять её постепенно",
+              "quote": "почему EventStreaming может быть не лучшим вариантом для вашего продукта, какие есть стратегии мягкого внедрения или замещения"
+            }
+          ],
+          "external9": [],
+          "external10": [
+            {
+              "subject": "Глобальная и локальная оптимизация затрат и процессов",
+              "outcome": "Участник различит глобальную и локальную оптимизацию и увидит, почему улучшение на локальном участке ухудшает общий результат",
+              "quote": "в чем разница между глобальной и локальной оптимизацией затрат и процессов"
+            },
+            {
+              "subject": "Теория ограничений в анализе простоев и загрузки",
+              "outcome": "Участник поймёт, почему простой в системе ограничений не всегда вреден и как меньшая загрузка может давать большую пользу",
+              "quote": "С позиции Теории Ограничений мы с вами подумаем о следующих вопросах"
+            },
+            {
+              "subject": "Оценка трудозатрат в часах",
+              "outcome": "Участник увидит риски и ограничения оценки трудозатрат в часах",
+              "quote": "в чем опасность оценки трудозатрат в часах?"
+            }
+          ],
+          "external11": [
+            {
+              "subject": "Сравнение поиска в ширину и поиска с эвристикой",
+              "outcome": "Понять, чем поиск с эвристикой отличается от поиска в ширину и как это влияет на число посещённых вершин",
+              "quote": "сравним поиск пути в ширину и с эвристикой, оценим число посещённых вершин и границы применимости"
+            },
+            {
+              "subject": "Границы применимости эвристического поиска",
+              "outcome": "Определить, в каких условиях эвристический поиск уместен, а в каких — нет",
+              "quote": "оценим число посещённых вершин и границы применимости"
+            }
+          ],
+          "external12": [],
+          "external13": [
+            {
+              "subject": "Заполнение формы без мыши",
+              "outcome": "Проверить, можно ли пройти анкету только с клавиатуры",
+              "quote": "Проверим, можно ли заполнить анкету без мыши"
+            },
+            {
+              "subject": "Обозначение ошибок для незрячих пользователей",
+              "outcome": "Научиться сообщать об ошибках формы так, чтобы их понимали незрячие пользователи",
+              "quote": "научимся обозначать ошибки для незрячих пользователей"
+            }
+          ],
+          "external14": [
+            {
+              "subject": "Распознавание дубликатов записей и витрины данных",
+              "outcome": "Научиться выявлять дубликаты записей и собирать витрины данных",
+              "quote": "научимся распознавать дубликаты записей и собирать витрины данных"
+            },
+            {
+              "subject": "Интерфейс веб-страницы на Svelte",
+              "outcome": "Написать интерфейс веб-страницы на Svelte",
+              "quote": "напишем интерфейс веб-страницы на Svelte"
+            }
+          ],
+          "external15": [],
+          "external16": [
+            {
+              "subject": "Измерение бюджетов ошибок и остановка выкладок при частичных сбоях",
+              "outcome": "Понять, как считать бюджет ошибок по метрикам и когда останавливать выкладки",
+              "quote": "We will measure error budgets and decide when to halt deployments during partial outages."
+            }
+          ],
+          "external17": [
+            {
+              "subject": "Сопоставление с образцом в Gleam",
+              "outcome": "Научиться применять сопоставление с образцом в коде на Gleam",
+              "quote": "Explore pattern matching, immutable values and the type system."
+            },
+            {
+              "subject": "Неизменяемые значения в Gleam",
+              "outcome": "Понять, как работа с неизменяемыми значениями влияет на код",
+              "quote": "Explore pattern matching, immutable values and the type system."
+            },
+            {
+              "subject": "Система типов Gleam",
+              "outcome": "Разобраться, как система типов Gleam помогает описывать данные",
+              "quote": "Explore pattern matching, immutable values and the type system."
+            }
+          ],
+          "external18": [
+            {
+              "subject": "Пересылка пакетов между подсетями",
+              "outcome": "Понять, как пакеты передаются из одной подсети в другую",
+              "quote": "Tutorial on forwarding packets across subnets."
+            },
+            {
+              "subject": "Политики выбора маршрута",
+              "outcome": "Сравнить подходы к выбору маршрута",
+              "quote": "Compare route selection policies"
+            },
+            {
+              "subject": "Поведение сети при отказе канала",
+              "outcome": "Разобраться, что происходит в сети при отказе канала связи",
+              "quote": "study what happens during a link failure"
+            }
+          ],
+          "external19": [
+            {
+              "subject": "Проектирование автоматизированных приёмочных тестов",
+              "outcome": "Научиться проектировать автоматизированные приёмочные тесты",
+              "quote": "First design automated acceptance tests."
+            },
+            {
+              "subject": "Ключи партиционирования и индексы в ScyllaDB",
+              "outcome": "Научиться выбирать ключи партиционирования и проектировать индексы в ScyllaDB",
+              "quote": "Then learn to choose partition keys and design indexes in ScyllaDB."
+            }
+          ],
+          "external20": []
+        },
+        "isolated": {
+          "external1": [
+            "computer_networking"
+          ],
+          "external2": [
+            "sre"
+          ],
+          "external3": [
+            "qa"
+          ],
+          "external4": [
+            "memory_management"
+          ],
+          "external5": [
+            "frontend"
+          ],
+          "external6": [
+            "web_security"
+          ],
+          "external7": [
+            "data_engineering"
+          ],
+          "external8": [
+            "data_engineering"
+          ],
+          "external9": [],
+          "external10": [],
+          "external11": [
+            "algorithms"
+          ],
+          "external12": [],
+          "external13": [
+            "web_development"
+          ],
+          "external14": [
+            "data_engineering",
+            "web_development"
+          ],
+          "external15": [],
+          "external16": [
+            "sre"
+          ],
+          "external17": [
+            "programming_languages"
+          ],
+          "external18": [
+            "computer_networking"
+          ],
+          "external19": [
+            "qa",
+            "databases"
+          ],
+          "external20": []
+        },
+        "final": {
+          "external1": [
+            "congestion_control",
+            "network_architecture",
+            "network_performance"
+          ],
+          "external2": [
+            "overload_control",
+            "performance_evaluation"
+          ],
+          "external3": [
+            "software_testing",
+            "distributed_systems_reliability"
+          ],
+          "external4": [
+            "distributed_memory_management",
+            "distributed_systems"
+          ],
+          "external5": [
+            "event_driven_architecture",
+            "cross_tab_state_sync"
+          ],
+          "external6": [
+            "cybersecurity",
+            "web_development"
+          ],
+          "external7": [
+            "data_engineering",
+            "databases",
+            "cybersecurity",
+            "business_analytics"
+          ],
+          "external8": [
+            "data_engineering"
+          ],
+          "external9": [],
+          "external10": [
+            "systems_optimization",
+            "theory_of_constraints",
+            "effort_estimation"
+          ],
+          "external11": [
+            "algorithms"
+          ],
+          "external12": [],
+          "external13": [
+            "accessibility"
+          ],
+          "external14": [
+            "data_engineering",
+            "frontend"
+          ],
+          "external15": [],
+          "external16": [
+            "sre"
+          ],
+          "external17": [
+            "gleam"
+          ],
+          "external18": [
+            "computer_networking"
+          ],
+          "external19": [
+            "acceptance_testing",
+            "wide_column_databases"
+          ],
+          "external20": []
+        }
+      },
+      "D2": {
+        "all": {
+          "tp": 15,
+          "fp": 10,
+          "fn": 2,
+          "precision": 0.6,
+          "recall": 0.8824,
+          "f1": 0.7143,
+          "n": 20,
+          "exact": 12,
+          "errors": {
+            "external2": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external3": {
+              "missing": [],
+              "extra": [
+                "architecture",
+                "sre"
+              ]
+            },
+            "external4": {
+              "missing": [
+                "operating_systems"
+              ],
+              "extra": [
+                "architecture",
+                "sre"
+              ]
+            },
+            "external5": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external6": {
+              "missing": [],
+              "extra": [
+                "frontend"
+              ]
+            },
+            "external7": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external8": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external13": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "web_development"
+              ]
+            }
+          }
+        },
+        "public": {
+          "tp": 7,
+          "fp": 9,
+          "fn": 1,
+          "precision": 0.4375,
+          "recall": 0.875,
+          "f1": 0.5833,
+          "n": 10,
+          "exact": 3,
+          "errors": {
+            "external2": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external3": {
+              "missing": [],
+              "extra": [
+                "architecture",
+                "sre"
+              ]
+            },
+            "external4": {
+              "missing": [
+                "operating_systems"
+              ],
+              "extra": [
+                "architecture",
+                "sre"
+              ]
+            },
+            "external5": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external6": {
+              "missing": [],
+              "extra": [
+                "frontend"
+              ]
+            },
+            "external7": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external8": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            }
+          }
+        },
+        "synthetic": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.8889,
+          "recall": 0.8889,
+          "f1": 0.8889,
+          "n": 10,
+          "exact": 9,
+          "errors": {
+            "external13": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "web_development"
+              ]
+            }
+          }
+        },
+        "checks": {
+          "it": {
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "false_events": [],
+          "tech": {
+            "tp": 10,
+            "fp": 6,
+            "fn": 5,
+            "precision": 0.625,
+            "recall": 0.6667,
+            "f1": 0.6452
+          },
+          "format": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "day": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "extra_tech_in_summary": {},
+          "missing_summary": [],
+          "attempts": 20,
+          "failures": 0,
+          "unknown_usage": 0,
+          "tokens": [
+            54694,
+            11018
+          ],
+          "median": 3.028,
+          "p95": 5.041
+        }
+      },
+      "final": {
+        "all": {
+          "tp": 9,
+          "fp": 21,
+          "fn": 8,
+          "precision": 0.3,
+          "recall": 0.5294,
+          "f1": 0.383,
+          "n": 20,
+          "exact": 10,
+          "errors": {
+            "external1": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "congestion_control",
+                "network_architecture",
+                "network_performance"
+              ]
+            },
+            "external2": {
+              "missing": [
+                "sre"
+              ],
+              "extra": [
+                "overload_control",
+                "performance_evaluation"
+              ]
+            },
+            "external3": {
+              "missing": [
+                "qa"
+              ],
+              "extra": [
+                "distributed_systems_reliability",
+                "software_testing"
+              ]
+            },
+            "external4": {
+              "missing": [
+                "operating_systems"
+              ],
+              "extra": [
+                "distributed_memory_management",
+                "distributed_systems"
+              ]
+            },
+            "external5": {
+              "missing": [
+                "frontend"
+              ],
+              "extra": [
+                "cross_tab_state_sync",
+                "event_driven_architecture"
+              ]
+            },
+            "external6": {
+              "missing": [],
+              "extra": [
+                "web_development"
+              ]
+            },
+            "external7": {
+              "missing": [],
+              "extra": [
+                "business_analytics",
+                "cybersecurity",
+                "databases"
+              ]
+            },
+            "external10": {
+              "missing": [],
+              "extra": [
+                "effort_estimation",
+                "systems_optimization",
+                "theory_of_constraints"
+              ]
+            },
+            "external18": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "computer_networking"
+              ]
+            },
+            "external19": {
+              "missing": [
+                "databases",
+                "qa"
+              ],
+              "extra": [
+                "acceptance_testing",
+                "wide_column_databases"
+              ]
+            }
+          }
+        },
+        "public": {
+          "tp": 3,
+          "fp": 18,
+          "fn": 5,
+          "precision": 0.1429,
+          "recall": 0.375,
+          "f1": 0.2069,
+          "n": 10,
+          "exact": 2,
+          "errors": {
+            "external1": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "congestion_control",
+                "network_architecture",
+                "network_performance"
+              ]
+            },
+            "external2": {
+              "missing": [
+                "sre"
+              ],
+              "extra": [
+                "overload_control",
+                "performance_evaluation"
+              ]
+            },
+            "external3": {
+              "missing": [
+                "qa"
+              ],
+              "extra": [
+                "distributed_systems_reliability",
+                "software_testing"
+              ]
+            },
+            "external4": {
+              "missing": [
+                "operating_systems"
+              ],
+              "extra": [
+                "distributed_memory_management",
+                "distributed_systems"
+              ]
+            },
+            "external5": {
+              "missing": [
+                "frontend"
+              ],
+              "extra": [
+                "cross_tab_state_sync",
+                "event_driven_architecture"
+              ]
+            },
+            "external6": {
+              "missing": [],
+              "extra": [
+                "web_development"
+              ]
+            },
+            "external7": {
+              "missing": [],
+              "extra": [
+                "business_analytics",
+                "cybersecurity",
+                "databases"
+              ]
+            },
+            "external10": {
+              "missing": [],
+              "extra": [
+                "effort_estimation",
+                "systems_optimization",
+                "theory_of_constraints"
+              ]
+            }
+          }
+        },
+        "synthetic": {
+          "tp": 6,
+          "fp": 3,
+          "fn": 3,
+          "precision": 0.6667,
+          "recall": 0.6667,
+          "f1": 0.6667,
+          "n": 10,
+          "exact": 8,
+          "errors": {
+            "external18": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "computer_networking"
+              ]
+            },
+            "external19": {
+              "missing": [
+                "databases",
+                "qa"
+              ],
+              "extra": [
+                "acceptance_testing",
+                "wide_column_databases"
+              ]
+            }
+          }
+        },
+        "checks": {
+          "it": {
+            "tp": 15,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.9375,
+            "recall": 1.0,
+            "f1": 0.9677
+          },
+          "false_events": [
+            "external10"
+          ],
+          "tech": {
+            "tp": 10,
+            "fp": 9,
+            "fn": 5,
+            "precision": 0.5263,
+            "recall": 0.6667,
+            "f1": 0.5882
+          },
+          "format": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "day": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "extra_tech_in_summary": {},
+          "missing_summary": [],
+          "attempts": 20,
+          "failures": 0,
+          "unknown_usage": 0,
+          "tokens": [
+            66065,
+            24910
+          ],
+          "median": 6.036,
+          "p95": 10.282
+        }
+      },
+      "failed": []
+    }
+  ]
+}

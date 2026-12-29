@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field, create_model
 
 from eval.transfer.iterate import INTRO
 from eval.transfer.live import _DIRECTIONS, DISCIPLINE, Row, SupportedEvent, messages
+from eval.transfer.semantic_design import CONTENT, ENGINEERING, EXTRA, PROGRAM
 from eval.transfer.semantic_io import Session
 
 
@@ -145,6 +146,7 @@ class Projection(BaseModel):
 
 
 VIEWS: dict[str, type[BaseModel]] = {
+    **EXTRA,
     "brief": Brief,
     "projection": Projection,
     "program": Program,
@@ -169,7 +171,7 @@ def shape(stage: str, view: str, mode: str = "") -> type[BaseModel]:
                 if k not in ("topics", "topic_evidence")
             }
         )
-    if mode == "brief":
+    if mode in {"brief", "agenda"}:
         first_keys = ["date", "format", "tech_stack", "summary"]
         fields = {**{k: fields[k] for k in first_keys}, **fields}
     return create_model("Content" if first else "Catalog", **fields)
@@ -177,6 +179,9 @@ def shape(stage: str, view: str, mode: str = "") -> type[BaseModel]:
 
 def clean(row: Row, raw: Row) -> Row:
     a = {k: raw.get(k, []) for k in Meaning.model_fields}
+    if "program" in raw:
+        program = raw["program"]
+        a["units"] = [program["main"], *program["additional"]] if program else []
     a["units"] = [
         u
         for u in a["units"]
@@ -202,10 +207,15 @@ def inputs(rows: list[Row]) -> dict[str, str]:
 
 async def run(j: Session, rows: list[Row], refs: Row, spec: Row, n: int) -> Row:
     control = await j.batch("D2", n, DISCIPLINE, SupportedEvent, inputs(rows))
+    intro = CONTENT if spec.get("extract_mode") in EXTRA else FIRST
+    if spec.get("extract_mode") in ("outline", "contribution"):
+        intro = PROGRAM
+    if spec.get("extract_mode") in ("card", "spotlight"):
+        intro = PROGRAM + ENGINEERING
     a = await j.batch(
         "extract",
         n,
-        FIRST + spec["extract"],
+        intro + spec["extract"],
         shape("extract", spec["extract_view"], spec.get("extract_mode", "")),
         inputs(rows),
     )
@@ -221,7 +231,12 @@ async def run(j: Session, rows: list[Row], refs: Row, spec: Row, n: int) -> Row:
         )
 
     material = content
-    if spec.get("map_mode") == "projection":
+    if spec.get("map_mode") == "index":
+        material = {
+            k: {"units": [{"subject": u["subject"]} for u in a["units"]]}
+            for k, a in content.items()
+        }
+    if spec.get("map_mode") in {"projection", "course", "discipline"}:
         material = {
             k: {"units": [{"subject": u["subject"], "outcome": u["outcome"]} for u in a["units"]]}
             for k, a in content.items()
