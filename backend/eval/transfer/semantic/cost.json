@@ -1,0 +1,324 @@
+{
+  "versions": {
+    "s0000": {
+      "calls": {
+        "D2": 40,
+        "extract": 40,
+        "map": 40,
+        "isolated": 40,
+        "judge": 100
+      },
+      "tokens": [
+        300739,
+        76375
+      ],
+      "failures": [],
+      "upper_micro_cny": 606239,
+      "median_seconds": 1.857
+    },
+    "s0001": {
+      "calls": {
+        "editor": 1,
+        "extract": 40,
+        "map": 40,
+        "judge": 65
+      },
+      "tokens": [
+        141012,
+        56639
+      ],
+      "failures": [],
+      "upper_micro_cny": 367568,
+      "median_seconds": 1.4635
+    },
+    "s0002": {
+      "calls": {
+        "editor": 1,
+        "map": 40,
+        "isolated": 40,
+        "judge": 34
+      },
+      "tokens": [
+        95920,
+        31352
+      ],
+      "failures": [],
+      "upper_micro_cny": 221328,
+      "median_seconds": 2.036
+    },
+    "s0003": {
+      "calls": {
+        "editor": 1,
+        "extract": 40,
+        "map": 40,
+        "judge": 47
+      },
+      "tokens": [
+        134473,
+        53912
+      ],
+      "failures": [],
+      "upper_micro_cny": 350121,
+      "median_seconds": 1.535
+    },
+    "s0004": {
+      "calls": {
+        "editor": 1,
+        "map": 40,
+        "isolated": 40,
+        "judge": 23
+      },
+      "tokens": [
+        97124,
+        35102
+      ],
+      "failures": [],
+      "upper_micro_cny": 237532,
+      "median_seconds": 2.4185
+    },
+    "s0005": {
+      "calls": {
+        "editor": 1,
+        "extract": 40,
+        "map": 40,
+        "judge": 53
+      },
+      "tokens": [
+        148366,
+        59429
+      ],
+      "failures": [
+        "extract/1/external1/3ca6810e4dae2e71000dedc8854a1dc8167f925a4ab0416c44b96953ad70e0bb"
+      ],
+      "upper_micro_cny": 386082,
+      "median_seconds": 2.2915
+    },
+    "s0006": {
+      "calls": {
+        "editor": 1,
+        "map": 40,
+        "isolated": 40,
+        "judge": 27
+      },
+      "tokens": [
+        98584,
+        48933
+      ],
+      "failures": [],
+      "upper_micro_cny": 294316,
+      "median_seconds": 3.294
+    },
+    "s0007": {
+      "calls": {
+        "editor": 1,
+        "extract": 40,
+        "map": 40,
+        "judge": 57
+      },
+      "tokens": [
+        159570,
+        69745
+      ],
+      "failures": [],
+      "upper_micro_cny": 438550,
+      "median_seconds": 2.6005000000000003
+    },
+    "s0008": {
+      "calls": {
+        "editor": 1,
+        "map": 40,
+        "isolated": 40,
+        "judge": 12
+      },
+      "tokens": [
+        79914,
+        32412
+      ],
+      "failures": [],
+      "upper_micro_cny": 209562,
+      "median_seconds": 2.656
+    },
+    "s0009": {
+      "calls": {
+        "editor": 1,
+        "extract": 40,
+        "map": 40,
+        "judge": 55
+      },
+      "tokens": [
+        153549,
+        70844
+      ],
+      "failures": [
+        "extract/0/external2/622bb02f1abd8df7d9bf7b85e7313c5145ee47fda5e72df3f82ee37234c83c00"
+      ],
+      "upper_micro_cny": 436925,
+      "median_seconds": 2.484
+    },
+    "s0010": {
+      "calls": {
+        "editor": 1,
+        "map": 40,
+        "isolated": 40,
+        "judge": 23
+      },
+      "tokens": [
+        105348,
+        50917
+      ],
+      "failures": [],
+      "upper_micro_cny": 309016,
+      "median_seconds": 3.001
+    },
+    "s0011": {
+      "calls": {
+        "editor": 1,
+        "extract": 40,
+        "map": 39,
+        "judge": 33
+      },
+      "tokens": [
+        132455,
+        50074
+      ],
+      "failures": [
+        "extract/0/external1/5522fc770a5cfe44339153d3c711069637ae08bbe01089fb88c9f3cdb1ea2404"
+      ],
+      "upper_micro_cny": 332751,
+      "median_seconds": 2.086
+    },
+    "s0012": {
+      "calls": {
+        "editor": 1,
+        "map": 40,
+        "isolated": 40,
+        "judge": 18
+      },
+      "tokens": [
+        97238,
+        49470
+      ],
+      "failures": [],
+      "upper_micro_cny": 295118,
+      "median_seconds": 2.828
+    },
+    "s0013": {
+      "calls": {
+        "editor": 1
+      },
+      "tokens": [
+        4070,
+        868
+      ],
+      "failures": [],
+      "upper_micro_cny": 7542,
+      "median_seconds": 4.694
+    }
+  },
+  "calls": 1679,
+  "pending": [],
+  "tokens": [
+    1748362,
+    686072
+  ],
+  "upper_micro_cny": 4492650,
+  "rejected_against_parent": {
+    "s0001": [
+      "0/tech/precision",
+      "0/tech/recall",
+      "0/tech/f1",
+      "1/tech/precision",
+      "1/tech/recall",
+      "1/tech/f1",
+      "rank"
+    ],
+    "s0002": [
+      "0/isolated/f1",
+      "1/isolated/f1",
+      "1/final/f1",
+      "rank"
+    ],
+    "s0003": [
+      "0/tech/precision",
+      "0/tech/f1",
+      "1/it/recall",
+      "1/tech/precision",
+      "1/tech/recall",
+      "1/tech/f1",
+      "1/day/recall",
+      "1/day/f1"
+    ],
+    "s0005": [
+      "failure",
+      "0/tech/precision",
+      "0/tech/f1",
+      "1/failures",
+      "1/it/recall",
+      "1/it/f1",
+      "1/tech/precision",
+      "1/tech/recall",
+      "1/tech/f1",
+      "1/day/recall",
+      "1/day/f1",
+      "rank"
+    ],
+    "s0006": [
+      "0/isolated/f1",
+      "1/isolated/f1",
+      "rank"
+    ],
+    "s0007": [
+      "0/tech/precision",
+      "0/tech/recall",
+      "0/tech/f1",
+      "0/day/recall",
+      "0/day/f1",
+      "1/tech/precision",
+      "1/tech/recall",
+      "1/tech/f1",
+      "rank"
+    ],
+    "s0008": [
+      "0/isolated/f1",
+      "1/isolated/f1"
+    ],
+    "s0009": [
+      "failure",
+      "0/failures",
+      "0/it/recall",
+      "0/tech/precision",
+      "0/tech/f1",
+      "1/tech/precision",
+      "1/tech/f1"
+    ],
+    "s0010": [
+      "0/isolated/f1",
+      "0/final/f1",
+      "1/isolated/f1",
+      "rank"
+    ],
+    "s0011": [
+      "failure",
+      "0/failures",
+      "0/it/recall",
+      "0/it/f1",
+      "0/tech/precision",
+      "0/tech/recall",
+      "0/tech/f1",
+      "0/day/recall",
+      "0/day/f1",
+      "1/it/recall",
+      "1/it/f1",
+      "1/tech/precision",
+      "1/tech/recall",
+      "1/tech/f1",
+      "1/day/recall",
+      "1/day/f1",
+      "rank"
+    ],
+    "s0012": [
+      "0/isolated/f1",
+      "1/isolated/f1"
+    ]
+  }
+}
