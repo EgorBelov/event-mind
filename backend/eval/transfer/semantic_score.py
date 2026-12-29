@@ -114,6 +114,14 @@ async def evaluate(
     j: Session, rows: list[Row], refs: Row, runs: list[Row], fresh: bool = False
 ) -> Row:
     data = [prepare(rows, dict(**run, refs=refs)) for run in runs]
+    return await score(j, rows, refs, data, fresh)
+
+
+async def score(
+    j: Session, rows: list[Row], refs: Row, data: list[Row], fresh: bool = False
+) -> Row:
+    if len(data) not in (1, 2):
+        raise ValueError("Нужен один отсев или два прогона")
     tasks = {}
     pairs: dict[tuple[int, str, str], tuple[list[object], list[object]]] = {}
     for n, d in enumerate(data):
@@ -165,9 +173,11 @@ async def evaluate(
                 a, b = pairs[2, stage, k]
                 return bool(len(a) == len(b) == scored[2, stage, k][0])
 
-            stability[stage] = {
-                g: sum(same(k) for k in group(rows, g)) / len(group(rows, g)) for g in GROUPS
-            }
+            stability[stage] = (
+                {}
+                if len(data) == 1
+                else {g: sum(same(k) for k in group(rows, g)) / len(group(rows, g)) for g in GROUPS}
+            )
             rep[stage] = {"errors": {k: v for k, v in detail.items() if v["fp"] or v["fn"]}}
             for g in GROUPS:
                 items = [detail[k] for k in group(rows, g)]
@@ -180,7 +190,13 @@ async def evaluate(
                         for v in items
                     ]
                 )
-            if stage != "D2":
+            if stage == "retrieved":
+                reasons.extend(
+                    f"{n}/retrieved/{g}/recall"
+                    for g in GROUPS
+                    if (rep[stage][g]["recall"] or 0) < 0.80
+                )
+            elif stage != "D2":
                 reasons.extend(f"{n}/{stage}/{e}" for e in floor(rep[stage]))
                 reasons.extend(
                     f"{stage}/stability/{g}" for g, v in stability[stage].items() if v < 0.80

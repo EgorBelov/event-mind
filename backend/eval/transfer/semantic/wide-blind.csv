@@ -1,0 +1,118 @@
+﻿Название;Текст;Источник;Техническое событие?;Предметы;Дословные цитаты;Самостоятельные дисциплины;Допустимый уровень детализации;Спорные места
+A dive into DNS;"38C3 · Talk · 2024-12-27
+Everyone kind of forgot about DNS. How does it work, how to claim it back and why?
+
+This talk will show some data about DNS to see differences between TLD's, will show how the entire thing works and the current problems in some setups. Then show how to make our own authoritative DNS servers in a secure and redundant way to claim ownership of it and decentralise it from the big providers.";https://media.ccc.de/v/38c3-a-dive-into-dns;;;;;;
+Cache me if you can: Boosted application performance with Redis and client-side caching;"PyCon DE & PyData 2025 · Conference session
+Did you know Redis can notify your app about server-side data changes? This feature enables client-side tracking and caching in redis-py, helping to reduce network round-trips and optimize performance. In this talk, we explore how client-side caching works in redis-py and how you can use it to make your applications even faster.
+
+Did you know Redis can notify your app about server-side data changes? This feature enables client-side tracking and caching in redis-py, helping to reduce network round-trips and optimize performance. In this talk, we explore how client-side caching works in redis-py and how you can use it to make your applications even faster. The following topics are covered:
+
+- Quick introduction to Redis
+- Redis as a cache
+- What is client-side caching?
+- What's new in redis-py";https://pretalx.com/pyconde-pydata-2025/talk/3FSWJU/;;;;;;
+Cat ears were just the beginning: Six years in onesies & what it taught me about life;"38C3 · Talk · 2024-12-28
+What happens when cat onesies become your daily outfit? This personal story explores my six-year journey wearing cat onesies everywhere—from the reactions of others to practical tips on materials and patterns, and the deeper appeal behind this clothing style.
+
+""Who defines what 'normal' clothing even is? Who says one can’t just wear a cat onesie as a regular, everyday outfit?"" - Kitty, a few years ago.
+Ever wondered what it’s like to wear nothing but cat onesies every day, everywhere, all the time, for years? In this personal story, I’ll share how and why I started wearing onesies daily, how people reacted, which materials and sewing patterns turned out to be practical (and which didn’t), how you can make your own onesie, what all this taught me about life and the deeper reasons why so many of us are curious about this and other unconventional clothing styles.";https://media.ccc.de/v/38c3-cat-ears-were-just-the-beginning-six-years-in-onesies-what-it-taught-me-about-life;;;;;;
+Deriving Semantic Checkers from Tests to Detect Silent Failures in Production Distributed Systems;"OSDI '25 Technical Sessions · Conference session
+Production distributed systems provide rich features, but various defects can cause a system to silently violate its semantics without explicit errors. Such failures cause serious consequences. Yet, they are extremely challenging to detect, as it requires deep domain knowledge and substantial manual efforts to write good checkers. In this paper, we explore a novel approach that directly derives semantic checkers from system test code. We first present a large-scale study on existing system test cases. Guided by the study findings, we develop T2C, a framework that uses static and dynamic analysis to transform and generalize a test into a runtime checker. We apply T2C on four large, popular distributed systems and successfully derive tens to hundreds of checkers. These checkers detect 15 out of 20 real-world silent failures we reproduce and incur small runtime overhead.";https://www.usenix.org/conference/osdi25/presentation/lou;;;;;;
+FineMem: Breaking the Allocation Overhead vs. Memory Waste Dilemma in Fine-Grained Disaggregated Memory Management;"OSDI '25 Technical Sessions · Conference session
+RDMA-enabled memory disaggregation has emerged as an attractive approach to reducing memory costs in modern data centers. While RDMA enables efficient remote read/write operations, it presents challenges in remote memory (de)allocation. Consequently, existing systems adopt coarse-grained allocations (in GBs), leading to memory waste. We introduce FineMem, an RDMA-connected remote memory management system that enables high-performance, fine-grained memory allocation. FineMem addresses latency and scalability challenges related to fine-grained allocations. It removes RDMA memory region (MR) registration costs from allocation paths through per-compute node MR pre-registration, while ensuring remote memory isolation using RDMA memory windows and a trusted allocation service on each compute node. It employs a lock-free, one-sided RDMA-based protocol to allocate memory chunks (e.g., 4KB, 2MB) without involving the memory node's CPU and maintains metadata consistency during compute node failures via logging. We show that FineMem reduces remote memory allocation latency by as much as 95% compared to state-of-the-art remote memory management systems. It enables memory malloc systems, key-value stores systems, and swap systems running on FineMem to achieve low memory waste with minimal overhead.";https://www.usenix.org/conference/osdi25/presentation/wang-xiaoyang;;;;;;
+Infrastructure as Code Meets Linux Distribution: Our Debian Derivative CI/CD Experience;"DebConf25 · Long talk (45 minutes) · 2025-07-17
+In this presentation, we share our experience developing eLxr, a Debian derivative distribution, using GitLab CI/CD pipelines over the past year. We'll focus on the technical implementation and challenges of applying CI/CD to distribution maintenance. 
+
+Our team built pipelines handling the complete distribution lifecycle—from package building to release management. We'll explain how GitLab CI/CD helped automate repetitive tasks, ensure build consistency, and implement quality checks throughout development. 
+
+We'll demonstrate specific pipeline configurations and show how this approach helped us maintain reliable updates while tracking upstream Debian. The presentation includes concrete examples of how automation improved our ability to detect integration issues early and maintain consistent quality.";https://debconf25.debconf.org/talks/130-infrastructure-as-code-meets-linux-distribution-our-debian-derivative-cicd-experience/;;;;;;
+Modern and interoperable email with JMAP;"DebConf25 · Short talk (20 minutes) · 2025-07-17
+Landscape of email client applications is dominated by IMAP, the only ubiquitous interoperable protocol allowing one to read emails.
+
+However IMAP suffers numerous flows making it inefficient and hill suited to modern software constraints.
+
+Those reasons led to the standardization of JMAP, IMAP 21st century replacement.
+
+This talk aims to cover JMAP technical detail, and its software landscape so that Debian email maintainers fall in love with the protocol.";https://debconf25.debconf.org/talks/8-modern-and-interoperable-email-with-jmap/;;;;;;
+PRED: Performance-oriented Random Early Detection for Consistently Stable Performance in Datacenters;"NSDI '25 Technical Sessions · Conference session
+For decades, Random Early Detection (RED) has been integrated into datacenter switches as a fundamental Active Queue Management (AQM). Accurate configuration of RED parameters is crucial to achieving high throughput and low latency. However, due to the highly dynamic nature of workloads in datacenter networks, maintaining consistently high performance with statically configured RED thresholds poses a challenge. Prior art applies reinforcement learning to predict proper thresholds, but their real-world deployment has been hindered by poor tail performance caused by instability. In this paper, we propose PRED, a novel system that enables automatic and stable RED parameter adjustment in response to traffic dynamics. PRED uses two loosely coupled systems, Flow Concurrent Stabilizer (FCS) and Queue Length Adjuster (QLA), to overcome the challenges of dynamically setting RED parameters to adapt to the ever-changing traffic pattern. We perform extensive evaluations on our physical testbed and large-scale simulations. The results demonstrate that PRED can keep up with the real-time network dynamics generated by realistic workloads. For instance, compared with the static-threshold-based methods, PRED keeps 66%lower switch queue length and obtains up to 80% lower Flow Completion Time (FCT). Compared with the state-of-the-art learning-based method, PRED reduces the tail FCT by 34%.";https://www.usenix.org/conference/nsdi25/presentation/du;;;;;;
+Rajomon: Decentralized and Coordinated Overload Control for Latency-Sensitive Microservices;"NSDI '25 Technical Sessions · Conference session
+Microservices are increasingly central for cloud applications due to their flexibility and support for rapid integration and deployment. However, applications often experience overload or sudden traffic surges that exceed service capacity, resulting in increased latency or service failures. Moreover, microservices are decentralized, interdependent, and multiplexed, exacerbating risks from overload. We present RAJOMON, a market-based overload control system for large microservice graphs. RAJOMON controls overload through distributed rate-limiting and load shedding. Clients attach tokens to requests and services charge a price for each API, dropping requests with insufficient tokens. Tokens and prices propagate through the entire call graph, piggybacking on requests and responses. Thus, RAJOMON is the first decentralized, end-to-end overload control system. We implement and evaluate RAJOMON on a setup of up to 140 cores and on a variety of applications from academia and industry. Experiments indicate RAJOMON protects microservice goodput and tail latency from substantial demand spikes, even in the case of mixed request types and deeper service graphs. For high-load scenarios, RAJOMON reduces tail latency by 78% and increases goodput by 45% when compared against state-of-the-art overload control for microservices.";https://www.usenix.org/conference/nsdi25/presentation/xing;;;;;;
+Resource Consumption of AI -  Degrow or Die;"38C3 · Talk · 2024-12-30
+Not only the energy consumption of AI is exploding. Less known is that other resources like water or metal are also affected. The talk gives an overview on the devastating impact of datacenters on our environment.
+
+Degrowth scenarios seem to be the only way to escape from this ecological nightmare.
+
+Summarizing the known facts and serious predictions the talk gives an overview on the upcoming possible and impossible scenarios of the energy and resource consumptions. Even if predictions are not easy economical and ecological limits are discussed.  
+
+Finally, degrowth  will be discussed. Can we degrow datacenters without loosing too much of our digital life? How much can be saved using alternative technologies.";https://media.ccc.de/v/38c3-resource-consumption-of-ai-degrow-or-die;;;;;;
+Secure “Human in the Loop” Interactions for AI Agents;"PyCon DE & PyData 2025 · Conference session
+Explore the power of Human-in-the-Loop (HITL) for GenAI agents! Learn how to build AI systems that augment your abilities, not replace your judgment, especially when high-stakes actions are involved. This session will focus on practical implementation using Python and Langchain to stay in control.
+
+Imagine a world where AI agents handle complex tasks on your behalf – managing your finances, optimizing energy consumption in your home, or even coordinating logistics for a global supply chain. The potential benefits are enormous, but what happens when these agents need to perform critical actions?
+
+Most of us would probably prefer to have a say in those decisions. We want AI to augment our abilities, not replace our judgment, especially when high-stakes actions are involved. In this session we explore how to add a Human in the Loop (HITL) capabilities to your GenAI agents using Python and Langhain.";https://pretalx.com/pyconde-pydata-2025/talk/7RLYSQ/;;;;;;
+Software accessibility without the fuzz;"38C3 · Talk · 2024-12-28
+We've all heard how important digital accessibility is, at this point. But how does one get started with this complex topic? Let's cover all the techy basics!
+
+Software accessibility is important, we all know that by now. In the past years while working as an accessibility consultant, many people have asked me the very same question: How do I get started with this? I'm overwhelmed by all the different resources! Heck, I can't find anything useful!
+
+In all fairness, I get you. There's so much fuzz surrounding this. Social workers will feel right at home because of this, but frankly, for us techies, it just doesn't work that way. We would like to know what to do precisely, or at least dive deeper into a topic on our own terms.
+
+In this talk, I would like to give a brief overview over what's important only for programmers and where you can educate yourself further. We can do this together!";https://media.ccc.de/v/38c3-software-accessibility-without-the-fuzz;;;;;;
+Stemming with Snowball;"DebConf25 · Short talk (20 minutes) · 2025-07-14
+Search is pervasive in the modern world, but for many human languages an
+effective search feature benefits significantly from stemming.
+
+Snowball provides stemming for 30 human languages, and can generate code
+for 9 programming languages, with further programming languages supported
+via bindings to the generated C code.  It's widely used behind the scenes,
+including by Lucene, PostreSQL and Xapian.  If you've used the search
+features on the Debian website, lists or wiki you've likely used Snowball.
+
+I'll give an introduction to Snowball covering what it can do for you,
+what it can't do for you, and what you might be able to do for Snowball
+if you're interested.
+
+https://snowballstem.org/";https://debconf25.debconf.org/talks/193-stemming-with-snowball/;;;;;;
+Testing Debian on embedded systems using labgrid and gitlab-ci.;"DebConf25 · Long talk (45 minutes) · 2025-07-17
+Testing multiple embedded systems that run a partial Debian derivate is a challenge!
+
+You might install kernels that do not boot and require a restore of the device.
+
+You want to test hardware interfaces and image based updates.
+
+You want to have a good overview of the test results.
+
+Test results are not binary, e.g. if you want to record the max. latencies of a real-time system.
+
+In this talk we will share our experience of building a testlab and showing how other operating systems like Mobian could benefit from it.";https://debconf25.debconf.org/talks/48-testing-debian-on-embedded-systems-using-labgrid-and-gitlab-ci/;;;;;;
+The sound stack and accessibility screen readers, getting it fixed for real?;"DebConf25 · BoF (45 minutes) · 2025-07-15
+A recurring issue with accessibility support on Debian is the concurrent access to the sound stack from multiple screen readers (e.g. espeakup running as root for the Linux console vs Orca running as user in the GUI).
+
+The pulseaudio sound server is said not to really support system-wide server, but the pipewire sound server is said to support it. It thus sounds like an opportunity to eventually fix this concurrent access issue in the Debian distribution.
+
+This BoF is aimed at discussing how to achieve this, and plan actions.";https://debconf25.debconf.org/talks/176-the-sound-stack-and-accessibility-screen-readers-getting-it-fixed-for-real/;;;;;;
+Twisting Debian for running on Mobile Devices;"DebConf25 · Long talk (45 minutes) · 2025-07-17
+Over the past 5 years, the DebianOnMobile and Mobian teams have worked towards making it possible to run Debian on (a few) smartphones and tablets. This includes packaging mobile-friendly software for Debian, but also requires significant infrastructure plumbing in order to generate ready-to-flash images for supported devices, with a strong focus on automation.
+
+This talk will go through the tooling used by the DebianOnMobile team and Mobian, including Salsa CI-based pipelines, image generation scripts and stable kernel upgrades. Mobile devices being ""just"" another class of embedded devices, the speaker will also highlight how those tools and workflows could be applied to many different embedded systems, easing both hardware enablement and image generation.";https://debconf25.debconf.org/talks/157-twisting-debian-for-running-on-mobile-devices/;;;;;;
+В чем сила? В вопросе!;"Конференция · 2025-11-11
+Четко сформулированные вопросы — это самый недооцененный способ экономить время и деньги команды: они быстро вскрывают истинные причины инцидентов, уточняют гипотезы, направляют поиск решений и кристаллизуют цели. Как задать именно тот вопрос, который сдвинет дело с места? С какой целью мы задаем вопрос? Кому его задаем? Сколько контекста достаточно для ответа на него? А про то ли мы спрашиваем? Рассмотрим на примерах из нашей практики, как хорошие вопросы экономили кучу времени и денег: разбор инцидентов, оценка объема работ по проекту, выявление скрытых рисков. И покажем, что умение задавать вопросы — это необходимый метанавык, когда получение ответов на вопросы стало значительно проще.";https://teamleadconf.ru/moscow/2025/abstracts/16625;;;;;;
+Как из готовых инструментов сделать систему на петабайт данных;"Конференция · 2025-06-24
+Intro. О проекте с большим количеством внешних систем для сбора данных. Решаем, как будем собирать данные и как их обрабатывать. Систематизация и хранение данных: готовые импортозамещенные инструменты. Расскажу и покажу, почему не стоит париться из-за безопасности. Почему бизнесу важно следить за проектом в реальном времени и принимать решения. Реальный кейс о том, как я собрал такую систему и в итоге все были счастливы — бизнес, разработчики и я =)";https://www.highload.ru/spb/2025/abstracts/14536;;;;;;
+Как угробить производительность оптимизацией;"Конференция · 2025-11-10
+На цифрах и лего будем разбираться, в чем разница между глобальной и локальной оптимизацией затрат и процессов. И почему улучшения чаще приводят к ухудшениям, хотя мы этого и не замечаем. С позиции Теории Ограничений мы с вами подумаем о следующих вопросах: * а почему, если кто-то простаивает, то это плохо? * в чем опасность оценки трудозатрат в часах? * как можно оптимизацией сделать хуже? * бывает ли так, что, работая меньше, мы приносим пользы больше? Начнем с анализа модельной ситуации, а потом начнем проводить параллели с вашей повседневной работой и смотреть на сходства и различия между теоретическим анализом и практическим опытом. Приносите ноутбуки - мы будем работать в электронной доске и клеить на ней электронные стикеры. Созданные таким образом истории вы сможете забрать с собой для дальнейших размышлений.";https://teamleadconf.ru/moscow/2025/abstracts/16686;;;;;;
+Микрофронтенды: EventBus на максималках — строим расширяемую систему коммуникаций между модулями;"Конференция · 2025-10-21
+В микрофронтовой архитектуре событийная модель — один из основных способов коммуникации между модулями. Однако при использовании простого EventBus мы довольно быстро сталкиваемся с ограничениями: становится сложно контролировать потоки событий, обеспечивать безопасность, централизованно вести логи и внедрять аналитику. В своем докладе я расскажу, каким образом EventBus может эволюционировать в EventBroker — более мощный инструмент для оркестрации событий между микрофронтами. Мы разберем, как EventBroker позволяет реализовать как peer-to-peer, так и broadcast-коммуникации, синхронизировать события между вкладками, а также легко внедрять дополнительную логику через хуки (логирование, ACL и др.).";https://frontendconf.ru/moscow/2025/abstracts/15930;;;;;;
+Скрапер обещал не парсить — и соврал... Как защититься от веб-скраперов;"Конференция · 2025-10-20
+Сегодня веб-скрапинг — это не только про бизнес-автоматизацию, но и про угрозы безопасности для веб-приложений. В докладе мы разберем, какие бывают техники скрапинга и злоупотребления, с которыми сталкиваются фронтендеры: от прямых запросов к API до эмуляции браузеров и обхода ограничений. Вы узнаете, как на практике выглядят такие атаки и какие метрики могут подсказать, что ваше приложение под атакой ботов. Мы обсудим, какие инструменты и подходы позволяют обнаруживать подозрительную активность: от анализа трафика и паттернов запросов до интеграции антибот-систем. Отдельно поговорим о том, какие есть способы защиты и детекции ботов на фронтенде — от простых приемов до готовых тулов, которые можно интегрировать в ваши проекты. И, конечно, коснемся границ допустимого и этики: почему важно понимать, где заканчивается «нормальное» взаимодействие с вашим сервисом и начинается атака. В итоге у вас сложится целостная картина того, как веб-скрапинг выглядит с оборонительной стороны и что именно вы, как фронтендеры, можете сделать, чтобы повысить безопасность своих приложений.";https://frontendconf.ru/moscow/2025/abstracts/14663;;;;;;
+Эволюция сбора данных в datalake в инфраструктуре Самоката и других продуктов ecom.tech;"Конференция · 2025-06-24
+В своем докладе я опишу опыт внедрения распространения данных по паттерну EventStreaming для наполнения DataLake в ecom.tech. А именно:
+* почему мы в целом пошли в эту историю и какие проблемы решали;
+* как мы подошли к задаче в первый раз, почему отказались от общепринятого CDC (Postgres WAL / Debezium), какие инструменты были выбраны и почему;
+* где и по какому принципу хранили сначала, храним сейчас и согласуем схемы данных;
+* как организовывали кросс-ДЦ-распространение схем и данных;
+* почему далеко не все продуктовые команды в восторге от внедрения похода, и как мы адаптировали подход после сбора критики;
+* почему EventStreaming может быть не лучшим вариантом для вашего продукта, какие есть стратегии мягкого внедрения или замещения в целом.";https://www.highload.ru/spb/2025/abstracts/15326;;;;;;

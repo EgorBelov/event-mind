@@ -1,0 +1,218 @@
+{
+  "areas": [
+    {
+      "area": "mathematical_and_natural_sciences",
+      "disciplines": [
+        "calculus",
+        "linear_algebra",
+        "discrete_mathematics",
+        "probability_theory",
+        "mathematical_statistics",
+        "numerical_methods",
+        "optimization_methods",
+        "graph_theory",
+        "information_theory",
+        "physics_for_computing"
+      ]
+    },
+    {
+      "area": "computing_foundations",
+      "disciplines": [
+        "algorithms_and_data_structures",
+        "theory_of_computation",
+        "formal_languages_and_automata",
+        "computability_and_complexity",
+        "logic_for_computer_science",
+        "programming_fundamentals",
+        "paradigms_of_programming",
+        "computer_organization",
+        "operating_systems",
+        "computer_networks",
+        "compilers",
+        "concurrent_and_parallel_computing",
+        "distributed_systems"
+      ]
+    },
+    {
+      "area": "software_engineering",
+      "disciplines": [
+        "software_engineering",
+        "software_architecture",
+        "software_design_patterns",
+        "requirements_engineering",
+        "software_testing_and_verification",
+        "software_quality_assurance",
+        "software_evolution_and_maintenance",
+        "software_project_management",
+        "software_measurement_and_metrics",
+        "formal_methods_in_software_engineering"
+      ]
+    },
+    {
+      "area": "data_and_information_management",
+      "disciplines": [
+        "database_systems",
+        "data_models_and_query_languages",
+        "database_design_and_normalization",
+        "transaction_processing",
+        "distributed_databases",
+        "data_integration_and_interoperability",
+        "data_governance_and_quality",
+        "information_retrieval",
+        "knowledge_representation",
+        "data_engineering",
+        "data_pipelines_and_workflow_orchestration",
+        "data_warehousing",
+        "big_data_systems",
+        "stream_processing"
+      ]
+    },
+    {
+      "area": "artificial_intelligence_and_machine_learning",
+      "disciplines": [
+        "artificial_intelligence",
+        "machine_learning",
+        "deep_learning",
+        "reinforcement_learning",
+        "probabilistic_and_bayesian_methods",
+        "representation_learning",
+        "natural_language_processing",
+        "computer_vision",
+        "speech_and_audio_processing",
+        "knowledge_graphs_and_semantic_technologies",
+        "planning_and_search",
+        "multi_agent_systems",
+        "explainable_and_responsible_ai",
+        "ai_ethics_and_governance",
+        "generative_models"
+      ]
+    },
+    {
+      "area": "data_science_and_analytics",
+      "disciplines": [
+        "data_science",
+        "statistical_inference",
+        "experimental_design",
+        "predictive_modeling",
+        "causal_inference",
+        "time_series_analysis",
+        "data_visualization",
+        "exploratory_data_analysis",
+        "business_analytics",
+        "decision_analysis",
+        "analytics_for_operations",
+        "text_and_unstructured_analytics"
+      ]
+    },
+    {
+      "area": "systems_infrastructure_and_operations",
+      "disciplines": [
+        "systems_administration",
+        "virtualization_and_containerization",
+        "cloud_computing",
+        "cloud_native_architecture",
+        "site_reliability_engineering",
+        "service_operations_and_incident_management",
+        "capacity_and_performance_engineering",
+        "monitoring_and_observability",
+        "infrastructure_as_code",
+        "continuous_integration_and_delivery",
+        "release_engineering",
+        "configuration_management",
+        "resilience_and_disaster_recovery",
+        "edge_and_fog_computing"
+      ]
+    },
+    {
+      "area": "machine_learning_operations",
+      "disciplines": [
+        "mlops",
+        "ml_system_architecture",
+        "model_lifecycle_management",
+        "model_deployment_and_serving",
+        "model_monitoring_and_drift_management",
+        "data_and_model_versioning",
+        "experiment_tracking",
+        "reproducibility_in_machine_learning",
+        "ml_infrastructure_and_scalability",
+        "ml_platform_engineering"
+      ]
+    },
+    {
+      "area": "security_and_privacy",
+      "disciplines": [
+        "cybersecurity_fundamentals",
+        "cryptography",
+        "network_security",
+        "application_security",
+        "system_security",
+        "security_operations",
+        "incident_response",
+        "digital_forensics",
+        "vulnerability_management",
+        "security_architecture",
+        "identity_and_access_management",
+        "privacy_engineering",
+        "secure_software_development",
+        "cyber_risk_and_compliance"
+      ]
+    },
+    {
+      "area": "human_centered_computing",
+      "disciplines": [
+        "human_computer_interaction",
+        "user_experience_design",
+        "usability_engineering",
+        "accessibility_and_inclusive_design",
+        "interaction_design",
+        "information_architecture",
+        "collaborative_and_social_computing",
+        "visualization_design"
+      ]
+    },
+    {
+      "area": "application_and_platform_engineering",
+      "disciplines": [
+        "web_engineering",
+        "frontend_engineering",
+        "backend_engineering",
+        "api_design",
+        "microservices_architecture",
+        "mobile_application_engineering",
+        "cross_platform_development",
+        "desktop_application_engineering",
+        "embedded_and_iot_engineering",
+        "game_engineering",
+        "enterprise_application_integration",
+        "content_management_systems"
+      ]
+    },
+    {
+      "area": "product_and_process",
+      "disciplines": [
+        "product_management",
+        "product_discovery_and_validation",
+        "digital_product_strategy",
+        "agile_and_lean_development",
+        "engineering_economics",
+        "technology_roadmapping",
+        "innovation_and_entrepreneurship",
+        "project_and_portfolio_management",
+        "team_and_leadership_practices"
+      ]
+    },
+    {
+      "area": "research_and_professional_practice",
+      "disciplines": [
+        "research_methodology",
+        "scientific_writing_and_communication",
+        "empirical_studies_in_computing",
+        "ethics_and_professional_conduct",
+        "intellectual_property_and_licensing",
+        "internship_and_industrial_practice",
+        "capstone_project",
+        "thesis_and_graduation_work"
+      ]
+    }
+  ]
+}

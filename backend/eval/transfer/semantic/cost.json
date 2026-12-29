@@ -401,178 +401,427 @@
       "failures": [],
       "upper_micro_cny": 353828,
       "median_seconds": 2.3765
+    },
+    "s0023-wide": {
+      "calls": {
+        "D2": 48,
+        "extract": 48,
+        "map": 48,
+        "isolated": 48,
+        "judge": 65
+      },
+      "tokens": [
+        362864,
+        65894
+      ],
+      "failures": [],
+      "upper_micro_cny": 626440,
+      "median_seconds": 0.898
+    },
+    "tree-wide": {
+      "calls": {
+        "catalog": 1,
+        "map": 88,
+        "isolated": 88,
+        "judge": 39
+      },
+      "tokens": [
+        300541,
+        11687
+      ],
+      "failures": [],
+      "upper_micro_cny": 347289,
+      "median_seconds": 0.806
+    },
+    "a0000": {
+      "calls": {
+        "editor": 1,
+        "direct": 44,
+        "judge": 14
+      },
+      "tokens": [
+        128107,
+        25498
+      ],
+      "failures": [],
+      "upper_micro_cny": 230099,
+      "median_seconds": 1.872
+    },
+    "a0001": {
+      "calls": {
+        "editor": 1
+      },
+      "tokens": [
+        1650,
+        463
+      ],
+      "failures": [],
+      "upper_micro_cny": 3502,
+      "median_seconds": 1.983
+    },
+    "a0002": {
+      "calls": {
+        "editor": 1
+      },
+      "tokens": [
+        1650,
+        430
+      ],
+      "failures": [],
+      "upper_micro_cny": 3370,
+      "median_seconds": 2.05
+    },
+    "a0003": {
+      "calls": {
+        "editor": 1,
+        "review": 44,
+        "judge": 1
+      },
+      "tokens": [
+        41302,
+        4098
+      ],
+      "failures": [],
+      "upper_micro_cny": 57694,
+      "median_seconds": 0.8905000000000001
+    },
+    "a0004": {
+      "calls": {
+        "editor": 1
+      },
+      "tokens": [
+        1714,
+        459
+      ],
+      "failures": [],
+      "upper_micro_cny": 3550,
+      "median_seconds": 1.986
+    },
+    "a0005": {
+      "calls": {
+        "editor": 1
+      },
+      "tokens": [
+        1714,
+        371
+      ],
+      "failures": [],
+      "upper_micro_cny": 3198,
+      "median_seconds": 1.912
+    },
+    "a0006": {
+      "calls": {
+        "editor": 1,
+        "route": 43,
+        "judge": 6,
+        "direct": 44
+      },
+      "tokens": [
+        162940,
+        28890
+      ],
+      "failures": [],
+      "upper_micro_cny": 278500,
+      "median_seconds": 1.2690000000000001
+    },
+    "a0007": {
+      "calls": {
+        "editor": 1,
+        "route": 43,
+        "judge": 2
+      },
+      "tokens": [
+        43239,
+        4112
+      ],
+      "failures": [],
+      "upper_micro_cny": 59687,
+      "median_seconds": 0.866
+    },
+    "a0008": {
+      "calls": {
+        "editor": 1,
+        "route": 21,
+        "judge": 2
+      },
+      "tokens": [
+        22167,
+        2393
+      ],
+      "failures": [],
+      "upper_micro_cny": 31739,
+      "median_seconds": 0.863
+    },
+    "a0009": {
+      "calls": {
+        "editor": 1,
+        "panel": 88,
+        "judge": 4
+      },
+      "tokens": [
+        89105,
+        8079
+      ],
+      "failures": [],
+      "upper_micro_cny": 121421,
+      "median_seconds": 0.819
+    },
+    "a0010": {
+      "calls": {
+        "editor": 1,
+        "panel": 44,
+        "judge": 2
+      },
+      "tokens": [
+        45544,
+        4261
+      ],
+      "failures": [],
+      "upper_micro_cny": 62588,
+      "median_seconds": 0.836
+    },
+    "a0011": {
+      "calls": {
+        "editor": 1,
+        "panel": 88,
+        "judge": 2
+      },
+      "tokens": [
+        88987,
+        8013
+      ],
+      "failures": [],
+      "upper_micro_cny": 121039,
+      "median_seconds": 0.829
+    },
+    "a0012": {
+      "calls": {
+        "editor": 1,
+        "course": 163,
+        "rerank": 44,
+        "judge": 54
+      },
+      "tokens": [
+        205999,
+        33627
+      ],
+      "failures": [],
+      "upper_micro_cny": 340507,
+      "median_seconds": 0.758
+    },
+    "a0013": {
+      "calls": {
+        "editor": 1,
+        "definition": 163,
+        "rerank": 44,
+        "judge": 57
+      },
+      "tokens": [
+        242103,
+        106591
+      ],
+      "failures": [],
+      "upper_micro_cny": 668467,
+      "median_seconds": 2.207
+    },
+    "plan5": {
+      "calls": {
+        "editor": 2
+      },
+      "tokens": [
+        1453,
+        347
+      ],
+      "failures": [],
+      "upper_micro_cny": 2841,
+      "median_seconds": 1.0805
+    },
+    "a0014": {
+      "calls": {
+        "editor": 1,
+        "guide": 1,
+        "assignment": 88,
+        "judge": 15
+      },
+      "tokens": [
+        111109,
+        9024
+      ],
+      "failures": [
+        "assignment/0/external2/d91d8430d3c02ec0fabf755b999e5356bbfef6eb820a5ec83d6e708610dba037",
+        "assignment/1/external2/72cfe69259edcf2ed7a50d2c64bb62a5b08397b960e8ab4a8de7450715b2750d",
+        "assignment/1/dc155/9865589e9d6e9d86a6d034097ff960d51d84c9a4f54fdf9f351268841f0fb9dc"
+      ],
+      "upper_micro_cny": 147205,
+      "median_seconds": 0.852
+    },
+    "a0015": {
+      "calls": {
+        "editor": 1,
+        "assignment": 88,
+        "judge": 2
+      },
+      "tokens": [
+        103175,
+        7672
+      ],
+      "failures": [
+        "assignment/0/dc155/71ef597b3676fdbcd1680c891baae78f2f24b3048402181d033a35bb9e779df7"
+      ],
+      "upper_micro_cny": 133863,
+      "median_seconds": 0.826
+    },
+    "a0016": {
+      "calls": {
+        "editor": 1,
+        "assignment": 88,
+        "judge": 1
+      },
+      "tokens": [
+        103893,
+        7875
+      ],
+      "failures": [
+        "assignment/0/dc150/9abb41873ef31c06fdc2252fdbe1cdd5b3a3065e655efcf42f6bd32e38e420d7",
+        "assignment/1/external1/b2ed3fe3c6af90098d825a68b88a12dd0b1e485857373d01ba7b724a31fcff61",
+        "assignment/1/external2/8097e90ddd57502cecf59fd9e0aededa88dc2e8caec76848c6d71ff7df0b320f",
+        "assignment/1/dc150/0420de5ac302f85b066d902c8eadd5308b0c2996dcf725386c542ff5919f1eb1"
+      ],
+      "upper_micro_cny": 135393,
+      "median_seconds": 0.8434999999999999
+    },
+    "plan6": {
+      "calls": {
+        "editor": 1
+      },
+      "tokens": [
+        768,
+        246
+      ],
+      "failures": [],
+      "upper_micro_cny": 1752,
+      "median_seconds": 1.373
+    },
+    "a0017": {
+      "calls": {
+        "editor": 1,
+        "assignment": 44,
+        "judge": 9
+      },
+      "tokens": [
+        70989,
+        4480
+      ],
+      "failures": [
+        "assignment/0/external3/37eac4c9c8e68af029c57871cfca8420435a8987427568df9f573f61a6f9d13e"
+      ],
+      "upper_micro_cny": 88909,
+      "median_seconds": 0.819
+    },
+    "a0018": {
+      "calls": {
+        "editor": 1,
+        "assignment": 44,
+        "judge": 2
+      },
+      "tokens": [
+        67005,
+        3962
+      ],
+      "failures": [],
+      "upper_micro_cny": 82853,
+      "median_seconds": 0.799
+    },
+    "plan7": {
+      "calls": {
+        "editor": 1
+      },
+      "tokens": [
+        773,
+        179
+      ],
+      "failures": [],
+      "upper_micro_cny": 1489,
+      "median_seconds": 1.044
+    },
+    "a0019": {
+      "calls": {
+        "editor": 1,
+        "view-abstract": 44,
+        "assignment": 44,
+        "judge": 3
+      },
+      "tokens": [
+        74053,
+        14506
+      ],
+      "failures": [],
+      "upper_micro_cny": 132077,
+      "median_seconds": 1.045
+    },
+    "a0020": {
+      "calls": {
+        "editor": 1,
+        "assignment": 44,
+        "judge": 2
+      },
+      "tokens": [
+        53388,
+        9126
+      ],
+      "failures": [],
+      "upper_micro_cny": 89892,
+      "median_seconds": 1.192
+    },
+    "a0021": {
+      "calls": {
+        "editor": 1,
+        "assignment": 44,
+        "judge": 1
+      },
+      "tokens": [
+        53714,
+        8893
+      ],
+      "failures": [],
+      "upper_micro_cny": 89286,
+      "median_seconds": 1.1389999999999998
+    },
+    "plan8": {
+      "calls": {
+        "editor": 1
+      },
+      "tokens": [
+        771,
+        164
+      ],
+      "failures": [],
+      "upper_micro_cny": 1427,
+      "median_seconds": 1.051
+    },
+    "a0022": {
+      "calls": {
+        "editor": 1,
+        "assignment": 40
+      },
+      "tokens": [
+        53328,
+        4089
+      ],
+      "failures": [
+        "assignment/0/external2/901e37a67143302b7cbf92eb913c585363cc587c7a86d4713109f2601c810e17",
+        "assignment/0/dc150/6028f66fcbd115fd7e5bbd0c162682a9bb39b7400167c51fd74eac782d6816d3",
+        "assignment/0/dc155/f85b976ba9f7a21c583ae3ca413a0d8607ef5f131a1c3510bd79276a971c66c4"
+      ],
+      "upper_micro_cny": 69684,
+      "median_seconds": 0.992
     }
   },
-  "calls": 3015,
+  "calls": 5137,
   "pending": [],
   "tokens": [
-    3329246,
-    1066313
+    5763291,
+    1441742
   ],
-  "upper_micro_cny": 7834498,
-  "rejected_against_parent": {
-    "s0001": [
-      "0/tech/precision",
-      "0/tech/recall",
-      "0/tech/f1",
-      "1/tech/precision",
-      "1/tech/recall",
-      "1/tech/f1",
-      "rank"
-    ],
-    "s0002": [
-      "0/isolated/f1",
-      "1/isolated/f1",
-      "1/final/f1",
-      "rank"
-    ],
-    "s0003": [
-      "0/tech/precision",
-      "0/tech/f1",
-      "1/it/recall",
-      "1/tech/precision",
-      "1/tech/recall",
-      "1/tech/f1",
-      "1/day/recall",
-      "1/day/f1"
-    ],
-    "s0005": [
-      "failure",
-      "0/tech/precision",
-      "0/tech/f1",
-      "1/failures",
-      "1/it/recall",
-      "1/it/f1",
-      "1/tech/precision",
-      "1/tech/recall",
-      "1/tech/f1",
-      "1/day/recall",
-      "1/day/f1",
-      "rank"
-    ],
-    "s0006": [
-      "0/isolated/f1",
-      "1/isolated/f1",
-      "rank"
-    ],
-    "s0007": [
-      "0/tech/precision",
-      "0/tech/recall",
-      "0/tech/f1",
-      "0/day/recall",
-      "0/day/f1",
-      "1/tech/precision",
-      "1/tech/recall",
-      "1/tech/f1",
-      "rank"
-    ],
-    "s0008": [
-      "0/isolated/f1",
-      "1/isolated/f1"
-    ],
-    "s0009": [
-      "failure",
-      "0/failures",
-      "0/it/recall",
-      "0/tech/precision",
-      "0/tech/f1",
-      "1/tech/precision",
-      "1/tech/f1"
-    ],
-    "s0010": [
-      "0/isolated/f1",
-      "0/final/f1",
-      "1/isolated/f1",
-      "rank"
-    ],
-    "s0011": [
-      "failure",
-      "0/failures",
-      "0/it/recall",
-      "0/it/f1",
-      "0/tech/precision",
-      "0/tech/recall",
-      "0/tech/f1",
-      "0/day/recall",
-      "0/day/f1",
-      "1/it/recall",
-      "1/it/f1",
-      "1/tech/precision",
-      "1/tech/recall",
-      "1/tech/f1",
-      "1/day/recall",
-      "1/day/f1",
-      "rank"
-    ],
-    "s0012": [
-      "0/isolated/f1",
-      "1/isolated/f1"
-    ],
-    "s0013": [
-      "failure",
-      "0/failures",
-      "0/it/recall",
-      "0/tech/precision",
-      "0/tech/f1",
-      "1/tech/precision",
-      "1/tech/f1",
-      "rank"
-    ],
-    "s0014": [
-      "failure",
-      "0/failures",
-      "0/isolated/f1",
-      "rank"
-    ],
-    "s0015": [
-      "failure",
-      "0/failures",
-      "0/it/recall",
-      "0/tech/recall",
-      "0/day/recall",
-      "0/day/f1",
-      "0/final/f1",
-      "1/tech/recall",
-      "rank"
-    ],
-    "s0016": [
-      "0/isolated/f1",
-      "1/isolated/f1"
-    ],
-    "s0017": [
-      "failure",
-      "0/failures",
-      "0/it/recall",
-      "0/tech/recall",
-      "0/day/recall",
-      "0/day/f1",
-      "1/tech/recall",
-      "rank"
-    ],
-    "s0018": [
-      "0/isolated/f1",
-      "1/isolated/f1"
-    ],
-    "s0019": [
-      "0/tech/recall",
-      "1/tech/recall"
-    ],
-    "s0020": [
-      "0/isolated/f1",
-      "1/isolated/f1"
-    ],
-    "s0021": [
-      "0/tech/recall",
-      "1/tech/recall"
-    ],
-    "s0022": [
-      "0/isolated/f1"
-    ],
-    "s0023": [
-      "0/tech/recall",
-      "0/isolated/f1",
-      "1/tech/recall",
-      "1/isolated/f1"
-    ]
-  }
+  "upper_micro_cny": 11770259
 }

@@ -127,6 +127,22 @@ def test_editor_does_not_read_examples():
         if req["role"] == "editor":
             task = json.loads(req["user"])
             assert not ({"rows", "title", "url", "text", "refs"} & task.keys())
+            if req["key"].startswith("editor/0/plan"):
+                assert set(task) == {"choices", "previous"}
+                continue
+            if req["key"].startswith("editor/0/a"):
+                assert set(task) <= {
+                    "control",
+                    "method",
+                    "previous",
+                    "last_instruction",
+                    "experiment",
+                    "avoid",
+                    "instruction_goal",
+                }
+                for stage in ("control", "previous"):
+                    assert set(task[stage]) == {"scores", "issues", "errors", "stability"}
+                continue
             assert set(task["diagnostics"]) == {"extract", "isolated", "final"}
             for stage in task["diagnostics"].values():
                 assert set(stage) == {"scores", "errors", "stability"}

@@ -1,0 +1,100 @@
+"""Регрессии выбора способа и воспроизводимости реальных ответов без сети."""
+
+import json
+from copy import deepcopy
+
+import pytest
+from eval.transfer import semantic_graph
+from eval.transfer.architecture_loop import progress, retire
+from eval.transfer.architectures import combine, compute, grounded
+from eval.transfer.live import ROOT, cases
+from eval.transfer.semantic_io import DIR, Session
+from eval.transfer.semantic_loop import load
+from eval.transfer.semantic_score import score
+
+
+def test_retire_after_stagnation():
+    h = {"method": "review", "loss": False, "accepted": False}
+    assert not retire([h, h])
+    assert retire([h, h, h])
+    assert not retire([h, h, dict(h, accepted=True), h, h])
+    assert not retire([h, h, dict(h, method="direct")])
+    assert retire([dict(h, loss=True)] * 2)
+
+
+def test_progress_is_paired_and_no_regression():
+    initial = load(DIR / "s0023-wide.json")
+    r = deepcopy(initial)
+    for d in r["details"]:
+        d["final"] = d["D2"]
+        d["final"]["checks"]["false_events"] = []
+    for m in r["metrics"]:
+        m["final"]["public"]["f1"] += 0.03
+    assert progress(r, initial)
+    r["metrics"][0]["final"]["public"]["f1"] -= 0.001
+    assert not progress(r, initial)
+    r["metrics"][0]["final"]["public"]["f1"] += 0.001
+    r["stability"]["final"]["synthetic"] -= 0.01
+    assert not progress(r, initial)
+
+
+def test_quotes_no_limit_and_failed_review():
+    source = {"title": "1", "text": "2 3 4"}
+    a = {
+        "answer": {
+            "topics": ["a", "b", "c", "d", "e"],
+            "topic_evidence": ["2", "1", "нет", "3", "4"],
+        },
+        "seconds": 2,
+        "tokens": [1, 2],
+    }
+    assert grounded(source, a)["answer"] == {
+        "topics": ["a", "b", "d", "e"],
+        "topic_evidence": ["2", "1", "3", "4"],
+    }
+    failed = combine(a, dict(a, answer=None))
+    assert failed["answer"] is None and failed["tokens"] == [2, 4]
+
+
+async def test_planner_changes_mechanism(tmp_path, monkeypatch):
+    monkeypatch.setattr(semantic_graph, "DIR", tmp_path)
+
+    class Mock:
+        async def batch(self, *args):
+            key, raw = next(iter(args[-1].items()))
+            options = semantic_graph.graphs()
+            choices = json.loads(raw)["choices"]
+            assert choices
+            for method in choices:
+                assert semantic_graph.family(options[method]) != semantic_graph.family(
+                    options["lesson/guide/"]
+                )
+            return {key: {"answer": {"mechanism": choices[0], "reason": "test"}}}
+
+    state = {
+        "index": 6,
+        "history": [{"retired": True, "method": "lesson/guide/", "worst": 0.5, "reasons": []}],
+    }
+    await semantic_graph.choose(Mock(), state)
+    assert await semantic_graph.choose(None, state)
+
+
+async def test_replay_architectures(monkeypatch):
+    async def forbidden(*args, **kwargs):
+        pytest.fail("Повторная отправка")
+
+    monkeypatch.setattr(Session, "call", forbidden)
+    j = object.__new__(Session)
+    j.done = {
+        a["key"]: a
+        for a in map(json.loads, (DIR / "calls.jsonl").read_text().splitlines())
+        if "status" in a
+    }
+    rows = load(ROOT / "external.json") + cases("transfer")
+    for name in ("a0000", "a0003", "a0006", "a0009", "a0014"):
+        report = load(DIR / f"{name}-wide.json")
+        runs = [
+            await compute(j, rows, load(DIR / f"{name}.json"), i)
+            for i in range(len(report["metrics"]))
+        ]
+        assert await score(j, rows, {}, runs) == report

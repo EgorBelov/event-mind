@@ -1,0 +1,584 @@
+{
+  "conflicts": [
+    [
+      "accessibility",
+      "human_computer_interaction"
+    ],
+    [
+      "ai_ml",
+      "artificial_intelligence"
+    ],
+    [
+      "ai_ml",
+      "model_deployment_and_serving"
+    ],
+    [
+      "algorithms",
+      "graph_search_algorithms"
+    ],
+    [
+      "cybersecurity",
+      "application_security"
+    ],
+    [
+      "cybersecurity",
+      "information_security"
+    ],
+    [
+      "cybersecurity",
+      "web_security"
+    ],
+    [
+      "data_engineering",
+      "big_data_systems"
+    ],
+    [
+      "data_engineering",
+      "data_marts"
+    ],
+    [
+      "data_engineering",
+      "data_pipelines_and_workflow_orchestration"
+    ],
+    [
+      "data_engineering",
+      "data_warehousing"
+    ],
+    [
+      "data_engineering",
+      "stream_processing"
+    ],
+    [
+      "databases",
+      "database_indexing"
+    ],
+    [
+      "devops",
+      "continuous_integration_and_delivery"
+    ],
+    [
+      "devops",
+      "release_engineering"
+    ],
+    [
+      "frontend",
+      "frontend_engineering"
+    ],
+    [
+      "frontend",
+      "web_development"
+    ],
+    [
+      "gleam",
+      "programming_languages"
+    ],
+    [
+      "networking",
+      "datacenter_networking"
+    ],
+    [
+      "networking",
+      "mobile"
+    ],
+    [
+      "networking",
+      "routing"
+    ],
+    [
+      "qa",
+      "acceptance_testing"
+    ],
+    [
+      "qa",
+      "site_reliability_engineering"
+    ],
+    [
+      "qa",
+      "software_testing"
+    ],
+    [
+      "qa",
+      "software_testing_and_verification"
+    ],
+    [
+      "sre",
+      "service_operations_and_incident_management"
+    ],
+    [
+      "sre",
+      "site_reliability_engineering"
+    ]
+  ],
+  "intervals": {
+    "D2": [
+      {
+        "correct": [
+          15,
+          15
+        ],
+        "expected": 19,
+        "predicted": 32,
+        "f1": [
+          0.5882,
+          0.5882
+        ]
+      },
+      {
+        "correct": [
+          15,
+          15
+        ],
+        "expected": 19,
+        "predicted": 33,
+        "f1": [
+          0.5769,
+          0.5769
+        ]
+      }
+    ],
+    "s0023": [
+      {
+        "correct": [
+          9,
+          9
+        ],
+        "expected": 19,
+        "predicted": 17,
+        "f1": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "correct": [
+          11,
+          11
+        ],
+        "expected": 19,
+        "predicted": 17,
+        "f1": [
+          0.6111,
+          0.6111
+        ]
+      }
+    ],
+    "tree": [
+      {
+        "correct": [
+          6,
+          11
+        ],
+        "expected": 19,
+        "predicted": 17,
+        "f1": [
+          0.3333,
+          0.6111
+        ]
+      },
+      {
+        "correct": [
+          6,
+          13
+        ],
+        "expected": 19,
+        "predicted": 17,
+        "f1": [
+          0.3333,
+          0.7222
+        ]
+      }
+    ],
+    "a0000": [
+      {
+        "correct": [
+          16,
+          16
+        ],
+        "expected": 19,
+        "predicted": 45,
+        "f1": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "a0001": [
+      {
+        "correct": [
+          16,
+          16
+        ],
+        "expected": 19,
+        "predicted": 45,
+        "f1": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "a0002": [
+      {
+        "correct": [
+          16,
+          16
+        ],
+        "expected": 19,
+        "predicted": 45,
+        "f1": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "a0003": [
+      {
+        "correct": [
+          16,
+          16
+        ],
+        "expected": 19,
+        "predicted": 35,
+        "f1": [
+          0.5926,
+          0.5926
+        ]
+      }
+    ],
+    "a0004": [
+      {
+        "correct": [
+          16,
+          16
+        ],
+        "expected": 19,
+        "predicted": 35,
+        "f1": [
+          0.5926,
+          0.5926
+        ]
+      }
+    ],
+    "a0005": [
+      {
+        "correct": [
+          16,
+          16
+        ],
+        "expected": 19,
+        "predicted": 35,
+        "f1": [
+          0.5926,
+          0.5926
+        ]
+      }
+    ],
+    "a0006": [
+      {
+        "correct": [
+          16,
+          16
+        ],
+        "expected": 19,
+        "predicted": 35,
+        "f1": [
+          0.5926,
+          0.5926
+        ]
+      },
+      {
+        "correct": [
+          16,
+          16
+        ],
+        "expected": 19,
+        "predicted": 39,
+        "f1": [
+          0.5517,
+          0.5517
+        ]
+      }
+    ],
+    "a0007": [
+      {
+        "correct": [
+          15,
+          15
+        ],
+        "expected": 19,
+        "predicted": 33,
+        "f1": [
+          0.5769,
+          0.5769
+        ]
+      },
+      {
+        "correct": [
+          15,
+          15
+        ],
+        "expected": 19,
+        "predicted": 34,
+        "f1": [
+          0.566,
+          0.566
+        ]
+      }
+    ],
+    "a0008": [
+      {
+        "correct": [
+          16,
+          16
+        ],
+        "expected": 19,
+        "predicted": 39,
+        "f1": [
+          0.5517,
+          0.5517
+        ]
+      }
+    ],
+    "a0009": [
+      {
+        "correct": [
+          16,
+          16
+        ],
+        "expected": 19,
+        "predicted": 37,
+        "f1": [
+          0.5714,
+          0.5714
+        ]
+      },
+      {
+        "correct": [
+          16,
+          16
+        ],
+        "expected": 19,
+        "predicted": 40,
+        "f1": [
+          0.5424,
+          0.5424
+        ]
+      }
+    ],
+    "a0010": [
+      {
+        "correct": [
+          16,
+          16
+        ],
+        "expected": 19,
+        "predicted": 39,
+        "f1": [
+          0.5517,
+          0.5517
+        ]
+      }
+    ],
+    "a0011": [
+      {
+        "correct": [
+          16,
+          16
+        ],
+        "expected": 19,
+        "predicted": 37,
+        "f1": [
+          0.5714,
+          0.5714
+        ]
+      },
+      {
+        "correct": [
+          16,
+          16
+        ],
+        "expected": 19,
+        "predicted": 40,
+        "f1": [
+          0.5424,
+          0.5424
+        ]
+      }
+    ],
+    "a0012": [
+      {
+        "correct": [
+          14,
+          16
+        ],
+        "expected": 19,
+        "predicted": 49,
+        "f1": [
+          0.4118,
+          0.4706
+        ]
+      }
+    ],
+    "a0013": [
+      {
+        "correct": [
+          11,
+          14
+        ],
+        "expected": 19,
+        "predicted": 44,
+        "f1": [
+          0.3492,
+          0.4444
+        ]
+      }
+    ],
+    "a0014": [
+      {
+        "correct": [
+          8,
+          13
+        ],
+        "expected": 19,
+        "predicted": 20,
+        "f1": [
+          0.4103,
+          0.6667
+        ]
+      },
+      {
+        "correct": [
+          8,
+          13
+        ],
+        "expected": 19,
+        "predicted": 19,
+        "f1": [
+          0.4211,
+          0.6842
+        ]
+      }
+    ],
+    "a0015": [
+      {
+        "correct": [
+          8,
+          13
+        ],
+        "expected": 19,
+        "predicted": 19,
+        "f1": [
+          0.4211,
+          0.6842
+        ]
+      },
+      {
+        "correct": [
+          9,
+          14
+        ],
+        "expected": 19,
+        "predicted": 19,
+        "f1": [
+          0.4737,
+          0.7368
+        ]
+      }
+    ],
+    "a0016": [
+      {
+        "correct": [
+          9,
+          14
+        ],
+        "expected": 19,
+        "predicted": 21,
+        "f1": [
+          0.45,
+          0.7
+        ]
+      },
+      {
+        "correct": [
+          8,
+          13
+        ],
+        "expected": 19,
+        "predicted": 19,
+        "f1": [
+          0.4211,
+          0.6842
+        ]
+      }
+    ],
+    "a0017": [
+      {
+        "correct": [
+          4,
+          7
+        ],
+        "expected": 19,
+        "predicted": 18,
+        "f1": [
+          0.2162,
+          0.3784
+        ]
+      }
+    ],
+    "a0018": [
+      {
+        "correct": [
+          3,
+          7
+        ],
+        "expected": 19,
+        "predicted": 16,
+        "f1": [
+          0.1714,
+          0.4
+        ]
+      }
+    ],
+    "a0019": [
+      {
+        "correct": [
+          11,
+          15
+        ],
+        "expected": 19,
+        "predicted": 27,
+        "f1": [
+          0.4783,
+          0.6522
+        ]
+      }
+    ],
+    "a0020": [
+      {
+        "correct": [
+          11,
+          15
+        ],
+        "expected": 19,
+        "predicted": 29,
+        "f1": [
+          0.4583,
+          0.625
+        ]
+      }
+    ],
+    "a0021": [
+      {
+        "correct": [
+          11,
+          15
+        ],
+        "expected": 19,
+        "predicted": 27,
+        "f1": [
+          0.4783,
+          0.6522
+        ]
+      }
+    ]
+  }
+}
