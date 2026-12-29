@@ -1,0 +1,1736 @@
+{
+  "external1": {
+    "candidates": [
+      [
+        "sre"
+      ],
+      [
+        "computer_networks"
+      ],
+      [
+        "networking"
+      ],
+      [
+        "computer_networking"
+      ]
+    ],
+    "origin": {
+      "reference": [
+        "networking"
+      ],
+      "s0023/D2/0": [
+        "networking"
+      ],
+      "s0023/final/0": [
+        "sre"
+      ],
+      "s0023/D2/1": [
+        "networking"
+      ],
+      "s0023/final/1": [
+        "computer_networking"
+      ],
+      "tree/final/0": [
+        "computer_networks"
+      ],
+      "tree/final/1": [
+        "computer_networks"
+      ],
+      "a0014/final/0": [
+        "computer_networks"
+      ],
+      "a0014/final/1": [
+        "computer_networks"
+      ]
+    },
+    "opinions": [
+      {
+        "meaning_supported": true,
+        "issue": "Анонс посвящён адаптивной настройке RED (AQM) в датацентровых сетях — это предмет компьютерных сетей; «sre» не является самостоятельным техническим предметом здесь.",
+        "acceptable": [
+          [
+            "computer_networks"
+          ],
+          [
+            "networking"
+          ],
+          [
+            "computer_networking"
+          ]
+        ],
+        "alternative_scope": []
+      },
+      {
+        "meaning_supported": true,
+        "issue": "Анонс посвящён адаптивному управлению параметрами RED (порогами AQM) в коммутаторах дата-центров — это предмет компьютерных сетей; «networking» — более обобщённое, но не иное направление, а SRE — фон/эксплуатация, не предмет.",
+        "acceptable": [
+          [
+            "computer_networking"
+          ],
+          [
+            "networking"
+          ],
+          [
+            "computer_networks"
+          ]
+        ],
+        "alternative_scope": [
+          [
+            "networking"
+          ]
+        ]
+      }
+    ]
+  },
+  "external2": {
+    "candidates": [
+      [
+        "sre"
+      ],
+      [],
+      [
+        "architecture",
+        "sre"
+      ],
+      [
+        "microservices_architecture"
+      ]
+    ],
+    "origin": {
+      "reference": [
+        "sre"
+      ],
+      "s0023/D2/0": [
+        "architecture",
+        "sre"
+      ],
+      "s0023/final/0": [
+        "sre"
+      ],
+      "s0023/D2/1": [
+        "architecture",
+        "sre"
+      ],
+      "s0023/final/1": [
+        "sre"
+      ],
+      "tree/final/0": [
+        "microservices_architecture"
+      ],
+      "tree/final/1": [
+        "microservices_architecture"
+      ],
+      "a0014/final/0": [],
+      "a0014/final/1": []
+    },
+    "opinions": [
+      {
+        "meaning_supported": true,
+        "issue": "Анонс — про распределённое управление перегрузкой микросервисов с защитой задержки; это дисциплина SRE (надёжность/перегрузка), а не архитектура микросервисов как таковая.",
+        "acceptable": [
+          [
+            "sre"
+          ],
+          [
+            "microservices_architecture"
+          ]
+        ],
+        "alternative_scope": [
+          [
+            "sre"
+          ],
+          [
+            "microservices_architecture"
+          ]
+        ]
+      },
+      {
+        "meaning_supported": true,
+        "issue": "Анонс описывает техническое мероприятие — систему контроля перегрузки микросервисов с защитой задержки; это дисциплина SRE (надёжность/эксплуатация), а не архитектура микросервисов как таковая.",
+        "acceptable": [
+          [
+            "architecture",
+            "sre"
+          ],
+          [
+            "sre"
+          ]
+        ],
+        "alternative_scope": []
+      }
+    ]
+  },
+  "external3": {
+    "candidates": [
+      [
+        "distributed_systems",
+        "software_testing"
+      ],
+      [
+        "qa"
+      ],
+      [
+        "software_testing_and_verification"
+      ],
+      [
+        "architecture",
+        "qa",
+        "sre"
+      ]
+    ],
+    "origin": {
+      "reference": [
+        "qa"
+      ],
+      "s0023/D2/0": [
+        "architecture",
+        "qa",
+        "sre"
+      ],
+      "s0023/final/0": [
+        "qa"
+      ],
+      "s0023/D2/1": [
+        "architecture",
+        "qa",
+        "sre"
+      ],
+      "s0023/final/1": [
+        "qa"
+      ],
+      "tree/final/0": [
+        "software_testing_and_verification"
+      ],
+      "tree/final/1": [
+        "software_testing_and_verification"
+      ],
+      "a0014/final/0": [
+        "distributed_systems",
+        "software_testing"
+      ],
+      "a0014/final/1": [
+        "distributed_systems",
+        "software_testing"
+      ]
+    },
+    "opinions": [
+      {
+        "meaning_supported": true,
+        "issue": "Анонс — о выводе семантических чекеров из тестов для обнаружения скрытых сбоев; это относится к тестированию/верификации ПО, а распределённые системы — лишь объект применения, не отдельный предмет.",
+        "acceptable": [
+          [
+            "distributed_systems",
+            "software_testing"
+          ],
+          [
+            "software_testing_and_verification"
+          ]
+        ],
+        "alternative_scope": [
+          [
+            "distributed_systems",
+            "software_testing"
+          ],
+          [
+            "software_testing_and_verification"
+          ]
+        ]
+      },
+      {
+        "meaning_supported": true,
+        "issue": "Анонс о выводе семантических чекеров из тестов относится к дисциплине «тестирование и верификация ПО»; распределённые системы — лишь объект работы, а QA/SRE — фон.",
+        "acceptable": [
+          [
+            "software_testing_and_verification"
+          ]
+        ],
+        "alternative_scope": []
+      }
+    ]
+  },
+  "external4": {
+    "candidates": [
+      [
+        "operating_systems"
+      ],
+      [
+        "distributed_systems"
+      ],
+      [
+        "architecture",
+        "sre"
+      ],
+      [
+        "architecture"
+      ]
+    ],
+    "origin": {
+      "reference": [
+        "operating_systems"
+      ],
+      "s0023/D2/0": [
+        "architecture",
+        "sre"
+      ],
+      "s0023/final/0": [
+        "architecture"
+      ],
+      "s0023/D2/1": [
+        "architecture",
+        "sre"
+      ],
+      "s0023/final/1": [
+        "architecture"
+      ],
+      "tree/final/0": [
+        "distributed_systems"
+      ],
+      "tree/final/1": [
+        "distributed_systems"
+      ],
+      "a0014/final/0": [
+        "operating_systems"
+      ],
+      "a0014/final/1": [
+        "operating_systems"
+      ]
+    },
+    "opinions": [
+      {
+        "meaning_supported": true,
+        "issue": "Анонс — про систему управления удалённой памятью с мелкогранулярным выделением без накладных расходов; это предмет ОС и распределённых систем, а не архитектуры/SRE.",
+        "acceptable": [
+          [
+            "operating_systems"
+          ],
+          [
+            "distributed_systems"
+          ]
+        ],
+        "alternative_scope": []
+      },
+      {
+        "meaning_supported": true,
+        "issue": "Анонс посвящён системе управления удалённой памятью (fine-grained allocation в disaggregated memory), что относится к распределённым системам и операционным системам; «архитектура» и SRE — фон и средства, а не предмет.",
+        "acceptable": [
+          [
+            "distributed_systems"
+          ],
+          [
+            "operating_systems"
+          ]
+        ],
+        "alternative_scope": []
+      }
+    ]
+  },
+  "external5": {
+    "candidates": [
+      [
+        "frontend"
+      ],
+      [
+        "software_architecture"
+      ],
+      [
+        "frontend_development"
+      ],
+      [
+        "frontend_engineering"
+      ],
+      [
+        "microservices_architecture"
+      ],
+      [
+        "architecture",
+        "frontend"
+      ]
+    ],
+    "origin": {
+      "reference": [
+        "frontend"
+      ],
+      "s0023/D2/0": [
+        "architecture",
+        "frontend"
+      ],
+      "s0023/final/0": [
+        "frontend"
+      ],
+      "s0023/D2/1": [
+        "architecture",
+        "frontend"
+      ],
+      "s0023/final/1": [
+        "frontend"
+      ],
+      "tree/final/0": [
+        "microservices_architecture"
+      ],
+      "tree/final/1": [
+        "frontend_engineering"
+      ],
+      "a0014/final/0": [
+        "software_architecture"
+      ],
+      "a0014/final/1": [
+        "frontend_development"
+      ]
+    },
+    "opinions": [
+      {
+        "meaning_supported": true,
+        "issue": "Предмет — событийная коммуникация между микрофронтендами; это дисциплина фронтенд-разработки, а архитектурные области (software_architecture, microservices_architecture) задают лишь более общий уровень обобщения.",
+        "acceptable": [
+          [
+            "frontend"
+          ],
+          [
+            "frontend_development"
+          ],
+          [
+            "frontend_engineering"
+          ],
+          [
+            "architecture",
+            "frontend"
+          ]
+        ],
+        "alternative_scope": [
+          [
+            "software_architecture"
+          ],
+          [
+            "microservices_architecture"
+          ]
+        ]
+      },
+      {
+        "meaning_supported": true,
+        "issue": "Предмет — событийное взаимодействие между микрофронтендами; это дисциплина фронтенд-разработки/инженерии, а архитектурные и микро­сервисные варианты — лишь более общий уровень обобщения.",
+        "acceptable": [
+          [
+            "frontend_engineering"
+          ],
+          [
+            "frontend_development"
+          ],
+          [
+            "frontend"
+          ]
+        ],
+        "alternative_scope": [
+          [
+            "architecture",
+            "frontend"
+          ],
+          [
+            "microservices_architecture"
+          ],
+          [
+            "software_architecture"
+          ]
+        ]
+      }
+    ]
+  },
+  "external6": {
+    "candidates": [
+      [
+        "cybersecurity",
+        "frontend"
+      ],
+      [
+        "cybersecurity"
+      ],
+      [
+        "information_security"
+      ],
+      [
+        "web_application_security"
+      ],
+      [
+        "application_security"
+      ]
+    ],
+    "origin": {
+      "reference": [
+        "cybersecurity"
+      ],
+      "s0023/D2/0": [
+        "cybersecurity",
+        "frontend"
+      ],
+      "s0023/final/0": [
+        "web_application_security"
+      ],
+      "s0023/D2/1": [
+        "cybersecurity",
+        "frontend"
+      ],
+      "s0023/final/1": [
+        "web_application_security"
+      ],
+      "tree/final/0": [
+        "application_security"
+      ],
+      "tree/final/1": [
+        "application_security"
+      ],
+      "a0014/final/0": [
+        "information_security"
+      ],
+      "a0014/final/1": [
+        "information_security"
+      ]
+    },
+    "opinions": [
+      {
+        "meaning_supported": true,
+        "issue": "Все варианты обозначают одну и ту же дисциплину — защиту веб-приложений от ботов и скрапинга; различаются лишь широтой обобщения (кибербезопасность → информационная безопасность → безопасность приложений → безопасность веб-приложений), а «frontend» — лишь фон/роль аудитории, не отдельный предмет.",
+        "acceptable": [
+          [
+            "cybersecurity",
+            "frontend"
+          ],
+          [
+            "cybersecurity"
+          ],
+          [
+            "information_security"
+          ],
+          [
+            "web_application_security"
+          ],
+          [
+            "application_security"
+          ]
+        ],
+        "alternative_scope": [
+          [
+            "cybersecurity",
+            "frontend"
+          ],
+          [
+            "cybersecurity"
+          ],
+          [
+            "information_security"
+          ],
+          [
+            "web_application_security"
+          ],
+          [
+            "application_security"
+          ]
+        ]
+      },
+      {
+        "meaning_supported": true,
+        "issue": "Анонс посвящён защите веб-приложений от скрапинга и ботов, то есть безопасности веб-приложений; «информационная безопасность» и «кибербезопасность» — более общие уровни того же предмета, а «frontend» — лишь фон/роль аудитории, не самостоятельный предмет.",
+        "acceptable": [
+          [
+            "application_security"
+          ],
+          [
+            "web_application_security"
+          ]
+        ],
+        "alternative_scope": [
+          [
+            "information_security"
+          ],
+          [
+            "cybersecurity"
+          ]
+        ]
+      }
+    ]
+  },
+  "external7": {
+    "candidates": [
+      [
+        "big_data_systems"
+      ],
+      [
+        "architecture",
+        "data_engineering"
+      ],
+      [
+        "data_engineering"
+      ]
+    ],
+    "origin": {
+      "reference": [
+        "data_engineering"
+      ],
+      "s0023/D2/0": [
+        "architecture",
+        "data_engineering"
+      ],
+      "s0023/final/0": [
+        "data_engineering"
+      ],
+      "s0023/D2/1": [
+        "architecture",
+        "data_engineering"
+      ],
+      "s0023/final/1": [
+        "data_engineering"
+      ],
+      "tree/final/0": [
+        "big_data_systems"
+      ],
+      "tree/final/1": [
+        "big_data_systems"
+      ],
+      "a0014/final/0": [
+        "data_engineering"
+      ],
+      "a0014/final/1": [
+        "data_engineering"
+      ]
+    },
+    "opinions": [
+      {
+        "meaning_supported": true,
+        "issue": "Анонс про построение системы сбора и обработки петабайтных данных на готовых инструментах; это инженерная дисциплина data engineering, а big data systems — более обобщённое/смежное название того же предмета.",
+        "acceptable": [
+          [
+            "big_data_systems"
+          ],
+          [
+            "architecture",
+            "data_engineering"
+          ],
+          [
+            "data_engineering"
+          ]
+        ],
+        "alternative_scope": [
+          [
+            "big_data_systems"
+          ]
+        ]
+      },
+      {
+        "meaning_supported": true,
+        "issue": "Анонс про построение системы сбора и обработки петабайтных данных из готовых инструментов; архитектура — лишь фон и средство, а не самостоятельный предмет.",
+        "acceptable": [
+          [
+            "data_engineering"
+          ],
+          [
+            "big_data_systems"
+          ]
+        ],
+        "alternative_scope": [
+          [
+            "data_engineering"
+          ],
+          [
+            "big_data_systems"
+          ]
+        ]
+      }
+    ]
+  },
+  "external8": {
+    "candidates": [
+      [
+        "architecture",
+        "data_engineering"
+      ],
+      [
+        "data_pipelines_and_workflow_orchestration"
+      ],
+      [
+        "data_engineering"
+      ]
+    ],
+    "origin": {
+      "reference": [
+        "data_engineering"
+      ],
+      "s0023/D2/0": [
+        "architecture",
+        "data_engineering"
+      ],
+      "s0023/final/0": [
+        "data_engineering"
+      ],
+      "s0023/D2/1": [
+        "architecture",
+        "data_engineering"
+      ],
+      "s0023/final/1": [
+        "data_engineering"
+      ],
+      "tree/final/0": [
+        "data_pipelines_and_workflow_orchestration"
+      ],
+      "tree/final/1": [
+        "data_pipelines_and_workflow_orchestration"
+      ],
+      "a0014/final/0": [
+        "data_engineering"
+      ],
+      "a0014/final/1": [
+        "data_engineering"
+      ]
+    },
+    "opinions": [
+      {
+        "meaning_supported": true,
+        "issue": "Анонс про сбор данных в DataLake (EventStreaming, CDC, схемы, кросс-ДЦ) — это data engineering; вариант «architecture» — более обобщённая формулировка того же предмета, а «data_pipelines_and_workflow_orchestration» — лишь средство/частный аспект.",
+        "acceptable": [
+          [
+            "architecture",
+            "data_engineering"
+          ],
+          [
+            "data_engineering"
+          ]
+        ],
+        "alternative_scope": [
+          [
+            "architecture",
+            "data_engineering"
+          ]
+        ]
+      },
+      {
+        "meaning_supported": true,
+        "issue": "Анонс про сбор данных в DataLake (EventStreaming, CDC, схемы, кросс-ДЦ) — это data engineering; вариант с архитектурой добавляет смежное направление, но предмет тот же.",
+        "acceptable": [
+          [
+            "data_engineering"
+          ],
+          [
+            "architecture",
+            "data_engineering"
+          ]
+        ],
+        "alternative_scope": [
+          [
+            "architecture",
+            "data_engineering"
+          ]
+        ]
+      }
+    ]
+  },
+  "external9": {
+    "candidates": [
+      []
+    ],
+    "origin": {
+      "reference": [],
+      "s0023/D2/0": [],
+      "s0023/final/0": [],
+      "s0023/D2/1": [],
+      "s0023/final/1": [],
+      "tree/final/0": [],
+      "tree/final/1": [],
+      "a0014/final/0": [],
+      "a0014/final/1": []
+    },
+    "opinions": [
+      {
+        "meaning_supported": false,
+        "issue": "Анонс описывает конференцию о метанавыке формулирования вопросов (разбор инцидентов, оценка объёма работ, выявление рисков), а не самостоятельный технический предмет учебного курса; пустой список точен.",
+        "acceptable": [],
+        "alternative_scope": []
+      },
+      {
+        "meaning_supported": true,
+        "issue": "Анонс описывает конференционный доклад о метанавыке формулирования вопросов, а не техническое мероприятие или дисциплину, поэтому верен только пустой список.",
+        "acceptable": [
+          []
+        ],
+        "alternative_scope": []
+      }
+    ]
+  },
+  "external10": {
+    "candidates": [
+      []
+    ],
+    "origin": {
+      "reference": [],
+      "s0023/D2/0": [],
+      "s0023/final/0": [],
+      "s0023/D2/1": [],
+      "s0023/final/1": [],
+      "tree/final/0": [],
+      "tree/final/1": [],
+      "a0014/final/0": [],
+      "a0014/final/1": []
+    },
+    "opinions": [
+      {
+        "meaning_supported": true,
+        "issue": "Анонс описывает практический воркшоп по теории ограничений и оптимизации процессов, а не самостоятельный технический предмет; пустой список корректен.",
+        "acceptable": [
+          []
+        ],
+        "alternative_scope": []
+      },
+      {
+        "meaning_supported": true,
+        "issue": "Анонс описывает конференцию-практикум по теории ограничений и оптимизации процессов, а не самостоятельный технический предмет; пустой список точен.",
+        "acceptable": [
+          []
+        ],
+        "alternative_scope": []
+      }
+    ]
+  },
+  "ccc71": {
+    "candidates": [
+      [
+        "sre"
+      ],
+      [
+        "computer_networks",
+        "information_security"
+      ],
+      [
+        "computer_networks"
+      ],
+      [
+        "networking"
+      ],
+      [
+        "backend"
+      ],
+      [
+        "devops",
+        "sre"
+      ]
+    ],
+    "origin": {
+      "reference": [
+        "networking"
+      ],
+      "s0023/D2/0": [
+        "sre"
+      ],
+      "s0023/final/0": [
+        "sre"
+      ],
+      "s0023/D2/1": [
+        "devops",
+        "sre"
+      ],
+      "s0023/final/1": [
+        "backend"
+      ],
+      "tree/final/0": [
+        "computer_networks"
+      ],
+      "tree/final/1": [
+        "computer_networks"
+      ],
+      "a0014/final/0": [
+        "computer_networks",
+        "information_security"
+      ],
+      "a0014/final/1": [
+        "computer_networks",
+        "information_security"
+      ]
+    },
+    "opinions": [
+      {
+        "meaning_supported": true,
+        "issue": "Анонс посвящён устройству DNS и работе с ним, что соответствует дисциплине компьютерных сетей; «networking» — допустимое более общее обозначение той же области.",
+        "acceptable": [
+          [
+            "computer_networks"
+          ],
+          [
+            "networking"
+          ]
+        ],
+        "alternative_scope": [
+          [
+            "networking"
+          ]
+        ]
+      },
+      {
+        "meaning_supported": true,
+        "issue": "Анонс посвящён устройству DNS и работе с ним, что относится к сетевым технологиям; безопасность и надёжность здесь лишь аспект настройки, а не отдельный предмет.",
+        "acceptable": [
+          [
+            "networking"
+          ],
+          [
+            "computer_networks"
+          ]
+        ],
+        "alternative_scope": [
+          [
+            "computer_networks",
+            "information_security"
+          ]
+        ]
+      }
+    ]
+  },
+  "ccc177": {
+    "candidates": [
+      [
+        "human_computer_interaction"
+      ],
+      [
+        "web_development"
+      ],
+      [
+        "accessibility"
+      ],
+      [
+        "accessibility_and_inclusive_design"
+      ]
+    ],
+    "origin": {
+      "reference": [
+        "accessibility"
+      ],
+      "s0023/D2/0": [
+        "accessibility"
+      ],
+      "s0023/final/0": [
+        "web_development"
+      ],
+      "s0023/D2/1": [
+        "accessibility"
+      ],
+      "s0023/final/1": [
+        "web_development"
+      ],
+      "tree/final/0": [
+        "accessibility_and_inclusive_design"
+      ],
+      "tree/final/1": [
+        "accessibility_and_inclusive_design"
+      ],
+      "a0014/final/0": [
+        "human_computer_interaction"
+      ],
+      "a0014/final/1": [
+        "human_computer_interaction"
+      ]
+    },
+    "opinions": [
+      {
+        "meaning_supported": true,
+        "issue": "Анонс посвящён доступности программного обеспечения; это самостоятельная тема accessibility, а вариант accessibility_and_inclusive_design — более широкое/обобщённое обозначение того же предмета, тогда как HCI и веб-разработка — лишь смежные области.",
+        "acceptable": [
+          [
+            "accessibility"
+          ],
+          [
+            "accessibility_and_inclusive_design"
+          ]
+        ],
+        "alternative_scope": [
+          [
+            "accessibility_and_inclusive_design"
+          ]
+        ]
+      },
+      {
+        "meaning_supported": true,
+        "issue": "Анонс посвящён доступности программного обеспечения для разработчиков; «accessibility» — более общее название той же дисциплины, а «accessibility and inclusive design» — допустимое расширение/уточнение предмета.",
+        "acceptable": [
+          [
+            "accessibility_and_inclusive_design"
+          ],
+          [
+            "accessibility"
+          ]
+        ],
+        "alternative_scope": [
+          [
+            "accessibility_and_inclusive_design"
+          ]
+        ]
+      }
+    ]
+  },
+  "ccc145": {
+    "candidates": [
+      []
+    ],
+    "origin": {
+      "reference": [],
+      "s0023/D2/0": [],
+      "s0023/final/0": [],
+      "s0023/D2/1": [],
+      "s0023/final/1": [],
+      "tree/final/0": [],
+      "tree/final/1": [],
+      "a0014/final/0": [],
+      "a0014/final/1": []
+    },
+    "opinions": [
+      {
+        "meaning_supported": true,
+        "issue": "Анонс — личная история о ношении костюмов-комбинезонов, а не техническое мероприятие; пустой список предметов точен.",
+        "acceptable": [
+          []
+        ],
+        "alternative_scope": []
+      },
+      {
+        "meaning_supported": true,
+        "issue": "Анонс описывает личный рассказ о ношении костюмов-комбинезонов, а не техническое мероприятие или дисциплину, поэтому верен только пустой список.",
+        "acceptable": [
+          []
+        ],
+        "alternative_scope": []
+      }
+    ]
+  },
+  "ccc44": {
+    "candidates": [
+      [],
+      [
+        "sustainability"
+      ]
+    ],
+    "origin": {
+      "reference": [],
+      "s0023/D2/0": [],
+      "s0023/final/0": [],
+      "s0023/D2/1": [
+        "sustainability"
+      ],
+      "s0023/final/1": [],
+      "tree/final/0": [],
+      "tree/final/1": [],
+      "a0014/final/0": [],
+      "a0014/final/1": []
+    },
+    "opinions": [
+      {
+        "meaning_supported": true,
+        "issue": "Анонс — публичная лекция о ресурсопотреблении ИИ и дата-центров, а не техническое мероприятие; корректный предмет пуст, «sustainability» — тематическая область, а не дисциплина курса.",
+        "acceptable": [
+          []
+        ],
+        "alternative_scope": []
+      },
+      {
+        "meaning_supported": true,
+        "issue": "Анонс — технический доклад о ресурсопотреблении ИИ и дата-центров, экологических пределах и деградации; это предмет «устойчивость» (sustainability), пустой список не подходит.",
+        "acceptable": [
+          [
+            "sustainability"
+          ]
+        ],
+        "alternative_scope": []
+      }
+    ]
+  },
+  "dc77": {
+    "candidates": [
+      [],
+      [
+        "information_retrieval"
+      ],
+      [
+        "nlp"
+      ]
+    ],
+    "origin": {
+      "reference": [
+        "nlp"
+      ],
+      "s0023/D2/0": [
+        "nlp"
+      ],
+      "s0023/final/0": [],
+      "s0023/D2/1": [
+        "nlp"
+      ],
+      "s0023/final/1": [],
+      "tree/final/0": [],
+      "tree/final/1": [],
+      "a0014/final/0": [
+        "information_retrieval"
+      ],
+      "a0014/final/1": [
+        "information_retrieval"
+      ]
+    },
+    "opinions": [
+      {
+        "meaning_supported": true,
+        "issue": "Анонс посвящён стеммингу (выделению основ слов) с помощью Snowball; это самостоятельная тема обработки естественного языка, а информационный поиск — лишь область применения, поэтому оба варианта допустимы как разный уровень обобщения.",
+        "acceptable": [
+          [
+            "information_retrieval"
+          ],
+          [
+            "nlp"
+          ]
+        ],
+        "alternative_scope": [
+          [
+            "information_retrieval"
+          ],
+          [
+            "nlp"
+          ]
+        ]
+      },
+      {
+        "meaning_supported": true,
+        "issue": "Анонс посвящён стеммингу (выделению основ слов) в Snowball; это самостоятельный технический предмет, относящийся и к обработке естественного языка, и к информационному поиску, причём оба варианта — равноправные области одного предмета, а не лишние направления.",
+        "acceptable": [
+          [
+            "nlp"
+          ],
+          [
+            "information_retrieval"
+          ]
+        ],
+        "alternative_scope": []
+      }
+    ]
+  },
+  "dc127": {
+    "candidates": [
+      [
+        "linux_audio_subsystem"
+      ],
+      [],
+      [
+        "accessibility",
+        "linux_desktop"
+      ],
+      [
+        "accessibility",
+        "linux"
+      ],
+      [
+        "accessibility_engineering"
+      ],
+      [
+        "accessibility"
+      ],
+      [
+        "accessibility_and_inclusive_design"
+      ]
+    ],
+    "origin": {
+      "reference": [
+        "accessibility"
+      ],
+      "s0023/D2/0": [
+        "accessibility",
+        "linux_desktop"
+      ],
+      "s0023/final/0": [
+        "linux_audio_subsystem"
+      ],
+      "s0023/D2/1": [
+        "accessibility",
+        "linux"
+      ],
+      "s0023/final/1": [
+        "accessibility_engineering"
+      ],
+      "tree/final/0": [
+        "accessibility_and_inclusive_design"
+      ],
+      "tree/final/1": [
+        "accessibility_and_inclusive_design"
+      ],
+      "a0014/final/0": [],
+      "a0014/final/1": []
+    },
+    "opinions": [
+      {
+        "meaning_supported": true,
+        "issue": "Анонс посвящён доступности звуковой подсистемы для экранных дикторов, то есть accessibility (с возможным уточнением до Linux), а не звуковой подсистеме как таковой.",
+        "acceptable": [
+          [
+            "accessibility",
+            "linux"
+          ],
+          [
+            "accessibility_engineering"
+          ],
+          [
+            "accessibility"
+          ]
+        ],
+        "alternative_scope": [
+          [
+            "accessibility",
+            "linux_desktop"
+          ]
+        ]
+      },
+      {
+        "meaning_supported": true,
+        "issue": "Предмет — доступность звуковой подсистемы для экранных дикторов; Linux и аудиоподсистема здесь фон и средство, а не самостоятельные дисциплины.",
+        "acceptable": [
+          [
+            "accessibility_and_inclusive_design"
+          ],
+          [
+            "accessibility"
+          ],
+          [
+            "accessibility_engineering"
+          ]
+        ],
+        "alternative_scope": [
+          [
+            "accessibility_and_inclusive_design"
+          ],
+          [
+            "accessibility_engineering"
+          ]
+        ]
+      }
+    ]
+  },
+  "dc150": {
+    "candidates": [
+      [
+        "devops",
+        "embedded",
+        "mobile"
+      ],
+      [
+        "embedded_and_iot_engineering"
+      ],
+      [
+        "devops",
+        "mobile"
+      ],
+      [
+        "embedded_systems",
+        "operating_systems"
+      ],
+      [
+        "embedded_linux"
+      ]
+    ],
+    "origin": {
+      "reference": [
+        "devops",
+        "mobile"
+      ],
+      "s0023/D2/0": [
+        "devops",
+        "embedded",
+        "mobile"
+      ],
+      "s0023/final/0": [
+        "embedded_linux"
+      ],
+      "s0023/D2/1": [
+        "devops",
+        "mobile"
+      ],
+      "s0023/final/1": [
+        "embedded_linux"
+      ],
+      "tree/final/0": [
+        "embedded_and_iot_engineering"
+      ],
+      "tree/final/1": [
+        "embedded_and_iot_engineering"
+      ],
+      "a0014/final/0": [
+        "embedded_systems",
+        "operating_systems"
+      ],
+      "a0014/final/1": [
+        "embedded_systems",
+        "operating_systems"
+      ]
+    },
+    "opinions": [
+      {
+        "meaning_supported": true,
+        "issue": "Анонс про перенос Debian на мобильные устройства и инфраструктуру сборки образов; все варианты покрывают эти предметы, различаясь детализацией (devops/embedded/mobile, embedded_and_iot_engineering, embedded_systems+operating_systems, embedded_linux).",
+        "acceptable": [
+          [
+            "devops",
+            "embedded",
+            "mobile"
+          ],
+          [
+            "embedded_and_iot_engineering"
+          ],
+          [
+            "devops",
+            "mobile"
+          ],
+          [
+            "embedded_systems",
+            "operating_systems"
+          ],
+          [
+            "embedded_linux"
+          ]
+        ],
+        "alternative_scope": [
+          [
+            "devops",
+            "embedded",
+            "mobile"
+          ],
+          [
+            "embedded_and_iot_engineering"
+          ],
+          [
+            "devops",
+            "mobile"
+          ],
+          [
+            "embedded_systems",
+            "operating_systems"
+          ],
+          [
+            "embedded_linux"
+          ]
+        ]
+      },
+      {
+        "meaning_supported": true,
+        "issue": "Анонс про перенос Debian на мобильные устройства и автоматизированную инфраструктуру сборки образов; варианты с devops+mobile добавляют лишнее направление, тогда как embedded_linux, embedded_systems+operating_systems и embedded_and_iot_engineering передают предмет на уровне дисциплины.",
+        "acceptable": [
+          [
+            "embedded_linux"
+          ],
+          [
+            "embedded_systems",
+            "operating_systems"
+          ],
+          [
+            "embedded_and_iot_engineering"
+          ]
+        ],
+        "alternative_scope": [
+          [
+            "devops",
+            "mobile"
+          ],
+          [
+            "devops",
+            "embedded",
+            "mobile"
+          ]
+        ]
+      }
+    ]
+  },
+  "dc155": {
+    "candidates": [
+      [
+        "continuous_integration_and_delivery"
+      ],
+      [],
+      [
+        "devops",
+        "linux_distribution"
+      ],
+      [
+        "devops",
+        "linux"
+      ],
+      [
+        "devops"
+      ]
+    ],
+    "origin": {
+      "reference": [
+        "devops"
+      ],
+      "s0023/D2/0": [
+        "devops",
+        "linux_distribution"
+      ],
+      "s0023/final/0": [
+        "devops"
+      ],
+      "s0023/D2/1": [
+        "devops",
+        "linux"
+      ],
+      "s0023/final/1": [
+        "devops"
+      ],
+      "tree/final/0": [
+        "continuous_integration_and_delivery"
+      ],
+      "tree/final/1": [
+        "continuous_integration_and_delivery"
+      ],
+      "a0014/final/0": [
+        "devops"
+      ],
+      "a0014/final/1": []
+    },
+    "opinions": [
+      {
+        "meaning_supported": true,
+        "issue": "Анонс посвящён применению CI/CD-пайплайнов GitLab к сопровождению дистрибутива Debian-производного, то есть непрерывной интеграции и доставке как дисциплине; управление инфраструктурой сборки как кодом — лишь фон и средство, а не самостоятельный предмет.",
+        "acceptable": [
+          [
+            "continuous_integration_and_delivery"
+          ]
+        ],
+        "alternative_scope": []
+      },
+      {
+        "meaning_supported": true,
+        "issue": "Анонс посвящён применению CI/CD-пайплайнов GitLab к сопровождению дистрибутива Debian-производного, то есть непрерывной интеграции и доставке, а не управлению инфраструктурой сборки как кодом.",
+        "acceptable": [
+          [
+            "continuous_integration_and_delivery"
+          ]
+        ],
+        "alternative_scope": []
+      }
+    ]
+  },
+  "dc159": {
+    "candidates": [
+      [
+        "continuous_integration_and_delivery"
+      ],
+      [
+        "qa"
+      ],
+      [
+        "software_testing_and_verification"
+      ],
+      [
+        "embedded_systems",
+        "software_testing"
+      ],
+      [
+        "devops",
+        "embedded",
+        "qa"
+      ]
+    ],
+    "origin": {
+      "reference": [
+        "qa"
+      ],
+      "s0023/D2/0": [
+        "devops",
+        "embedded",
+        "qa"
+      ],
+      "s0023/final/0": [
+        "qa"
+      ],
+      "s0023/D2/1": [
+        "devops",
+        "embedded",
+        "qa"
+      ],
+      "s0023/final/1": [
+        "qa"
+      ],
+      "tree/final/0": [
+        "continuous_integration_and_delivery"
+      ],
+      "tree/final/1": [
+        "software_testing_and_verification"
+      ],
+      "a0014/final/0": [
+        "embedded_systems",
+        "software_testing"
+      ],
+      "a0014/final/1": [
+        "embedded_systems",
+        "software_testing"
+      ]
+    },
+    "opinions": [
+      {
+        "meaning_supported": true,
+        "issue": "Анонс посвящён тестированию Debian на встраиваемых системах; самостоятельный предмет — тестирование ПО (с уточнением встраиваемых систем), а не CI/CD, QA или DevOps как отдельные дисциплины.",
+        "acceptable": [
+          [
+            "software_testing_and_verification"
+          ],
+          [
+            "embedded_systems",
+            "software_testing"
+          ]
+        ],
+        "alternative_scope": [
+          [
+            "embedded_systems",
+            "software_testing"
+          ]
+        ]
+      },
+      {
+        "meaning_supported": true,
+        "issue": "Анонс — о тестировании Debian на встраиваемых устройствах; точны «embedded_systems + software_testing» и более общий «software_testing_and_verification», тогда как devops/qa/CI — лишь фон и средства.",
+        "acceptable": [
+          [
+            "embedded_systems",
+            "software_testing"
+          ],
+          [
+            "software_testing_and_verification"
+          ]
+        ],
+        "alternative_scope": [
+          [
+            "embedded_systems",
+            "software_testing"
+          ]
+        ]
+      }
+    ]
+  },
+  "dc163": {
+    "candidates": [
+      [
+        "computer_networks"
+      ],
+      [
+        "web_development"
+      ],
+      [
+        "networking"
+      ],
+      [
+        "backend"
+      ]
+    ],
+    "origin": {
+      "reference": [
+        "networking"
+      ],
+      "s0023/D2/0": [
+        "backend"
+      ],
+      "s0023/final/0": [
+        "web_development"
+      ],
+      "s0023/D2/1": [
+        "backend"
+      ],
+      "s0023/final/1": [
+        "web_development"
+      ],
+      "tree/final/0": [
+        "computer_networks"
+      ],
+      "tree/final/1": [
+        "computer_networks"
+      ],
+      "a0014/final/0": [
+        "computer_networks"
+      ],
+      "a0014/final/1": [
+        "computer_networks"
+      ]
+    },
+    "opinions": [
+      {
+        "meaning_supported": true,
+        "issue": "Анонс посвящён протоколу электронной почты JMAP — это предмет из области компьютерных сетей (сетевое взаимодействие), а не веб-разработки или бэкенда.",
+        "acceptable": [
+          [
+            "computer_networks"
+          ],
+          [
+            "networking"
+          ]
+        ],
+        "alternative_scope": [
+          [
+            "computer_networks"
+          ],
+          [
+            "networking"
+          ]
+        ]
+      },
+      {
+        "meaning_supported": true,
+        "issue": "Анонс посвящён протоколу электронной почты JMAP — это предмет уровня компьютерных сетей; backend, networking и web_development не описывают его точно.",
+        "acceptable": [
+          [
+            "computer_networks"
+          ]
+        ],
+        "alternative_scope": []
+      }
+    ]
+  },
+  "de3": {
+    "candidates": [
+      [
+        "database_systems"
+      ],
+      [
+        "databases"
+      ],
+      [
+        "backend"
+      ]
+    ],
+    "origin": {
+      "reference": [
+        "databases"
+      ],
+      "s0023/D2/0": [
+        "backend"
+      ],
+      "s0023/final/0": [
+        "databases"
+      ],
+      "s0023/D2/1": [
+        "backend"
+      ],
+      "s0023/final/1": [
+        "databases"
+      ],
+      "tree/final/0": [
+        "database_systems"
+      ],
+      "tree/final/1": [
+        "database_systems"
+      ],
+      "a0014/final/0": [
+        "databases"
+      ],
+      "a0014/final/1": [
+        "databases"
+      ]
+    },
+    "opinions": [
+      {
+        "meaning_supported": true,
+        "issue": "Анонс посвящён клиентскому кешированию в redis-py для ускорения доступа к данным; это предмет уровня систем баз данных, а «backend» — лишь контекст применения.",
+        "acceptable": [
+          [
+            "database_systems"
+          ],
+          [
+            "databases"
+          ]
+        ],
+        "alternative_scope": [
+          [
+            "databases"
+          ]
+        ]
+      },
+      {
+        "meaning_supported": true,
+        "issue": "Анонс посвящён клиентскому кешированию в redis-py для ускорения доступа к данным; это тема дисциплины о базах данных/системах баз данных, а не о backend-разработке в целом.",
+        "acceptable": [
+          [
+            "databases"
+          ],
+          [
+            "database_systems"
+          ]
+        ],
+        "alternative_scope": [
+          [
+            "databases"
+          ]
+        ]
+      }
+    ]
+  },
+  "de13": {
+    "candidates": [
+      [
+        "human_in_the_loop_ai_oversight"
+      ],
+      [
+        "artificial_intelligence"
+      ],
+      [
+        "explainable_and_responsible_ai"
+      ],
+      [
+        "ai_ml"
+      ]
+    ],
+    "origin": {
+      "reference": [
+        "ai_ml"
+      ],
+      "s0023/D2/0": [
+        "ai_ml"
+      ],
+      "s0023/final/0": [
+        "ai_ml"
+      ],
+      "s0023/D2/1": [
+        "ai_ml"
+      ],
+      "s0023/final/1": [
+        "ai_ml"
+      ],
+      "tree/final/0": [
+        "explainable_and_responsible_ai"
+      ],
+      "tree/final/1": [
+        "human_in_the_loop_ai_oversight"
+      ],
+      "a0014/final/0": [
+        "artificial_intelligence"
+      ],
+      "a0014/final/1": [
+        "artificial_intelligence"
+      ]
+    },
+    "opinions": [
+      {
+        "meaning_supported": true,
+        "issue": "Анонс посвящён именно безопасному участию человека (HITL) в работе ИИ-агентов, что точно соответствует варианту human_in_the_loop_ai_oversight; остальные варианты — более общие области.",
+        "acceptable": [
+          [
+            "human_in_the_loop_ai_oversight"
+          ]
+        ],
+        "alternative_scope": []
+      },
+      {
+        "meaning_supported": true,
+        "issue": "Анонс посвящён именно надзору человека за ИИ-агентами (HITL), а не ИИ/ML в целом; обобщённые области ИИ и ML допустимы лишь как более широкий уровень.",
+        "acceptable": [
+          [
+            "explainable_and_responsible_ai"
+          ],
+          [
+            "human_in_the_loop_ai_oversight"
+          ]
+        ],
+        "alternative_scope": [
+          [
+            "ai_ml"
+          ],
+          [
+            "artificial_intelligence"
+          ]
+        ]
+      }
+    ]
+  }
+}

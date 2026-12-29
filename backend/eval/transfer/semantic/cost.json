@@ -802,26 +802,647 @@
     "a0022": {
       "calls": {
         "editor": 1,
-        "assignment": 40
+        "assignment": 44,
+        "judge": 3
       },
       "tokens": [
-        53328,
-        4089
+        59464,
+        4482
       ],
       "failures": [
         "assignment/0/external2/901e37a67143302b7cbf92eb913c585363cc587c7a86d4713109f2601c810e17",
         "assignment/0/dc150/6028f66fcbd115fd7e5bbd0c162682a9bb39b7400167c51fd74eac782d6816d3",
         "assignment/0/dc155/f85b976ba9f7a21c583ae3ca413a0d8607ef5f131a1c3510bd79276a971c66c4"
       ],
-      "upper_micro_cny": 69684,
-      "median_seconds": 0.992
+      "upper_micro_cny": 77392,
+      "median_seconds": 0.957
+    },
+    "blind-contrast": {
+      "calls": {
+        "audit": 44
+      },
+      "tokens": [
+        34074,
+        6361
+      ],
+      "failures": [],
+      "upper_micro_cny": 59518,
+      "median_seconds": 1.1110000000000002
+    },
+    "a0023": {
+      "calls": {
+        "editor": 1,
+        "assignment": 44
+      },
+      "tokens": [
+        57326,
+        4029
+      ],
+      "failures": [
+        "assignment/0/external2/d07a90c1b15dad5ceebde2fecaa9d0637ef38a0ab2945fbc5cb6435d37f488bf"
+      ],
+      "upper_micro_cny": 73442,
+      "median_seconds": 0.896
+    },
+    "a0024": {
+      "calls": {
+        "editor": 1,
+        "assignment": 44
+      },
+      "tokens": [
+        56374,
+        3887
+      ],
+      "failures": [
+        "assignment/0/external2/d9429e0b8f08a8d536c5dccaa419d52cdd7be952603538fb4b7f40d2b09a8a9a",
+        "assignment/0/external3/ac772fc9f4502e0513907f9d4a68e914975917ed3c2cd94fdf5f75acf8eb0cf6",
+        "assignment/0/dc150/2b4a9f987d3799b6b08137624fe2a8038b6c5be432cf35f1c28b22f8cf0c105f",
+        "assignment/0/dc155/4b9bbacf1d85e0af02c8d83b09cadc0dc398299871fd12b2c55bb34b6aaa5cde"
+      ],
+      "upper_micro_cny": 71922,
+      "median_seconds": 0.82
+    },
+    "plan9": {
+      "calls": {
+        "editor": 1
+      },
+      "tokens": [
+        778,
+        230
+      ],
+      "failures": [],
+      "upper_micro_cny": 1698,
+      "median_seconds": 1.289
+    },
+    "a0025": {
+      "calls": {
+        "editor": 1,
+        "assignment": 44,
+        "judge": 4
+      },
+      "tokens": [
+        50434,
+        8612
+      ],
+      "failures": [],
+      "upper_micro_cny": 84882,
+      "median_seconds": 1.045
+    },
+    "a0026": {
+      "calls": {
+        "editor": 1,
+        "assignment": 44,
+        "judge": 1
+      },
+      "tokens": [
+        48577,
+        8459
+      ],
+      "failures": [],
+      "upper_micro_cny": 82413,
+      "median_seconds": 1.0565
+    },
+    "a0027": {
+      "calls": {
+        "editor": 1,
+        "assignment": 44
+      },
+      "tokens": [
+        48357,
+        8505
+      ],
+      "failures": [],
+      "upper_micro_cny": 82377,
+      "median_seconds": 1.031
+    },
+    "plan10": {
+      "calls": {
+        "editor": 1
+      },
+      "tokens": [
+        783,
+        203
+      ],
+      "failures": [],
+      "upper_micro_cny": 1595,
+      "median_seconds": 1.148
+    },
+    "a0028": {
+      "calls": {
+        "editor": 1,
+        "assignment": 44,
+        "judge": 21
+      },
+      "tokens": [
+        56107,
+        4952
+      ],
+      "failures": [],
+      "upper_micro_cny": 75915,
+      "median_seconds": 0.7975000000000001
+    },
+    "a0029": {
+      "calls": {
+        "editor": 1,
+        "assignment": 44,
+        "judge": 11
+      },
+      "tokens": [
+        50160,
+        4531
+      ],
+      "failures": [],
+      "upper_micro_cny": 68284,
+      "median_seconds": 0.836
+    },
+    "plan11": {
+      "calls": {
+        "editor": 1
+      },
+      "tokens": [
+        788,
+        268
+      ],
+      "failures": [],
+      "upper_micro_cny": 1860,
+      "median_seconds": 1.607
+    },
+    "a0030": {
+      "calls": {
+        "editor": 1,
+        "assignment": 44,
+        "judge": 33
+      },
+      "tokens": [
+        54298,
+        10292
+      ],
+      "failures": [],
+      "upper_micro_cny": 95466,
+      "median_seconds": 0.9684999999999999
+    },
+    "a0031": {
+      "calls": {
+        "editor": 1,
+        "assignment": 44,
+        "judge": 31
+      },
+      "tokens": [
+        53210,
+        9111
+      ],
+      "failures": [],
+      "upper_micro_cny": 89654,
+      "median_seconds": 0.903
+    },
+    "plan12": {
+      "calls": {
+        "editor": 1
+      },
+      "tokens": [
+        789,
+        257
+      ],
+      "failures": [],
+      "upper_micro_cny": 1817,
+      "median_seconds": 1.284
+    },
+    "a0032": {
+      "calls": {
+        "editor": 1,
+        "view-exam": 88,
+        "assignment": 88,
+        "judge": 1
+      },
+      "tokens": [
+        179592,
+        42040
+      ],
+      "failures": [
+        "assignment/0/external2/c8043bc2b62d80caf425da58ecd18b79d495dcc02f192279a1c14e3e70c3dc90",
+        "assignment/1/external2/9c19c975b5a0b8b91d6b788c0d5937a9337238b8d244d88c123e2447b3130a0d"
+      ],
+      "upper_micro_cny": 347752,
+      "median_seconds": 1.0045
+    },
+    "a0033": {
+      "calls": {
+        "editor": 1,
+        "assignment": 88,
+        "judge": 1
+      },
+      "tokens": [
+        136558,
+        7587
+      ],
+      "failures": [],
+      "upper_micro_cny": 166906,
+      "median_seconds": 0.9085000000000001
+    },
+    "a0034": {
+      "calls": {
+        "editor": 1,
+        "assignment": 88
+      },
+      "tokens": [
+        136916,
+        7293
+      ],
+      "failures": [],
+      "upper_micro_cny": 166088,
+      "median_seconds": 0.866
+    },
+    "a0035": {
+      "calls": {
+        "editor": 1,
+        "eligibility": 88,
+        "conditional": 67,
+        "judge": 6
+      },
+      "tokens": [
+        130400,
+        13790
+      ],
+      "failures": [],
+      "upper_micro_cny": 185560,
+      "median_seconds": 0.8135
+    },
+    "a0036": {
+      "calls": {
+        "editor": 1,
+        "conditional": 67,
+        "judge": 4
+      },
+      "tokens": [
+        78798,
+        6739
+      ],
+      "failures": [],
+      "upper_micro_cny": 105754,
+      "median_seconds": 0.8055000000000001
+    },
+    "a0037": {
+      "calls": {
+        "editor": 1,
+        "conditional": 67,
+        "judge": 2
+      },
+      "tokens": [
+        77013,
+        6648
+      ],
+      "failures": [],
+      "upper_micro_cny": 103605,
+      "median_seconds": 0.8434999999999999
+    },
+    "plan14": {
+      "calls": {
+        "editor": 1
+      },
+      "tokens": [
+        760,
+        269
+      ],
+      "failures": [],
+      "upper_micro_cny": 1836,
+      "median_seconds": 1.41
+    },
+    "a0038": {
+      "calls": {
+        "editor": 1,
+        "assignment": 44,
+        "judge": 9
+      },
+      "tokens": [
+        70593,
+        12489
+      ],
+      "failures": [],
+      "upper_micro_cny": 120549,
+      "median_seconds": 1.1255
+    },
+    "a0039": {
+      "calls": {
+        "editor": 1,
+        "assignment": 44,
+        "judge": 2
+      },
+      "tokens": [
+        67217,
+        11172
+      ],
+      "failures": [],
+      "upper_micro_cny": 111905,
+      "median_seconds": 1.107
+    },
+    "plan15": {
+      "calls": {
+        "editor": 1
+      },
+      "tokens": [
+        753,
+        248
+      ],
+      "failures": [],
+      "upper_micro_cny": 1745,
+      "median_seconds": 1.389
+    },
+    "a0040": {
+      "calls": {
+        "editor": 1,
+        "assignment": 44,
+        "judge": 3
+      },
+      "tokens": [
+        72245,
+        4136
+      ],
+      "failures": [
+        "assignment/0/external2/d26018c0c6d886d66e825d0750393965014a0eeaead7cc63946a4f17033a7088",
+        "assignment/0/external3/14d08f4b1bd48fa58a07e06851a622e662275e6697c1ec0f57d360c20524d567",
+        "assignment/0/dc150/3ab046b36534c89138f74e7ff24de6defe6ccf172a1305c7fff4705ebf460596"
+      ],
+      "upper_micro_cny": 88789,
+      "median_seconds": 0.875
+    },
+    "a0041": {
+      "calls": {
+        "editor": 1,
+        "assignment": 44,
+        "judge": 2
+      },
+      "tokens": [
+        70984,
+        4092
+      ],
+      "failures": [
+        "assignment/0/external2/e3cba7889740737197d1db2e61e9a88a4449473a3eb0692754c321b6a9c7c6f6",
+        "assignment/0/external3/0b7a28d699ba54458a56ab697d6243f97c3ce5a0901ca7f1262fdc8104bca80a"
+      ],
+      "upper_micro_cny": 87352,
+      "median_seconds": 0.818
+    },
+    "plan16": {
+      "calls": {
+        "editor": 1
+      },
+      "tokens": [
+        745,
+        195
+      ],
+      "failures": [],
+      "upper_micro_cny": 1525,
+      "median_seconds": 1.192
+    },
+    "a0042": {
+      "calls": {
+        "editor": 1,
+        "assignment": 44,
+        "judge": 4
+      },
+      "tokens": [
+        62800,
+        11627
+      ],
+      "failures": [],
+      "upper_micro_cny": 109308,
+      "median_seconds": 1.128
+    },
+    "a0043": {
+      "calls": {
+        "editor": 1,
+        "assignment": 44,
+        "judge": 1
+      },
+      "tokens": [
+        61355,
+        10360
+      ],
+      "failures": [],
+      "upper_micro_cny": 102795,
+      "median_seconds": 1.1305
+    },
+    "a0044": {
+      "calls": {
+        "editor": 1,
+        "view-contrast": 67,
+        "conditional": 67,
+        "judge": 8
+      },
+      "tokens": [
+        168333,
+        32368
+      ],
+      "failures": [],
+      "upper_micro_cny": 297805,
+      "median_seconds": 1.07
+    },
+    "a0045": {
+      "calls": {
+        "editor": 1,
+        "conditional": 67,
+        "judge": 8
+      },
+      "tokens": [
+        137493,
+        7870
+      ],
+      "failures": [],
+      "upper_micro_cny": 168973,
+      "median_seconds": 0.854
+    },
+    "a0046": {
+      "calls": {
+        "editor": 1,
+        "conditional": 67,
+        "judge": 5
+      },
+      "tokens": [
+        134886,
+        7856
+      ],
+      "failures": [],
+      "upper_micro_cny": 166310,
+      "median_seconds": 0.867
+    },
+    "s0023-development": {
+      "calls": {
+        "D2": 96,
+        "extract": 96,
+        "map": 96,
+        "isolated": 96,
+        "judge": 99
+      },
+      "tokens": [
+        701033,
+        118285
+      ],
+      "failures": [],
+      "upper_micro_cny": 1174173,
+      "median_seconds": 0.839
+    },
+    "a0036-development": {
+      "calls": {
+        "eligibility": 96,
+        "conditional": 64,
+        "judge": 5
+      },
+      "tokens": [
+        121440,
+        12834
+      ],
+      "failures": [],
+      "upper_micro_cny": 172776,
+      "median_seconds": 0.836
+    },
+    "a0047": {
+      "calls": {
+        "editor": 1,
+        "dispatch": 88,
+        "specialist": 68,
+        "judge": 3
+      },
+      "tokens": [
+        125488,
+        9638
+      ],
+      "failures": [],
+      "upper_micro_cny": 164040,
+      "median_seconds": 0.793
+    },
+    "a0048": {
+      "calls": {
+        "editor": 1,
+        "specialist": 68,
+        "judge": 1
+      },
+      "tokens": [
+        74634,
+        6988
+      ],
+      "failures": [],
+      "upper_micro_cny": 102586,
+      "median_seconds": 0.8505
+    },
+    "a0049": {
+      "calls": {
+        "editor": 1,
+        "specialist": 68,
+        "judge": 1
+      },
+      "tokens": [
+        70360,
+        6752
+      ],
+      "failures": [],
+      "upper_micro_cny": 97368,
+      "median_seconds": 0.8995
+    },
+    "a0047-development": {
+      "calls": {
+        "dispatch": 96,
+        "specialist": 79,
+        "judge": 4
+      },
+      "tokens": [
+        130080,
+        9743
+      ],
+      "failures": [],
+      "upper_micro_cny": 169052,
+      "median_seconds": 0.749
+    },
+    "a0050": {
+      "calls": {
+        "editor": 1,
+        "discovery": 44,
+        "membership": 402,
+        "judge": 57
+      },
+      "tokens": [
+        342044,
+        37756
+      ],
+      "failures": [],
+      "upper_micro_cny": 493068,
+      "median_seconds": 0.8154999999999999
+    },
+    "a0051": {
+      "calls": {
+        "editor": 1,
+        "membership": 402,
+        "judge": 21
+      },
+      "tokens": [
+        307912,
+        31206
+      ],
+      "failures": [],
+      "upper_micro_cny": 432736,
+      "median_seconds": 0.819
+    },
+    "a0052": {
+      "calls": {
+        "editor": 1,
+        "cover": 34,
+        "judge": 19
+      },
+      "tokens": [
+        43918,
+        5813
+      ],
+      "failures": [],
+      "upper_micro_cny": 67170,
+      "median_seconds": 0.862
+    },
+    "a0053": {
+      "calls": {
+        "editor": 1,
+        "cover": 34,
+        "judge": 8
+      },
+      "tokens": [
+        37962,
+        4955
+      ],
+      "failures": [],
+      "upper_micro_cny": 57782,
+      "median_seconds": 0.844
+    },
+    "a0054": {
+      "calls": {
+        "editor": 1,
+        "appeal": 21,
+        "judge": 27
+      },
+      "tokens": [
+        34182,
+        4065
+      ],
+      "failures": [],
+      "upper_micro_cny": 50442,
+      "median_seconds": 0.877
+    },
+    "a0055": {
+      "calls": {
+        "editor": 1,
+        "appeal": 21,
+        "judge": 6
+      },
+      "tokens": [
+        23304,
+        2747
+      ],
+      "failures": [],
+      "upper_micro_cny": 34292,
+      "median_seconds": 0.8274999999999999
     }
   },
-  "calls": 5137,
+  "calls": 9174,
   "pending": [],
   "tokens": [
-    5763291,
-    1441742
+    9881280,
+    1949393
   ],
-  "upper_micro_cny": 11770259
+  "upper_micro_cny": 17918852
 }

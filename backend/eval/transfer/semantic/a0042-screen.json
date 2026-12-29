@@ -1,0 +1,2433 @@
+{
+  "metrics": [
+    {
+      "D2": {
+        "errors": {
+          "external2": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external3": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 0,
+            "why": "same"
+          },
+          "external4": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "external5": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external6": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external7": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external8": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external13": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "ccc71": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "dc127": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "dc150": {
+            "tp": 2,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "dc155": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "dc159": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 0,
+            "why": "same"
+          },
+          "dc163": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "de3": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "scope"
+          },
+          "ru6": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 1,
+            "why": "same"
+          }
+        },
+        "all": {
+          "tp": 33,
+          "fp": 19,
+          "fn": 6,
+          "precision": 0.6346,
+          "recall": 0.8462,
+          "f1": 0.7253
+        },
+        "public": {
+          "tp": 15,
+          "fp": 17,
+          "fn": 4,
+          "precision": 0.4688,
+          "recall": 0.7895,
+          "f1": 0.5882
+        },
+        "synthetic": {
+          "tp": 18,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1": 0.9
+        }
+      },
+      "final": {
+        "errors": {
+          "external1": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "external2": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "external4": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "external5": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "external6": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "scope"
+          },
+          "external7": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "scope"
+          },
+          "external8": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external10": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "why": "extra"
+          },
+          "external11": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "scope"
+          },
+          "external14": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 2,
+            "why": "scope"
+          },
+          "external15": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "why": "extra"
+          },
+          "external16": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "external17": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "external19": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 2,
+            "why": "unrelated"
+          },
+          "ccc145": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "why": "extra"
+          },
+          "dc77": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "dc127": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "dc150": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 2,
+            "why": "unrelated"
+          },
+          "dc155": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "scope"
+          },
+          "dc159": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "dc163": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "de3": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "de13": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "ru1": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "ru3": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "scope"
+          },
+          "ru4": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "ru5": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 1,
+            "why": "scope"
+          },
+          "ru6": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 2,
+            "why": "unrelated"
+          },
+          "ru7": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "ru8": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "scope"
+          },
+          "ru9": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          }
+        },
+        "all": {
+          "tp": 10,
+          "fp": 29,
+          "fn": 29,
+          "precision": 0.2564,
+          "recall": 0.2564,
+          "f1": 0.2564
+        },
+        "public": {
+          "tp": 4,
+          "fp": 16,
+          "fn": 15,
+          "precision": 0.2,
+          "recall": 0.2105,
+          "f1": 0.2051
+        },
+        "synthetic": {
+          "tp": 6,
+          "fp": 13,
+          "fn": 14,
+          "precision": 0.3158,
+          "recall": 0.3,
+          "f1": 0.3077
+        }
+      },
+      "retrieved": {
+        "errors": {
+          "external1": {
+            "tp": 0,
+            "fp": 10,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "external2": {
+            "tp": 0,
+            "fp": 10,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "external3": {
+            "tp": 0,
+            "fp": 10,
+            "fn": 1,
+            "why": "scope"
+          },
+          "external4": {
+            "tp": 0,
+            "fp": 10,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "external5": {
+            "tp": 0,
+            "fp": 10,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "external6": {
+            "tp": 1,
+            "fp": 9,
+            "fn": 0,
+            "why": "same"
+          },
+          "external7": {
+            "tp": 1,
+            "fp": 9,
+            "fn": 0,
+            "why": "same"
+          },
+          "external8": {
+            "tp": 1,
+            "fp": 9,
+            "fn": 0,
+            "why": "same"
+          },
+          "external9": {
+            "tp": 0,
+            "fp": 10,
+            "fn": 0,
+            "why": "extra"
+          },
+          "external10": {
+            "tp": 0,
+            "fp": 10,
+            "fn": 0,
+            "why": "extra"
+          },
+          "external11": {
+            "tp": 0,
+            "fp": 10,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "external12": {
+            "tp": 0,
+            "fp": 10,
+            "fn": 0,
+            "why": "extra"
+          },
+          "external13": {
+            "tp": 1,
+            "fp": 9,
+            "fn": 0,
+            "why": "same"
+          },
+          "external14": {
+            "tp": 1,
+            "fp": 9,
+            "fn": 1,
+            "why": "scope"
+          },
+          "external15": {
+            "tp": 0,
+            "fp": 10,
+            "fn": 0,
+            "why": "extra"
+          },
+          "external16": {
+            "tp": 1,
+            "fp": 9,
+            "fn": 0,
+            "why": "same"
+          },
+          "external17": {
+            "tp": 0,
+            "fp": 10,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "external18": {
+            "tp": 1,
+            "fp": 9,
+            "fn": 0,
+            "why": "same"
+          },
+          "external19": {
+            "tp": 1,
+            "fp": 9,
+            "fn": 1,
+            "why": "same"
+          },
+          "external20": {
+            "tp": 0,
+            "fp": 10,
+            "fn": 0,
+            "why": "extra"
+          },
+          "ccc71": {
+            "tp": 1,
+            "fp": 9,
+            "fn": 0,
+            "why": "same"
+          },
+          "ccc177": {
+            "tp": 1,
+            "fp": 9,
+            "fn": 0,
+            "why": "same"
+          },
+          "ccc145": {
+            "tp": 0,
+            "fp": 10,
+            "fn": 0,
+            "why": "extra"
+          },
+          "ccc44": {
+            "tp": 0,
+            "fp": 10,
+            "fn": 0,
+            "why": "extra"
+          },
+          "dc77": {
+            "tp": 1,
+            "fp": 9,
+            "fn": 0,
+            "why": "same"
+          },
+          "dc127": {
+            "tp": 0,
+            "fp": 10,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "dc150": {
+            "tp": 2,
+            "fp": 8,
+            "fn": 0,
+            "why": "same"
+          },
+          "dc155": {
+            "tp": 1,
+            "fp": 9,
+            "fn": 0,
+            "why": "same"
+          },
+          "dc159": {
+            "tp": 0,
+            "fp": 10,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "dc163": {
+            "tp": 0,
+            "fp": 10,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "de3": {
+            "tp": 0,
+            "fp": 10,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "de13": {
+            "tp": 1,
+            "fp": 9,
+            "fn": 0,
+            "why": "same"
+          },
+          "ru1": {
+            "tp": 0,
+            "fp": 10,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "ru2": {
+            "tp": 1,
+            "fp": 9,
+            "fn": 0,
+            "why": "same"
+          },
+          "ru3": {
+            "tp": 1,
+            "fp": 9,
+            "fn": 0,
+            "why": "same"
+          },
+          "ru4": {
+            "tp": 1,
+            "fp": 9,
+            "fn": 0,
+            "why": "same"
+          },
+          "ru5": {
+            "tp": 2,
+            "fp": 8,
+            "fn": 0,
+            "why": "same"
+          },
+          "ru6": {
+            "tp": 2,
+            "fp": 8,
+            "fn": 0,
+            "why": "scope"
+          },
+          "ru7": {
+            "tp": 1,
+            "fp": 9,
+            "fn": 0,
+            "why": "same"
+          },
+          "ru8": {
+            "tp": 1,
+            "fp": 9,
+            "fn": 0,
+            "why": "same"
+          },
+          "ru9": {
+            "tp": 0,
+            "fp": 10,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "ru10": {
+            "tp": 0,
+            "fp": 10,
+            "fn": 0,
+            "why": "extra"
+          },
+          "ru11": {
+            "tp": 0,
+            "fp": 10,
+            "fn": 0,
+            "why": "extra"
+          },
+          "ru12": {
+            "tp": 0,
+            "fp": 10,
+            "fn": 0,
+            "why": "extra"
+          }
+        },
+        "all": {
+          "tp": 24,
+          "fp": 416,
+          "fn": 15,
+          "precision": 0.0545,
+          "recall": 0.6154,
+          "f1": 0.1002
+        },
+        "public": {
+          "tp": 10,
+          "fp": 210,
+          "fn": 9,
+          "precision": 0.0455,
+          "recall": 0.5263,
+          "f1": 0.0837
+        },
+        "synthetic": {
+          "tp": 14,
+          "fp": 206,
+          "fn": 6,
+          "precision": 0.0636,
+          "recall": 0.7,
+          "f1": 0.1167
+        }
+      }
+    }
+  ],
+  "stability": {
+    "D2": {},
+    "final": {},
+    "retrieved": {}
+  },
+  "reasons": [
+    "0/final/all/f1",
+    "0/final/all/precision",
+    "0/final/all/recall",
+    "0/final/public/f1",
+    "0/final/public/precision",
+    "0/final/public/recall",
+    "0/final/synthetic/f1",
+    "0/final/synthetic/precision",
+    "0/final/synthetic/recall",
+    "0/retrieved/all/recall",
+    "0/retrieved/public/recall",
+    "0/retrieved/synthetic/recall",
+    "day/f1",
+    "day/recall",
+    "false_events",
+    "format/f1",
+    "format/recall",
+    "gain",
+    "it/f1",
+    "it/precision",
+    "it/recall",
+    "tech/f1",
+    "tech/precision",
+    "tech/recall"
+  ],
+  "details": [
+    {
+      "D2": {
+        "all": {
+          "tp": 33,
+          "fp": 19,
+          "fn": 6,
+          "precision": 0.6346,
+          "recall": 0.8462,
+          "f1": 0.7253,
+          "n": 44,
+          "exact": 28,
+          "errors": {
+            "external2": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external3": {
+              "missing": [],
+              "extra": [
+                "architecture",
+                "sre"
+              ]
+            },
+            "external4": {
+              "missing": [
+                "operating_systems"
+              ],
+              "extra": [
+                "architecture",
+                "sre"
+              ]
+            },
+            "external5": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external6": {
+              "missing": [],
+              "extra": [
+                "frontend"
+              ]
+            },
+            "external7": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external8": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external13": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "web_development"
+              ]
+            },
+            "ccc71": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "sre"
+              ]
+            },
+            "dc127": {
+              "missing": [],
+              "extra": [
+                "linux_desktop"
+              ]
+            },
+            "dc150": {
+              "missing": [],
+              "extra": [
+                "embedded"
+              ]
+            },
+            "dc155": {
+              "missing": [],
+              "extra": [
+                "linux_distribution"
+              ]
+            },
+            "dc159": {
+              "missing": [],
+              "extra": [
+                "devops",
+                "embedded"
+              ]
+            },
+            "dc163": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "de3": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "ru6": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "web_development"
+              ]
+            }
+          }
+        },
+        "public": {
+          "tp": 15,
+          "fp": 17,
+          "fn": 4,
+          "precision": 0.4688,
+          "recall": 0.7895,
+          "f1": 0.5882,
+          "n": 22,
+          "exact": 8,
+          "errors": {
+            "external2": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external3": {
+              "missing": [],
+              "extra": [
+                "architecture",
+                "sre"
+              ]
+            },
+            "external4": {
+              "missing": [
+                "operating_systems"
+              ],
+              "extra": [
+                "architecture",
+                "sre"
+              ]
+            },
+            "external5": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external6": {
+              "missing": [],
+              "extra": [
+                "frontend"
+              ]
+            },
+            "external7": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external8": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "ccc71": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "sre"
+              ]
+            },
+            "dc127": {
+              "missing": [],
+              "extra": [
+                "linux_desktop"
+              ]
+            },
+            "dc150": {
+              "missing": [],
+              "extra": [
+                "embedded"
+              ]
+            },
+            "dc155": {
+              "missing": [],
+              "extra": [
+                "linux_distribution"
+              ]
+            },
+            "dc159": {
+              "missing": [],
+              "extra": [
+                "devops",
+                "embedded"
+              ]
+            },
+            "dc163": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "de3": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "backend"
+              ]
+            }
+          }
+        },
+        "synthetic": {
+          "tp": 18,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1": 0.9,
+          "n": 22,
+          "exact": 20,
+          "errors": {
+            "external13": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "web_development"
+              ]
+            },
+            "ru6": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "web_development"
+              ]
+            }
+          }
+        },
+        "checks": {
+          "it": {
+            "tp": 34,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "false_events": [],
+          "tech": {
+            "tp": 40,
+            "fp": 12,
+            "fn": 7,
+            "precision": 0.7692,
+            "recall": 0.8511,
+            "f1": 0.8081
+          },
+          "format": {
+            "tp": 9,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "day": {
+            "tp": 28,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "extra_tech_in_summary": {
+            "dc77": [
+              "postgresql"
+            ],
+            "de3": [
+              "python"
+            ]
+          },
+          "missing_summary": [],
+          "attempts": 44,
+          "failures": 0,
+          "unknown_usage": 0,
+          "tokens": [
+            119695,
+            23468
+          ],
+          "median": 2.703,
+          "p95": 5.071
+        }
+      },
+      "final": {
+        "all": {
+          "tp": 3,
+          "fp": 36,
+          "fn": 36,
+          "precision": 0.0769,
+          "recall": 0.0769,
+          "f1": 0.0769,
+          "n": 44,
+          "exact": 7,
+          "errors": {
+            "external1": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "capacity_and_performance_engineering"
+              ]
+            },
+            "external2": {
+              "missing": [
+                "sre"
+              ],
+              "extra": [
+                "distributed_systems"
+              ]
+            },
+            "external3": {
+              "missing": [
+                "qa"
+              ],
+              "extra": [
+                "software_testing_and_verification"
+              ]
+            },
+            "external4": {
+              "missing": [
+                "operating_systems"
+              ],
+              "extra": [
+                "distributed_systems"
+              ]
+            },
+            "external5": {
+              "missing": [
+                "frontend"
+              ],
+              "extra": []
+            },
+            "external6": {
+              "missing": [
+                "cybersecurity"
+              ],
+              "extra": [
+                "application_security"
+              ]
+            },
+            "external7": {
+              "missing": [
+                "data_engineering"
+              ],
+              "extra": [
+                "data_pipelines_and_workflow_orchestration"
+              ]
+            },
+            "external8": {
+              "missing": [],
+              "extra": [
+                "data_pipelines_and_workflow_orchestration"
+              ]
+            },
+            "external10": {
+              "missing": [],
+              "extra": [
+                "нет_самостоятельного_технического_занятия"
+              ]
+            },
+            "external11": {
+              "missing": [
+                "algorithms"
+              ],
+              "extra": [
+                "нет_самостоятельного_ит-занятия_(семинар_по_алгоритмам_поиска_пути_не_входящий_ни_в_один_курс_каталога)"
+              ]
+            },
+            "external13": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "accessibility_and_inclusive_design"
+              ]
+            },
+            "external14": {
+              "missing": [
+                "data_engineering",
+                "frontend"
+              ],
+              "extra": [
+                "data_warehousing"
+              ]
+            },
+            "external15": {
+              "missing": [],
+              "extra": [
+                "нет_самостоятельного_технического_занятия_(ничего_не_выбирать)"
+              ]
+            },
+            "external16": {
+              "missing": [
+                "sre"
+              ],
+              "extra": [
+                "monitoring_and_observability"
+              ]
+            },
+            "external17": {
+              "missing": [
+                "gleam"
+              ],
+              "extra": [
+                "programming_fundamentals"
+              ]
+            },
+            "external18": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "computer_networks"
+              ]
+            },
+            "external19": {
+              "missing": [
+                "databases",
+                "qa"
+              ],
+              "extra": [
+                "big_data_systems",
+                "software_testing_and_verification"
+              ]
+            },
+            "ccc71": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "computer_networks"
+              ]
+            },
+            "ccc177": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "accessibility_and_inclusive_design"
+              ]
+            },
+            "ccc145": {
+              "missing": [],
+              "extra": [
+                "нет_самостоятельного_технического_занятия_(мероприятие_не_ит)"
+              ]
+            },
+            "dc77": {
+              "missing": [
+                "nlp"
+              ],
+              "extra": [
+                "information_retrieval"
+              ]
+            },
+            "dc127": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": []
+            },
+            "dc150": {
+              "missing": [
+                "devops",
+                "mobile"
+              ],
+              "extra": [
+                "embedded_and_iot_engineering",
+                "operating_systems"
+              ]
+            },
+            "dc155": {
+              "missing": [
+                "devops"
+              ],
+              "extra": [
+                "continuous_integration_and_delivery"
+              ]
+            },
+            "dc159": {
+              "missing": [
+                "qa"
+              ],
+              "extra": [
+                "continuous_integration_and_delivery"
+              ]
+            },
+            "dc163": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "data_integration_and_interoperability"
+              ]
+            },
+            "de3": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "backend",
+                "backend_engineering"
+              ]
+            },
+            "de13": {
+              "missing": [
+                "ai_ml"
+              ],
+              "extra": []
+            },
+            "ru1": {
+              "missing": [
+                "qa"
+              ],
+              "extra": []
+            },
+            "ru2": {
+              "missing": [
+                "qa"
+              ],
+              "extra": [
+                "software_testing_and_verification"
+              ]
+            },
+            "ru3": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "transaction_processing"
+              ]
+            },
+            "ru4": {
+              "missing": [],
+              "extra": [
+                "mobile_application_engineering"
+              ]
+            },
+            "ru5": {
+              "missing": [
+                "ai_ml",
+                "data_engineering"
+              ],
+              "extra": [
+                "data_pipelines_and_workflow_orchestration",
+                "stream_processing"
+              ]
+            },
+            "ru6": {
+              "missing": [
+                "accessibility",
+                "networking"
+              ],
+              "extra": [
+                "human_computer_interaction"
+              ]
+            },
+            "ru7": {
+              "missing": [],
+              "extra": [
+                "frontend_engineering"
+              ]
+            },
+            "ru8": {
+              "missing": [
+                "sre"
+              ],
+              "extra": [
+                "resilience_and_disaster_recovery"
+              ]
+            },
+            "ru9": {
+              "missing": [
+                "velora"
+              ],
+              "extra": []
+            }
+          }
+        },
+        "public": {
+          "tp": 1,
+          "fp": 19,
+          "fn": 18,
+          "precision": 0.05,
+          "recall": 0.0526,
+          "f1": 0.0513,
+          "n": 22,
+          "exact": 2,
+          "errors": {
+            "external1": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "capacity_and_performance_engineering"
+              ]
+            },
+            "external2": {
+              "missing": [
+                "sre"
+              ],
+              "extra": [
+                "distributed_systems"
+              ]
+            },
+            "external3": {
+              "missing": [
+                "qa"
+              ],
+              "extra": [
+                "software_testing_and_verification"
+              ]
+            },
+            "external4": {
+              "missing": [
+                "operating_systems"
+              ],
+              "extra": [
+                "distributed_systems"
+              ]
+            },
+            "external5": {
+              "missing": [
+                "frontend"
+              ],
+              "extra": []
+            },
+            "external6": {
+              "missing": [
+                "cybersecurity"
+              ],
+              "extra": [
+                "application_security"
+              ]
+            },
+            "external7": {
+              "missing": [
+                "data_engineering"
+              ],
+              "extra": [
+                "data_pipelines_and_workflow_orchestration"
+              ]
+            },
+            "external8": {
+              "missing": [],
+              "extra": [
+                "data_pipelines_and_workflow_orchestration"
+              ]
+            },
+            "external10": {
+              "missing": [],
+              "extra": [
+                "нет_самостоятельного_технического_занятия"
+              ]
+            },
+            "ccc71": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "computer_networks"
+              ]
+            },
+            "ccc177": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "accessibility_and_inclusive_design"
+              ]
+            },
+            "ccc145": {
+              "missing": [],
+              "extra": [
+                "нет_самостоятельного_технического_занятия_(мероприятие_не_ит)"
+              ]
+            },
+            "dc77": {
+              "missing": [
+                "nlp"
+              ],
+              "extra": [
+                "information_retrieval"
+              ]
+            },
+            "dc127": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": []
+            },
+            "dc150": {
+              "missing": [
+                "devops",
+                "mobile"
+              ],
+              "extra": [
+                "embedded_and_iot_engineering",
+                "operating_systems"
+              ]
+            },
+            "dc155": {
+              "missing": [
+                "devops"
+              ],
+              "extra": [
+                "continuous_integration_and_delivery"
+              ]
+            },
+            "dc159": {
+              "missing": [
+                "qa"
+              ],
+              "extra": [
+                "continuous_integration_and_delivery"
+              ]
+            },
+            "dc163": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "data_integration_and_interoperability"
+              ]
+            },
+            "de3": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "backend",
+                "backend_engineering"
+              ]
+            },
+            "de13": {
+              "missing": [
+                "ai_ml"
+              ],
+              "extra": []
+            }
+          }
+        },
+        "synthetic": {
+          "tp": 2,
+          "fp": 17,
+          "fn": 18,
+          "precision": 0.1053,
+          "recall": 0.1,
+          "f1": 0.1026,
+          "n": 22,
+          "exact": 5,
+          "errors": {
+            "external11": {
+              "missing": [
+                "algorithms"
+              ],
+              "extra": [
+                "нет_самостоятельного_ит-занятия_(семинар_по_алгоритмам_поиска_пути_не_входящий_ни_в_один_курс_каталога)"
+              ]
+            },
+            "external13": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "accessibility_and_inclusive_design"
+              ]
+            },
+            "external14": {
+              "missing": [
+                "data_engineering",
+                "frontend"
+              ],
+              "extra": [
+                "data_warehousing"
+              ]
+            },
+            "external15": {
+              "missing": [],
+              "extra": [
+                "нет_самостоятельного_технического_занятия_(ничего_не_выбирать)"
+              ]
+            },
+            "external16": {
+              "missing": [
+                "sre"
+              ],
+              "extra": [
+                "monitoring_and_observability"
+              ]
+            },
+            "external17": {
+              "missing": [
+                "gleam"
+              ],
+              "extra": [
+                "programming_fundamentals"
+              ]
+            },
+            "external18": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "computer_networks"
+              ]
+            },
+            "external19": {
+              "missing": [
+                "databases",
+                "qa"
+              ],
+              "extra": [
+                "big_data_systems",
+                "software_testing_and_verification"
+              ]
+            },
+            "ru1": {
+              "missing": [
+                "qa"
+              ],
+              "extra": []
+            },
+            "ru2": {
+              "missing": [
+                "qa"
+              ],
+              "extra": [
+                "software_testing_and_verification"
+              ]
+            },
+            "ru3": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "transaction_processing"
+              ]
+            },
+            "ru4": {
+              "missing": [],
+              "extra": [
+                "mobile_application_engineering"
+              ]
+            },
+            "ru5": {
+              "missing": [
+                "ai_ml",
+                "data_engineering"
+              ],
+              "extra": [
+                "data_pipelines_and_workflow_orchestration",
+                "stream_processing"
+              ]
+            },
+            "ru6": {
+              "missing": [
+                "accessibility",
+                "networking"
+              ],
+              "extra": [
+                "human_computer_interaction"
+              ]
+            },
+            "ru7": {
+              "missing": [],
+              "extra": [
+                "frontend_engineering"
+              ]
+            },
+            "ru8": {
+              "missing": [
+                "sre"
+              ],
+              "extra": [
+                "resilience_and_disaster_recovery"
+              ]
+            },
+            "ru9": {
+              "missing": [
+                "velora"
+              ],
+              "extra": []
+            }
+          }
+        },
+        "checks": {
+          "it": {
+            "tp": 29,
+            "fp": 3,
+            "fn": 5,
+            "precision": 0.9062,
+            "recall": 0.8529,
+            "f1": 0.8788
+          },
+          "false_events": [
+            "external10",
+            "external15",
+            "ccc145"
+          ],
+          "tech": {
+            "tp": 29,
+            "fp": 12,
+            "fn": 18,
+            "precision": 0.7073,
+            "recall": 0.617,
+            "f1": 0.6591
+          },
+          "format": {
+            "tp": 7,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.7778,
+            "f1": 0.875
+          },
+          "day": {
+            "tp": 24,
+            "fp": 0,
+            "fn": 4,
+            "precision": 1.0,
+            "recall": 0.8571,
+            "f1": 0.9231
+          },
+          "extra_tech_in_summary": {
+            "dc77": [
+              "postgresql"
+            ],
+            "de3": [
+              "python"
+            ]
+          },
+          "missing_summary": [
+            "external5",
+            "dc127",
+            "de13",
+            "ru1",
+            "ru9"
+          ],
+          "attempts": 44,
+          "failures": 0,
+          "unknown_usage": 0,
+          "tokens": [
+            178669,
+            34506
+          ],
+          "median": 3.9055,
+          "p95": 6.478
+        }
+      },
+      "pred": {
+        "D2": {
+          "external1": [
+            "networking"
+          ],
+          "external2": [
+            "architecture",
+            "sre"
+          ],
+          "external3": [
+            "qa",
+            "sre",
+            "architecture"
+          ],
+          "external4": [
+            "architecture",
+            "sre"
+          ],
+          "external5": [
+            "frontend",
+            "architecture"
+          ],
+          "external6": [
+            "cybersecurity",
+            "frontend"
+          ],
+          "external7": [
+            "data_engineering",
+            "architecture"
+          ],
+          "external8": [
+            "data_engineering",
+            "architecture"
+          ],
+          "external9": [],
+          "external10": [],
+          "external11": [
+            "algorithms"
+          ],
+          "external12": [],
+          "external13": [
+            "web_development"
+          ],
+          "external14": [
+            "data_engineering",
+            "frontend"
+          ],
+          "external15": [],
+          "external16": [
+            "sre"
+          ],
+          "external17": [
+            "gleam"
+          ],
+          "external18": [
+            "networking"
+          ],
+          "external19": [
+            "qa",
+            "databases"
+          ],
+          "external20": [],
+          "ccc71": [
+            "sre"
+          ],
+          "ccc177": [
+            "accessibility"
+          ],
+          "ccc145": [],
+          "ccc44": [],
+          "dc77": [
+            "nlp"
+          ],
+          "dc127": [
+            "linux_desktop",
+            "accessibility"
+          ],
+          "dc150": [
+            "devops",
+            "mobile",
+            "embedded"
+          ],
+          "dc155": [
+            "devops",
+            "linux_distribution"
+          ],
+          "dc159": [
+            "qa",
+            "devops",
+            "embedded"
+          ],
+          "dc163": [
+            "backend"
+          ],
+          "de3": [
+            "backend"
+          ],
+          "de13": [
+            "ai_ml"
+          ],
+          "ru1": [
+            "qa"
+          ],
+          "ru2": [
+            "qa"
+          ],
+          "ru3": [
+            "databases"
+          ],
+          "ru4": [
+            "mobile"
+          ],
+          "ru5": [
+            "data_engineering",
+            "ai_ml"
+          ],
+          "ru6": [
+            "web_development",
+            "networking"
+          ],
+          "ru7": [
+            "frontend"
+          ],
+          "ru8": [
+            "sre"
+          ],
+          "ru9": [
+            "velora"
+          ],
+          "ru10": [],
+          "ru11": [],
+          "ru12": []
+        },
+        "final": {
+          "external1": [
+            "capacity_and_performance_engineering"
+          ],
+          "external2": [
+            "distributed_systems"
+          ],
+          "external3": [
+            "software_testing_and_verification"
+          ],
+          "external4": [
+            "distributed_systems"
+          ],
+          "external5": [],
+          "external6": [
+            "application_security"
+          ],
+          "external7": [
+            "data_pipelines_and_workflow_orchestration"
+          ],
+          "external8": [
+            "data_engineering",
+            "data_pipelines_and_workflow_orchestration"
+          ],
+          "external9": [],
+          "external10": [
+            "нет_самостоятельного_технического_занятия"
+          ],
+          "external11": [
+            "нет_самостоятельного_ит-занятия_(семинар_по_алгоритмам_поиска_пути_не_входящий_ни_в_один_курс_каталога)"
+          ],
+          "external12": [],
+          "external13": [
+            "accessibility_and_inclusive_design"
+          ],
+          "external14": [
+            "data_warehousing"
+          ],
+          "external15": [
+            "нет_самостоятельного_технического_занятия_(ничего_не_выбирать)"
+          ],
+          "external16": [
+            "monitoring_and_observability"
+          ],
+          "external17": [
+            "programming_fundamentals"
+          ],
+          "external18": [
+            "computer_networks"
+          ],
+          "external19": [
+            "software_testing_and_verification",
+            "big_data_systems"
+          ],
+          "external20": [],
+          "ccc71": [
+            "computer_networks"
+          ],
+          "ccc177": [
+            "accessibility_and_inclusive_design"
+          ],
+          "ccc145": [
+            "нет_самостоятельного_технического_занятия_(мероприятие_не_ит)"
+          ],
+          "ccc44": [],
+          "dc77": [
+            "information_retrieval"
+          ],
+          "dc127": [],
+          "dc150": [
+            "operating_systems",
+            "embedded_and_iot_engineering"
+          ],
+          "dc155": [
+            "continuous_integration_and_delivery"
+          ],
+          "dc159": [
+            "continuous_integration_and_delivery"
+          ],
+          "dc163": [
+            "data_integration_and_interoperability"
+          ],
+          "de3": [
+            "backend_engineering",
+            "backend"
+          ],
+          "de13": [],
+          "ru1": [],
+          "ru2": [
+            "software_testing_and_verification"
+          ],
+          "ru3": [
+            "transaction_processing"
+          ],
+          "ru4": [
+            "mobile_application_engineering",
+            "mobile"
+          ],
+          "ru5": [
+            "data_pipelines_and_workflow_orchestration",
+            "stream_processing"
+          ],
+          "ru6": [
+            "human_computer_interaction"
+          ],
+          "ru7": [
+            "frontend_engineering",
+            "frontend"
+          ],
+          "ru8": [
+            "resilience_and_disaster_recovery"
+          ],
+          "ru9": [],
+          "ru10": [],
+          "ru11": [],
+          "ru12": []
+        },
+        "retrieved": {
+          "external1": [
+            "distributed_systems",
+            "stream_processing",
+            "edge_and_fog_computing",
+            "big_data_systems",
+            "concurrent_and_parallel_computing",
+            "capacity_and_performance_engineering",
+            "model_deployment_and_serving",
+            "sre",
+            "devops",
+            "resilience_and_disaster_recovery"
+          ],
+          "external2": [
+            "microservices_architecture",
+            "edge_and_fog_computing",
+            "model_deployment_and_serving",
+            "backend_engineering",
+            "distributed_systems",
+            "transaction_processing",
+            "distributed_databases",
+            "backend",
+            "content_management_systems",
+            "big_data_systems"
+          ],
+          "external3": [
+            "software_testing_and_verification",
+            "distributed_systems",
+            "monitoring_and_observability",
+            "reproducibility_in_machine_learning",
+            "site_reliability_engineering",
+            "product_discovery_and_validation",
+            "causal_inference",
+            "experiment_tracking",
+            "big_data_systems",
+            "model_monitoring_and_drift_management"
+          ],
+          "external4": [
+            "big_data_systems",
+            "edge_and_fog_computing",
+            "database_systems",
+            "backend",
+            "data_warehousing",
+            "distributed_databases",
+            "computer_organization",
+            "microservices_architecture",
+            "distributed_systems",
+            "backend_engineering"
+          ],
+          "external5": [
+            "microservices_architecture",
+            "multi_agent_systems",
+            "incident_response",
+            "service_operations_and_incident_management",
+            "monitoring_and_observability",
+            "interaction_design",
+            "stream_processing",
+            "data_integration_and_interoperability",
+            "concurrent_and_parallel_computing",
+            "distributed_systems"
+          ],
+          "external6": [
+            "cybersecurity",
+            "network_security",
+            "cyber_risk_and_compliance",
+            "secure_software_development",
+            "security_operations",
+            "cybersecurity_fundamentals",
+            "security_architecture",
+            "application_security",
+            "backend_engineering",
+            "digital_forensics"
+          ],
+          "external7": [
+            "innovation_and_entrepreneurship",
+            "knowledge_representation",
+            "data_integration_and_interoperability",
+            "cross_platform_development",
+            "database_design_and_normalization",
+            "software_evolution_and_maintenance",
+            "mathematical_statistics",
+            "database_systems",
+            "time_series_analysis",
+            "data_pipelines_and_workflow_orchestration"
+          ],
+          "external8": [
+            "data_integration_and_interoperability",
+            "big_data_systems",
+            "stream_processing",
+            "distributed_systems",
+            "data_engineering",
+            "data_warehousing",
+            "model_deployment_and_serving",
+            "distributed_databases",
+            "data_pipelines_and_workflow_orchestration",
+            "release_engineering"
+          ],
+          "external9": [
+            "probabilistic_and_bayesian_methods",
+            "empirical_studies_in_computing",
+            "reproducibility_in_machine_learning",
+            "decision_analysis",
+            "experimental_design",
+            "knowledge_representation",
+            "monitoring_and_observability",
+            "exploratory_data_analysis",
+            "reinforcement_learning",
+            "computability_and_complexity"
+          ],
+          "external10": [
+            "capacity_and_performance_engineering",
+            "optimization_methods",
+            "model_deployment_and_serving",
+            "concurrent_and_parallel_computing",
+            "predictive_modeling",
+            "human_computer_interaction",
+            "model_monitoring_and_drift_management",
+            "planning_and_search",
+            "ml_infrastructure_and_scalability",
+            "product"
+          ],
+          "external11": [
+            "information_architecture",
+            "ai_ml",
+            "natural_language_processing",
+            "big_data_systems",
+            "technology_roadmapping",
+            "representation_learning",
+            "reproducibility_in_machine_learning",
+            "text_and_unstructured_analytics",
+            "theory_of_computation",
+            "data_warehousing"
+          ],
+          "external12": [
+            "visualization_design",
+            "data_visualization",
+            "accessibility_and_inclusive_design",
+            "scientific_writing_and_communication",
+            "computer_vision",
+            "stream_processing",
+            "digital_forensics",
+            "reproducibility_in_machine_learning",
+            "text_and_unstructured_analytics",
+            "speech_and_audio_processing"
+          ],
+          "external13": [
+            "information_retrieval",
+            "web_development",
+            "accessibility_and_inclusive_design",
+            "text_and_unstructured_analytics",
+            "product_discovery_and_validation",
+            "web_engineering",
+            "digital_forensics",
+            "human_computer_interaction",
+            "database_design_and_normalization",
+            "reproducibility_in_machine_learning"
+          ],
+          "external14": [
+            "information_retrieval",
+            "data_warehousing",
+            "algorithms_and_data_structures",
+            "text_and_unstructured_analytics",
+            "experiment_tracking",
+            "data_and_model_versioning",
+            "big_data_systems",
+            "data_models_and_query_languages",
+            "databases",
+            "reproducibility_in_machine_learning"
+          ],
+          "external15": [
+            "technology_roadmapping",
+            "computer_networks",
+            "edge_and_fog_computing",
+            "distributed_databases",
+            "graph_theory",
+            "planning_and_search",
+            "information_theory",
+            "data_models_and_query_languages",
+            "big_data_systems",
+            "knowledge_graphs_and_semantic_technologies"
+          ],
+          "external16": [
+            "resilience_and_disaster_recovery",
+            "service_operations_and_incident_management",
+            "capacity_and_performance_engineering",
+            "big_data_systems",
+            "vulnerability_management",
+            "edge_and_fog_computing",
+            "incident_response",
+            "distributed_systems",
+            "monitoring_and_observability",
+            "configuration_management"
+          ],
+          "external17": [
+            "compilers",
+            "programming_fundamentals",
+            "formal_languages_and_automata",
+            "formal_methods_in_software_engineering",
+            "theory_of_computation",
+            "paradigms_of_programming",
+            "software_design_patterns",
+            "architecture",
+            "data_pipelines_and_workflow_orchestration",
+            "computer_organization"
+          ],
+          "external18": [
+            "computer_networks",
+            "backend",
+            "network_security",
+            "backend_engineering",
+            "edge_and_fog_computing",
+            "distributed_databases",
+            "data_integration_and_interoperability",
+            "data_models_and_query_languages",
+            "microservices_architecture",
+            "infrastructure_as_code"
+          ],
+          "external19": [
+            "api_design",
+            "software_design_patterns",
+            "desktop_application_engineering",
+            "big_data_systems",
+            "continuous_integration_and_delivery",
+            "product_discovery_and_validation",
+            "software_testing_and_verification",
+            "experiment_tracking",
+            "enterprise_application_integration",
+            "algorithms_and_data_structures"
+          ],
+          "external20": [
+            "product_management",
+            "product",
+            "product_discovery_and_validation",
+            "reinforcement_learning",
+            "digital_product_strategy",
+            "representation_learning",
+            "model_monitoring_and_drift_management",
+            "content_management_systems",
+            "ml_platform_engineering",
+            "user_experience_design"
+          ],
+          "ccc71": [
+            "computer_networks",
+            "distributed_databases",
+            "information_theory",
+            "network_security",
+            "data_warehousing",
+            "data_models_and_query_languages",
+            "backend_engineering",
+            "database_systems",
+            "cryptography",
+            "big_data_systems"
+          ],
+          "ccc177": [
+            "usability_engineering",
+            "infrastructure_as_code",
+            "human_computer_interaction",
+            "embedded_and_iot_engineering",
+            "collaborative_and_social_computing",
+            "interaction_design",
+            "accessibility_and_inclusive_design",
+            "software_architecture",
+            "security_architecture",
+            "ethics_and_professional_conduct"
+          ],
+          "ccc145": [
+            "paradigms_of_programming",
+            "software_design_patterns",
+            "frontend",
+            "accessibility_and_inclusive_design",
+            "visualization_design",
+            "software_evolution_and_maintenance",
+            "physics_for_computing",
+            "representation_learning",
+            "human_computer_interaction",
+            "internship_and_industrial_practice"
+          ],
+          "ccc44": [
+            "edge_and_fog_computing",
+            "model_deployment_and_serving",
+            "cloud",
+            "cloud_computing",
+            "ml_system_architecture",
+            "ml_infrastructure_and_scalability",
+            "capacity_and_performance_engineering",
+            "big_data_systems",
+            "interaction_design",
+            "information_theory"
+          ],
+          "dc77": [
+            "monitoring_and_observability",
+            "nlp",
+            "planning_and_search",
+            "natural_language_processing",
+            "software_design_patterns",
+            "text_and_unstructured_analytics",
+            "technology_roadmapping",
+            "cross_platform_development",
+            "interaction_design",
+            "information_retrieval"
+          ],
+          "dc127": [
+            "devops",
+            "stream_processing",
+            "software_evolution_and_maintenance",
+            "speech_and_audio_processing",
+            "distributed_systems",
+            "data_pipelines_and_workflow_orchestration",
+            "big_data_systems",
+            "information_theory",
+            "database_systems",
+            "database_design_and_normalization"
+          ],
+          "dc150": [
+            "mobile",
+            "mobile_application_engineering",
+            "embedded_and_iot_engineering",
+            "edge_and_fog_computing",
+            "devops",
+            "operating_systems",
+            "interaction_design",
+            "cross_platform_development",
+            "distributed_systems",
+            "computer_organization"
+          ],
+          "dc155": [
+            "continuous_integration_and_delivery",
+            "devops",
+            "stream_processing",
+            "infrastructure_as_code",
+            "configuration_management",
+            "distributed_systems",
+            "release_engineering",
+            "data_pipelines_and_workflow_orchestration",
+            "edge_and_fog_computing",
+            "cloud_native_architecture"
+          ],
+          "dc159": [
+            "devops",
+            "model_deployment_and_serving",
+            "operating_systems",
+            "ml_infrastructure_and_scalability",
+            "distributed_systems",
+            "continuous_integration_and_delivery",
+            "computer_organization",
+            "software_evolution_and_maintenance",
+            "mlops",
+            "capacity_and_performance_engineering"
+          ],
+          "dc163": [
+            "cross_platform_development",
+            "data_integration_and_interoperability",
+            "software_evolution_and_maintenance",
+            "internship_and_industrial_practice",
+            "interaction_design",
+            "microservices_architecture",
+            "explainable_and_responsible_ai",
+            "accessibility_and_inclusive_design",
+            "paradigms_of_programming",
+            "database_design_and_normalization"
+          ],
+          "de3": [
+            "backend",
+            "devops",
+            "backend_engineering",
+            "edge_and_fog_computing",
+            "transaction_processing",
+            "model_deployment_and_serving",
+            "configuration_management",
+            "distributed_systems",
+            "continuous_integration_and_delivery",
+            "frontend_engineering"
+          ],
+          "de13": [
+            "explainable_and_responsible_ai",
+            "ai_ethics_and_governance",
+            "multi_agent_systems",
+            "artificial_intelligence",
+            "human_computer_interaction",
+            "reinforcement_learning",
+            "ai_ml",
+            "interaction_design",
+            "model_deployment_and_serving",
+            "planning_and_search"
+          ],
+          "ru1": [
+            "service_operations_and_incident_management",
+            "nlp",
+            "data_integration_and_interoperability",
+            "distributed_systems",
+            "backend_engineering",
+            "infrastructure_as_code",
+            "software_evolution_and_maintenance",
+            "api_design",
+            "interaction_design",
+            "microservices_architecture"
+          ],
+          "ru2": [
+            "backend_engineering",
+            "service_operations_and_incident_management",
+            "transaction_processing",
+            "software_testing_and_verification",
+            "backend",
+            "devops",
+            "formal_methods_in_software_engineering",
+            "distributed_systems",
+            "site_reliability_engineering",
+            "data_models_and_query_languages"
+          ],
+          "ru3": [
+            "transaction_processing",
+            "distributed_databases",
+            "stream_processing",
+            "backend",
+            "concurrent_and_parallel_computing",
+            "edge_and_fog_computing",
+            "enterprise_application_integration",
+            "distributed_systems",
+            "information_retrieval",
+            "database_systems"
+          ],
+          "ru4": [
+            "embedded_and_iot_engineering",
+            "edge_and_fog_computing",
+            "ml_platform_engineering",
+            "model_deployment_and_serving",
+            "devops",
+            "ml_infrastructure_and_scalability",
+            "interaction_design",
+            "mobile_application_engineering",
+            "mobile",
+            "cloud"
+          ],
+          "ru5": [
+            "distributed_databases",
+            "edge_and_fog_computing",
+            "backend_engineering",
+            "backend",
+            "distributed_systems",
+            "big_data_systems",
+            "data_pipelines_and_workflow_orchestration",
+            "stream_processing",
+            "data_models_and_query_languages",
+            "model_deployment_and_serving"
+          ],
+          "ru6": [
+            "interaction_design",
+            "edge_and_fog_computing",
+            "multi_agent_systems",
+            "embedded_and_iot_engineering",
+            "cloud_computing",
+            "api_design",
+            "cloud",
+            "mobile",
+            "enterprise_application_integration",
+            "human_computer_interaction"
+          ],
+          "ru7": [
+            "web_engineering",
+            "frontend_engineering",
+            "web_development",
+            "backend",
+            "frontend",
+            "backend_engineering",
+            "desktop_application_engineering",
+            "embedded_and_iot_engineering",
+            "api_design",
+            "interaction_design"
+          ],
+          "ru8": [
+            "resilience_and_disaster_recovery",
+            "incident_response",
+            "monitoring_and_observability",
+            "service_operations_and_incident_management",
+            "site_reliability_engineering",
+            "sre",
+            "security_operations",
+            "release_engineering",
+            "software_evolution_and_maintenance",
+            "reproducibility_in_machine_learning"
+          ],
+          "ru9": [
+            "compilers",
+            "natural_language_processing",
+            "nlp",
+            "formal_languages_and_automata",
+            "paradigms_of_programming",
+            "programming_fundamentals",
+            "computer_organization",
+            "architecture",
+            "knowledge_representation",
+            "software_design_patterns"
+          ],
+          "ru10": [
+            "interaction_design",
+            "embedded_and_iot_engineering",
+            "web_development",
+            "enterprise_application_integration",
+            "web_engineering",
+            "backend_engineering",
+            "frontend_engineering",
+            "human_computer_interaction",
+            "ml_platform_engineering",
+            "backend"
+          ],
+          "ru11": [
+            "web_development",
+            "web_engineering",
+            "backend_engineering",
+            "frontend_engineering",
+            "product_discovery_and_validation",
+            "software_engineering",
+            "software_project_management",
+            "backend",
+            "human_computer_interaction",
+            "user_experience_design"
+          ],
+          "ru12": [
+            "continuous_integration_and_delivery",
+            "release_engineering",
+            "stream_processing",
+            "devops",
+            "software_evolution_and_maintenance",
+            "model_deployment_and_serving",
+            "distributed_systems",
+            "software_quality_assurance",
+            "distributed_databases",
+            "big_data_systems"
+          ]
+        }
+      },
+      "failed": []
+    }
+  ]
+}

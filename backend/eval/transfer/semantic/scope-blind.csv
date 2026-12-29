@@ -1,0 +1,51 @@
+﻿Название;Текст;Источник;Техническое мероприятие?;Самостоятельные темы;Что только использовано?;Допустимые обобщения;Цитаты
+Deriving Semantic Checkers from Tests to Detect Silent Failures in Production Distributed Systems;"OSDI '25 Technical Sessions · Conference session
+Production distributed systems provide rich features, but various defects can cause a system to silently violate its semantics without explicit errors. Such failures cause serious consequences. Yet, they are extremely challenging to detect, as it requires deep domain knowledge and substantial manual efforts to write good checkers. In this paper, we explore a novel approach that directly derives semantic checkers from system test code. We first present a large-scale study on existing system test cases. Guided by the study findings, we develop T2C, a framework that uses static and dynamic analysis to transform and generalize a test into a runtime checker. We apply T2C on four large, popular distributed systems and successfully derive tens to hundreds of checkers. These checkers detect 15 out of 20 real-world silent failures we reproduce and incur small runtime overhead.";https://www.usenix.org/conference/osdi25/presentation/lou;;;;;
+Infrastructure as Code Meets Linux Distribution: Our Debian Derivative CI/CD Experience;"DebConf25 · Long talk (45 minutes) · 2025-07-17
+In this presentation, we share our experience developing eLxr, a Debian derivative distribution, using GitLab CI/CD pipelines over the past year. We'll focus on the technical implementation and challenges of applying CI/CD to distribution maintenance. 
+
+Our team built pipelines handling the complete distribution lifecycle—from package building to release management. We'll explain how GitLab CI/CD helped automate repetitive tasks, ensure build consistency, and implement quality checks throughout development. 
+
+We'll demonstrate specific pipeline configurations and show how this approach helped us maintain reliable updates while tracking upstream Debian. The presentation includes concrete examples of how automation improved our ability to detect integration issues early and maintain consistent quality.";https://debconf25.debconf.org/talks/130-infrastructure-as-code-meets-linux-distribution-our-debian-derivative-cicd-experience/;;;;;
+Modern and interoperable email with JMAP;"DebConf25 · Short talk (20 minutes) · 2025-07-17
+Landscape of email client applications is dominated by IMAP, the only ubiquitous interoperable protocol allowing one to read emails.
+
+However IMAP suffers numerous flows making it inefficient and hill suited to modern software constraints.
+
+Those reasons led to the standardization of JMAP, IMAP 21st century replacement.
+
+This talk aims to cover JMAP technical detail, and its software landscape so that Debian email maintainers fall in love with the protocol.";https://debconf25.debconf.org/talks/8-modern-and-interoperable-email-with-jmap/;;;;;
+Resource Consumption of AI -  Degrow or Die;"38C3 · Talk · 2024-12-30
+Not only the energy consumption of AI is exploding. Less known is that other resources like water or metal are also affected. The talk gives an overview on the devastating impact of datacenters on our environment.
+
+Degrowth scenarios seem to be the only way to escape from this ecological nightmare.
+
+Summarizing the known facts and serious predictions the talk gives an overview on the upcoming possible and impossible scenarios of the energy and resource consumptions. Even if predictions are not easy economical and ecological limits are discussed.  
+
+Finally, degrowth  will be discussed. Can we degrow datacenters without loosing too much of our digital life? How much can be saved using alternative technologies.";https://media.ccc.de/v/38c3-resource-consumption-of-ai-degrow-or-die;;;;;
+Secure “Human in the Loop” Interactions for AI Agents;"PyCon DE & PyData 2025 · Conference session
+Explore the power of Human-in-the-Loop (HITL) for GenAI agents! Learn how to build AI systems that augment your abilities, not replace your judgment, especially when high-stakes actions are involved. This session will focus on practical implementation using Python and Langchain to stay in control.
+
+Imagine a world where AI agents handle complex tasks on your behalf – managing your finances, optimizing energy consumption in your home, or even coordinating logistics for a global supply chain. The potential benefits are enormous, but what happens when these agents need to perform critical actions?
+
+Most of us would probably prefer to have a say in those decisions. We want AI to augment our abilities, not replace our judgment, especially when high-stakes actions are involved. In this session we explore how to add a Human in the Loop (HITL) capabilities to your GenAI agents using Python and Langhain.";https://pretalx.com/pyconde-pydata-2025/talk/7RLYSQ/;;;;;
+Testing Debian on embedded systems using labgrid and gitlab-ci.;"DebConf25 · Long talk (45 minutes) · 2025-07-17
+Testing multiple embedded systems that run a partial Debian derivate is a challenge!
+
+You might install kernels that do not boot and require a restore of the device.
+
+You want to test hardware interfaces and image based updates.
+
+You want to have a good overview of the test results.
+
+Test results are not binary, e.g. if you want to record the max. latencies of a real-time system.
+
+In this talk we will share our experience of building a testlab and showing how other operating systems like Mobian could benefit from it.";https://debconf25.debconf.org/talks/48-testing-debian-on-embedded-systems-using-labgrid-and-gitlab-ci/;;;;;
+Twisting Debian for running on Mobile Devices;"DebConf25 · Long talk (45 minutes) · 2025-07-17
+Over the past 5 years, the DebianOnMobile and Mobian teams have worked towards making it possible to run Debian on (a few) smartphones and tablets. This includes packaging mobile-friendly software for Debian, but also requires significant infrastructure plumbing in order to generate ready-to-flash images for supported devices, with a strong focus on automation.
+
+This talk will go through the tooling used by the DebianOnMobile team and Mobian, including Salsa CI-based pipelines, image generation scripts and stable kernel upgrades. Mobile devices being ""just"" another class of embedded devices, the speaker will also highlight how those tools and workflows could be applied to many different embedded systems, easing both hardware enablement and image generation.";https://debconf25.debconf.org/talks/157-twisting-debian-for-running-on-mobile-devices/;;;;;
+В чем сила? В вопросе!;"Конференция · 2025-11-11
+Четко сформулированные вопросы — это самый недооцененный способ экономить время и деньги команды: они быстро вскрывают истинные причины инцидентов, уточняют гипотезы, направляют поиск решений и кристаллизуют цели. Как задать именно тот вопрос, который сдвинет дело с места? С какой целью мы задаем вопрос? Кому его задаем? Сколько контекста достаточно для ответа на него? А про то ли мы спрашиваем? Рассмотрим на примерах из нашей практики, как хорошие вопросы экономили кучу времени и денег: разбор инцидентов, оценка объема работ по проекту, выявление скрытых рисков. И покажем, что умение задавать вопросы — это необходимый метанавык, когда получение ответов на вопросы стало значительно проще.";https://teamleadconf.ru/moscow/2025/abstracts/16625;;;;;
+Скрапер обещал не парсить — и соврал... Как защититься от веб-скраперов;"Конференция · 2025-10-20
+Сегодня веб-скрапинг — это не только про бизнес-автоматизацию, но и про угрозы безопасности для веб-приложений. В докладе мы разберем, какие бывают техники скрапинга и злоупотребления, с которыми сталкиваются фронтендеры: от прямых запросов к API до эмуляции браузеров и обхода ограничений. Вы узнаете, как на практике выглядят такие атаки и какие метрики могут подсказать, что ваше приложение под атакой ботов. Мы обсудим, какие инструменты и подходы позволяют обнаруживать подозрительную активность: от анализа трафика и паттернов запросов до интеграции антибот-систем. Отдельно поговорим о том, какие есть способы защиты и детекции ботов на фронтенде — от простых приемов до готовых тулов, которые можно интегрировать в ваши проекты. И, конечно, коснемся границ допустимого и этики: почему важно понимать, где заканчивается «нормальное» взаимодействие с вашим сервисом и начинается атака. В итоге у вас сложится целостная картина того, как веб-скрапинг выглядит с оборонительной стороны и что именно вы, как фронтендеры, можете сделать, чтобы повысить безопасность своих приложений.";https://frontendconf.ru/moscow/2025/abstracts/14663;;;;;

@@ -1,0 +1,87 @@
+{
+  "changed": [
+    "external2",
+    "external3",
+    "external5",
+    "external6",
+    "external7",
+    "external9",
+    "ccc44",
+    "dc127",
+    "dc150",
+    "dc163",
+    "de13"
+  ],
+  "rejected": [
+    "external3",
+    "dc155",
+    "dc159",
+    "de13"
+  ],
+  "unstable_reference": [
+    "external6",
+    "external9",
+    "ccc44",
+    "dc150",
+    "dc163"
+  ],
+  "meaning_disputed": [
+    "external9"
+  ],
+  "accepted_despite_mismatch": {
+    "external4": [
+      "tree/final/0",
+      "tree/final/1"
+    ],
+    "external6": [
+      "s0023/final/0",
+      "s0023/final/1",
+      "tree/final/0",
+      "tree/final/1"
+    ],
+    "external8": [
+      "s0023/D2/0",
+      "s0023/D2/1"
+    ],
+    "dc77": [
+      "a0014/final/0",
+      "a0014/final/1"
+    ],
+    "dc150": [
+      "s0023/final/0",
+      "s0023/final/1",
+      "tree/final/0",
+      "tree/final/1",
+      "a0014/final/0",
+      "a0014/final/1"
+    ],
+    "dc155": [
+      "tree/final/0",
+      "tree/final/1"
+    ],
+    "dc159": [
+      "a0014/final/0",
+      "a0014/final/1"
+    ],
+    "de13": [
+      "tree/final/1"
+    ]
+  },
+  "scope": {
+    "external5": [
+      "tree/final/0",
+      "a0014/final/0"
+    ],
+    "external8": [
+      "s0023/D2/0",
+      "s0023/D2/1"
+    ],
+    "dc150": [
+      "s0023/D2/0"
+    ],
+    "dc159": [
+      "a0014/final/0",
+      "a0014/final/1"
+    ]
+  }
+}

@@ -177,12 +177,8 @@ async def choose(j: Session, state: Row) -> Row:
     old = [r for r in state["history"] if r.get("retired")]
     used = {r["method"] for r in old}
     options = graphs()
-    previous = options.get(old[-1]["method"])
-    pool = [
-        key
-        for key, v in options.items()
-        if key not in used and (not previous or family(v) != family(previous))
-    ]
+    retired = {family(options[k]) for k in used if k in options}
+    pool = [key for key, v in options.items() if family(v) not in retired]
     if not pool:
         raise Pause("Нужны новые операции анализа")
     # Не тратим квоту на композицию, если существует более простая того же типа.

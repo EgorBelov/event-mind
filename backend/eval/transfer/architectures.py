@@ -99,6 +99,22 @@ async def compute(j: Session, rows: list[Row], spec: Row, n: int) -> Row:
     texts = inputs(rows)
     base = await j.batch("D2", n, DISCIPLINE, SupportedEvent, texts)
     method = spec["method"]
+    if method == "appeal":
+        from eval.transfer.appeal import appeal
+
+        return await appeal(j, texts, base, spec, n, rows)
+    if method in ("subset", "cover"):
+        from eval.transfer.subset import subset
+
+        return await subset(j, texts, base, spec, n, rows)
+    if method == "dispatch":
+        from eval.transfer.dispatch import dispatch
+
+        return await dispatch(j, texts, base, spec, n, rows)
+    if method in ("gated", "contrast"):
+        from eval.transfer.eligibility import gated
+
+        return await gated(j, texts, base, spec, n, rows)
     if "graph" in spec:
         from eval.transfer.semantic_graph import assign
 

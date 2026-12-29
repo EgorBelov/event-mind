@@ -129,6 +129,8 @@ async def score(
             for r in rows:
                 k = r["id"]
                 a = refs[k] if stage == "extract" else r["topics"]
+                if stage == "eligibility":
+                    a = ["event"] if a else []
                 b = p[k]
                 pairs[n, stage, k] = (a, b)
                 if n == 1:
@@ -190,6 +192,8 @@ async def score(
                         for v in items
                     ]
                 )
+            if stage == "eligibility" and rep[stage]["all"]["fp"]:
+                reasons.append("false_events")
             if stage == "retrieved":
                 reasons.extend(
                     f"{n}/retrieved/{g}/recall"

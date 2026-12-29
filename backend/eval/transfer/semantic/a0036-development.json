@@ -1,0 +1,4685 @@
+{
+  "metrics": [
+    {
+      "D2": {
+        "errors": {
+          "external2": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external3": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 0,
+            "why": "same"
+          },
+          "external4": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "external5": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external6": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external7": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external8": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external13": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "ccc71": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "dc127": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "dc150": {
+            "tp": 2,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "dc155": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "dc159": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 0,
+            "why": "same"
+          },
+          "dc163": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "de3": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "scope"
+          },
+          "ru6": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 1,
+            "why": "same"
+          },
+          "conf15593": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "conf14884": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "conf14901": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "sre4": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "sre6": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "sre10": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "sre28": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 1,
+            "why": "same"
+          },
+          "freshds1": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "freshds14": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          }
+        },
+        "all": {
+          "tp": 74,
+          "fp": 27,
+          "fn": 9,
+          "precision": 0.7327,
+          "recall": 0.8916,
+          "f1": 0.8043
+        },
+        "public": {
+          "tp": 37,
+          "fp": 23,
+          "fn": 5,
+          "precision": 0.6167,
+          "recall": 0.881,
+          "f1": 0.7255
+        },
+        "synthetic": {
+          "tp": 37,
+          "fp": 4,
+          "fn": 4,
+          "precision": 0.9024,
+          "recall": 0.9024,
+          "f1": 0.9024
+        }
+      },
+      "final": {
+        "errors": {
+          "external2": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external3": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external4": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external5": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external6": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external13": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "ccc177": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "dc127": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "dc150": {
+            "tp": 2,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "dc159": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "de3": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "scope"
+          },
+          "ru3": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "ru5": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 1,
+            "why": "same"
+          },
+          "ru6": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 1,
+            "why": "same"
+          },
+          "ru9": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "conf14103": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "conf15593": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "conf14884": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "sre4": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "sre6": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "sre10": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "sre28": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 1,
+            "why": "same"
+          },
+          "freshds1": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "freshds14": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "pg0": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "pg1": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "pg3": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "py2252": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "py2196": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "py2193": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "py2256": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "d1": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "why": "unrelated"
+          }
+        },
+        "all": {
+          "tp": 64,
+          "fp": 26,
+          "fn": 19,
+          "precision": 0.7111,
+          "recall": 0.7711,
+          "f1": 0.7399
+        },
+        "public": {
+          "tp": 30,
+          "fp": 15,
+          "fn": 12,
+          "precision": 0.6667,
+          "recall": 0.7143,
+          "f1": 0.6897
+        },
+        "synthetic": {
+          "tp": 34,
+          "fp": 11,
+          "fn": 7,
+          "precision": 0.7556,
+          "recall": 0.8293,
+          "f1": 0.7907
+        }
+      },
+      "eligibility": {
+        "errors": {
+          "conf14103": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "pg0": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "pg1": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "pg3": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "py2252": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "py2196": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "py2193": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "py2256": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          }
+        },
+        "all": {
+          "tp": 66,
+          "fp": 0,
+          "fn": 8,
+          "precision": 1.0,
+          "recall": 0.8919,
+          "f1": 0.9429
+        },
+        "public": {
+          "tp": 32,
+          "fp": 0,
+          "fn": 8,
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.8889
+        },
+        "synthetic": {
+          "tp": 34,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    {
+      "D2": {
+        "errors": {
+          "external2": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external3": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 0,
+            "why": "same"
+          },
+          "external4": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "external5": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external6": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external7": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external8": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external13": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "ccc71": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "ccc44": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "why": "extra"
+          },
+          "dc127": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "dc155": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "dc159": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 0,
+            "why": "same"
+          },
+          "dc163": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "de3": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "scope"
+          },
+          "ru6": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 1,
+            "why": "same"
+          },
+          "conf15593": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "conf14884": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "conf14901": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "sre4": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "sre6": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "sre10": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "sre28": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 1,
+            "why": "same"
+          },
+          "freshds1": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "freshds14": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          }
+        },
+        "all": {
+          "tp": 74,
+          "fp": 28,
+          "fn": 9,
+          "precision": 0.7255,
+          "recall": 0.8916,
+          "f1": 0.8
+        },
+        "public": {
+          "tp": 37,
+          "fp": 24,
+          "fn": 5,
+          "precision": 0.6066,
+          "recall": 0.881,
+          "f1": 0.7184
+        },
+        "synthetic": {
+          "tp": 37,
+          "fp": 4,
+          "fn": 4,
+          "precision": 0.9024,
+          "recall": 0.9024,
+          "f1": 0.9024
+        }
+      },
+      "final": {
+        "errors": {
+          "external2": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external3": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external4": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external5": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external6": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external13": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "ccc177": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "dc127": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "dc150": {
+            "tp": 2,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "dc159": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "de3": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "scope"
+          },
+          "ru3": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "ru5": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 1,
+            "why": "same"
+          },
+          "ru6": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 1,
+            "why": "same"
+          },
+          "ru9": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "conf14103": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "conf15593": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "conf14884": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "conf14901": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "sre4": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "sre6": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "sre10": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "sre28": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 1,
+            "why": "same"
+          },
+          "freshds1": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "freshds14": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "pg0": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "pg1": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "pg3": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "py2252": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "py2196": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "py2193": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "py2256": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "d1": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "why": "scope"
+          }
+        },
+        "all": {
+          "tp": 64,
+          "fp": 26,
+          "fn": 19,
+          "precision": 0.7111,
+          "recall": 0.7711,
+          "f1": 0.7399
+        },
+        "public": {
+          "tp": 30,
+          "fp": 16,
+          "fn": 12,
+          "precision": 0.6522,
+          "recall": 0.7143,
+          "f1": 0.6818
+        },
+        "synthetic": {
+          "tp": 34,
+          "fp": 10,
+          "fn": 7,
+          "precision": 0.7727,
+          "recall": 0.8293,
+          "f1": 0.8
+        }
+      },
+      "eligibility": {
+        "errors": {
+          "dc127": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "conf14103": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "pg0": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "pg1": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "pg3": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "py2252": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "py2196": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "py2193": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          },
+          "py2256": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "why": "missing"
+          }
+        },
+        "all": {
+          "tp": 65,
+          "fp": 0,
+          "fn": 9,
+          "precision": 1.0,
+          "recall": 0.8784,
+          "f1": 0.9353
+        },
+        "public": {
+          "tp": 31,
+          "fp": 0,
+          "fn": 9,
+          "precision": 1.0,
+          "recall": 0.775,
+          "f1": 0.8732
+        },
+        "synthetic": {
+          "tp": 34,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      }
+    }
+  ],
+  "stability": {
+    "D2": {
+      "all": 0.9347826086956522,
+      "public": 0.8913043478260869,
+      "synthetic": 0.9782608695652174
+    },
+    "final": {
+      "all": 0.967391304347826,
+      "public": 0.9782608695652174,
+      "synthetic": 0.9565217391304348
+    },
+    "eligibility": {
+      "all": 0.9891304347826086,
+      "public": 0.9782608695652174,
+      "synthetic": 1.0
+    }
+  },
+  "reasons": [
+    "0/final/all/f1",
+    "0/final/all/precision",
+    "0/final/all/recall",
+    "0/final/public/f1",
+    "0/final/public/precision",
+    "0/final/public/recall",
+    "0/final/synthetic/f1",
+    "0/final/synthetic/precision",
+    "1/eligibility/public/recall",
+    "1/final/all/f1",
+    "1/final/all/precision",
+    "1/final/all/recall",
+    "1/final/public/f1",
+    "1/final/public/precision",
+    "1/final/public/recall",
+    "1/final/synthetic/precision",
+    "day/f1",
+    "day/recall",
+    "format/f1",
+    "format/recall",
+    "gain",
+    "it/f1",
+    "it/recall",
+    "tech/f1",
+    "tech/precision",
+    "tech/recall"
+  ],
+  "details": [
+    {
+      "D2": {
+        "all": {
+          "tp": 74,
+          "fp": 27,
+          "fn": 9,
+          "precision": 0.7327,
+          "recall": 0.8916,
+          "f1": 0.8043,
+          "n": 92,
+          "exact": 67,
+          "errors": {
+            "external2": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external3": {
+              "missing": [],
+              "extra": [
+                "architecture",
+                "sre"
+              ]
+            },
+            "external4": {
+              "missing": [
+                "operating_systems"
+              ],
+              "extra": [
+                "architecture",
+                "sre"
+              ]
+            },
+            "external5": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external6": {
+              "missing": [],
+              "extra": [
+                "frontend"
+              ]
+            },
+            "external7": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external8": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external13": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "web_development"
+              ]
+            },
+            "ccc71": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "sre"
+              ]
+            },
+            "dc127": {
+              "missing": [],
+              "extra": [
+                "linux_desktop"
+              ]
+            },
+            "dc150": {
+              "missing": [],
+              "extra": [
+                "embedded"
+              ]
+            },
+            "dc155": {
+              "missing": [],
+              "extra": [
+                "linux_distribution"
+              ]
+            },
+            "dc159": {
+              "missing": [],
+              "extra": [
+                "devops",
+                "embedded"
+              ]
+            },
+            "dc163": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "de3": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "ru6": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "web_development"
+              ]
+            },
+            "conf15593": {
+              "missing": [],
+              "extra": [
+                "frontend"
+              ]
+            },
+            "conf14884": {
+              "missing": [],
+              "extra": [
+                "nlp"
+              ]
+            },
+            "conf14901": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "sre4": {
+              "missing": [],
+              "extra": [
+                "databases"
+              ]
+            },
+            "sre6": {
+              "missing": [],
+              "extra": [
+                "sre"
+              ]
+            },
+            "sre10": {
+              "missing": [],
+              "extra": [
+                "observability"
+              ]
+            },
+            "sre28": {
+              "missing": [
+                "networking"
+              ],
+              "extra": []
+            },
+            "freshds1": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "web_development"
+              ]
+            },
+            "freshds14": {
+              "missing": [
+                "nerilo"
+              ],
+              "extra": [
+                "programming_languages"
+              ]
+            }
+          }
+        },
+        "public": {
+          "tp": 37,
+          "fp": 23,
+          "fn": 5,
+          "precision": 0.6167,
+          "recall": 0.881,
+          "f1": 0.7255,
+          "n": 46,
+          "exact": 25,
+          "errors": {
+            "external2": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external3": {
+              "missing": [],
+              "extra": [
+                "architecture",
+                "sre"
+              ]
+            },
+            "external4": {
+              "missing": [
+                "operating_systems"
+              ],
+              "extra": [
+                "architecture",
+                "sre"
+              ]
+            },
+            "external5": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external6": {
+              "missing": [],
+              "extra": [
+                "frontend"
+              ]
+            },
+            "external7": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external8": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "ccc71": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "sre"
+              ]
+            },
+            "dc127": {
+              "missing": [],
+              "extra": [
+                "linux_desktop"
+              ]
+            },
+            "dc150": {
+              "missing": [],
+              "extra": [
+                "embedded"
+              ]
+            },
+            "dc155": {
+              "missing": [],
+              "extra": [
+                "linux_distribution"
+              ]
+            },
+            "dc159": {
+              "missing": [],
+              "extra": [
+                "devops",
+                "embedded"
+              ]
+            },
+            "dc163": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "de3": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "conf15593": {
+              "missing": [],
+              "extra": [
+                "frontend"
+              ]
+            },
+            "conf14884": {
+              "missing": [],
+              "extra": [
+                "nlp"
+              ]
+            },
+            "conf14901": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "sre4": {
+              "missing": [],
+              "extra": [
+                "databases"
+              ]
+            },
+            "sre6": {
+              "missing": [],
+              "extra": [
+                "sre"
+              ]
+            },
+            "sre10": {
+              "missing": [],
+              "extra": [
+                "observability"
+              ]
+            },
+            "sre28": {
+              "missing": [
+                "networking"
+              ],
+              "extra": []
+            }
+          }
+        },
+        "synthetic": {
+          "tp": 37,
+          "fp": 4,
+          "fn": 4,
+          "precision": 0.9024,
+          "recall": 0.9024,
+          "f1": 0.9024,
+          "n": 46,
+          "exact": 42,
+          "errors": {
+            "external13": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "web_development"
+              ]
+            },
+            "ru6": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "web_development"
+              ]
+            },
+            "freshds1": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "web_development"
+              ]
+            },
+            "freshds14": {
+              "missing": [
+                "nerilo"
+              ],
+              "extra": [
+                "programming_languages"
+              ]
+            }
+          }
+        },
+        "checks": {
+          "it": {
+            "tp": 74,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "false_events": [],
+          "tech": {
+            "tp": 77,
+            "fp": 16,
+            "fn": 10,
+            "precision": 0.828,
+            "recall": 0.8851,
+            "f1": 0.8556
+          },
+          "format": {
+            "tp": 31,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "day": {
+            "tp": 53,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "extra_tech_in_summary": {
+            "dc77": [
+              "postgresql"
+            ],
+            "de3": [
+              "python"
+            ],
+            "conf14901": [
+              "kubernetes"
+            ]
+          },
+          "missing_summary": [],
+          "attempts": 92,
+          "failures": 0,
+          "unknown_usage": 0,
+          "tokens": [
+            247585,
+            45951
+          ],
+          "median": 2.132,
+          "p95": 4.404
+        }
+      },
+      "final": {
+        "all": {
+          "tp": 56,
+          "fp": 34,
+          "fn": 27,
+          "precision": 0.6222,
+          "recall": 0.6747,
+          "f1": 0.6474,
+          "n": 92,
+          "exact": 53,
+          "errors": {
+            "external1": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "computer_networks"
+              ]
+            },
+            "external2": {
+              "missing": [],
+              "extra": [
+                "distributed_systems"
+              ]
+            },
+            "external3": {
+              "missing": [],
+              "extra": [
+                "distributed_systems"
+              ]
+            },
+            "external4": {
+              "missing": [],
+              "extra": [
+                "distributed_systems"
+              ]
+            },
+            "external5": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external6": {
+              "missing": [],
+              "extra": [
+                "frontend"
+              ]
+            },
+            "external13": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "human_computer_interaction",
+                "web_development"
+              ]
+            },
+            "external17": {
+              "missing": [
+                "gleam"
+              ],
+              "extra": [
+                "programming_languages"
+              ]
+            },
+            "external18": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "computer_networks"
+              ]
+            },
+            "ccc71": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "computer_networks"
+              ]
+            },
+            "ccc177": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "human_computer_interaction"
+              ]
+            },
+            "dc127": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": []
+            },
+            "dc150": {
+              "missing": [],
+              "extra": [
+                "embedded_systems"
+              ]
+            },
+            "dc159": {
+              "missing": [],
+              "extra": [
+                "embedded_systems"
+              ]
+            },
+            "dc163": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "computer_networks"
+              ]
+            },
+            "de3": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "ru3": {
+              "missing": [],
+              "extra": [
+                "concurrency"
+              ]
+            },
+            "ru5": {
+              "missing": [
+                "ai_ml"
+              ],
+              "extra": [
+                "data_science"
+              ]
+            },
+            "ru6": {
+              "missing": [
+                "accessibility",
+                "networking"
+              ],
+              "extra": [
+                "computer_networks",
+                "web_development"
+              ]
+            },
+            "ru9": {
+              "missing": [
+                "velora"
+              ],
+              "extra": [
+                "programming_languages"
+              ]
+            },
+            "conf14103": {
+              "missing": [
+                "devops"
+              ],
+              "extra": []
+            },
+            "conf15593": {
+              "missing": [],
+              "extra": [
+                "frontend"
+              ]
+            },
+            "conf14884": {
+              "missing": [],
+              "extra": [
+                "nlp"
+              ]
+            },
+            "sre4": {
+              "missing": [],
+              "extra": [
+                "databases"
+              ]
+            },
+            "sre6": {
+              "missing": [],
+              "extra": [
+                "sre"
+              ]
+            },
+            "sre10": {
+              "missing": [],
+              "extra": [
+                "distributed_systems"
+              ]
+            },
+            "sre28": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "devops"
+              ]
+            },
+            "freshds1": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "human_computer_interaction",
+                "web_development"
+              ]
+            },
+            "freshds2": {
+              "missing": [
+                "embedded"
+              ],
+              "extra": [
+                "embedded_systems"
+              ]
+            },
+            "freshds3": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "computer_networks"
+              ]
+            },
+            "freshds14": {
+              "missing": [
+                "nerilo"
+              ],
+              "extra": [
+                "programming_languages"
+              ]
+            },
+            "pg0": {
+              "missing": [
+                "databases"
+              ],
+              "extra": []
+            },
+            "pg1": {
+              "missing": [
+                "databases"
+              ],
+              "extra": []
+            },
+            "pg3": {
+              "missing": [
+                "databases"
+              ],
+              "extra": []
+            },
+            "py2252": {
+              "missing": [
+                "python"
+              ],
+              "extra": []
+            },
+            "py2196": {
+              "missing": [
+                "python"
+              ],
+              "extra": []
+            },
+            "py2193": {
+              "missing": [
+                "python"
+              ],
+              "extra": []
+            },
+            "py2256": {
+              "missing": [
+                "python"
+              ],
+              "extra": []
+            },
+            "d1": {
+              "missing": [
+                "go"
+              ],
+              "extra": [
+                "concurrency",
+                "programming_languages"
+              ]
+            }
+          }
+        },
+        "public": {
+          "tp": 27,
+          "fp": 18,
+          "fn": 15,
+          "precision": 0.6,
+          "recall": 0.6429,
+          "f1": 0.6207,
+          "n": 46,
+          "exact": 19,
+          "errors": {
+            "external1": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "computer_networks"
+              ]
+            },
+            "external2": {
+              "missing": [],
+              "extra": [
+                "distributed_systems"
+              ]
+            },
+            "external3": {
+              "missing": [],
+              "extra": [
+                "distributed_systems"
+              ]
+            },
+            "external4": {
+              "missing": [],
+              "extra": [
+                "distributed_systems"
+              ]
+            },
+            "external5": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external6": {
+              "missing": [],
+              "extra": [
+                "frontend"
+              ]
+            },
+            "ccc71": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "computer_networks"
+              ]
+            },
+            "ccc177": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "human_computer_interaction"
+              ]
+            },
+            "dc127": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": []
+            },
+            "dc150": {
+              "missing": [],
+              "extra": [
+                "embedded_systems"
+              ]
+            },
+            "dc159": {
+              "missing": [],
+              "extra": [
+                "embedded_systems"
+              ]
+            },
+            "dc163": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "computer_networks"
+              ]
+            },
+            "de3": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "conf14103": {
+              "missing": [
+                "devops"
+              ],
+              "extra": []
+            },
+            "conf15593": {
+              "missing": [],
+              "extra": [
+                "frontend"
+              ]
+            },
+            "conf14884": {
+              "missing": [],
+              "extra": [
+                "nlp"
+              ]
+            },
+            "sre4": {
+              "missing": [],
+              "extra": [
+                "databases"
+              ]
+            },
+            "sre6": {
+              "missing": [],
+              "extra": [
+                "sre"
+              ]
+            },
+            "sre10": {
+              "missing": [],
+              "extra": [
+                "distributed_systems"
+              ]
+            },
+            "sre28": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "devops"
+              ]
+            },
+            "pg0": {
+              "missing": [
+                "databases"
+              ],
+              "extra": []
+            },
+            "pg1": {
+              "missing": [
+                "databases"
+              ],
+              "extra": []
+            },
+            "pg3": {
+              "missing": [
+                "databases"
+              ],
+              "extra": []
+            },
+            "py2252": {
+              "missing": [
+                "python"
+              ],
+              "extra": []
+            },
+            "py2196": {
+              "missing": [
+                "python"
+              ],
+              "extra": []
+            },
+            "py2193": {
+              "missing": [
+                "python"
+              ],
+              "extra": []
+            },
+            "py2256": {
+              "missing": [
+                "python"
+              ],
+              "extra": []
+            }
+          }
+        },
+        "synthetic": {
+          "tp": 29,
+          "fp": 16,
+          "fn": 12,
+          "precision": 0.6444,
+          "recall": 0.7073,
+          "f1": 0.6744,
+          "n": 46,
+          "exact": 34,
+          "errors": {
+            "external13": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "human_computer_interaction",
+                "web_development"
+              ]
+            },
+            "external17": {
+              "missing": [
+                "gleam"
+              ],
+              "extra": [
+                "programming_languages"
+              ]
+            },
+            "external18": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "computer_networks"
+              ]
+            },
+            "ru3": {
+              "missing": [],
+              "extra": [
+                "concurrency"
+              ]
+            },
+            "ru5": {
+              "missing": [
+                "ai_ml"
+              ],
+              "extra": [
+                "data_science"
+              ]
+            },
+            "ru6": {
+              "missing": [
+                "accessibility",
+                "networking"
+              ],
+              "extra": [
+                "computer_networks",
+                "web_development"
+              ]
+            },
+            "ru9": {
+              "missing": [
+                "velora"
+              ],
+              "extra": [
+                "programming_languages"
+              ]
+            },
+            "freshds1": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "human_computer_interaction",
+                "web_development"
+              ]
+            },
+            "freshds2": {
+              "missing": [
+                "embedded"
+              ],
+              "extra": [
+                "embedded_systems"
+              ]
+            },
+            "freshds3": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "computer_networks"
+              ]
+            },
+            "freshds14": {
+              "missing": [
+                "nerilo"
+              ],
+              "extra": [
+                "programming_languages"
+              ]
+            },
+            "d1": {
+              "missing": [
+                "go"
+              ],
+              "extra": [
+                "concurrency",
+                "programming_languages"
+              ]
+            }
+          }
+        },
+        "checks": {
+          "it": {
+            "tp": 65,
+            "fp": 0,
+            "fn": 9,
+            "precision": 1.0,
+            "recall": 0.8784,
+            "f1": 0.9353
+          },
+          "false_events": [],
+          "tech": {
+            "tp": 63,
+            "fp": 16,
+            "fn": 24,
+            "precision": 0.7975,
+            "recall": 0.7241,
+            "f1": 0.759
+          },
+          "format": {
+            "tp": 27,
+            "fp": 0,
+            "fn": 4,
+            "precision": 1.0,
+            "recall": 0.871,
+            "f1": 0.931
+          },
+          "day": {
+            "tp": 47,
+            "fp": 0,
+            "fn": 6,
+            "precision": 1.0,
+            "recall": 0.8868,
+            "f1": 0.94
+          },
+          "extra_tech_in_summary": {
+            "dc77": [
+              "postgresql"
+            ],
+            "de3": [
+              "python"
+            ],
+            "conf14901": [
+              "kubernetes"
+            ]
+          },
+          "missing_summary": [
+            "dc127",
+            "conf14103",
+            "pg0",
+            "pg1",
+            "pg3",
+            "py2252",
+            "py2196",
+            "py2193",
+            "py2256"
+          ],
+          "attempts": 92,
+          "failures": 0,
+          "unknown_usage": 0,
+          "tokens": [
+            370676,
+            58816
+          ],
+          "median": 3.705,
+          "p95": 6.356999999999999
+        }
+      },
+      "pred": {
+        "D2": {
+          "external1": [
+            "networking"
+          ],
+          "external2": [
+            "architecture",
+            "sre"
+          ],
+          "external3": [
+            "qa",
+            "sre",
+            "architecture"
+          ],
+          "external4": [
+            "architecture",
+            "sre"
+          ],
+          "external5": [
+            "frontend",
+            "architecture"
+          ],
+          "external6": [
+            "cybersecurity",
+            "frontend"
+          ],
+          "external7": [
+            "data_engineering",
+            "architecture"
+          ],
+          "external8": [
+            "data_engineering",
+            "architecture"
+          ],
+          "external9": [],
+          "external10": [],
+          "external11": [
+            "algorithms"
+          ],
+          "external12": [],
+          "external13": [
+            "web_development"
+          ],
+          "external14": [
+            "data_engineering",
+            "frontend"
+          ],
+          "external15": [],
+          "external16": [
+            "sre"
+          ],
+          "external17": [
+            "gleam"
+          ],
+          "external18": [
+            "networking"
+          ],
+          "external19": [
+            "qa",
+            "databases"
+          ],
+          "external20": [],
+          "ccc71": [
+            "sre"
+          ],
+          "ccc177": [
+            "accessibility"
+          ],
+          "ccc145": [],
+          "ccc44": [],
+          "dc77": [
+            "nlp"
+          ],
+          "dc127": [
+            "linux_desktop",
+            "accessibility"
+          ],
+          "dc150": [
+            "devops",
+            "mobile",
+            "embedded"
+          ],
+          "dc155": [
+            "devops",
+            "linux_distribution"
+          ],
+          "dc159": [
+            "qa",
+            "devops",
+            "embedded"
+          ],
+          "dc163": [
+            "backend"
+          ],
+          "de3": [
+            "backend"
+          ],
+          "de13": [
+            "ai_ml"
+          ],
+          "ru1": [
+            "qa"
+          ],
+          "ru2": [
+            "qa"
+          ],
+          "ru3": [
+            "databases"
+          ],
+          "ru4": [
+            "mobile"
+          ],
+          "ru5": [
+            "data_engineering",
+            "ai_ml"
+          ],
+          "ru6": [
+            "web_development",
+            "networking"
+          ],
+          "ru7": [
+            "frontend"
+          ],
+          "ru8": [
+            "sre"
+          ],
+          "ru9": [
+            "velora"
+          ],
+          "ru10": [],
+          "ru11": [],
+          "ru12": [],
+          "conf14115": [
+            "sre"
+          ],
+          "conf14103": [
+            "devops"
+          ],
+          "conf14111": [
+            "devops"
+          ],
+          "conf15787": [
+            "qa"
+          ],
+          "conf15605": [
+            "frontend"
+          ],
+          "conf15880": [],
+          "conf15593": [
+            "mobile",
+            "frontend"
+          ],
+          "conf16364": [],
+          "conf14364": [
+            "architecture"
+          ],
+          "conf14884": [
+            "architecture",
+            "nlp"
+          ],
+          "conf14901": [
+            "databases",
+            "architecture"
+          ],
+          "sre4": [
+            "sre",
+            "databases"
+          ],
+          "sre6": [
+            "sre",
+            "mlops"
+          ],
+          "sre10": [
+            "sre",
+            "observability"
+          ],
+          "sre28": [
+            "sre"
+          ],
+          "sre30": [
+            "sre"
+          ],
+          "freshds1": [
+            "web_development"
+          ],
+          "freshds2": [
+            "embedded"
+          ],
+          "freshds3": [
+            "networking"
+          ],
+          "freshds4": [
+            "qa",
+            "databases"
+          ],
+          "freshds5": [
+            "data_engineering"
+          ],
+          "freshds6": [
+            "algorithms"
+          ],
+          "freshds7": [
+            "frontend"
+          ],
+          "freshds8": [],
+          "freshds9": [],
+          "freshds10": [],
+          "freshds11": [
+            "sre"
+          ],
+          "freshds12": [
+            "sre"
+          ],
+          "freshds13": [
+            "frontend",
+            "ai_ml"
+          ],
+          "freshds14": [
+            "programming_languages"
+          ],
+          "freshds15": [
+            "qa"
+          ],
+          "freshds16": [],
+          "pg0": [
+            "databases"
+          ],
+          "pg1": [
+            "databases"
+          ],
+          "pg2": [
+            "databases"
+          ],
+          "pg3": [
+            "databases"
+          ],
+          "py2252": [
+            "python"
+          ],
+          "py2196": [
+            "python"
+          ],
+          "py2193": [
+            "python"
+          ],
+          "py2256": [
+            "python"
+          ],
+          "d0": [
+            "databases"
+          ],
+          "d1": [
+            "go"
+          ],
+          "d2": [
+            "backend"
+          ],
+          "d3": [
+            "frontend"
+          ],
+          "d4": [
+            "devops"
+          ],
+          "d5": [
+            "ai_ml",
+            "databases"
+          ],
+          "d6": [],
+          "d7": []
+        },
+        "final": {
+          "external1": [
+            "computer_networks"
+          ],
+          "external2": [
+            "distributed_systems",
+            "sre"
+          ],
+          "external3": [
+            "distributed_systems",
+            "qa"
+          ],
+          "external4": [
+            "operating_systems",
+            "distributed_systems"
+          ],
+          "external5": [
+            "frontend",
+            "architecture"
+          ],
+          "external6": [
+            "cybersecurity",
+            "frontend"
+          ],
+          "external7": [
+            "data_engineering"
+          ],
+          "external8": [
+            "data_engineering"
+          ],
+          "external9": [],
+          "external10": [],
+          "external11": [
+            "algorithms"
+          ],
+          "external12": [],
+          "external13": [
+            "web_development",
+            "human_computer_interaction"
+          ],
+          "external14": [
+            "data_engineering",
+            "frontend"
+          ],
+          "external15": [],
+          "external16": [
+            "sre"
+          ],
+          "external17": [
+            "programming_languages"
+          ],
+          "external18": [
+            "computer_networks"
+          ],
+          "external19": [
+            "qa",
+            "databases"
+          ],
+          "external20": [],
+          "ccc71": [
+            "computer_networks"
+          ],
+          "ccc177": [
+            "human_computer_interaction"
+          ],
+          "ccc145": [],
+          "ccc44": [],
+          "dc77": [
+            "nlp"
+          ],
+          "dc127": [],
+          "dc150": [
+            "mobile",
+            "embedded_systems",
+            "devops"
+          ],
+          "dc155": [
+            "devops"
+          ],
+          "dc159": [
+            "qa",
+            "embedded_systems"
+          ],
+          "dc163": [
+            "computer_networks"
+          ],
+          "de3": [
+            "backend"
+          ],
+          "de13": [
+            "ai_ml"
+          ],
+          "ru1": [
+            "qa"
+          ],
+          "ru2": [
+            "qa"
+          ],
+          "ru3": [
+            "databases",
+            "concurrency"
+          ],
+          "ru4": [
+            "mobile"
+          ],
+          "ru5": [
+            "data_engineering",
+            "data_science"
+          ],
+          "ru6": [
+            "web_development",
+            "computer_networks"
+          ],
+          "ru7": [
+            "frontend"
+          ],
+          "ru8": [
+            "sre"
+          ],
+          "ru9": [
+            "programming_languages"
+          ],
+          "ru10": [],
+          "ru11": [],
+          "ru12": [],
+          "conf14115": [
+            "sre"
+          ],
+          "conf14103": [],
+          "conf14111": [
+            "devops"
+          ],
+          "conf15787": [
+            "qa"
+          ],
+          "conf15605": [
+            "frontend"
+          ],
+          "conf15880": [],
+          "conf15593": [
+            "mobile",
+            "frontend"
+          ],
+          "conf16364": [],
+          "conf14364": [
+            "architecture"
+          ],
+          "conf14884": [
+            "nlp",
+            "architecture"
+          ],
+          "conf14901": [
+            "databases"
+          ],
+          "sre4": [
+            "sre",
+            "databases"
+          ],
+          "sre6": [
+            "mlops",
+            "sre"
+          ],
+          "sre10": [
+            "sre",
+            "distributed_systems"
+          ],
+          "sre28": [
+            "sre",
+            "devops"
+          ],
+          "sre30": [
+            "sre"
+          ],
+          "freshds1": [
+            "web_development",
+            "human_computer_interaction"
+          ],
+          "freshds2": [
+            "embedded_systems"
+          ],
+          "freshds3": [
+            "computer_networks"
+          ],
+          "freshds4": [
+            "qa",
+            "databases"
+          ],
+          "freshds5": [
+            "data_engineering"
+          ],
+          "freshds6": [
+            "algorithms"
+          ],
+          "freshds7": [
+            "frontend"
+          ],
+          "freshds8": [],
+          "freshds9": [],
+          "freshds10": [],
+          "freshds11": [
+            "sre"
+          ],
+          "freshds12": [
+            "sre"
+          ],
+          "freshds13": [
+            "frontend",
+            "ai_ml"
+          ],
+          "freshds14": [
+            "programming_languages"
+          ],
+          "freshds15": [
+            "qa"
+          ],
+          "freshds16": [],
+          "pg0": [],
+          "pg1": [],
+          "pg2": [
+            "databases"
+          ],
+          "pg3": [],
+          "py2252": [],
+          "py2196": [],
+          "py2193": [],
+          "py2256": [],
+          "d0": [
+            "databases"
+          ],
+          "d1": [
+            "concurrency",
+            "programming_languages"
+          ],
+          "d2": [
+            "backend"
+          ],
+          "d3": [
+            "frontend"
+          ],
+          "d4": [
+            "devops"
+          ],
+          "d5": [
+            "ai_ml",
+            "databases"
+          ],
+          "d6": [],
+          "d7": []
+        },
+        "eligibility": {
+          "external1": [
+            "event"
+          ],
+          "external2": [
+            "event"
+          ],
+          "external3": [
+            "event"
+          ],
+          "external4": [
+            "event"
+          ],
+          "external5": [
+            "event"
+          ],
+          "external6": [
+            "event"
+          ],
+          "external7": [
+            "event"
+          ],
+          "external8": [
+            "event"
+          ],
+          "external9": [],
+          "external10": [],
+          "external11": [
+            "event"
+          ],
+          "external12": [],
+          "external13": [
+            "event"
+          ],
+          "external14": [
+            "event"
+          ],
+          "external15": [],
+          "external16": [
+            "event"
+          ],
+          "external17": [
+            "event"
+          ],
+          "external18": [
+            "event"
+          ],
+          "external19": [
+            "event"
+          ],
+          "external20": [],
+          "ccc71": [
+            "event"
+          ],
+          "ccc177": [
+            "event"
+          ],
+          "ccc145": [],
+          "ccc44": [],
+          "dc77": [
+            "event"
+          ],
+          "dc127": [
+            "event"
+          ],
+          "dc150": [
+            "event"
+          ],
+          "dc155": [
+            "event"
+          ],
+          "dc159": [
+            "event"
+          ],
+          "dc163": [
+            "event"
+          ],
+          "de3": [
+            "event"
+          ],
+          "de13": [
+            "event"
+          ],
+          "ru1": [
+            "event"
+          ],
+          "ru2": [
+            "event"
+          ],
+          "ru3": [
+            "event"
+          ],
+          "ru4": [
+            "event"
+          ],
+          "ru5": [
+            "event"
+          ],
+          "ru6": [
+            "event"
+          ],
+          "ru7": [
+            "event"
+          ],
+          "ru8": [
+            "event"
+          ],
+          "ru9": [
+            "event"
+          ],
+          "ru10": [],
+          "ru11": [],
+          "ru12": [],
+          "conf14115": [
+            "event"
+          ],
+          "conf14103": [],
+          "conf14111": [
+            "event"
+          ],
+          "conf15787": [
+            "event"
+          ],
+          "conf15605": [
+            "event"
+          ],
+          "conf15880": [],
+          "conf15593": [
+            "event"
+          ],
+          "conf16364": [],
+          "conf14364": [
+            "event"
+          ],
+          "conf14884": [
+            "event"
+          ],
+          "conf14901": [
+            "event"
+          ],
+          "sre4": [
+            "event"
+          ],
+          "sre6": [
+            "event"
+          ],
+          "sre10": [
+            "event"
+          ],
+          "sre28": [
+            "event"
+          ],
+          "sre30": [
+            "event"
+          ],
+          "freshds1": [
+            "event"
+          ],
+          "freshds2": [
+            "event"
+          ],
+          "freshds3": [
+            "event"
+          ],
+          "freshds4": [
+            "event"
+          ],
+          "freshds5": [
+            "event"
+          ],
+          "freshds6": [
+            "event"
+          ],
+          "freshds7": [
+            "event"
+          ],
+          "freshds8": [],
+          "freshds9": [],
+          "freshds10": [],
+          "freshds11": [
+            "event"
+          ],
+          "freshds12": [
+            "event"
+          ],
+          "freshds13": [
+            "event"
+          ],
+          "freshds14": [
+            "event"
+          ],
+          "freshds15": [
+            "event"
+          ],
+          "freshds16": [],
+          "pg0": [],
+          "pg1": [],
+          "pg2": [
+            "event"
+          ],
+          "pg3": [],
+          "py2252": [],
+          "py2196": [],
+          "py2193": [],
+          "py2256": [],
+          "d0": [
+            "event"
+          ],
+          "d1": [
+            "event"
+          ],
+          "d2": [
+            "event"
+          ],
+          "d3": [
+            "event"
+          ],
+          "d4": [
+            "event"
+          ],
+          "d5": [
+            "event"
+          ],
+          "d6": [],
+          "d7": []
+        }
+      },
+      "failed": []
+    },
+    {
+      "D2": {
+        "all": {
+          "tp": 74,
+          "fp": 28,
+          "fn": 9,
+          "precision": 0.7255,
+          "recall": 0.8916,
+          "f1": 0.8,
+          "n": 92,
+          "exact": 67,
+          "errors": {
+            "external2": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external3": {
+              "missing": [],
+              "extra": [
+                "architecture",
+                "sre"
+              ]
+            },
+            "external4": {
+              "missing": [
+                "operating_systems"
+              ],
+              "extra": [
+                "architecture",
+                "sre"
+              ]
+            },
+            "external5": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external6": {
+              "missing": [],
+              "extra": [
+                "frontend"
+              ]
+            },
+            "external7": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external8": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external13": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "web_development"
+              ]
+            },
+            "ccc71": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "devops",
+                "sre"
+              ]
+            },
+            "ccc44": {
+              "missing": [],
+              "extra": [
+                "sustainability"
+              ]
+            },
+            "dc127": {
+              "missing": [],
+              "extra": [
+                "linux"
+              ]
+            },
+            "dc155": {
+              "missing": [],
+              "extra": [
+                "linux"
+              ]
+            },
+            "dc159": {
+              "missing": [],
+              "extra": [
+                "devops",
+                "embedded"
+              ]
+            },
+            "dc163": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "de3": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "ru6": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "frontend"
+              ]
+            },
+            "conf15593": {
+              "missing": [],
+              "extra": [
+                "frontend"
+              ]
+            },
+            "conf14884": {
+              "missing": [],
+              "extra": [
+                "nlp"
+              ]
+            },
+            "conf14901": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "sre4": {
+              "missing": [],
+              "extra": [
+                "databases"
+              ]
+            },
+            "sre6": {
+              "missing": [],
+              "extra": [
+                "sre"
+              ]
+            },
+            "sre10": {
+              "missing": [],
+              "extra": [
+                "observability"
+              ]
+            },
+            "sre28": {
+              "missing": [
+                "networking"
+              ],
+              "extra": []
+            },
+            "freshds1": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "web_development"
+              ]
+            },
+            "freshds14": {
+              "missing": [
+                "nerilo"
+              ],
+              "extra": [
+                "programming_languages"
+              ]
+            }
+          }
+        },
+        "public": {
+          "tp": 37,
+          "fp": 24,
+          "fn": 5,
+          "precision": 0.6066,
+          "recall": 0.881,
+          "f1": 0.7184,
+          "n": 46,
+          "exact": 25,
+          "errors": {
+            "external2": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external3": {
+              "missing": [],
+              "extra": [
+                "architecture",
+                "sre"
+              ]
+            },
+            "external4": {
+              "missing": [
+                "operating_systems"
+              ],
+              "extra": [
+                "architecture",
+                "sre"
+              ]
+            },
+            "external5": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external6": {
+              "missing": [],
+              "extra": [
+                "frontend"
+              ]
+            },
+            "external7": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external8": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "ccc71": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "devops",
+                "sre"
+              ]
+            },
+            "ccc44": {
+              "missing": [],
+              "extra": [
+                "sustainability"
+              ]
+            },
+            "dc127": {
+              "missing": [],
+              "extra": [
+                "linux"
+              ]
+            },
+            "dc155": {
+              "missing": [],
+              "extra": [
+                "linux"
+              ]
+            },
+            "dc159": {
+              "missing": [],
+              "extra": [
+                "devops",
+                "embedded"
+              ]
+            },
+            "dc163": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "de3": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "conf15593": {
+              "missing": [],
+              "extra": [
+                "frontend"
+              ]
+            },
+            "conf14884": {
+              "missing": [],
+              "extra": [
+                "nlp"
+              ]
+            },
+            "conf14901": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "sre4": {
+              "missing": [],
+              "extra": [
+                "databases"
+              ]
+            },
+            "sre6": {
+              "missing": [],
+              "extra": [
+                "sre"
+              ]
+            },
+            "sre10": {
+              "missing": [],
+              "extra": [
+                "observability"
+              ]
+            },
+            "sre28": {
+              "missing": [
+                "networking"
+              ],
+              "extra": []
+            }
+          }
+        },
+        "synthetic": {
+          "tp": 37,
+          "fp": 4,
+          "fn": 4,
+          "precision": 0.9024,
+          "recall": 0.9024,
+          "f1": 0.9024,
+          "n": 46,
+          "exact": 42,
+          "errors": {
+            "external13": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "web_development"
+              ]
+            },
+            "ru6": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "frontend"
+              ]
+            },
+            "freshds1": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "web_development"
+              ]
+            },
+            "freshds14": {
+              "missing": [
+                "nerilo"
+              ],
+              "extra": [
+                "programming_languages"
+              ]
+            }
+          }
+        },
+        "checks": {
+          "it": {
+            "tp": 74,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.9867,
+            "recall": 1.0,
+            "f1": 0.9933
+          },
+          "false_events": [
+            "ccc44"
+          ],
+          "tech": {
+            "tp": 77,
+            "fp": 19,
+            "fn": 10,
+            "precision": 0.8021,
+            "recall": 0.8851,
+            "f1": 0.8415
+          },
+          "format": {
+            "tp": 31,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "day": {
+            "tp": 53,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "extra_tech_in_summary": {
+            "dc77": [
+              "postgresql"
+            ],
+            "conf14901": [
+              "kubernetes"
+            ]
+          },
+          "missing_summary": [],
+          "attempts": 92,
+          "failures": 0,
+          "unknown_usage": 0,
+          "tokens": [
+            247585,
+            46034
+          ],
+          "median": 1.934,
+          "p95": 4.022
+        }
+      },
+      "final": {
+        "all": {
+          "tp": 56,
+          "fp": 34,
+          "fn": 27,
+          "precision": 0.6222,
+          "recall": 0.6747,
+          "f1": 0.6474,
+          "n": 92,
+          "exact": 52,
+          "errors": {
+            "external1": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "computer_networks"
+              ]
+            },
+            "external2": {
+              "missing": [],
+              "extra": [
+                "distributed_systems"
+              ]
+            },
+            "external3": {
+              "missing": [],
+              "extra": [
+                "distributed_systems"
+              ]
+            },
+            "external4": {
+              "missing": [],
+              "extra": [
+                "distributed_systems"
+              ]
+            },
+            "external5": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external6": {
+              "missing": [],
+              "extra": [
+                "frontend"
+              ]
+            },
+            "external13": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "human_computer_interaction"
+              ]
+            },
+            "external17": {
+              "missing": [
+                "gleam"
+              ],
+              "extra": [
+                "programming_languages"
+              ]
+            },
+            "external18": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "computer_networks"
+              ]
+            },
+            "ccc71": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "computer_networks"
+              ]
+            },
+            "ccc177": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "human_computer_interaction"
+              ]
+            },
+            "dc127": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": []
+            },
+            "dc150": {
+              "missing": [],
+              "extra": [
+                "embedded_systems"
+              ]
+            },
+            "dc159": {
+              "missing": [],
+              "extra": [
+                "embedded_systems"
+              ]
+            },
+            "dc163": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "computer_networks"
+              ]
+            },
+            "de3": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "ru3": {
+              "missing": [],
+              "extra": [
+                "concurrency"
+              ]
+            },
+            "ru5": {
+              "missing": [
+                "ai_ml"
+              ],
+              "extra": [
+                "data_science"
+              ]
+            },
+            "ru6": {
+              "missing": [
+                "accessibility",
+                "networking"
+              ],
+              "extra": [
+                "computer_networks",
+                "frontend"
+              ]
+            },
+            "ru9": {
+              "missing": [
+                "velora"
+              ],
+              "extra": [
+                "programming_languages"
+              ]
+            },
+            "conf14103": {
+              "missing": [
+                "devops"
+              ],
+              "extra": []
+            },
+            "conf15593": {
+              "missing": [],
+              "extra": [
+                "frontend"
+              ]
+            },
+            "conf14884": {
+              "missing": [],
+              "extra": [
+                "nlp"
+              ]
+            },
+            "conf14901": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "sre4": {
+              "missing": [],
+              "extra": [
+                "databases"
+              ]
+            },
+            "sre6": {
+              "missing": [],
+              "extra": [
+                "sre"
+              ]
+            },
+            "sre10": {
+              "missing": [],
+              "extra": [
+                "distributed_systems"
+              ]
+            },
+            "sre28": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "devops"
+              ]
+            },
+            "freshds1": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "human_computer_interaction",
+                "web_development"
+              ]
+            },
+            "freshds2": {
+              "missing": [
+                "embedded"
+              ],
+              "extra": [
+                "embedded_systems"
+              ]
+            },
+            "freshds3": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "computer_networks"
+              ]
+            },
+            "freshds14": {
+              "missing": [
+                "nerilo"
+              ],
+              "extra": [
+                "programming_languages"
+              ]
+            },
+            "pg0": {
+              "missing": [
+                "databases"
+              ],
+              "extra": []
+            },
+            "pg1": {
+              "missing": [
+                "databases"
+              ],
+              "extra": []
+            },
+            "pg3": {
+              "missing": [
+                "databases"
+              ],
+              "extra": []
+            },
+            "py2252": {
+              "missing": [
+                "python"
+              ],
+              "extra": []
+            },
+            "py2196": {
+              "missing": [
+                "python"
+              ],
+              "extra": []
+            },
+            "py2193": {
+              "missing": [
+                "python"
+              ],
+              "extra": []
+            },
+            "py2256": {
+              "missing": [
+                "python"
+              ],
+              "extra": []
+            },
+            "d1": {
+              "missing": [
+                "go"
+              ],
+              "extra": [
+                "concurrency",
+                "programming_languages"
+              ]
+            }
+          }
+        },
+        "public": {
+          "tp": 27,
+          "fp": 19,
+          "fn": 15,
+          "precision": 0.587,
+          "recall": 0.6429,
+          "f1": 0.6136,
+          "n": 46,
+          "exact": 18,
+          "errors": {
+            "external1": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "computer_networks"
+              ]
+            },
+            "external2": {
+              "missing": [],
+              "extra": [
+                "distributed_systems"
+              ]
+            },
+            "external3": {
+              "missing": [],
+              "extra": [
+                "distributed_systems"
+              ]
+            },
+            "external4": {
+              "missing": [],
+              "extra": [
+                "distributed_systems"
+              ]
+            },
+            "external5": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external6": {
+              "missing": [],
+              "extra": [
+                "frontend"
+              ]
+            },
+            "ccc71": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "computer_networks"
+              ]
+            },
+            "ccc177": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "human_computer_interaction"
+              ]
+            },
+            "dc127": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": []
+            },
+            "dc150": {
+              "missing": [],
+              "extra": [
+                "embedded_systems"
+              ]
+            },
+            "dc159": {
+              "missing": [],
+              "extra": [
+                "embedded_systems"
+              ]
+            },
+            "dc163": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "computer_networks"
+              ]
+            },
+            "de3": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "conf14103": {
+              "missing": [
+                "devops"
+              ],
+              "extra": []
+            },
+            "conf15593": {
+              "missing": [],
+              "extra": [
+                "frontend"
+              ]
+            },
+            "conf14884": {
+              "missing": [],
+              "extra": [
+                "nlp"
+              ]
+            },
+            "conf14901": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "sre4": {
+              "missing": [],
+              "extra": [
+                "databases"
+              ]
+            },
+            "sre6": {
+              "missing": [],
+              "extra": [
+                "sre"
+              ]
+            },
+            "sre10": {
+              "missing": [],
+              "extra": [
+                "distributed_systems"
+              ]
+            },
+            "sre28": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "devops"
+              ]
+            },
+            "pg0": {
+              "missing": [
+                "databases"
+              ],
+              "extra": []
+            },
+            "pg1": {
+              "missing": [
+                "databases"
+              ],
+              "extra": []
+            },
+            "pg3": {
+              "missing": [
+                "databases"
+              ],
+              "extra": []
+            },
+            "py2252": {
+              "missing": [
+                "python"
+              ],
+              "extra": []
+            },
+            "py2196": {
+              "missing": [
+                "python"
+              ],
+              "extra": []
+            },
+            "py2193": {
+              "missing": [
+                "python"
+              ],
+              "extra": []
+            },
+            "py2256": {
+              "missing": [
+                "python"
+              ],
+              "extra": []
+            }
+          }
+        },
+        "synthetic": {
+          "tp": 29,
+          "fp": 15,
+          "fn": 12,
+          "precision": 0.6591,
+          "recall": 0.7073,
+          "f1": 0.6824,
+          "n": 46,
+          "exact": 34,
+          "errors": {
+            "external13": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "human_computer_interaction"
+              ]
+            },
+            "external17": {
+              "missing": [
+                "gleam"
+              ],
+              "extra": [
+                "programming_languages"
+              ]
+            },
+            "external18": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "computer_networks"
+              ]
+            },
+            "ru3": {
+              "missing": [],
+              "extra": [
+                "concurrency"
+              ]
+            },
+            "ru5": {
+              "missing": [
+                "ai_ml"
+              ],
+              "extra": [
+                "data_science"
+              ]
+            },
+            "ru6": {
+              "missing": [
+                "accessibility",
+                "networking"
+              ],
+              "extra": [
+                "computer_networks",
+                "frontend"
+              ]
+            },
+            "ru9": {
+              "missing": [
+                "velora"
+              ],
+              "extra": [
+                "programming_languages"
+              ]
+            },
+            "freshds1": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "human_computer_interaction",
+                "web_development"
+              ]
+            },
+            "freshds2": {
+              "missing": [
+                "embedded"
+              ],
+              "extra": [
+                "embedded_systems"
+              ]
+            },
+            "freshds3": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "computer_networks"
+              ]
+            },
+            "freshds14": {
+              "missing": [
+                "nerilo"
+              ],
+              "extra": [
+                "programming_languages"
+              ]
+            },
+            "d1": {
+              "missing": [
+                "go"
+              ],
+              "extra": [
+                "concurrency",
+                "programming_languages"
+              ]
+            }
+          }
+        },
+        "checks": {
+          "it": {
+            "tp": 65,
+            "fp": 0,
+            "fn": 9,
+            "precision": 1.0,
+            "recall": 0.8784,
+            "f1": 0.9353
+          },
+          "false_events": [],
+          "tech": {
+            "tp": 63,
+            "fp": 19,
+            "fn": 24,
+            "precision": 0.7683,
+            "recall": 0.7241,
+            "f1": 0.7456
+          },
+          "format": {
+            "tp": 27,
+            "fp": 0,
+            "fn": 4,
+            "precision": 1.0,
+            "recall": 0.871,
+            "f1": 0.931
+          },
+          "day": {
+            "tp": 47,
+            "fp": 0,
+            "fn": 6,
+            "precision": 1.0,
+            "recall": 0.8868,
+            "f1": 0.94
+          },
+          "extra_tech_in_summary": {
+            "dc77": [
+              "postgresql"
+            ],
+            "conf14901": [
+              "kubernetes"
+            ]
+          },
+          "missing_summary": [
+            "dc127",
+            "conf14103",
+            "pg0",
+            "pg1",
+            "pg3",
+            "py2252",
+            "py2196",
+            "py2193",
+            "py2256"
+          ],
+          "attempts": 92,
+          "failures": 0,
+          "unknown_usage": 0,
+          "tokens": [
+            369535,
+            58631
+          ],
+          "median": 3.616,
+          "p95": 5.567
+        }
+      },
+      "pred": {
+        "D2": {
+          "external1": [
+            "networking"
+          ],
+          "external2": [
+            "architecture",
+            "sre"
+          ],
+          "external3": [
+            "qa",
+            "sre",
+            "architecture"
+          ],
+          "external4": [
+            "architecture",
+            "sre"
+          ],
+          "external5": [
+            "frontend",
+            "architecture"
+          ],
+          "external6": [
+            "cybersecurity",
+            "frontend"
+          ],
+          "external7": [
+            "data_engineering",
+            "architecture"
+          ],
+          "external8": [
+            "data_engineering",
+            "architecture"
+          ],
+          "external9": [],
+          "external10": [],
+          "external11": [
+            "algorithms"
+          ],
+          "external12": [],
+          "external13": [
+            "web_development"
+          ],
+          "external14": [
+            "data_engineering",
+            "frontend"
+          ],
+          "external15": [],
+          "external16": [
+            "sre"
+          ],
+          "external17": [
+            "gleam"
+          ],
+          "external18": [
+            "networking"
+          ],
+          "external19": [
+            "qa",
+            "databases"
+          ],
+          "external20": [],
+          "ccc71": [
+            "sre",
+            "devops"
+          ],
+          "ccc177": [
+            "accessibility"
+          ],
+          "ccc145": [],
+          "ccc44": [
+            "sustainability"
+          ],
+          "dc77": [
+            "nlp"
+          ],
+          "dc127": [
+            "linux",
+            "accessibility"
+          ],
+          "dc150": [
+            "devops",
+            "mobile"
+          ],
+          "dc155": [
+            "devops",
+            "linux"
+          ],
+          "dc159": [
+            "qa",
+            "devops",
+            "embedded"
+          ],
+          "dc163": [
+            "backend"
+          ],
+          "de3": [
+            "backend"
+          ],
+          "de13": [
+            "ai_ml"
+          ],
+          "ru1": [
+            "qa"
+          ],
+          "ru2": [
+            "qa"
+          ],
+          "ru3": [
+            "databases"
+          ],
+          "ru4": [
+            "mobile"
+          ],
+          "ru5": [
+            "data_engineering",
+            "ai_ml"
+          ],
+          "ru6": [
+            "frontend",
+            "networking"
+          ],
+          "ru7": [
+            "frontend"
+          ],
+          "ru8": [
+            "sre"
+          ],
+          "ru9": [
+            "velora"
+          ],
+          "ru10": [],
+          "ru11": [],
+          "ru12": [],
+          "conf14115": [
+            "sre"
+          ],
+          "conf14103": [
+            "devops"
+          ],
+          "conf14111": [
+            "devops"
+          ],
+          "conf15787": [
+            "qa"
+          ],
+          "conf15605": [
+            "frontend"
+          ],
+          "conf15880": [],
+          "conf15593": [
+            "mobile",
+            "frontend"
+          ],
+          "conf16364": [],
+          "conf14364": [
+            "architecture"
+          ],
+          "conf14884": [
+            "architecture",
+            "nlp"
+          ],
+          "conf14901": [
+            "databases",
+            "architecture"
+          ],
+          "sre4": [
+            "sre",
+            "databases"
+          ],
+          "sre6": [
+            "mlops",
+            "sre"
+          ],
+          "sre10": [
+            "sre",
+            "observability"
+          ],
+          "sre28": [
+            "sre"
+          ],
+          "sre30": [
+            "sre"
+          ],
+          "freshds1": [
+            "web_development"
+          ],
+          "freshds2": [
+            "embedded"
+          ],
+          "freshds3": [
+            "networking"
+          ],
+          "freshds4": [
+            "qa",
+            "databases"
+          ],
+          "freshds5": [
+            "data_engineering"
+          ],
+          "freshds6": [
+            "algorithms"
+          ],
+          "freshds7": [
+            "frontend"
+          ],
+          "freshds8": [],
+          "freshds9": [],
+          "freshds10": [],
+          "freshds11": [
+            "sre"
+          ],
+          "freshds12": [
+            "sre"
+          ],
+          "freshds13": [
+            "frontend",
+            "ai_ml"
+          ],
+          "freshds14": [
+            "programming_languages"
+          ],
+          "freshds15": [
+            "qa"
+          ],
+          "freshds16": [],
+          "pg0": [
+            "databases"
+          ],
+          "pg1": [
+            "databases"
+          ],
+          "pg2": [
+            "databases"
+          ],
+          "pg3": [
+            "databases"
+          ],
+          "py2252": [
+            "python"
+          ],
+          "py2196": [
+            "python"
+          ],
+          "py2193": [
+            "python"
+          ],
+          "py2256": [
+            "python"
+          ],
+          "d0": [
+            "databases"
+          ],
+          "d1": [
+            "go"
+          ],
+          "d2": [
+            "backend"
+          ],
+          "d3": [
+            "frontend"
+          ],
+          "d4": [
+            "devops"
+          ],
+          "d5": [
+            "ai_ml",
+            "databases"
+          ],
+          "d6": [],
+          "d7": []
+        },
+        "final": {
+          "external1": [
+            "computer_networks"
+          ],
+          "external2": [
+            "distributed_systems",
+            "sre"
+          ],
+          "external3": [
+            "distributed_systems",
+            "qa"
+          ],
+          "external4": [
+            "operating_systems",
+            "distributed_systems"
+          ],
+          "external5": [
+            "frontend",
+            "architecture"
+          ],
+          "external6": [
+            "cybersecurity",
+            "frontend"
+          ],
+          "external7": [
+            "data_engineering"
+          ],
+          "external8": [
+            "data_engineering"
+          ],
+          "external9": [],
+          "external10": [],
+          "external11": [
+            "algorithms"
+          ],
+          "external12": [],
+          "external13": [
+            "human_computer_interaction"
+          ],
+          "external14": [
+            "data_engineering",
+            "frontend"
+          ],
+          "external15": [],
+          "external16": [
+            "sre"
+          ],
+          "external17": [
+            "programming_languages"
+          ],
+          "external18": [
+            "computer_networks"
+          ],
+          "external19": [
+            "qa",
+            "databases"
+          ],
+          "external20": [],
+          "ccc71": [
+            "computer_networks"
+          ],
+          "ccc177": [
+            "human_computer_interaction"
+          ],
+          "ccc145": [],
+          "ccc44": [],
+          "dc77": [
+            "nlp"
+          ],
+          "dc127": [],
+          "dc150": [
+            "mobile",
+            "embedded_systems",
+            "devops"
+          ],
+          "dc155": [
+            "devops"
+          ],
+          "dc159": [
+            "embedded_systems",
+            "qa"
+          ],
+          "dc163": [
+            "computer_networks"
+          ],
+          "de3": [
+            "backend"
+          ],
+          "de13": [
+            "ai_ml"
+          ],
+          "ru1": [
+            "qa"
+          ],
+          "ru2": [
+            "qa"
+          ],
+          "ru3": [
+            "databases",
+            "concurrency"
+          ],
+          "ru4": [
+            "mobile"
+          ],
+          "ru5": [
+            "data_engineering",
+            "data_science"
+          ],
+          "ru6": [
+            "frontend",
+            "computer_networks"
+          ],
+          "ru7": [
+            "frontend"
+          ],
+          "ru8": [
+            "sre"
+          ],
+          "ru9": [
+            "programming_languages"
+          ],
+          "ru10": [],
+          "ru11": [],
+          "ru12": [],
+          "conf14115": [
+            "sre"
+          ],
+          "conf14103": [],
+          "conf14111": [
+            "devops"
+          ],
+          "conf15787": [
+            "qa"
+          ],
+          "conf15605": [
+            "frontend"
+          ],
+          "conf15880": [],
+          "conf15593": [
+            "mobile",
+            "frontend"
+          ],
+          "conf16364": [],
+          "conf14364": [
+            "architecture"
+          ],
+          "conf14884": [
+            "nlp",
+            "architecture"
+          ],
+          "conf14901": [
+            "databases",
+            "architecture"
+          ],
+          "sre4": [
+            "sre",
+            "databases"
+          ],
+          "sre6": [
+            "sre",
+            "mlops"
+          ],
+          "sre10": [
+            "sre",
+            "distributed_systems"
+          ],
+          "sre28": [
+            "sre",
+            "devops"
+          ],
+          "sre30": [
+            "sre"
+          ],
+          "freshds1": [
+            "web_development",
+            "human_computer_interaction"
+          ],
+          "freshds2": [
+            "embedded_systems"
+          ],
+          "freshds3": [
+            "computer_networks"
+          ],
+          "freshds4": [
+            "qa",
+            "databases"
+          ],
+          "freshds5": [
+            "data_engineering"
+          ],
+          "freshds6": [
+            "algorithms"
+          ],
+          "freshds7": [
+            "frontend"
+          ],
+          "freshds8": [],
+          "freshds9": [],
+          "freshds10": [],
+          "freshds11": [
+            "sre"
+          ],
+          "freshds12": [
+            "sre"
+          ],
+          "freshds13": [
+            "frontend",
+            "ai_ml"
+          ],
+          "freshds14": [
+            "programming_languages"
+          ],
+          "freshds15": [
+            "qa"
+          ],
+          "freshds16": [],
+          "pg0": [],
+          "pg1": [],
+          "pg2": [
+            "databases"
+          ],
+          "pg3": [],
+          "py2252": [],
+          "py2196": [],
+          "py2193": [],
+          "py2256": [],
+          "d0": [
+            "databases"
+          ],
+          "d1": [
+            "programming_languages",
+            "concurrency"
+          ],
+          "d2": [
+            "backend"
+          ],
+          "d3": [
+            "frontend"
+          ],
+          "d4": [
+            "devops"
+          ],
+          "d5": [
+            "ai_ml",
+            "databases"
+          ],
+          "d6": [],
+          "d7": []
+        },
+        "eligibility": {
+          "external1": [
+            "event"
+          ],
+          "external2": [
+            "event"
+          ],
+          "external3": [
+            "event"
+          ],
+          "external4": [
+            "event"
+          ],
+          "external5": [
+            "event"
+          ],
+          "external6": [
+            "event"
+          ],
+          "external7": [
+            "event"
+          ],
+          "external8": [
+            "event"
+          ],
+          "external9": [],
+          "external10": [],
+          "external11": [
+            "event"
+          ],
+          "external12": [],
+          "external13": [
+            "event"
+          ],
+          "external14": [
+            "event"
+          ],
+          "external15": [],
+          "external16": [
+            "event"
+          ],
+          "external17": [
+            "event"
+          ],
+          "external18": [
+            "event"
+          ],
+          "external19": [
+            "event"
+          ],
+          "external20": [],
+          "ccc71": [
+            "event"
+          ],
+          "ccc177": [
+            "event"
+          ],
+          "ccc145": [],
+          "ccc44": [],
+          "dc77": [
+            "event"
+          ],
+          "dc127": [],
+          "dc150": [
+            "event"
+          ],
+          "dc155": [
+            "event"
+          ],
+          "dc159": [
+            "event"
+          ],
+          "dc163": [
+            "event"
+          ],
+          "de3": [
+            "event"
+          ],
+          "de13": [
+            "event"
+          ],
+          "ru1": [
+            "event"
+          ],
+          "ru2": [
+            "event"
+          ],
+          "ru3": [
+            "event"
+          ],
+          "ru4": [
+            "event"
+          ],
+          "ru5": [
+            "event"
+          ],
+          "ru6": [
+            "event"
+          ],
+          "ru7": [
+            "event"
+          ],
+          "ru8": [
+            "event"
+          ],
+          "ru9": [
+            "event"
+          ],
+          "ru10": [],
+          "ru11": [],
+          "ru12": [],
+          "conf14115": [
+            "event"
+          ],
+          "conf14103": [],
+          "conf14111": [
+            "event"
+          ],
+          "conf15787": [
+            "event"
+          ],
+          "conf15605": [
+            "event"
+          ],
+          "conf15880": [],
+          "conf15593": [
+            "event"
+          ],
+          "conf16364": [],
+          "conf14364": [
+            "event"
+          ],
+          "conf14884": [
+            "event"
+          ],
+          "conf14901": [
+            "event"
+          ],
+          "sre4": [
+            "event"
+          ],
+          "sre6": [
+            "event"
+          ],
+          "sre10": [
+            "event"
+          ],
+          "sre28": [
+            "event"
+          ],
+          "sre30": [
+            "event"
+          ],
+          "freshds1": [
+            "event"
+          ],
+          "freshds2": [
+            "event"
+          ],
+          "freshds3": [
+            "event"
+          ],
+          "freshds4": [
+            "event"
+          ],
+          "freshds5": [
+            "event"
+          ],
+          "freshds6": [
+            "event"
+          ],
+          "freshds7": [
+            "event"
+          ],
+          "freshds8": [],
+          "freshds9": [],
+          "freshds10": [],
+          "freshds11": [
+            "event"
+          ],
+          "freshds12": [
+            "event"
+          ],
+          "freshds13": [
+            "event"
+          ],
+          "freshds14": [
+            "event"
+          ],
+          "freshds15": [
+            "event"
+          ],
+          "freshds16": [],
+          "pg0": [],
+          "pg1": [],
+          "pg2": [
+            "event"
+          ],
+          "pg3": [],
+          "py2252": [],
+          "py2196": [],
+          "py2193": [],
+          "py2256": [],
+          "d0": [
+            "event"
+          ],
+          "d1": [
+            "event"
+          ],
+          "d2": [
+            "event"
+          ],
+          "d3": [
+            "event"
+          ],
+          "d4": [
+            "event"
+          ],
+          "d5": [
+            "event"
+          ],
+          "d6": [],
+          "d7": []
+        }
+      },
+      "failed": []
+    }
+  ]
+}

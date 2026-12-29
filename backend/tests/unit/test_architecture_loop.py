@@ -91,10 +91,52 @@ async def test_replay_architectures(monkeypatch):
         if "status" in a
     }
     rows = load(ROOT / "external.json") + cases("transfer")
-    for name in ("a0000", "a0003", "a0006", "a0009", "a0014"):
+    import os
+
+    for h in load(DIR / "research.json")["history"]:
+        name = h["name"]
+        if "retriev" in h["method"] and not os.getenv("Q2I_ENCODER"):
+            continue
         report = load(DIR / f"{name}-wide.json")
         runs = [
             await compute(j, rows, load(DIR / f"{name}.json"), i)
             for i in range(len(report["metrics"]))
         ]
         assert await score(j, rows, {}, runs) == report
+
+
+def test_eligibility_quote_and_rejection():
+    from eval.transfer.eligibility import eligible
+
+    row = {"title": "Материал занятия", "text": "Описание"}
+    assert eligible(row, {"technical_program": True, "supporting_quote": "занятия"})
+    assert not eligible(row, {"technical_program": True, "supporting_quote": "выдумано"})
+    assert not eligible(row, {"technical_program": False, "supporting_quote": "Описание"})
+
+
+def test_no_exposure_or_screen_promotion():
+    state = load(DIR / "research.json")
+    history = []
+    for h in state["history"]:
+        if history and history[-1].get("retired"):
+            assert h["method"] != history[-1]["method"]
+        history.append(h)
+        if retire(history):
+            assert h.get("retired")
+        if not h["full"]:
+            assert not h["accepted"]
+            assert h["split"] == "wide"
+    for split in state["used"]:
+        assert any(
+            h["split"] == split and (DIR / (h["name"] + "-frozen.json")).exists() for h in history
+        )
+
+
+def test_audit_has_no_model_identifiers_or_scores():
+    seen = 0
+    for line in (DIR / "requests.jsonl").read_text().splitlines():
+        r = json.loads(line)
+        if r["role"] == "audit":
+            assert set(json.loads(r["user"])) == {"source", "meaning", "options"}
+            seen += 1
+    assert seen >= 44

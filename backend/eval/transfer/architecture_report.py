@@ -11,10 +11,64 @@ from eval.transfer.semantic_loop import load
 from eval.transfer.semantic_report import ledger
 
 
+def uncertainty(public: list[Row]) -> None:
+    data = load(DIR / "ambiguity.json")
+    result: Row = {
+        "changed": [],
+        "rejected": [],
+        "unstable_reference": [],
+        "meaning_disputed": [],
+        "accepted_despite_mismatch": {},
+        "scope": {},
+    }
+    for k, item in data.items():
+        a, b = item["opinions"]
+        if sorted(a["acceptable"]) != sorted(b["acceptable"]):
+            result["changed"].append(k)
+        accepted = sum(item["origin"]["reference"] in x["acceptable"] for x in (a, b))
+        if accepted < 2:
+            result["rejected" if not accepted else "unstable_reference"].append(k)
+        if not (a["meaning_supported"] and b["meaning_supported"]):
+            result["meaning_disputed"].append(k)
+        for tag, pred in item["origin"].items():
+            if tag == "reference":
+                continue
+            name, stage, n = tag.split("/")
+            m = load(DIR / f"{name}-wide.json")["metrics"][int(n)][stage]
+            if k not in m["errors"]:
+                continue
+            for key, field in [
+                ("accepted_despite_mismatch", "acceptable"),
+                ("scope", "alternative_scope"),
+            ]:
+                if all(pred in x[field] for x in (a, b)):
+                    result[key].setdefault(k, []).append(tag)
+    save(DIR / "uncertainty.json", result)
+    with (DIR / "scope-blind.csv").open("w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.writer(f, delimiter=";")
+        writer.writerow(
+            [
+                "Название",
+                "Текст",
+                "Источник",
+                "Техническое мероприятие?",
+                "Самостоятельные темы",
+                "Что только использовано?",
+                "Допустимые обобщения",
+                "Цитаты",
+            ]
+        )
+        for row in sorted(public, key=lambda r: r["title"]):
+            if row["id"] in result["rejected"] + result["unstable_reference"]:
+                writer.writerow([row["title"], row["text"], row["url"]] + [""] * 5)
+
+
 def overview() -> None:
     data = load(DIR / "research.json")
     rows = load(ROOT / "external.json") + cases("transfer")
     public = [r for r in rows if r["url"]]
+    if (DIR / "ambiguity.json").exists():
+        uncertainty(public)
     votes = outcomes(DIR)
     costs = ledger()
     save(DIR / "cost.json", costs)

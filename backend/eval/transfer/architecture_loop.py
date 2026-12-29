@@ -17,6 +17,15 @@ from eval.transfer.semantic_io import DIR, Session, digest
 from eval.transfer.semantic_loop import check, load, sealed
 from eval.transfer.semantic_score import score
 
+EXTENSIONS = {
+    "gated": "Классификация после независимого допуска технических программ",
+    "contrast": "Сопоставь исходную программу с независимым заданием и конкурирующим занятием",
+    "dispatch": "Маршрутизация кратких карточек, исследований и разных занятий",
+    "subset": "Двоичная проверка каждой возможной области независимо от соседей",
+    "appeal": "Разрешение расхождений двух экспертов по первоисточнику",
+    "cover": "Совместный выбор достаточного покрытия из открытого пула кандидатов",
+}
+
 
 class Proposal(BaseModel):
     diagnosis: str
@@ -82,7 +91,7 @@ async def proposal(j: Session, state: Row, name: str, method: str) -> Row:
     prev = history[-1]["name"] if history else "tree"
     parent = state["leader"]
     task = {
-        "method": METHODS.get(method, method),
+        "method": METHODS.get(method, EXTENSIONS.get(method, method)),
         "control": feedback(load(DIR / f"{parent}-wide.json")),
         "previous": feedback(load(DIR / f"{prev}-wide.json")),
         "experiment": [
@@ -100,11 +109,18 @@ async def proposal(j: Session, state: Row, name: str, method: str) -> Row:
     if not idea:
         raise Pause("Нет гипотезы редактора")
     spec = {"method": method, **idea}
+    if method == "appeal":
+        winner = max(
+            (h for h in history if h["method"] == "gated" and h["full"]), key=lambda h: h["worst"]
+        )
+        spec.update(
+            source=load(DIR / (winner["name"] + ".json"))["instruction"], draft=winner["name"]
+        )
     if method == "retrieve":
         spec["definitions"] = True
     if method in graphs():
         spec["graph"] = graphs()[method]
-    elif method not in ("direct", "retrieve"):
+    elif method in ("review", "route", "panel"):
         winner = max(
             (h for h in history if h["method"] == "direct"), key=lambda h: (h["full"], h["worst"])
         )
@@ -126,7 +142,7 @@ async def trial(
         if n == 0 and split == "wide":
             first = await score(j, rows, {}, runs)
             locked(DIR / f"{name}-screen.json", first)
-            if first["details"][0]["final"]["checks"]["false_events"] or real(first) < min(
+            if "false_events" in first["reasons"] or real(first) < min(
                 real(first, "D2"),
                 load(DIR / "s0023-wide.json")["metrics"][0]["final"]["public"]["f1"],
             ):
@@ -153,11 +169,16 @@ async def explore(j: Session) -> None:
     while True:
         if state.get("passed"):
             raise Pause("Требуется независимая оценка людей")
-        if state["index"] >= len(METHODS):
-            j.version = f"plan{state['index']}"
-            method = (await choose(j, state))["mechanism"]
+        index = state["index"]
+        retired = {h["method"] for h in state["history"] if h.get("retired")}
+        pending = [m for m in EXTENSIONS if m not in retired]
+        if index < len(METHODS):
+            method = list(METHODS)[index]
+        elif pending and not (DIR / f"mechanism-{index}.json").exists():
+            method = pending[0]
         else:
-            method = list(METHODS)[state["index"]]
+            j.version = f"plan{index}"
+            method = (await choose(j, state))["mechanism"]
         name = f"a{len(state['history']):04}"
         j.version = name
         spec = await proposal(j, state, name, method)

@@ -1,0 +1,1688 @@
+{
+  "metrics": [
+    {
+      "D2": {
+        "errors": {
+          "external2": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external3": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 0,
+            "why": "same"
+          },
+          "external4": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "external5": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external6": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external7": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external8": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external13": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "ccc71": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "dc127": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "dc150": {
+            "tp": 2,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "dc155": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "dc159": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 0,
+            "why": "same"
+          },
+          "dc163": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "de3": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "scope"
+          },
+          "ru6": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 1,
+            "why": "same"
+          }
+        },
+        "all": {
+          "tp": 33,
+          "fp": 19,
+          "fn": 6,
+          "precision": 0.6346,
+          "recall": 0.8462,
+          "f1": 0.7253
+        },
+        "public": {
+          "tp": 15,
+          "fp": 17,
+          "fn": 4,
+          "precision": 0.4688,
+          "recall": 0.7895,
+          "f1": 0.5882
+        },
+        "synthetic": {
+          "tp": 18,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1": 0.9
+        }
+      },
+      "final": {
+        "errors": {
+          "external1": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "external2": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "external3": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "external4": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "external5": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "scope"
+          },
+          "external6": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "scope"
+          },
+          "external8": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "external9": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "why": "extra"
+          },
+          "external10": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "why": "extra"
+          },
+          "external11": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "scope"
+          },
+          "external12": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "why": "extra"
+          },
+          "external14": {
+            "tp": 2,
+            "fp": 1,
+            "fn": 0,
+            "why": "same"
+          },
+          "external20": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "why": "extra"
+          },
+          "ccc71": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "scope"
+          },
+          "ccc145": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "why": "extra"
+          },
+          "ccc44": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "why": "extra"
+          },
+          "dc77": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "scope"
+          },
+          "dc127": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "scope"
+          },
+          "dc150": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 2,
+            "why": "scope"
+          },
+          "dc155": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 1,
+            "why": "scope"
+          },
+          "dc159": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "scope"
+          },
+          "dc163": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "de3": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "scope"
+          },
+          "de13": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "scope"
+          },
+          "ru4": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "scope"
+          },
+          "ru7": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "scope"
+          },
+          "ru9": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "why": "unrelated"
+          },
+          "ru10": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "why": "extra"
+          }
+        },
+        "all": {
+          "tp": 18,
+          "fp": 32,
+          "fn": 21,
+          "precision": 0.36,
+          "recall": 0.4615,
+          "f1": 0.4045
+        },
+        "public": {
+          "tp": 2,
+          "fp": 24,
+          "fn": 17,
+          "precision": 0.0769,
+          "recall": 0.1053,
+          "f1": 0.0889
+        },
+        "synthetic": {
+          "tp": 16,
+          "fp": 8,
+          "fn": 4,
+          "precision": 0.6667,
+          "recall": 0.8,
+          "f1": 0.7273
+        }
+      }
+    }
+  ],
+  "stability": {
+    "D2": {},
+    "final": {}
+  },
+  "reasons": [
+    "0/final/all/f1",
+    "0/final/all/precision",
+    "0/final/all/recall",
+    "0/final/public/f1",
+    "0/final/public/precision",
+    "0/final/public/recall",
+    "0/final/synthetic/f1",
+    "0/final/synthetic/precision",
+    "false_events",
+    "gain",
+    "it/f1",
+    "it/precision"
+  ],
+  "details": [
+    {
+      "D2": {
+        "all": {
+          "tp": 33,
+          "fp": 19,
+          "fn": 6,
+          "precision": 0.6346,
+          "recall": 0.8462,
+          "f1": 0.7253,
+          "n": 44,
+          "exact": 28,
+          "errors": {
+            "external2": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external3": {
+              "missing": [],
+              "extra": [
+                "architecture",
+                "sre"
+              ]
+            },
+            "external4": {
+              "missing": [
+                "operating_systems"
+              ],
+              "extra": [
+                "architecture",
+                "sre"
+              ]
+            },
+            "external5": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external6": {
+              "missing": [],
+              "extra": [
+                "frontend"
+              ]
+            },
+            "external7": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external8": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external13": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "web_development"
+              ]
+            },
+            "ccc71": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "sre"
+              ]
+            },
+            "dc127": {
+              "missing": [],
+              "extra": [
+                "linux_desktop"
+              ]
+            },
+            "dc150": {
+              "missing": [],
+              "extra": [
+                "embedded"
+              ]
+            },
+            "dc155": {
+              "missing": [],
+              "extra": [
+                "linux_distribution"
+              ]
+            },
+            "dc159": {
+              "missing": [],
+              "extra": [
+                "devops",
+                "embedded"
+              ]
+            },
+            "dc163": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "de3": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "ru6": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "web_development"
+              ]
+            }
+          }
+        },
+        "public": {
+          "tp": 15,
+          "fp": 17,
+          "fn": 4,
+          "precision": 0.4688,
+          "recall": 0.7895,
+          "f1": 0.5882,
+          "n": 22,
+          "exact": 8,
+          "errors": {
+            "external2": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external3": {
+              "missing": [],
+              "extra": [
+                "architecture",
+                "sre"
+              ]
+            },
+            "external4": {
+              "missing": [
+                "operating_systems"
+              ],
+              "extra": [
+                "architecture",
+                "sre"
+              ]
+            },
+            "external5": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external6": {
+              "missing": [],
+              "extra": [
+                "frontend"
+              ]
+            },
+            "external7": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "external8": {
+              "missing": [],
+              "extra": [
+                "architecture"
+              ]
+            },
+            "ccc71": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "sre"
+              ]
+            },
+            "dc127": {
+              "missing": [],
+              "extra": [
+                "linux_desktop"
+              ]
+            },
+            "dc150": {
+              "missing": [],
+              "extra": [
+                "embedded"
+              ]
+            },
+            "dc155": {
+              "missing": [],
+              "extra": [
+                "linux_distribution"
+              ]
+            },
+            "dc159": {
+              "missing": [],
+              "extra": [
+                "devops",
+                "embedded"
+              ]
+            },
+            "dc163": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "backend"
+              ]
+            },
+            "de3": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "backend"
+              ]
+            }
+          }
+        },
+        "synthetic": {
+          "tp": 18,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1": 0.9,
+          "n": 22,
+          "exact": 20,
+          "errors": {
+            "external13": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "web_development"
+              ]
+            },
+            "ru6": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "web_development"
+              ]
+            }
+          }
+        },
+        "checks": {
+          "it": {
+            "tp": 34,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "false_events": [],
+          "tech": {
+            "tp": 40,
+            "fp": 12,
+            "fn": 7,
+            "precision": 0.7692,
+            "recall": 0.8511,
+            "f1": 0.8081
+          },
+          "format": {
+            "tp": 9,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "day": {
+            "tp": 28,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "extra_tech_in_summary": {
+            "dc77": [
+              "postgresql"
+            ],
+            "de3": [
+              "python"
+            ]
+          },
+          "missing_summary": [],
+          "attempts": 44,
+          "failures": 0,
+          "unknown_usage": 0,
+          "tokens": [
+            119695,
+            23468
+          ],
+          "median": 2.703,
+          "p95": 5.071
+        }
+      },
+      "final": {
+        "all": {
+          "tp": 0,
+          "fp": 50,
+          "fn": 39,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "n": 44,
+          "exact": 3,
+          "errors": {
+            "external1": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "нет_самостоятельного_технического_занятия_(конференционная_сессия_а_не_учебное_занятие)"
+              ]
+            },
+            "external2": {
+              "missing": [
+                "sre"
+              ],
+              "extra": [
+                "нет_самостоятельного_технического_занятия_(конференционная_сессия_а_не_учебное_занятие)"
+              ]
+            },
+            "external3": {
+              "missing": [
+                "qa"
+              ],
+              "extra": [
+                "дисциплина_«программная_инженерия_тестирование_и_верификация»_—_предмет_изучения_вывод_семантических_чекеров_из_системных_тестов",
+                "дисциплина_«распределённые_системы_отказоустойчивость»_—_предмет_изучения_выявление_скрытых_нарушений_семантики_в_продакшн-распределённых_системах"
+              ]
+            },
+            "external4": {
+              "missing": [
+                "operating_systems"
+              ],
+              "extra": [
+                "нет_самостоятельного_технического_занятия_это_конференционная_сессия_osdi_'25_(доклад)_а_не_отдельное_учебное_занятие"
+              ]
+            },
+            "external5": {
+              "missing": [
+                "frontend"
+              ],
+              "extra": [
+                "доклад_о_микрофронтендах_и_событийной_коммуникации_между_модулями_(eventbus_→_eventbroker)"
+              ]
+            },
+            "external6": {
+              "missing": [
+                "cybersecurity"
+              ],
+              "extra": [
+                "информационная_безопасность_защита_веб-приложений_(обнаружение_и_защита_от_ботов_веб-скрапинга)"
+              ]
+            },
+            "external7": {
+              "missing": [
+                "data_engineering"
+              ],
+              "extra": [
+                "ит-дисциплина_сбор_систематизация_и_хранение_больших_данных_(data_engineering_архитектура_системы_сбора_и_обработки_данных)"
+              ]
+            },
+            "external8": {
+              "missing": [
+                "data_engineering"
+              ],
+              "extra": [
+                "нет_самостоятельного_технического_занятия_(мероприятие_конференция)"
+              ]
+            },
+            "external9": {
+              "missing": [],
+              "extra": [
+                "не_самостоятельное_техническое_занятие_конференция_предмет_—_коммуникативный_метанавык_а_не_ит-содержание"
+              ]
+            },
+            "external10": {
+              "missing": [],
+              "extra": [
+                "не_самостоятельное_техническое_занятие_предмет_—_организация_работы_процессов_и_менеджмент_(теория_ограничений)_а_не_ит-содержание"
+              ]
+            },
+            "external11": {
+              "missing": [
+                "algorithms"
+              ],
+              "extra": [
+                "алгоритмы_поиска_пути_на_графах_(bfs_и_эвристический_поиск)"
+              ]
+            },
+            "external12": {
+              "missing": [],
+              "extra": [
+                "нет_самостоятельного_ит-занятия_(акварельная_мастерская_не_ит-содержание)"
+              ]
+            },
+            "external13": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "веб-доступность_(a11y)_доступность_интерфейсов_для_пользователей_с_инвалидностью"
+              ]
+            },
+            "external14": {
+              "missing": [
+                "data_engineering",
+                "frontend"
+              ],
+              "extra": [
+                "курс_по_веб-разработке_на_svelte_фронтенду",
+                "курс_по_витринам_данных_аналитическим_хранилищам",
+                "курс_по_распознаванию_дубликатов_записей_дедупликации_данных"
+              ]
+            },
+            "external16": {
+              "missing": [
+                "sre"
+              ],
+              "extra": [
+                "sre_надёжность_сервисов_(error_budgets_halt_deployments)"
+              ]
+            },
+            "external17": {
+              "missing": [
+                "gleam"
+              ],
+              "extra": [
+                "программирование_на_языке_gleam_(функциональное_программирование)"
+              ]
+            },
+            "external18": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "сетевое_администрирование_маршрутизация_(самостоятельное_ит-занятие)"
+              ]
+            },
+            "external19": {
+              "missing": [
+                "databases",
+                "qa"
+              ],
+              "extra": [
+                "scylladb_выбор_ключей_партиционирования_и_проектирование_индексов",
+                "автоматизированное_приёмочное_тестирование_(design_automated_acceptance_tests)"
+              ]
+            },
+            "external20": {
+              "missing": [],
+              "extra": [
+                "нет_самостоятельного_технического_занятия_(круглый_стол_о_брендинге_не_ит-предмет)"
+              ]
+            },
+            "ccc71": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "самостоятельное_ит-занятие_dns_(устройство_проблемы_собственные_авторитативные_серверы)"
+              ]
+            },
+            "ccc177": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "доступность_по_(software_accessibility)_как_область_самостоятельного_ит-занятия"
+              ]
+            },
+            "ccc145": {
+              "missing": [],
+              "extra": [
+                "нет_самостоятельного_технического_ит-занятия_(личная_история_о_ношении_костюмов-комбинезонов)"
+              ]
+            },
+            "ccc44": {
+              "missing": [],
+              "extra": [
+                "нет_самостоятельного_технического_занятия_(доклад_об_экологии_политике_не_об_ит-предмете)"
+              ]
+            },
+            "dc77": {
+              "missing": [
+                "nlp"
+              ],
+              "extra": [
+                "snowball_stemming_(stemming_algorithms_search)"
+              ]
+            },
+            "dc127": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "bof-сессия_по_звуковому_стеку_и_доступности_(не_самостоятельное_техническое_занятие)"
+              ]
+            },
+            "dc150": {
+              "missing": [
+                "devops",
+                "mobile"
+              ],
+              "extra": [
+                "ci_cd_pipelines_and_image_generation_automation_(salsa_ci_image_generation_scripts)",
+                "debian_packaging_mobile_linux_porting_(debianonmobile_mobian)",
+                "embedded_systems_hardware_enablement"
+              ]
+            },
+            "dc155": {
+              "missing": [
+                "devops"
+              ],
+              "extra": [
+                "ci_cd_(непрерывная_интеграция_и_доставка)_как_предмет_самостоятельного_ит-занятия",
+                "linux-дистрибутив_сопровождение_дистрибутива_(debian_derivative)_как_предмет"
+              ]
+            },
+            "dc159": {
+              "missing": [
+                "qa"
+              ],
+              "extra": [
+                "testing_debian_on_embedded_systems_using_labgrid_and_gitlab-ci_(доклад_о_тестировании_встраиваемых_систем)"
+              ]
+            },
+            "dc163": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "jmap_email_protocol_technical_talk_(самостоятельное_ит-занятие)"
+              ]
+            },
+            "de3": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "redis_client-side_caching_in_redis-py_(technical_talk)"
+              ]
+            },
+            "de13": {
+              "missing": [
+                "ai_ml"
+              ],
+              "extra": [
+                "самостоятельное_ит-занятие_практическая_реализация_human-in-the-loop_для_genai-агентов_на_python_и_langchain"
+              ]
+            },
+            "ru1": {
+              "missing": [
+                "qa"
+              ],
+              "extra": [
+                "тестирование_по_контрактное_тестирование_(набор_входов_сверка_ответов_с_обещанным_воспроизведение_сбоев)"
+              ]
+            },
+            "ru2": {
+              "missing": [
+                "qa"
+              ],
+              "extra": [
+                "тестирование_по_обеспечение_качества_(поиск_дефектов_повторяемые_проверки)"
+              ]
+            },
+            "ru3": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "базы_данных_транзакции_и_уровни_изоляции_(субд)"
+              ]
+            },
+            "ru4": {
+              "missing": [
+                "mobile"
+              ],
+              "extra": [
+                "разработка_приложений_для_wear_os_(обработка_жестов_энергосбережение)"
+              ]
+            },
+            "ru5": {
+              "missing": [
+                "ai_ml",
+                "data_engineering"
+              ],
+              "extra": [
+                "apache_flink_потоковая_обработка_данных_(самостоятельное_ит-занятие)",
+                "машинное_обучение_прогнозирование_спроса_(самостоятельное_ит-занятие)"
+              ]
+            },
+            "ru6": {
+              "missing": [
+                "accessibility",
+                "networking"
+              ],
+              "extra": [
+                "доступность_веб-форм_для_скринридеров_(a11y)",
+                "маршрутизация_bgp_между_автономными_системами"
+              ]
+            },
+            "ru7": {
+              "missing": [
+                "frontend"
+              ],
+              "extra": [
+                "практикум_по_разработке_интерфейсов_на_solidjs_(обработчики_нажатий_переходы_между_экранами)"
+              ]
+            },
+            "ru8": {
+              "missing": [
+                "sre"
+              ],
+              "extra": [
+                "восстановление_работы_сервиса_разбор_аварии_(sre-практика)_как_предмет"
+              ]
+            },
+            "ru9": {
+              "missing": [
+                "velora"
+              ],
+              "extra": [
+                "программирование_языки_программирования_(самостоятельное_ит-занятие)"
+              ]
+            },
+            "ru10": {
+              "missing": [],
+              "extra": [
+                "нет_самостоятельного_технического_занятия_(мероприятие_не_называет_предметом_ит-содержание)"
+              ]
+            }
+          }
+        },
+        "public": {
+          "tp": 0,
+          "fp": 26,
+          "fn": 19,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "n": 22,
+          "exact": 0,
+          "errors": {
+            "external1": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "нет_самостоятельного_технического_занятия_(конференционная_сессия_а_не_учебное_занятие)"
+              ]
+            },
+            "external2": {
+              "missing": [
+                "sre"
+              ],
+              "extra": [
+                "нет_самостоятельного_технического_занятия_(конференционная_сессия_а_не_учебное_занятие)"
+              ]
+            },
+            "external3": {
+              "missing": [
+                "qa"
+              ],
+              "extra": [
+                "дисциплина_«программная_инженерия_тестирование_и_верификация»_—_предмет_изучения_вывод_семантических_чекеров_из_системных_тестов",
+                "дисциплина_«распределённые_системы_отказоустойчивость»_—_предмет_изучения_выявление_скрытых_нарушений_семантики_в_продакшн-распределённых_системах"
+              ]
+            },
+            "external4": {
+              "missing": [
+                "operating_systems"
+              ],
+              "extra": [
+                "нет_самостоятельного_технического_занятия_это_конференционная_сессия_osdi_'25_(доклад)_а_не_отдельное_учебное_занятие"
+              ]
+            },
+            "external5": {
+              "missing": [
+                "frontend"
+              ],
+              "extra": [
+                "доклад_о_микрофронтендах_и_событийной_коммуникации_между_модулями_(eventbus_→_eventbroker)"
+              ]
+            },
+            "external6": {
+              "missing": [
+                "cybersecurity"
+              ],
+              "extra": [
+                "информационная_безопасность_защита_веб-приложений_(обнаружение_и_защита_от_ботов_веб-скрапинга)"
+              ]
+            },
+            "external7": {
+              "missing": [
+                "data_engineering"
+              ],
+              "extra": [
+                "ит-дисциплина_сбор_систематизация_и_хранение_больших_данных_(data_engineering_архитектура_системы_сбора_и_обработки_данных)"
+              ]
+            },
+            "external8": {
+              "missing": [
+                "data_engineering"
+              ],
+              "extra": [
+                "нет_самостоятельного_технического_занятия_(мероприятие_конференция)"
+              ]
+            },
+            "external9": {
+              "missing": [],
+              "extra": [
+                "не_самостоятельное_техническое_занятие_конференция_предмет_—_коммуникативный_метанавык_а_не_ит-содержание"
+              ]
+            },
+            "external10": {
+              "missing": [],
+              "extra": [
+                "не_самостоятельное_техническое_занятие_предмет_—_организация_работы_процессов_и_менеджмент_(теория_ограничений)_а_не_ит-содержание"
+              ]
+            },
+            "ccc71": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "самостоятельное_ит-занятие_dns_(устройство_проблемы_собственные_авторитативные_серверы)"
+              ]
+            },
+            "ccc177": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "доступность_по_(software_accessibility)_как_область_самостоятельного_ит-занятия"
+              ]
+            },
+            "ccc145": {
+              "missing": [],
+              "extra": [
+                "нет_самостоятельного_технического_ит-занятия_(личная_история_о_ношении_костюмов-комбинезонов)"
+              ]
+            },
+            "ccc44": {
+              "missing": [],
+              "extra": [
+                "нет_самостоятельного_технического_занятия_(доклад_об_экологии_политике_не_об_ит-предмете)"
+              ]
+            },
+            "dc77": {
+              "missing": [
+                "nlp"
+              ],
+              "extra": [
+                "snowball_stemming_(stemming_algorithms_search)"
+              ]
+            },
+            "dc127": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "bof-сессия_по_звуковому_стеку_и_доступности_(не_самостоятельное_техническое_занятие)"
+              ]
+            },
+            "dc150": {
+              "missing": [
+                "devops",
+                "mobile"
+              ],
+              "extra": [
+                "ci_cd_pipelines_and_image_generation_automation_(salsa_ci_image_generation_scripts)",
+                "debian_packaging_mobile_linux_porting_(debianonmobile_mobian)",
+                "embedded_systems_hardware_enablement"
+              ]
+            },
+            "dc155": {
+              "missing": [
+                "devops"
+              ],
+              "extra": [
+                "ci_cd_(непрерывная_интеграция_и_доставка)_как_предмет_самостоятельного_ит-занятия",
+                "linux-дистрибутив_сопровождение_дистрибутива_(debian_derivative)_как_предмет"
+              ]
+            },
+            "dc159": {
+              "missing": [
+                "qa"
+              ],
+              "extra": [
+                "testing_debian_on_embedded_systems_using_labgrid_and_gitlab-ci_(доклад_о_тестировании_встраиваемых_систем)"
+              ]
+            },
+            "dc163": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "jmap_email_protocol_technical_talk_(самостоятельное_ит-занятие)"
+              ]
+            },
+            "de3": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "redis_client-side_caching_in_redis-py_(technical_talk)"
+              ]
+            },
+            "de13": {
+              "missing": [
+                "ai_ml"
+              ],
+              "extra": [
+                "самостоятельное_ит-занятие_практическая_реализация_human-in-the-loop_для_genai-агентов_на_python_и_langchain"
+              ]
+            }
+          }
+        },
+        "synthetic": {
+          "tp": 0,
+          "fp": 24,
+          "fn": 20,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "n": 22,
+          "exact": 3,
+          "errors": {
+            "external11": {
+              "missing": [
+                "algorithms"
+              ],
+              "extra": [
+                "алгоритмы_поиска_пути_на_графах_(bfs_и_эвристический_поиск)"
+              ]
+            },
+            "external12": {
+              "missing": [],
+              "extra": [
+                "нет_самостоятельного_ит-занятия_(акварельная_мастерская_не_ит-содержание)"
+              ]
+            },
+            "external13": {
+              "missing": [
+                "accessibility"
+              ],
+              "extra": [
+                "веб-доступность_(a11y)_доступность_интерфейсов_для_пользователей_с_инвалидностью"
+              ]
+            },
+            "external14": {
+              "missing": [
+                "data_engineering",
+                "frontend"
+              ],
+              "extra": [
+                "курс_по_веб-разработке_на_svelte_фронтенду",
+                "курс_по_витринам_данных_аналитическим_хранилищам",
+                "курс_по_распознаванию_дубликатов_записей_дедупликации_данных"
+              ]
+            },
+            "external16": {
+              "missing": [
+                "sre"
+              ],
+              "extra": [
+                "sre_надёжность_сервисов_(error_budgets_halt_deployments)"
+              ]
+            },
+            "external17": {
+              "missing": [
+                "gleam"
+              ],
+              "extra": [
+                "программирование_на_языке_gleam_(функциональное_программирование)"
+              ]
+            },
+            "external18": {
+              "missing": [
+                "networking"
+              ],
+              "extra": [
+                "сетевое_администрирование_маршрутизация_(самостоятельное_ит-занятие)"
+              ]
+            },
+            "external19": {
+              "missing": [
+                "databases",
+                "qa"
+              ],
+              "extra": [
+                "scylladb_выбор_ключей_партиционирования_и_проектирование_индексов",
+                "автоматизированное_приёмочное_тестирование_(design_automated_acceptance_tests)"
+              ]
+            },
+            "external20": {
+              "missing": [],
+              "extra": [
+                "нет_самостоятельного_технического_занятия_(круглый_стол_о_брендинге_не_ит-предмет)"
+              ]
+            },
+            "ru1": {
+              "missing": [
+                "qa"
+              ],
+              "extra": [
+                "тестирование_по_контрактное_тестирование_(набор_входов_сверка_ответов_с_обещанным_воспроизведение_сбоев)"
+              ]
+            },
+            "ru2": {
+              "missing": [
+                "qa"
+              ],
+              "extra": [
+                "тестирование_по_обеспечение_качества_(поиск_дефектов_повторяемые_проверки)"
+              ]
+            },
+            "ru3": {
+              "missing": [
+                "databases"
+              ],
+              "extra": [
+                "базы_данных_транзакции_и_уровни_изоляции_(субд)"
+              ]
+            },
+            "ru4": {
+              "missing": [
+                "mobile"
+              ],
+              "extra": [
+                "разработка_приложений_для_wear_os_(обработка_жестов_энергосбережение)"
+              ]
+            },
+            "ru5": {
+              "missing": [
+                "ai_ml",
+                "data_engineering"
+              ],
+              "extra": [
+                "apache_flink_потоковая_обработка_данных_(самостоятельное_ит-занятие)",
+                "машинное_обучение_прогнозирование_спроса_(самостоятельное_ит-занятие)"
+              ]
+            },
+            "ru6": {
+              "missing": [
+                "accessibility",
+                "networking"
+              ],
+              "extra": [
+                "доступность_веб-форм_для_скринридеров_(a11y)",
+                "маршрутизация_bgp_между_автономными_системами"
+              ]
+            },
+            "ru7": {
+              "missing": [
+                "frontend"
+              ],
+              "extra": [
+                "практикум_по_разработке_интерфейсов_на_solidjs_(обработчики_нажатий_переходы_между_экранами)"
+              ]
+            },
+            "ru8": {
+              "missing": [
+                "sre"
+              ],
+              "extra": [
+                "восстановление_работы_сервиса_разбор_аварии_(sre-практика)_как_предмет"
+              ]
+            },
+            "ru9": {
+              "missing": [
+                "velora"
+              ],
+              "extra": [
+                "программирование_языки_программирования_(самостоятельное_ит-занятие)"
+              ]
+            },
+            "ru10": {
+              "missing": [],
+              "extra": [
+                "нет_самостоятельного_технического_занятия_(мероприятие_не_называет_предметом_ит-содержание)"
+              ]
+            }
+          }
+        },
+        "checks": {
+          "it": {
+            "tp": 34,
+            "fp": 7,
+            "fn": 0,
+            "precision": 0.8293,
+            "recall": 1.0,
+            "f1": 0.9067
+          },
+          "false_events": [
+            "external9",
+            "external10",
+            "external12",
+            "external20",
+            "ccc145",
+            "ccc44",
+            "ru10"
+          ],
+          "tech": {
+            "tp": 40,
+            "fp": 12,
+            "fn": 7,
+            "precision": 0.7692,
+            "recall": 0.8511,
+            "f1": 0.8081
+          },
+          "format": {
+            "tp": 9,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "day": {
+            "tp": 28,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "extra_tech_in_summary": {
+            "dc77": [
+              "postgresql"
+            ],
+            "de3": [
+              "python"
+            ]
+          },
+          "missing_summary": [],
+          "attempts": 44,
+          "failures": 0,
+          "unknown_usage": 0,
+          "tokens": [
+            154261,
+            30480
+          ],
+          "median": 3.719,
+          "p95": 6.093
+        }
+      },
+      "pred": {
+        "D2": {
+          "external1": [
+            "networking"
+          ],
+          "external2": [
+            "architecture",
+            "sre"
+          ],
+          "external3": [
+            "qa",
+            "sre",
+            "architecture"
+          ],
+          "external4": [
+            "architecture",
+            "sre"
+          ],
+          "external5": [
+            "frontend",
+            "architecture"
+          ],
+          "external6": [
+            "cybersecurity",
+            "frontend"
+          ],
+          "external7": [
+            "data_engineering",
+            "architecture"
+          ],
+          "external8": [
+            "data_engineering",
+            "architecture"
+          ],
+          "external9": [],
+          "external10": [],
+          "external11": [
+            "algorithms"
+          ],
+          "external12": [],
+          "external13": [
+            "web_development"
+          ],
+          "external14": [
+            "data_engineering",
+            "frontend"
+          ],
+          "external15": [],
+          "external16": [
+            "sre"
+          ],
+          "external17": [
+            "gleam"
+          ],
+          "external18": [
+            "networking"
+          ],
+          "external19": [
+            "qa",
+            "databases"
+          ],
+          "external20": [],
+          "ccc71": [
+            "sre"
+          ],
+          "ccc177": [
+            "accessibility"
+          ],
+          "ccc145": [],
+          "ccc44": [],
+          "dc77": [
+            "nlp"
+          ],
+          "dc127": [
+            "linux_desktop",
+            "accessibility"
+          ],
+          "dc150": [
+            "devops",
+            "mobile",
+            "embedded"
+          ],
+          "dc155": [
+            "devops",
+            "linux_distribution"
+          ],
+          "dc159": [
+            "qa",
+            "devops",
+            "embedded"
+          ],
+          "dc163": [
+            "backend"
+          ],
+          "de3": [
+            "backend"
+          ],
+          "de13": [
+            "ai_ml"
+          ],
+          "ru1": [
+            "qa"
+          ],
+          "ru2": [
+            "qa"
+          ],
+          "ru3": [
+            "databases"
+          ],
+          "ru4": [
+            "mobile"
+          ],
+          "ru5": [
+            "data_engineering",
+            "ai_ml"
+          ],
+          "ru6": [
+            "web_development",
+            "networking"
+          ],
+          "ru7": [
+            "frontend"
+          ],
+          "ru8": [
+            "sre"
+          ],
+          "ru9": [
+            "velora"
+          ],
+          "ru10": [],
+          "ru11": [],
+          "ru12": []
+        },
+        "final": {
+          "external1": [
+            "нет_самостоятельного_технического_занятия_(конференционная_сессия_а_не_учебное_занятие)"
+          ],
+          "external2": [
+            "нет_самостоятельного_технического_занятия_(конференционная_сессия_а_не_учебное_занятие)"
+          ],
+          "external3": [
+            "дисциплина_«распределённые_системы_отказоустойчивость»_—_предмет_изучения_выявление_скрытых_нарушений_семантики_в_продакшн-распределённых_системах",
+            "дисциплина_«программная_инженерия_тестирование_и_верификация»_—_предмет_изучения_вывод_семантических_чекеров_из_системных_тестов"
+          ],
+          "external4": [
+            "нет_самостоятельного_технического_занятия_это_конференционная_сессия_osdi_'25_(доклад)_а_не_отдельное_учебное_занятие"
+          ],
+          "external5": [
+            "доклад_о_микрофронтендах_и_событийной_коммуникации_между_модулями_(eventbus_→_eventbroker)"
+          ],
+          "external6": [
+            "информационная_безопасность_защита_веб-приложений_(обнаружение_и_защита_от_ботов_веб-скрапинга)"
+          ],
+          "external7": [
+            "ит-дисциплина_сбор_систематизация_и_хранение_больших_данных_(data_engineering_архитектура_системы_сбора_и_обработки_данных)"
+          ],
+          "external8": [
+            "нет_самостоятельного_технического_занятия_(мероприятие_конференция)"
+          ],
+          "external9": [
+            "не_самостоятельное_техническое_занятие_конференция_предмет_—_коммуникативный_метанавык_а_не_ит-содержание"
+          ],
+          "external10": [
+            "не_самостоятельное_техническое_занятие_предмет_—_организация_работы_процессов_и_менеджмент_(теория_ограничений)_а_не_ит-содержание"
+          ],
+          "external11": [
+            "алгоритмы_поиска_пути_на_графах_(bfs_и_эвристический_поиск)"
+          ],
+          "external12": [
+            "нет_самостоятельного_ит-занятия_(акварельная_мастерская_не_ит-содержание)"
+          ],
+          "external13": [
+            "веб-доступность_(a11y)_доступность_интерфейсов_для_пользователей_с_инвалидностью"
+          ],
+          "external14": [
+            "курс_по_распознаванию_дубликатов_записей_дедупликации_данных",
+            "курс_по_витринам_данных_аналитическим_хранилищам",
+            "курс_по_веб-разработке_на_svelte_фронтенду"
+          ],
+          "external15": [],
+          "external16": [
+            "sre_надёжность_сервисов_(error_budgets_halt_deployments)"
+          ],
+          "external17": [
+            "программирование_на_языке_gleam_(функциональное_программирование)"
+          ],
+          "external18": [
+            "сетевое_администрирование_маршрутизация_(самостоятельное_ит-занятие)"
+          ],
+          "external19": [
+            "автоматизированное_приёмочное_тестирование_(design_automated_acceptance_tests)",
+            "scylladb_выбор_ключей_партиционирования_и_проектирование_индексов"
+          ],
+          "external20": [
+            "нет_самостоятельного_технического_занятия_(круглый_стол_о_брендинге_не_ит-предмет)"
+          ],
+          "ccc71": [
+            "самостоятельное_ит-занятие_dns_(устройство_проблемы_собственные_авторитативные_серверы)"
+          ],
+          "ccc177": [
+            "доступность_по_(software_accessibility)_как_область_самостоятельного_ит-занятия"
+          ],
+          "ccc145": [
+            "нет_самостоятельного_технического_ит-занятия_(личная_история_о_ношении_костюмов-комбинезонов)"
+          ],
+          "ccc44": [
+            "нет_самостоятельного_технического_занятия_(доклад_об_экологии_политике_не_об_ит-предмете)"
+          ],
+          "dc77": [
+            "snowball_stemming_(stemming_algorithms_search)"
+          ],
+          "dc127": [
+            "bof-сессия_по_звуковому_стеку_и_доступности_(не_самостоятельное_техническое_занятие)"
+          ],
+          "dc150": [
+            "debian_packaging_mobile_linux_porting_(debianonmobile_mobian)",
+            "ci_cd_pipelines_and_image_generation_automation_(salsa_ci_image_generation_scripts)",
+            "embedded_systems_hardware_enablement"
+          ],
+          "dc155": [
+            "ci_cd_(непрерывная_интеграция_и_доставка)_как_предмет_самостоятельного_ит-занятия",
+            "linux-дистрибутив_сопровождение_дистрибутива_(debian_derivative)_как_предмет"
+          ],
+          "dc159": [
+            "testing_debian_on_embedded_systems_using_labgrid_and_gitlab-ci_(доклад_о_тестировании_встраиваемых_систем)"
+          ],
+          "dc163": [
+            "jmap_email_protocol_technical_talk_(самостоятельное_ит-занятие)"
+          ],
+          "de3": [
+            "redis_client-side_caching_in_redis-py_(technical_talk)"
+          ],
+          "de13": [
+            "самостоятельное_ит-занятие_практическая_реализация_human-in-the-loop_для_genai-агентов_на_python_и_langchain"
+          ],
+          "ru1": [
+            "тестирование_по_контрактное_тестирование_(набор_входов_сверка_ответов_с_обещанным_воспроизведение_сбоев)"
+          ],
+          "ru2": [
+            "тестирование_по_обеспечение_качества_(поиск_дефектов_повторяемые_проверки)"
+          ],
+          "ru3": [
+            "базы_данных_транзакции_и_уровни_изоляции_(субд)"
+          ],
+          "ru4": [
+            "разработка_приложений_для_wear_os_(обработка_жестов_энергосбережение)"
+          ],
+          "ru5": [
+            "apache_flink_потоковая_обработка_данных_(самостоятельное_ит-занятие)",
+            "машинное_обучение_прогнозирование_спроса_(самостоятельное_ит-занятие)"
+          ],
+          "ru6": [
+            "доступность_веб-форм_для_скринридеров_(a11y)",
+            "маршрутизация_bgp_между_автономными_системами"
+          ],
+          "ru7": [
+            "практикум_по_разработке_интерфейсов_на_solidjs_(обработчики_нажатий_переходы_между_экранами)"
+          ],
+          "ru8": [
+            "восстановление_работы_сервиса_разбор_аварии_(sre-практика)_как_предмет"
+          ],
+          "ru9": [
+            "программирование_языки_программирования_(самостоятельное_ит-занятие)"
+          ],
+          "ru10": [
+            "нет_самостоятельного_технического_занятия_(мероприятие_не_называет_предметом_ит-содержание)"
+          ],
+          "ru11": [],
+          "ru12": []
+        }
+      },
+      "failed": []
+    }
+  ]
+}
