@@ -14,22 +14,22 @@
     },
     "summary": {
       "calls": {
-        "summary": 52
+        "summary": 236
       },
       "tokens": [
-        39787,
-        6096
+        175960,
+        24740
       ],
       "failures": [],
-      "upper_micro_cny": 64171,
-      "median_seconds": 0.98
+      "upper_micro_cny": 274920,
+      "median_seconds": 0.9205000000000001
     }
   },
-  "calls": 104,
+  "calls": 288,
   "pending": [],
   "tokens": [
-    89349,
-    16415
+    225522,
+    35059
   ],
-  "upper_micro_cny": 155009
+  "upper_micro_cny": 365758
 }

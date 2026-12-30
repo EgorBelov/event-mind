@@ -129,7 +129,7 @@ def evaluate(method: str, transfer: bool) -> Row:
         for c in map(json.loads, (WORK / "calls.jsonl").read_text().splitlines())
         if "status" in c
     }
-    runs = []
+    runs: list[Row] = []
     for n in ("0", "1"):
         payload = payloads(method, rows, n, base)
         topics = {k: decode(calls[method, n, k]["answer"] or {}, s) for k, s in payload.items()}
@@ -145,11 +145,11 @@ def evaluate(method: str, transfer: bool) -> Row:
         }
         for arm in [method, "D2"]:
             subset = []
-            for n, run in enumerate(runs):
+            for idx, run in enumerate(runs):
                 t = {
                     k: run["topics"][k]
                     if arm == method
-                    else canonical([slugify_code(x) for x in base[str(n), k].get("topics", [])])
+                    else canonical([slugify_code(x) for x in base[str(idx), k].get("topics", [])])
                     for k in ref
                 }
                 subset.append({"topics": t, "gate": {k: bool(v) for k, v in t.items()}})

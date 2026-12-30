@@ -1,0 +1,746 @@
+{
+  "pilot": {
+    "D2": {
+      "runs": [
+        {
+          "strict": {
+            "tp": 18,
+            "fp": 13,
+            "fn": 21,
+            "p": 0.5806,
+            "r": 0.4615,
+            "f1": 0.5143
+          },
+          "hierarchical": {
+            "tp": 19.5,
+            "fp": 11.5,
+            "fn": 19.5,
+            "p": 0.629,
+            "r": 0.5,
+            "f1": 0.5571
+          },
+          "matched_edges": 3,
+          "possible_edges": [
+            [
+              "devops",
+              "sre",
+              "narrower"
+            ],
+            [
+              "data_science",
+              "business_analytics",
+              "narrower"
+            ],
+            [
+              "devops",
+              "mlops",
+              "narrower"
+            ]
+          ],
+          "known": 37,
+          "total": 70,
+          "it": {
+            "tp": 19,
+            "fp": 0,
+            "fn": 1,
+            "p": 1.0,
+            "r": 0.95,
+            "f1": 0.9744
+          }
+        },
+        {
+          "strict": {
+            "tp": 19,
+            "fp": 12,
+            "fn": 20,
+            "p": 0.6129,
+            "r": 0.4872,
+            "f1": 0.5429
+          },
+          "hierarchical": {
+            "tp": 19.5,
+            "fp": 11.5,
+            "fn": 19.5,
+            "p": 0.629,
+            "r": 0.5,
+            "f1": 0.5571
+          },
+          "matched_edges": 1,
+          "possible_edges": [
+            [
+              "data_science",
+              "business_analytics",
+              "narrower"
+            ]
+          ],
+          "known": 39,
+          "total": 70,
+          "it": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 2,
+            "p": 1.0,
+            "r": 0.9,
+            "f1": 0.9474
+          }
+        }
+      ],
+      "stability": 0.7692,
+      "gate_stability": 0.9615
+    },
+    "summary": {
+      "runs": [
+        {
+          "strict": {
+            "tp": 22,
+            "fp": 49,
+            "fn": 17,
+            "p": 0.3099,
+            "r": 0.5641,
+            "f1": 0.4
+          },
+          "hierarchical": {
+            "tp": 23.5,
+            "fp": 47.5,
+            "fn": 15.5,
+            "p": 0.331,
+            "r": 0.6026,
+            "f1": 0.4273
+          },
+          "matched_edges": 3,
+          "possible_edges": [
+            [
+              "machine_learning",
+              "ai_ml",
+              "broader"
+            ],
+            [
+              "machine_learning",
+              "data_science",
+              "broader"
+            ],
+            [
+              "devops",
+              "sre",
+              "narrower"
+            ],
+            [
+              "machine_learning",
+              "ai_ml",
+              "broader"
+            ]
+          ],
+          "known": 65,
+          "total": 110,
+          "it": {
+            "tp": 20,
+            "fp": 0,
+            "fn": 0,
+            "p": 1.0,
+            "r": 1.0,
+            "f1": 1.0
+          }
+        },
+        {
+          "strict": {
+            "tp": 22,
+            "fp": 55,
+            "fn": 17,
+            "p": 0.2857,
+            "r": 0.5641,
+            "f1": 0.3793
+          },
+          "hierarchical": {
+            "tp": 23.5,
+            "fp": 53.5,
+            "fn": 15.5,
+            "p": 0.3052,
+            "r": 0.6026,
+            "f1": 0.4052
+          },
+          "matched_edges": 3,
+          "possible_edges": [
+            [
+              "machine_learning",
+              "ai_ml",
+              "broader"
+            ],
+            [
+              "devops",
+              "sre",
+              "narrower"
+            ],
+            [
+              "machine_learning",
+              "ai_ml",
+              "broader"
+            ]
+          ],
+          "known": 67,
+          "total": 116,
+          "it": {
+            "tp": 20,
+            "fp": 0,
+            "fn": 0,
+            "p": 1.0,
+            "r": 1.0,
+            "f1": 1.0
+          }
+        }
+      ],
+      "stability": 0.5,
+      "gate_stability": 1.0
+    },
+    "fallback": {
+      "runs": [
+        {
+          "strict": {
+            "tp": 18,
+            "fp": 15,
+            "fn": 21,
+            "p": 0.5455,
+            "r": 0.4615,
+            "f1": 0.5
+          },
+          "hierarchical": {
+            "tp": 19.5,
+            "fp": 13.5,
+            "fn": 19.5,
+            "p": 0.5909,
+            "r": 0.5,
+            "f1": 0.5417
+          },
+          "matched_edges": 3,
+          "possible_edges": [
+            [
+              "devops",
+              "sre",
+              "narrower"
+            ],
+            [
+              "data_science",
+              "business_analytics",
+              "narrower"
+            ],
+            [
+              "devops",
+              "mlops",
+              "narrower"
+            ]
+          ],
+          "known": 37,
+          "total": 72,
+          "it": {
+            "tp": 20,
+            "fp": 0,
+            "fn": 0,
+            "p": 1.0,
+            "r": 1.0,
+            "f1": 1.0
+          }
+        },
+        {
+          "strict": {
+            "tp": 20,
+            "fp": 15,
+            "fn": 19,
+            "p": 0.5714,
+            "r": 0.5128,
+            "f1": 0.5405
+          },
+          "hierarchical": {
+            "tp": 20.5,
+            "fp": 14.5,
+            "fn": 18.5,
+            "p": 0.5857,
+            "r": 0.5256,
+            "f1": 0.5541
+          },
+          "matched_edges": 1,
+          "possible_edges": [
+            [
+              "data_science",
+              "business_analytics",
+              "narrower"
+            ]
+          ],
+          "known": 40,
+          "total": 74,
+          "it": {
+            "tp": 20,
+            "fp": 0,
+            "fn": 0,
+            "p": 1.0,
+            "r": 1.0,
+            "f1": 1.0
+          }
+        }
+      ],
+      "stability": 0.7308,
+      "gate_stability": 1.0
+    },
+    "recovered": [
+      {
+        "devx-1347": [
+          "product",
+          "agile_methods"
+        ]
+      },
+      {
+        "devx-1457": [
+          "cloud",
+          "devops"
+        ],
+        "devx-1347": [
+          "product",
+          "agile_methodology"
+        ]
+      }
+    ]
+  },
+  "real": {
+    "D2": {
+      "runs": [
+        {
+          "strict": {
+            "tp": 37,
+            "fp": 23,
+            "fn": 5,
+            "p": 0.6167,
+            "r": 0.881,
+            "f1": 0.7255
+          },
+          "hierarchical": {
+            "tp": 37.0,
+            "fp": 23.0,
+            "fn": 5.0,
+            "p": 0.6167,
+            "r": 0.881,
+            "f1": 0.7255
+          },
+          "matched_edges": 0,
+          "possible_edges": [],
+          "known": 76,
+          "total": 102,
+          "it": {
+            "tp": 40,
+            "fp": 0,
+            "fn": 0,
+            "p": 1.0,
+            "r": 1.0,
+            "f1": 1.0
+          }
+        },
+        {
+          "strict": {
+            "tp": 37,
+            "fp": 24,
+            "fn": 5,
+            "p": 0.6066,
+            "r": 0.881,
+            "f1": 0.7184
+          },
+          "hierarchical": {
+            "tp": 37.0,
+            "fp": 24.0,
+            "fn": 5.0,
+            "p": 0.6066,
+            "r": 0.881,
+            "f1": 0.7184
+          },
+          "matched_edges": 0,
+          "possible_edges": [],
+          "known": 77,
+          "total": 103,
+          "it": {
+            "tp": 40,
+            "fp": 1,
+            "fn": 0,
+            "p": 0.9756,
+            "r": 1.0,
+            "f1": 0.9877
+          }
+        }
+      ],
+      "stability": 0.8913,
+      "gate_stability": 0.9783
+    },
+    "summary": {
+      "runs": [
+        {
+          "strict": {
+            "tp": 35,
+            "fp": 100,
+            "fn": 7,
+            "p": 0.2593,
+            "r": 0.8333,
+            "f1": 0.3955
+          },
+          "hierarchical": {
+            "tp": 35.0,
+            "fp": 100.0,
+            "fn": 7.0,
+            "p": 0.2593,
+            "r": 0.8333,
+            "f1": 0.3955
+          },
+          "matched_edges": 0,
+          "possible_edges": [],
+          "known": 118,
+          "total": 177,
+          "it": {
+            "tp": 37,
+            "fp": 3,
+            "fn": 3,
+            "p": 0.925,
+            "r": 0.925,
+            "f1": 0.925
+          }
+        },
+        {
+          "strict": {
+            "tp": 34,
+            "fp": 113,
+            "fn": 8,
+            "p": 0.2313,
+            "r": 0.8095,
+            "f1": 0.3598
+          },
+          "hierarchical": {
+            "tp": 34.0,
+            "fp": 113.0,
+            "fn": 8.0,
+            "p": 0.2313,
+            "r": 0.8095,
+            "f1": 0.3598
+          },
+          "matched_edges": 0,
+          "possible_edges": [],
+          "known": 119,
+          "total": 189,
+          "it": {
+            "tp": 37,
+            "fp": 4,
+            "fn": 3,
+            "p": 0.9024,
+            "r": 0.925,
+            "f1": 0.9136
+          }
+        }
+      ],
+      "stability": 0.413,
+      "gate_stability": 0.9783
+    },
+    "fallback": {
+      "runs": [
+        {
+          "strict": {
+            "tp": 37,
+            "fp": 30,
+            "fn": 5,
+            "p": 0.5522,
+            "r": 0.881,
+            "f1": 0.6789
+          },
+          "hierarchical": {
+            "tp": 37.0,
+            "fp": 30.0,
+            "fn": 5.0,
+            "p": 0.5522,
+            "r": 0.881,
+            "f1": 0.6789
+          },
+          "matched_edges": 0,
+          "possible_edges": [],
+          "known": 77,
+          "total": 109,
+          "it": {
+            "tp": 40,
+            "fp": 3,
+            "fn": 0,
+            "p": 0.9302,
+            "r": 1.0,
+            "f1": 0.9639
+          }
+        },
+        {
+          "strict": {
+            "tp": 37,
+            "fp": 34,
+            "fn": 5,
+            "p": 0.5211,
+            "r": 0.881,
+            "f1": 0.6549
+          },
+          "hierarchical": {
+            "tp": 37.0,
+            "fp": 34.0,
+            "fn": 5.0,
+            "p": 0.5211,
+            "r": 0.881,
+            "f1": 0.6549
+          },
+          "matched_edges": 0,
+          "possible_edges": [],
+          "known": 79,
+          "total": 113,
+          "it": {
+            "tp": 40,
+            "fp": 4,
+            "fn": 0,
+            "p": 0.9091,
+            "r": 1.0,
+            "f1": 0.9524
+          }
+        }
+      ],
+      "stability": 0.8261,
+      "gate_stability": 0.9783
+    },
+    "recovered": [
+      {
+        "external9": [
+          "incident_management",
+          "team_practices"
+        ],
+        "ccc44": [
+          "sustainable_it",
+          "data_center_infrastructure"
+        ],
+        "conf16364": [
+          "frontend",
+          "engineering_management",
+          "communities_of_practice"
+        ]
+      },
+      {
+        "external9": [
+          "incident_management",
+          "sre",
+          "team_communication",
+          "estimation"
+        ],
+        "external10": [
+          "theory_of_constraints",
+          "process_optimization",
+          "systems_thinking",
+          "workshop_facilitation"
+        ],
+        "conf16364": [
+          "frontend",
+          "engineering_management"
+        ]
+      }
+    ]
+  },
+  "synthetic": {
+    "D2": {
+      "runs": [
+        {
+          "strict": {
+            "tp": 37,
+            "fp": 4,
+            "fn": 4,
+            "p": 0.9024,
+            "r": 0.9024,
+            "f1": 0.9024
+          },
+          "hierarchical": {
+            "tp": 37.0,
+            "fp": 4.0,
+            "fn": 4.0,
+            "p": 0.9024,
+            "r": 0.9024,
+            "f1": 0.9024
+          },
+          "matched_edges": 0,
+          "possible_edges": [],
+          "known": 57,
+          "total": 82,
+          "it": {
+            "tp": 34,
+            "fp": 0,
+            "fn": 0,
+            "p": 1.0,
+            "r": 1.0,
+            "f1": 1.0
+          }
+        },
+        {
+          "strict": {
+            "tp": 37,
+            "fp": 4,
+            "fn": 4,
+            "p": 0.9024,
+            "r": 0.9024,
+            "f1": 0.9024
+          },
+          "hierarchical": {
+            "tp": 37.0,
+            "fp": 4.0,
+            "fn": 4.0,
+            "p": 0.9024,
+            "r": 0.9024,
+            "f1": 0.9024
+          },
+          "matched_edges": 0,
+          "possible_edges": [],
+          "known": 57,
+          "total": 82,
+          "it": {
+            "tp": 34,
+            "fp": 0,
+            "fn": 0,
+            "p": 1.0,
+            "r": 1.0,
+            "f1": 1.0
+          }
+        }
+      ],
+      "stability": 0.9783,
+      "gate_stability": 1.0
+    },
+    "summary": {
+      "runs": [
+        {
+          "strict": {
+            "tp": 36,
+            "fp": 43,
+            "fn": 5,
+            "p": 0.4557,
+            "r": 0.878,
+            "f1": 0.6
+          },
+          "hierarchical": {
+            "tp": 36.0,
+            "fp": 43.0,
+            "fn": 5.0,
+            "p": 0.4557,
+            "r": 0.878,
+            "f1": 0.6
+          },
+          "matched_edges": 0,
+          "possible_edges": [],
+          "known": 77,
+          "total": 120,
+          "it": {
+            "tp": 34,
+            "fp": 0,
+            "fn": 0,
+            "p": 1.0,
+            "r": 1.0,
+            "f1": 1.0
+          }
+        },
+        {
+          "strict": {
+            "tp": 34,
+            "fp": 44,
+            "fn": 7,
+            "p": 0.4359,
+            "r": 0.8293,
+            "f1": 0.5714
+          },
+          "hierarchical": {
+            "tp": 34.5,
+            "fp": 43.5,
+            "fn": 6.5,
+            "p": 0.4423,
+            "r": 0.8415,
+            "f1": 0.5798
+          },
+          "matched_edges": 1,
+          "possible_edges": [
+            [
+              "frontend",
+              "web_development",
+              "broader"
+            ]
+          ],
+          "known": 81,
+          "total": 119,
+          "it": {
+            "tp": 34,
+            "fp": 0,
+            "fn": 0,
+            "p": 1.0,
+            "r": 1.0,
+            "f1": 1.0
+          }
+        }
+      ],
+      "stability": 0.7609,
+      "gate_stability": 1.0
+    },
+    "fallback": {
+      "runs": [
+        {
+          "strict": {
+            "tp": 37,
+            "fp": 4,
+            "fn": 4,
+            "p": 0.9024,
+            "r": 0.9024,
+            "f1": 0.9024
+          },
+          "hierarchical": {
+            "tp": 37.0,
+            "fp": 4.0,
+            "fn": 4.0,
+            "p": 0.9024,
+            "r": 0.9024,
+            "f1": 0.9024
+          },
+          "matched_edges": 0,
+          "possible_edges": [],
+          "known": 57,
+          "total": 82,
+          "it": {
+            "tp": 34,
+            "fp": 0,
+            "fn": 0,
+            "p": 1.0,
+            "r": 1.0,
+            "f1": 1.0
+          }
+        },
+        {
+          "strict": {
+            "tp": 37,
+            "fp": 4,
+            "fn": 4,
+            "p": 0.9024,
+            "r": 0.9024,
+            "f1": 0.9024
+          },
+          "hierarchical": {
+            "tp": 37.0,
+            "fp": 4.0,
+            "fn": 4.0,
+            "p": 0.9024,
+            "r": 0.9024,
+            "f1": 0.9024
+          },
+          "matched_edges": 0,
+          "possible_edges": [],
+          "known": 57,
+          "total": 82,
+          "it": {
+            "tp": 34,
+            "fp": 0,
+            "fn": 0,
+            "p": 1.0,
+            "r": 1.0,
+            "f1": 1.0
+          }
+        }
+      ],
+      "stability": 0.9783,
+      "gate_stability": 1.0
+    },
+    "recovered": [
+      {},
+      {}
+    ]
+  }
+}
