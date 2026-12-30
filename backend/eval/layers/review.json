@@ -1,0 +1,359 @@
+{
+  "13": {
+    "it": 1,
+    "subject": [
+      "1",
+      "2",
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "root": [
+      "build",
+      "people",
+      "product",
+      "quality"
+    ],
+    "leaf": [
+      "automation",
+      "coding",
+      "design",
+      "interface",
+      "strategy",
+      "team",
+      "verification"
+    ],
+    "unsupported": 0,
+    "contradiction": false,
+    "unquoted_tools": 0
+  },
+  "3": {
+    "it": 0,
+    "subject": [],
+    "root": [],
+    "leaf": [],
+    "unsupported": 0,
+    "contradiction": false,
+    "unquoted_tools": 0
+  },
+  "5": {
+    "it": 1,
+    "subject": [
+      "1",
+      "a",
+      "b",
+      "c"
+    ],
+    "root": [
+      "build",
+      "run"
+    ],
+    "leaf": [
+      "client",
+      "delivery",
+      "design",
+      "platform"
+    ],
+    "unsupported": 0,
+    "contradiction": false,
+    "unquoted_tools": 0
+  },
+  "12": {
+    "it": 1,
+    "subject": [
+      "1",
+      "a"
+    ],
+    "root": [
+      "build",
+      "data"
+    ],
+    "leaf": [
+      "client",
+      "design",
+      "pipeline",
+      "server",
+      "storage"
+    ],
+    "unsupported": 0,
+    "contradiction": false,
+    "unquoted_tools": 0
+  },
+  "19": {
+    "it": 1,
+    "subject": [
+      "1"
+    ],
+    "root": [
+      "quality",
+      "run",
+      "security"
+    ],
+    "leaf": [
+      "automation",
+      "platform",
+      "response",
+      "verification"
+    ],
+    "unsupported": 0,
+    "contradiction": false,
+    "unquoted_tools": 0
+  },
+  "2": {
+    "it": 0,
+    "subject": [],
+    "root": [],
+    "leaf": [],
+    "unsupported": 0,
+    "contradiction": false,
+    "unquoted_tools": 0
+  },
+  "8": {
+    "it": 1,
+    "subject": [
+      "1",
+      "a",
+      "b"
+    ],
+    "root": [
+      "data",
+      "quality"
+    ],
+    "leaf": [
+      "automation",
+      "learning",
+      "verification"
+    ],
+    "unsupported": 0,
+    "contradiction": false,
+    "unquoted_tools": 0
+  },
+  "9": {
+    "it": 1,
+    "subject": [
+      "1"
+    ],
+    "root": [
+      "quality"
+    ],
+    "leaf": [
+      "process"
+    ],
+    "unsupported": 0,
+    "contradiction": false,
+    "unquoted_tools": 0
+  },
+  "6": {
+    "it": 1,
+    "subject": [
+      "1"
+    ],
+    "root": [
+      "people"
+    ],
+    "leaf": [
+      "career",
+      "team"
+    ],
+    "unsupported": 0,
+    "contradiction": false,
+    "unquoted_tools": 0
+  },
+  "16": {
+    "it": 1,
+    "subject": [
+      "1",
+      "2",
+      "a"
+    ],
+    "root": [
+      "build",
+      "people",
+      "quality"
+    ],
+    "leaf": [
+      "automation",
+      "career",
+      "coding",
+      "team"
+    ],
+    "unsupported": 0,
+    "contradiction": false,
+    "unquoted_tools": 0
+  },
+  "1": {
+    "it": 0,
+    "subject": [],
+    "root": [],
+    "leaf": [],
+    "unsupported": 0,
+    "contradiction": false,
+    "unquoted_tools": 0
+  },
+  "7": {
+    "it": 1,
+    "subject": [
+      "a",
+      "x"
+    ],
+    "root": [
+      "people"
+    ],
+    "leaf": [
+      "career",
+      "community",
+      "team"
+    ],
+    "unsupported": 0,
+    "contradiction": false,
+    "unquoted_tools": 0
+  },
+  "20": {
+    "it": 0,
+    "subject": [],
+    "root": [],
+    "leaf": [],
+    "unsupported": 0,
+    "contradiction": false,
+    "unquoted_tools": 0
+  },
+  "10": {
+    "it": 0,
+    "subject": [],
+    "root": [],
+    "leaf": [],
+    "unsupported": 0,
+    "contradiction": false,
+    "unquoted_tools": 0
+  },
+  "21": {
+    "it": 0,
+    "subject": [],
+    "root": [],
+    "leaf": [],
+    "unsupported": 0,
+    "contradiction": false,
+    "unquoted_tools": 0
+  },
+  "15": {
+    "it": 0,
+    "subject": [],
+    "root": [],
+    "leaf": [],
+    "unsupported": 0,
+    "contradiction": false,
+    "unquoted_tools": 0
+  },
+  "18": {
+    "it": 1,
+    "subject": [
+      "1"
+    ],
+    "root": [
+      "run"
+    ],
+    "leaf": [
+      "operations"
+    ],
+    "unsupported": 0,
+    "contradiction": false,
+    "unquoted_tools": 0
+  },
+  "14": {
+    "it": 0,
+    "subject": [],
+    "root": [],
+    "leaf": [],
+    "unsupported": 0,
+    "contradiction": false,
+    "unquoted_tools": 0
+  },
+  "22": {
+    "it": 1,
+    "subject": [
+      "1",
+      "2"
+    ],
+    "root": [
+      "build",
+      "quality"
+    ],
+    "leaf": [
+      "automation",
+      "interface",
+      "verification"
+    ],
+    "unsupported": 0,
+    "contradiction": false,
+    "unquoted_tools": 0
+  },
+  "11": {
+    "it": 1,
+    "subject": [
+      "1"
+    ],
+    "root": [
+      "data"
+    ],
+    "leaf": [
+      "pipeline",
+      "storage"
+    ],
+    "unsupported": 0,
+    "contradiction": false,
+    "unquoted_tools": 0
+  },
+  "23": {
+    "it": 1,
+    "subject": [
+      "1"
+    ],
+    "root": [
+      "people"
+    ],
+    "leaf": [
+      "career",
+      "team"
+    ],
+    "unsupported": 0,
+    "contradiction": false,
+    "unquoted_tools": 0
+  },
+  "4": {
+    "it": 0,
+    "subject": [],
+    "root": [],
+    "leaf": [],
+    "unsupported": 0,
+    "contradiction": false,
+    "unquoted_tools": 0
+  },
+  "17": {
+    "it": 1,
+    "subject": [
+      "1",
+      "2"
+    ],
+    "root": [
+      "data",
+      "security"
+    ],
+    "leaf": [
+      "protection",
+      "storage"
+    ],
+    "unsupported": 0,
+    "contradiction": false,
+    "unquoted_tools": 0
+  },
+  "24": {
+    "it": 0,
+    "subject": [],
+    "root": [],
+    "leaf": [],
+    "unsupported": 0,
+    "contradiction": false,
+    "unquoted_tools": 0
+  }
+}

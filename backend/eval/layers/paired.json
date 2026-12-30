@@ -1,0 +1,166 @@
+{
+  "primary": {
+    "flash_d2 to flash_layers": {
+      "it": {
+        "delta_pp": -5.23,
+        "n": 5000,
+        "interval": [
+          -28.89,
+          15.65
+        ]
+      },
+      "root": {
+        "delta_pp": -6.82,
+        "n": 5000,
+        "interval": [
+          -37.5,
+          21.67
+        ]
+      }
+    },
+    "pro_d2 to pro_layers": {
+      "it": {
+        "delta_pp": -1.39,
+        "n": 5000,
+        "interval": [
+          -28.57,
+          26.32
+        ]
+      },
+      "root": {
+        "delta_pp": 0.86,
+        "n": 5000,
+        "interval": [
+          -28.31,
+          27.07
+        ]
+      }
+    },
+    "flash_layers to pro_layers": {
+      "it": {
+        "delta_pp": -1.39,
+        "n": 5000,
+        "interval": [
+          -20.81,
+          15.79
+        ]
+      },
+      "root": {
+        "delta_pp": 0.86,
+        "n": 5000,
+        "interval": [
+          -13.44,
+          12.25
+        ]
+      },
+      "subject": {
+        "delta_pp": -8.6,
+        "n": 5000,
+        "interval": [
+          -24.4,
+          8.96
+        ]
+      }
+    },
+    "flash_d2 to pro_d2": {
+      "it": {
+        "delta_pp": -5.23,
+        "n": 5000,
+        "interval": [
+          -19.48,
+          0.0
+        ]
+      },
+      "root": {
+        "delta_pp": -6.82,
+        "n": 5000,
+        "interval": [
+          -24.12,
+          9.94
+        ]
+      }
+    }
+  },
+  "second": {
+    "flash_d2 to flash_layers": {
+      "it": {
+        "delta_pp": 17.65,
+        "n": 5000,
+        "interval": [
+          0.0,
+          42.86
+        ]
+      },
+      "root": {
+        "delta_pp": 37.59,
+        "n": 5000,
+        "interval": [
+          20.09,
+          56.37
+        ]
+      }
+    },
+    "pro_d2 to pro_layers": {
+      "it": {
+        "delta_pp": 9.72,
+        "n": 5000,
+        "interval": [
+          -14.74,
+          36.84
+        ]
+      },
+      "root": {
+        "delta_pp": 32.38,
+        "n": 5000,
+        "interval": [
+          11.58,
+          47.25
+        ]
+      }
+    },
+    "flash_layers to pro_layers": {
+      "it": {
+        "delta_pp": -12.5,
+        "n": 5000,
+        "interval": [
+          -33.33,
+          0.0
+        ]
+      },
+      "root": {
+        "delta_pp": -9.02,
+        "n": 5000,
+        "interval": [
+          -21.95,
+          -2.21
+        ]
+      },
+      "subject": {
+        "delta_pp": -7.8,
+        "n": 5000,
+        "interval": [
+          -28.99,
+          6.86
+        ]
+      }
+    },
+    "flash_d2 to pro_d2": {
+      "it": {
+        "delta_pp": -4.58,
+        "n": 5000,
+        "interval": [
+          -16.48,
+          0.0
+        ]
+      },
+      "root": {
+        "delta_pp": -3.81,
+        "n": 5000,
+        "interval": [
+          -18.18,
+          11.0
+        ]
+      }
+    }
+  }
+}

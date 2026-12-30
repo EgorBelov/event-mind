@@ -1,0 +1,390 @@
+{
+  "3": {
+    "different": [
+      "it",
+      "subject",
+      "root",
+      "leaf"
+    ],
+    "primary": {
+      "it": 1,
+      "subject": [
+        "1"
+      ],
+      "root": [
+        "build"
+      ],
+      "leaf": [
+        "client"
+      ]
+    },
+    "second": {
+      "it": 0,
+      "subject": [],
+      "root": [],
+      "leaf": [],
+      "unsupported": 0,
+      "contradiction": false,
+      "unquoted_tools": 0
+    }
+  },
+  "5": {
+    "different": [
+      "subject",
+      "root",
+      "leaf"
+    ],
+    "primary": {
+      "it": 1,
+      "subject": [
+        "1"
+      ],
+      "root": [
+        "build"
+      ],
+      "leaf": [
+        "client"
+      ]
+    },
+    "second": {
+      "it": 1,
+      "subject": [
+        "1",
+        "a",
+        "b",
+        "c"
+      ],
+      "root": [
+        "build",
+        "run"
+      ],
+      "leaf": [
+        "client",
+        "delivery",
+        "design",
+        "platform"
+      ],
+      "unsupported": 0,
+      "contradiction": false,
+      "unquoted_tools": 0
+    }
+  },
+  "7": {
+    "different": [
+      "it",
+      "subject",
+      "root",
+      "leaf"
+    ],
+    "primary": {
+      "it": 0,
+      "subject": [],
+      "root": [],
+      "leaf": []
+    },
+    "second": {
+      "it": 1,
+      "subject": [
+        "a",
+        "x"
+      ],
+      "root": [
+        "people"
+      ],
+      "leaf": [
+        "career",
+        "community",
+        "team"
+      ],
+      "unsupported": 0,
+      "contradiction": false,
+      "unquoted_tools": 0
+    }
+  },
+  "8": {
+    "different": [
+      "subject",
+      "leaf"
+    ],
+    "primary": {
+      "it": 1,
+      "subject": [
+        "1"
+      ],
+      "root": [
+        "data",
+        "quality"
+      ],
+      "leaf": [
+        "learning",
+        "verification"
+      ]
+    },
+    "second": {
+      "it": 1,
+      "subject": [
+        "1",
+        "a",
+        "b"
+      ],
+      "root": [
+        "data",
+        "quality"
+      ],
+      "leaf": [
+        "automation",
+        "learning",
+        "verification"
+      ],
+      "unsupported": 0,
+      "contradiction": false,
+      "unquoted_tools": 0
+    }
+  },
+  "11": {
+    "different": [
+      "leaf"
+    ],
+    "primary": {
+      "it": 1,
+      "subject": [
+        "1"
+      ],
+      "root": [
+        "data"
+      ],
+      "leaf": [
+        "pipeline"
+      ]
+    },
+    "second": {
+      "it": 1,
+      "subject": [
+        "1"
+      ],
+      "root": [
+        "data"
+      ],
+      "leaf": [
+        "pipeline",
+        "storage"
+      ],
+      "unsupported": 0,
+      "contradiction": false,
+      "unquoted_tools": 0
+    }
+  },
+  "12": {
+    "different": [
+      "subject",
+      "leaf"
+    ],
+    "primary": {
+      "it": 1,
+      "subject": [
+        "1"
+      ],
+      "root": [
+        "build",
+        "data"
+      ],
+      "leaf": [
+        "client",
+        "storage"
+      ]
+    },
+    "second": {
+      "it": 1,
+      "subject": [
+        "1",
+        "a"
+      ],
+      "root": [
+        "build",
+        "data"
+      ],
+      "leaf": [
+        "client",
+        "design",
+        "pipeline",
+        "server",
+        "storage"
+      ],
+      "unsupported": 0,
+      "contradiction": false,
+      "unquoted_tools": 0
+    }
+  },
+  "13": {
+    "different": [
+      "subject",
+      "root",
+      "leaf"
+    ],
+    "primary": {
+      "it": 1,
+      "subject": [
+        "1",
+        "2"
+      ],
+      "root": [
+        "build"
+      ],
+      "leaf": [
+        "design"
+      ]
+    },
+    "second": {
+      "it": 1,
+      "subject": [
+        "1",
+        "2",
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "root": [
+        "build",
+        "people",
+        "product",
+        "quality"
+      ],
+      "leaf": [
+        "automation",
+        "coding",
+        "design",
+        "interface",
+        "strategy",
+        "team",
+        "verification"
+      ],
+      "unsupported": 0,
+      "contradiction": false,
+      "unquoted_tools": 0
+    }
+  },
+  "16": {
+    "different": [
+      "subject",
+      "root",
+      "leaf"
+    ],
+    "primary": {
+      "it": 1,
+      "subject": [
+        "1",
+        "2"
+      ],
+      "root": [
+        "build",
+        "people"
+      ],
+      "leaf": [
+        "coding",
+        "team"
+      ]
+    },
+    "second": {
+      "it": 1,
+      "subject": [
+        "1",
+        "2",
+        "a"
+      ],
+      "root": [
+        "build",
+        "people",
+        "quality"
+      ],
+      "leaf": [
+        "automation",
+        "career",
+        "coding",
+        "team"
+      ],
+      "unsupported": 0,
+      "contradiction": false,
+      "unquoted_tools": 0
+    }
+  },
+  "19": {
+    "different": [
+      "root",
+      "leaf"
+    ],
+    "primary": {
+      "it": 1,
+      "subject": [
+        "1"
+      ],
+      "root": [
+        "quality",
+        "security"
+      ],
+      "leaf": [
+        "automation",
+        "protection"
+      ]
+    },
+    "second": {
+      "it": 1,
+      "subject": [
+        "1"
+      ],
+      "root": [
+        "quality",
+        "run",
+        "security"
+      ],
+      "leaf": [
+        "automation",
+        "platform",
+        "response",
+        "verification"
+      ],
+      "unsupported": 0,
+      "contradiction": false,
+      "unquoted_tools": 0
+    }
+  },
+  "22": {
+    "different": [
+      "leaf"
+    ],
+    "primary": {
+      "it": 1,
+      "subject": [
+        "1",
+        "2"
+      ],
+      "root": [
+        "build",
+        "quality"
+      ],
+      "leaf": [
+        "automation",
+        "interface"
+      ]
+    },
+    "second": {
+      "it": 1,
+      "subject": [
+        "1",
+        "2"
+      ],
+      "root": [
+        "build",
+        "quality"
+      ],
+      "leaf": [
+        "automation",
+        "interface",
+        "verification"
+      ],
+      "unsupported": 0,
+      "contradiction": false,
+      "unquoted_tools": 0
+    }
+  }
+}

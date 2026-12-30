@@ -51,3 +51,13 @@ def test_metric_does_not_exclude_empty_or_unknown():
     result = compare(["a", "b"], ref, [ref, wrong], ["root"])["root"]
     assert result["stable"] == 0
     assert result["runs"][1]["fp"] == result["runs"][1]["fn"] == 1
+
+
+def test_published_comparison_replays_without_source_text_or_keys():
+    from eval.layers.sample import ROOT
+    from eval.layers.table import table
+
+    assert table() == (ROOT / "results.md").read_text()
+    cost = json.loads((ROOT / "cost.json").read_text())
+    assert len(cost) == 216 and sum(r["micro"] for r in cost.values()) <= run.LIMIT
+    assert all(r["status"] == "ok" for r in cost.values())
