@@ -16,6 +16,7 @@ from eventmind.application.ports.recommender import (
 )
 from eventmind.application.ports.security import Clock
 from eventmind.application.recommender.config import RecommenderConfig
+from eventmind.application.recommender.meaning import relevance
 from eventmind.application.recommender.ranker import HybridRanker, ScoredEvent
 from eventmind.application.recommender.snapshots import Decision, read_feed, save_decisions
 from eventmind.domain.events.availability import Availability
@@ -152,6 +153,7 @@ class GetRecommendations:
         self._weights = weights
         # Один ключ на аккаунт сохраняет единый сброс по всем каналам.
         self._policy = {
+            "semantic": config.encoder_version if config.semantic_profile else None,
             "retrieval": "mixed-v3",
             "decisions": 3,
             "strategy": ranker.strategy,
@@ -221,8 +223,15 @@ class GetRecommendations:
                 for eid, parts in list(matches.items())[:self._config.result_limit]
             ]
         else:
+            pool = list(features.values())
+            if (self._config.semantic_profile and self._ranker.strategy == "hybrid"
+                    and context.embedding and any(context.embedding)):
+                for feature in pool:
+                    feature.semantic = relevance(
+                        context.embedding, by_id[feature.id], self._config.encoder_version
+                    )
             ranked = self._ranker.rank(
-                context, list(features.values()), stats, now=now, limit=self._config.result_limit,
+                context, pool, stats, now=now, limit=self._config.result_limit,
             )
         feed_id = secrets.token_hex(12)
         items = []

@@ -13,7 +13,7 @@ import re
 from dataclasses import dataclass, field
 
 from eventmind.application.ingestion.schedule import parse_schedule
-from eventmind.application.ingestion.schemas import NormalizedEvent
+from eventmind.application.ingestion.schemas import NormalizedEvent, ProfiledEvent, Subject
 from eventmind.application.ports.llm import LLMGateway, LLMMessage
 from eventmind.domain.events.taxonomy import (
     SEED_CITY_LABELS,
@@ -61,6 +61,8 @@ class NormalizedResult:
     summary: str = ""
     llm_provider: str = ""
     prompt_version: str = ""
+    subjects: list[Subject] = field(default_factory=list)
+    context: list[str] = field(default_factory=list)
     semantic_topics: list[str] = field(default_factory=list)
 
 
@@ -273,17 +275,28 @@ def canonical(topics: list[str]) -> list[str]:
     return list(dict.fromkeys("qa" if t == "testing" else t for t in topics))
 
 
+_PROFILE = """
+Дополнительно заполни subjects для самостоятельных задач программы. subject — конкретный
+предмет и применимый результат по-русски, quote — непрерывная дословная цитата из
+названия или описания, direction — общее направление этой задачи своими словами.
+context — сопутствующие области, которые служат примером или фоном. Инструменты
+храни отдельно в tech_stack. Не приписывай изучение инструмента по факту его применения.
+Если нет подтверждения, оставь список пустым. Правила допуска остаются в силе.
+"""
+
+
 class EventNormalizer:
     """Нормализатор одного события через LLMGateway.structured_output."""
 
-    def __init__(self, llm: LLMGateway) -> None:
+    def __init__(self, llm: LLMGateway, *, semantic: bool = False) -> None:
+        self._semantic = semantic
         self._llm = llm
 
     async def normalize(
         self, *, title: str, raw_description: str, source_url: str | None
     ) -> NormalizedResult:
         messages = [
-            LLMMessage(role="system", content=_SYSTEM_PROMPT),
+            LLMMessage(role="system", content=_SYSTEM_PROMPT + (_PROFILE if self._semantic else "")),
             LLMMessage(
                 role="user",
                 content=_USER_PROMPT.format(
@@ -295,7 +308,7 @@ class EventNormalizer:
         ]
         # извлечение — детерминированно: температура 0
         extracted = await self._llm.structured_output_result(
-            messages, NormalizedEvent, temperature=0.0
+            messages, ProfiledEvent if self._semantic else NormalizedEvent, temperature=0.0
         )
         result = postprocess(
             extracted.value, source=f"{title[:500]}\n{raw_description[:_RAW_MAX_LEN]}"
@@ -304,6 +317,14 @@ class EventNormalizer:
             result.topics = result.semantic_topics.copy()
         result.llm_provider = extracted.provider
         result.prompt_version = PROMPT_VERSION
+        if self._semantic and isinstance(extracted.value, ProfiledEvent):
+            result.prompt_version += "-h1"
+            result.subjects = [
+                s for s in extracted.value.subjects
+                if s.subject.strip() and s.quote.strip() and
+                (s.quote in title[:500] or s.quote in raw_description[:_RAW_MAX_LEN])
+            ]
+            result.context = extracted.value.context
         return result
 
 

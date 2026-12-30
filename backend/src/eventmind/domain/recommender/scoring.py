@@ -40,6 +40,7 @@ class EventFeatures:
     start_at: datetime | None = None
     embedding: list[float] | None = None
     series_slug: str | None = None
+    semantic: float | None = None
     tech_stack: list[str] = field(default_factory=list)
 
 

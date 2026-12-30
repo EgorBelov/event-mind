@@ -19,6 +19,7 @@ from eventmind.application.ports.embedding import EmbeddingProvider
 from eventmind.application.ports.events import EventsUnitOfWork, EventsUnitOfWorkFactory
 from eventmind.application.ports.queue import TaskQueue
 from eventmind.application.ports.sources import EventSource
+from eventmind.application.recommender.meaning import build_meaning
 from eventmind.domain.events.dedup import judge_duplicate
 from eventmind.domain.events.entities import Event, RawEvent
 from eventmind.domain.events.series import compute_series_slug
@@ -252,6 +253,14 @@ class NormalizeRawEvents:
             llm_provider=normalized.llm_provider or None,
             prompt_version=normalized.prompt_version or None,
         )
+        if normalized.prompt_version.endswith("-h1"):
+            try:
+                profile = await build_meaning(
+                    self._embedding, raw.title, raw.raw_description, normalized
+                )
+                event.meaning = profile.model_dump()
+            except Exception as exc:
+                _logger.warning("event_profile_unavailable", error=type(exc).__name__)
         await uow.events.add(event, list(topic_ids.values()))
         raw.mark_normalized()
         await uow.raw_events.update(raw)

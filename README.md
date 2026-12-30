@@ -63,7 +63,7 @@ ARCHITECTURE.md   AGENTS.md   Makefile   .env.example
 | БД | PostgreSQL 16 + **pgvector** (HNSW), SQLAlchemy 2.0 async + asyncpg, Alembic |
 | Очередь/кэш | **arq** + Redis (очередь, кэш, локи, rate-limit) |
 | Auth | argon2-cffi, PyJWT (httpOnly-cookie), Google OAuth (tokeninfo) |
-| LLM | GigaChat (Cloud.ru) или DeepSeek через langchain-openai |
+| LLM | DeepSeek V4 Flash через langchain-openai |
 | Эмбеддинги | sentence-transformers MiniLM-384 (extra `ml`, ленивый импорт) |
 | Email | aiosmtplib + Jinja2 (Mailhog dev / Yandex·Mail.ru prod) |
 | Источники | beautifulsoup4 / lxml / feedparser |
@@ -334,19 +334,19 @@ Telegram-бот поднимается вместе со стеком, если 
 Переменные окружения процесса имеют приоритет.
 
 ```dotenv
-LLM_PROVIDER=gigachat
+LLM_PROVIDER=deepseek
+RECO_SEMANTIC_PROFILE=false
 GIGACHAT_API_KEY=
 GIGACHAT_MODEL=GigaChat/GigaChat-4-708B-A41
 DEEPSEEK_API_KEY=
 DEEPSEEK_MODEL=deepseek-v4-flash
 ```
 
-Укажите ключ Cloud.ru для GigaChat и ключ официального API DeepSeek для DeepSeek.
-Для смены сервиса измените только `LLM_PROVIDER` на `deepseek` или `gigachat`.
+Для API и обработчика заданий используйте только DeepSeek V4 Flash. GigaChat оставлен для отдельных сравнительных тестов. Перед обновлением примените миграцию 0016. [Экспериментальная лента](docs/HYBRID.md) по умолчанию отключена.
 После изменения из корня выполните
 `docker compose -f deploy/docker-compose.yml up -d --force-recreate api worker`.
 При первом переходе на новую версию добавьте `--build`.
-По умолчанию выбран GigaChat. При пустом ключе выбранного сервиса LLM отключена,
+По умолчанию выбран DeepSeek Flash. При пустом ключе выбранного сервиса LLM отключена,
 при неизвестном провайдере настройки не пройдут валидацию.
 Автоматической передачи запросов второму сервису нет. Для DeepSeek V4
 режим рассуждений отключён для совместимости истории вызовов инструментов.

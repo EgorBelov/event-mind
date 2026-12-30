@@ -143,6 +143,7 @@ class SqlAlchemyEventRepository:
             hype_score=event.hype_score,
             series_slug=event.series_slug,
             embedding=event.embedding,
+            meaning=event.meaning,
             llm_provider=event.llm_provider,
             prompt_version=event.prompt_version,
         )

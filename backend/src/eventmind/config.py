@@ -65,9 +65,9 @@ class Settings(BaseSettings):
     # ── Google OAuth (M6): вход через Google ─────────────────────────────
     google_oauth_client_id: str = ""
 
-    llm_provider: Literal["gigachat", "deepseek"] = "gigachat"
+    llm_provider: Literal["gigachat", "deepseek"] = "deepseek"
     deepseek_api_key: SecretStr = SecretStr("")
-    deepseek_model: str = "deepseek-v4-flash"
+    deepseek_model: Literal["deepseek-v4-flash"] = "deepseek-v4-flash"
     gigachat_api_key: SecretStr = SecretStr("")
     gigachat_model: str = "GigaChat/GigaChat-4-708B-A41"
     llm_temperature: float = 0.5
@@ -105,6 +105,7 @@ class Settings(BaseSettings):
     dedup_llm_arbiter: bool = True
 
     # ── рекомендер (M4) ──────────────────────────────────────────────────
+    reco_semantic_profile: bool = False
     reco_strategy: RankingStrategy = "hybrid"
     reco_candidate_limit: int = 100
     reco_result_limit: int = 20

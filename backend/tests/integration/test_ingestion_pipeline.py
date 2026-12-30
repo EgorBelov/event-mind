@@ -200,3 +200,45 @@ async def test_incomplete_preserves_analysis_without_publication(
     async with session_factory() as session:
         raw = (await session.execute(select(RawEventModel))).scalars().one()
         assert raw.status == "incomplete" and raw.semantic_topics == ["qa"]
+
+
+async def test_profile_roundtrip(session_factory: async_sessionmaker) -> None:
+    from datetime import UTC, datetime
+
+    from eventmind.application.ingestion.normalizer import EventNormalizer
+    from eventmind.application.ingestion.schemas import ProfiledEvent, Subject
+    from eventmind.application.ports.llm import StructuredResult
+    from eventmind.application.recommender.meaning import relevance
+    from eventmind.infrastructure.recommender.candidate_generator import PgvectorCandidateGenerator
+
+    class Gateway:
+        calls = 0
+
+        async def structured_output_result(self, messages, schema, **kwargs):
+            self.calls += 1
+            assert schema is ProfiledEvent
+            return StructuredResult(ProfiledEvent(
+                topics=["build"], event_type="meetup", format="online", date="2033-01-10",
+                subjects=[Subject(subject="проверка", quote="проверка", direction="методы")],
+                tech_stack=["Demo"],
+            ), "fixture")
+
+    gateway = Gateway()
+    await LoadSource(_factory(session_factory), FakeQueue()).execute(FakeSource([
+        RawEventDraft(title="Семинар", raw_description="проверка 2033-01-10", source_url="http://e/h")
+    ]))
+    normalizer = EventNormalizer(gateway, semantic=True)  # type: ignore[arg-type]
+    result = await NormalizeRawEvents(
+        _factory(session_factory), normalizer, FakeEmbedding(), CONFIG
+    ).execute()
+    assert result.events_created == 1
+    candidates = PgvectorCandidateGenerator(session_factory)
+    for excluded in [(), ("demo",), ("build",)]:
+        rows = await candidates.generate(user_embedding=[0.1]*384, city=None, limit=10,
+            now=datetime(2032,1,1,tzinfo=UTC),excluded_topics=excluded)
+        if excluded:
+            assert not rows
+        else:
+            assert relevance([0.1]*384, rows[0], "fake") == pytest.approx(1)
+            assert relevance([0.1]*384, rows[0], "other") is None
+    assert gateway.calls == 1

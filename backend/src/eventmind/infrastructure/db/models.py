@@ -161,6 +161,7 @@ class EventModel(Base):
     target_audience: Mapped[str | None] = mapped_column(String(255), nullable=True)
     source_url: Mapped[str | None] = mapped_column(String(1024), nullable=True, unique=True)
     summary: Mapped[str | None] = mapped_column(Text, nullable=True)
+    meaning: Mapped[dict[str, object] | None] = mapped_column(JSONB(none_as_null=True))
     tech_stack: Mapped[list[str]] = mapped_column(JSONB, nullable=False, default=list)
     seniority: Mapped[str | None] = mapped_column(String(16), nullable=True)
     quality_score: Mapped[int | None] = mapped_column(Integer, nullable=True)

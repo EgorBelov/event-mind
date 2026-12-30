@@ -171,6 +171,8 @@ def _build_resources(settings: Settings) -> dict[str, Any]:
         },
     )
 
+    if settings.llm_provider != "deepseek":
+        raise ValueError("GigaChat доступен только для сравнительной проверки")
     llm = create_llm_chain(settings)
     embedding = SentenceTransformerEmbeddingProvider(
         model_name=settings.embedding_model_name,
@@ -207,6 +209,8 @@ def _build_resources(settings: Settings) -> dict[str, Any]:
         cache,
         clock,
         RecommenderConfig(
+            semantic_profile=settings.reco_semantic_profile,
+            encoder_version=settings.embedding_model_name,
             candidate_limit=settings.reco_candidate_limit,
             result_limit=settings.reco_result_limit,
             cache_ttl_seconds=settings.reco_cache_ttl_seconds,
@@ -243,7 +247,7 @@ def _build_resources(settings: Settings) -> dict[str, Any]:
         "ingestion_config": ingestion_config,
         "normalize": NormalizeRawEvents(
             events_uow_factory,
-            EventNormalizer(llm),
+            EventNormalizer(llm, semantic=settings.reco_semantic_profile),
             embedding,
             ingestion_config,
             DuplicateArbiter(llm) if settings.dedup_llm_arbiter else None,

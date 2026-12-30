@@ -47,6 +47,7 @@ def event_model_to_entity(m: EventModel, topics: list[str]) -> Event:
         series_slug=m.series_slug,
         embedding=list(m.embedding) if m.embedding is not None else None,
         topics=topics,
+        meaning=m.meaning,
         created_at=m.created_at,
     )
 

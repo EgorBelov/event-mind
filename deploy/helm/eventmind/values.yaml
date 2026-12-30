@@ -30,7 +30,7 @@ config:
   smtpUseTls: "true"
   smtpUseSsl: "false"
   emailFrom: "EventMind <noreply@eventmind.example.com>"
-  llmProvider: "gigachat"
+  llmProvider: "deepseek"
   deepseekModel: "deepseek-v4-flash"
   gigachatModel: "GigaChat/GigaChat-4-708B-A41"
   ingestScheduleHours: "0,6,12,18"  # cron загрузки источников (UTC); пусто — выключено

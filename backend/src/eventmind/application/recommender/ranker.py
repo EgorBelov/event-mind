@@ -84,7 +84,10 @@ class HybridRanker:
             return out
 
         safe("rule", lambda: rule_score(user, event) * w.rule)
-        safe("cosine", lambda: cosine_similarity(user.embedding, event.embedding) * w.cosine)
+        if event.semantic is None:
+            safe("cosine", lambda: cosine_similarity(user.embedding, event.embedding) * w.cosine)
+        else:
+            out["semantic"] = event.semantic * w.cosine
         # Cold-start: у пользователя нет ни одной topic-статы → Thompson сэмплил бы
         # Beta(1,1) (равномерный шум) на каждое событие и с весом bayesian заглушал
         # бы сигнал quality/freshness, делая выдачу случайной. Пока статов нет —
@@ -108,6 +111,10 @@ class HybridRanker:
             )
             * w.freshness,
         )
+        if event.semantic is not None:
+            for name in out:
+                if name != "semantic":
+                    out[name] *= 0.1
         return out
 
     def explain(
@@ -131,6 +138,8 @@ class HybridRanker:
         scored: list[ScoredEvent] = []
         by_features: dict[int, EventFeatures] = {}
         for ev in events:
+            if self.strategy == "hybrid" and ev.semantic is not None and ev.semantic < 0.30:
+                continue
             breakdown = self._breakdown(user, ev, stats, now=now, rng=rng)
             scored.append(
                 ScoredEvent(event_id=ev.id, score=sum(breakdown.values()), breakdown=breakdown)

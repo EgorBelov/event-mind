@@ -86,6 +86,7 @@ class Event:
     # провенанс извлечения: какой LLM-провайдер и какая версия промпта
     llm_provider: str | None = None
     prompt_version: str | None = None
+    meaning: dict[str, object] | None = None
 
     @property
     def time_precision(self) -> str:

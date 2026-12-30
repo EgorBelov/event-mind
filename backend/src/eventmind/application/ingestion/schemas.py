@@ -36,3 +36,14 @@ class NormalizedEvent(BaseModel):
     seniority: str = "any"
     quality_score: int | None = None
     hype_score: int | None = None
+
+
+class Subject(BaseModel):
+    subject: str
+    quote: str
+    direction: str
+
+
+class ProfiledEvent(NormalizedEvent):
+    subjects: list[Subject] = Field(default_factory=list)
+    context: list[str] = Field(default_factory=list)

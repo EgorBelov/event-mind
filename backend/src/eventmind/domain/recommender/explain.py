@@ -48,6 +48,8 @@ def explain_match(
     interest = "interest" if separate else "rule"
     preference = "preferences" if separate else "rule"
     reasons: list[str] = []
+    if breakdown and positive("semantic"):
+        reasons.append("Содержание встречи близко к вашим интересам")
     if by_task:
         reasons.append("Описание встречи близко по смыслу к вашему запросу")
     event_topics = set(event.topics)
@@ -93,6 +95,7 @@ def explain_match(
 
 
 COMPONENT_LABELS: dict[str, str] = {
+    "semantic": "содержание встречи",
     "intent": "ваш запрос",
     "cosine": "смысл",  # близость эмбеддингов профиля/оценок и события
     "rule": "темы, формат, город",

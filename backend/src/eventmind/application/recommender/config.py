@@ -9,3 +9,5 @@ class RecommenderConfig:
     candidate_limit: int = 100   # сколько кандидатов достаёт первая стадия
     result_limit: int = 20       # размер выдачи после rerank
     cache_ttl_seconds: int = 900  # 15 мин
+    semantic_profile: bool = False
+    encoder_version: str = ""

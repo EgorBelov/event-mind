@@ -125,6 +125,8 @@ def build_container(settings: Settings) -> Container:
         jwt_secret = secrets.token_urlsafe(48)
         _logger.warning("jwt_secret_empty_using_ephemeral")
 
+    if settings.llm_provider != "deepseek":
+        raise ValueError("GigaChat доступен только для сравнительной проверки")
     llm = create_llm_chain(settings)
     weights = ScoringWeights.from_json(settings.scoring_weights)
 
@@ -146,7 +148,7 @@ def build_container(settings: Settings) -> Container:
             cache_size=settings.embedding_cache_size,
         ),
         sources=build_source_registry(settings),
-        normalizer=EventNormalizer(llm),
+        normalizer=EventNormalizer(llm, semantic=settings.reco_semantic_profile),
         profile_extractor=ProfileExtractor(llm),
         goal_planner=GoalPlanner(llm),
         ingestion_config=IngestionConfig(
@@ -164,6 +166,8 @@ def build_container(settings: Settings) -> Container:
         ranker=HybridRanker(weights, strategy=settings.reco_strategy),
         scoring_weights=weights,
         recommender_config=RecommenderConfig(
+            semantic_profile=settings.reco_semantic_profile,
+            encoder_version=settings.embedding_model_name,
             candidate_limit=settings.reco_candidate_limit,
             result_limit=settings.reco_result_limit,
             cache_ttl_seconds=settings.reco_cache_ttl_seconds,
