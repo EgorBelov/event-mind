@@ -67,8 +67,8 @@ cd event-mind
 
 | Ключ | Где взять | Нужен? |
 |---|---|---|
-| `GIGACHAT_API_KEY` | API-ключ Cloud.ru без префикса (не OAuth Basic) | При выборе gigachat |
-| `DEEPSEEK_API_KEY` | [Ключ DeepSeek](https://platform.deepseek.com/api_keys) | При выборе deepseek |
+| `GIGACHAT_API_KEY` | API-ключ Cloud.ru без префикса (не OAuth Basic) | Только для отдельных сравнений |
+| `DEEPSEEK_API_KEY` | [Ключ DeepSeek](https://platform.deepseek.com/api_keys) | Для работы с LLM |
 | `BOT_TOKEN`, `TELEGRAM_BOT_USERNAME` | [@BotFather](https://t.me/BotFather) → `/newbot` → токен и имя бота (без `@`) | Для бота |
 | `GOOGLE_OAUTH_CLIENT_ID` | [Google Cloud Console → Credentials](https://console.cloud.google.com/apis/credentials) → OAuth client ID (Web), origin `http://localhost:3000` | Нет — вход через Google |
 | SMTP Yandex / Mail.ru | пароль приложения в настройках почты | Нет — в dev письма ловит Mailhog |
@@ -96,9 +96,10 @@ uv run --no-project python -c "import secrets; print(secrets.token_hex(32))"
 
 | Переменная | Значение для dev | Статус |
 |---|---|---|
-| `LLM_PROVIDER` | `gigachat` (по умолчанию) или `deepseek` | Выбор для API и worker |
-| `GIGACHAT_API_KEY`, `DEEPSEEK_API_KEY` | ключи из п. 2 | нужен ключ выбранного сервиса |
-| `DEEPSEEK_MODEL` | по умолчанию `deepseek-v4-flash` | по желанию |
+| `LLM_PROVIDER` | `deepseek` | Выбор для API и worker |
+| `GIGACHAT_API_KEY`, `DEEPSEEK_API_KEY` | ключи из п. 2 | для приложения только ключ DeepSeek |
+| `DEEPSEEK_MODEL` | `deepseek-v4-flash` | единственная рабочая модель |
+| `RECO_SEMANTIC_PROFILE` | `false` | [H1](HYBRID.md), только для экспериментов после миграции 0016 |
 | `GIGACHAT_MODEL` | по умолчанию `GigaChat/GigaChat-4-708B-A41` | по желанию |
 | `JWT_SECRET` | сгенерированный секрет | рекомендуется (пустой допустим только в dev) |
 | `API_SHARED_SECRET` | сгенерированный секрет | **обязательно для бота**; пустой = внутренние эндпоинты открыты (только dev) |

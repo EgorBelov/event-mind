@@ -42,7 +42,7 @@ class Local:
 
 def metrics(top: list[int], labels: list[int]) -> dict[str, Any]:
     def dcg(values: list[int]) -> float:
-        return sum((2**v - 1) / log2(i + 2) for i, v in enumerate(values))
+        return float(sum((2**v - 1) / log2(i + 2) for i, v in enumerate(values)))
 
     assert len(top) <= 5 and len(set(top)) == len(top)
     n = sum(v >= 2 for v in labels)
@@ -59,7 +59,7 @@ def metrics(top: list[int], labels: list[int]) -> dict[str, Any]:
     }
 
 
-async def run() -> None:
+async def run(ablation: bool = False) -> None:
     refs = json.loads((ROOT / "machine.json").read_text())
     m = Meter(False)
     enc = Local()
@@ -96,7 +96,7 @@ async def run() -> None:
         )
     elapsed = perf_counter() - start
     results: dict[str, Any] = {}
-    for arm in ["current", "text", "H1"]:
+    for arm in ["H2"] if ablation else ["current", "text", "H1"]:
         rows = []
         for j, (goal, interests) in enumerate(profiles):
             profile = UserProfile(USER_ID, goals=[goal], interests=interests)
@@ -116,7 +116,11 @@ async def run() -> None:
                 ScoringWeights(),
             )
             start = perf_counter()
-            if arm == "text":
+            if arm == "H2":
+                from eval.feed.center import centered
+
+                ids = await centered(events, profile, user)
+            elif arm == "text":
                 ids = sorted(
                     range(len(events)), key=lambda i: -cosine_similarity(user, originals[i])
                 )[:5]
@@ -153,9 +157,11 @@ async def run() -> None:
         "binary_disputed": sum((v[0] >= 2) != (v[1] >= 2) for v in votes),
         "results": results,
     }
-    (ROOT / "report.json").write_text(json.dumps(report, indent=2))
+    (ROOT / ("center.json" if ablation else "report.json")).write_text(json.dumps(report, indent=2))
     print(bills, report["disputed"], report["binary_disputed"])
 
 
 if __name__ == "__main__":
-    asyncio.run(run())
+    import sys
+
+    asyncio.run(run("--center" in sys.argv))
