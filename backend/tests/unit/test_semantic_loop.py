@@ -7,7 +7,7 @@ import pytest
 from eval.transfer import semantic_loop as loop
 from eval.transfer.live import ROOT, cases
 from eval.transfer.search_io import Pause
-from eval.transfer.semantic_io import DIR, HOLD, Session, cost, rate
+from eval.transfer.semantic_io import DIR, HOLD, Session, cost, rate, request_lines
 from eval.transfer.semantic_report import ledger
 from eval.transfer.semantic_score import evaluate, matches
 from eval.transfer.semantic_steps import BASE, clean, mapped, run, shape
@@ -122,7 +122,7 @@ async def test_replay_all_completed(monkeypatch):
 
 
 def test_editor_does_not_read_examples():
-    for line in (DIR / "requests.jsonl").read_text().splitlines():
+    for line in request_lines(DIR):
         req = json.loads(line)
         if req["role"] == "editor":
             task = json.loads(req["user"])
@@ -171,13 +171,12 @@ async def test_remaining_never_resets():
 
 
 async def test_retry_only_failed_service(tmp_path, monkeypatch):
-    from eval.transfer import semantic_io
     from eval.transfer.semantic_score import Alignment
 
     j = object.__new__(Session)
     j.done = {}
     j.spent = 0
-    monkeypatch.setattr(semantic_io, "DIR", tmp_path)
+    j.path = tmp_path / "calls.jsonl"
 
     async def room():
         return 2 * HOLD

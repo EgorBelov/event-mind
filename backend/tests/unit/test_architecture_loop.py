@@ -8,7 +8,7 @@ from eval.transfer import semantic_graph
 from eval.transfer.architecture_loop import progress, retire
 from eval.transfer.architectures import combine, compute, grounded
 from eval.transfer.live import ROOT, cases
-from eval.transfer.semantic_io import DIR, Session
+from eval.transfer.semantic_io import DIR, Session, request_lines
 from eval.transfer.semantic_loop import load
 from eval.transfer.semantic_score import score
 
@@ -136,7 +136,7 @@ def test_no_exposure_or_screen_promotion():
 
 def test_audit_has_no_model_identifiers_or_scores():
     seen = 0
-    for line in (DIR / "requests.jsonl").read_text().splitlines():
+    for line in request_lines(DIR):
         r = json.loads(line)
         if r["role"] == "audit":
             assert set(json.loads(r["user"])) == {"source", "meaning", "options"}

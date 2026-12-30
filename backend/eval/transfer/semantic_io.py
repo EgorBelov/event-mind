@@ -3,9 +3,11 @@
 import asyncio
 import json
 import os
+from collections.abc import Iterator
 from datetime import UTC, datetime
 from decimal import Decimal
 from hashlib import sha256
+from pathlib import Path
 from typing import Any
 
 import httpx
@@ -20,6 +22,21 @@ DIR = ROOT / "semantic"
 # 25 минус резерв при остановке search на вызове 5815, округлено вниз.
 CAP = 4_550_000
 HOLD = 60_000
+
+
+def request_lines(home: Path = DIR) -> Iterator[str]:
+    for path in [home / "requests.jsonl", *sorted(home.glob("requests-*.jsonl"))]:
+        if path.exists():
+            with path.open() as stream:
+                yield from stream
+
+
+def request_path(home: Path = DIR) -> Path:
+    segments = sorted(home.glob("requests-*.jsonl"))
+    latest = segments[-1] if segments else home / "requests.jsonl"
+    if latest.exists() and latest.stat().st_size >= 45_000_000:
+        return home / f"requests-{len(segments)+1:04}.jsonl"
+    return latest
 
 
 def digest(value: Any) -> str:
@@ -41,16 +58,16 @@ def cost(item: Row, multiplier: int = 2) -> int:
 class Session(Journal):
     version: str = "s0000"
 
-    def __init__(self) -> None:
-        super().__init__(home=DIR)
+    def __init__(self, home: Path = DIR) -> None:
+        super().__init__(home=home)
         # Общий потолок журнала не пересчитывается при повторных запусках.
         self.cap = int(os.getenv("Q2I_SEMANTIC_CAP_MICRO", str(CAP)))
         self.checked = -100
-        requests = DIR / "requests.jsonl"
+        requests = home / "requests.jsonl"
         prices = (
             {
                 a["key"]: a.get("multiplier", 1 if i < 417 else 2)
-                for i, a in enumerate(map(json.loads, requests.read_text().splitlines()))
+                for i, a in enumerate(map(json.loads, request_lines(home)))
             }
             if requests.exists()
             else {}
@@ -82,7 +99,7 @@ class Session(Journal):
         return min(self.cap - self.spent, self.available - (self.spent - self.at_check))
 
     async def allow(self) -> None:
-        if (DIR / ".pause").exists() or self.spent + HOLD > getattr(self, "cap", CAP):
+        if self.spent + HOLD > getattr(self, "cap", CAP) or (self.path.parent / ".pause").exists():
             raise Pause(f"Пауза. Верхняя оценка {self.spent/1e6:.6f} CNY")
 
     async def batch(
@@ -129,7 +146,7 @@ class Session(Journal):
                 ):
                     raise Pause("Слишком длинный запрос для резерва")
                 append(
-                    DIR / "requests.jsonl",
+                    request_path(self.path.parent),
                     {
                         "key": k,
                         **signature,

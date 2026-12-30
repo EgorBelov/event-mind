@@ -6,7 +6,7 @@ from pathlib import Path
 from statistics import median
 
 from eval.transfer.live import Row
-from eval.transfer.semantic_io import DIR, cost, digest
+from eval.transfer.semantic_io import DIR, cost, digest, request_lines
 
 
 def ledger(home: Path = DIR) -> Row:
@@ -24,7 +24,7 @@ def ledger(home: Path = DIR) -> Row:
     versions: Row = {}
     name = "s0000"
     seen = set()
-    for i, line in enumerate((home / "requests.jsonl").read_text().splitlines()):
+    for i, line in enumerate(request_lines(home)):
         req = json.loads(line)
         key = req["key"]
         spec = {k: req[k] for k in ("role", "system", "schema", "repeat")}

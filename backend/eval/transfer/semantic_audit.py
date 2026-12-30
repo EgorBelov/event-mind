@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from eval.transfer.live import Row
-from eval.transfer.semantic_io import DIR
+from eval.transfer.semantic_io import DIR, request_lines
 from eval.transfer.semantic_score import matches
 
 
@@ -17,7 +17,7 @@ def outcomes(home: Path) -> dict[tuple[str, str], set[bool]]:
         if a.get("answer") and a["key"].startswith("judge/")
     }
     votes: dict[tuple[str, str], set[bool]] = defaultdict(set)
-    for r in map(json.loads, (home / "requests.jsonl").read_text().splitlines()):
+    for r in map(json.loads, request_lines(home)):
         if r["key"] not in answers:
             continue
         p = json.loads(r["user"])
