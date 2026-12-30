@@ -21,6 +21,13 @@ def predict(x: Matrix, y: Matrix, i: int, j: int) -> float:
     keep = (np.arange(y.shape[0])[:, None] != i) & (np.arange(y.shape[1])[None, :] != j)
     train = x[keep]
     labels = y[keep]
+    center, scale, beta = fit(train, labels)
+    value = beta[0] + ((x[i, j] - center) / scale) @ beta[1:]
+    return float(1 / (1 + np.exp(-np.clip(value, -40, 40))))
+
+
+def fit(train: Matrix, labels: Matrix) -> tuple[Matrix, Matrix, Matrix]:
+    """Estimate scaling and ridge-logistic coefficients only from supplied training rows."""
     if not np.any(labels) or np.all(labels):
         raise ValueError("Both classes are required")
     center = train.mean(axis=0)
@@ -36,8 +43,7 @@ def predict(x: Matrix, y: Matrix, i: int, j: int) -> float:
         step = np.linalg.solve(h, data.T @ (p - labels) + penalty @ beta)
         beta -= step
         if np.max(np.abs(step)) < 1e-8:
-            value = beta[0] + ((x[i, j] - center) / scale) @ beta[1:]
-            return float(1 / (1 + np.exp(-np.clip(value, -40, 40))))
+            return center, scale, beta
     raise ArithmeticError("Calibration did not converge")
 
 

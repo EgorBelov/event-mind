@@ -3,7 +3,7 @@
 import asyncio
 import json
 import os
-from hashlib import sha256
+from hashlib import file_digest, sha256
 from pathlib import Path
 from time import perf_counter
 from typing import Any
@@ -21,9 +21,11 @@ FILES = {
 
 
 class PairModel:
-    def __init__(self, root: Path):
-        for name, digest in FILES.items():
-            if sha256((root / name).read_bytes()).hexdigest() != digest:
+    def __init__(self, root: Path, *, files: dict[str, str] = FILES):
+        for name, digest in files.items():
+            with (root / name).open("rb") as stream:
+                actual = file_digest(stream, "sha256").hexdigest()
+            if actual != digest:
                 raise ValueError(name)
         import onnxruntime as rt  # type: ignore[import-not-found]
         import tokenizers  # type: ignore[import-not-found]
