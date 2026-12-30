@@ -40,9 +40,9 @@ def inputs() -> list[dict[str, str]]:
 
 
 class Meter:
-    def __init__(self, live: bool):
+    def __init__(self, live: bool, *, directory: Path = DIR):
         self.live = live
-        self.path = DIR / "calls.jsonl"
+        self.path = directory / "calls.jsonl"
         self.history = {}
         if self.path.exists():
             for record in map(json.loads, self.path.read_text().splitlines()):
@@ -98,8 +98,10 @@ class Meter:
         return r.value
 
 
-async def judge(m: Meter, i: int, row: dict[str, str]) -> dict[str, Any]:
-    grades: list[list[int]] = [[] for _ in profiles]
+async def judge(
+    m: Meter, i: int, row: dict[str, str], *, tasks: list[Any] = profiles
+) -> dict[str, Any]:
+    grades: list[list[int]] = [[] for _ in tasks]
     for j, angle in enumerate(
         [
             "Проверь, чему научится участник.",
@@ -107,7 +109,7 @@ async def judge(m: Meter, i: int, row: dict[str, str]) -> dict[str, Any]:
             "Как независимый рецензент оцени достаточность программы для цели.",
         ]
     ):
-        order = list(range(len(profiles)))
+        order = list(range(len(tasks)))
         if j == 1:
             order.reverse()
         if j == 2:
@@ -121,7 +123,7 @@ async def judge(m: Meter, i: int, row: dict[str, str]) -> dict[str, Any]:
             "части, 1 смежное или упоминание, 0 пользы по описанию нет. Не "
             "додумывай программу."
         )
-        data = json.dumps(dict(row, goals=[profiles[k][0] for k in order]), ensure_ascii=False)
+        data = json.dumps(dict(row, goals=[tasks[k][0] for k in order]), ensure_ascii=False)
         a = await m.call(
             f"judge/{i}/{j}", [LLMMessage("system", system), LLMMessage("user", data)], Ratings
         )
