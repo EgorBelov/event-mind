@@ -296,7 +296,9 @@ class EventNormalizer:
         self, *, title: str, raw_description: str, source_url: str | None
     ) -> NormalizedResult:
         messages = [
-            LLMMessage(role="system", content=_SYSTEM_PROMPT + (_PROFILE if self._semantic else "")),
+            LLMMessage(
+                role="system", content=_SYSTEM_PROMPT + (_PROFILE if self._semantic else "")
+            ),
             LLMMessage(
                 role="user",
                 content=_USER_PROMPT.format(

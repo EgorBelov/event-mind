@@ -16,4 +16,4 @@ async def extract(m: Meter, i: int, row: dict[str, str]) -> dict[str, Any]:
     )
     from dataclasses import asdict
 
-    return asdict(result)
+    return {**asdict(result), "subjects": [s.model_dump() for s in result.subjects]}
