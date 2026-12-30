@@ -1,0 +1,211 @@
+{
+  "origin": "AI, before prediction, not human",
+  "rows": {
+    "ru-13293": {
+      "topics": [
+        "simulation_modeling"
+      ],
+      "anchors": [
+        "симуляций"
+      ],
+      "it": true
+    },
+    "ru-13931": {
+      "topics": [
+        "software_engineering"
+      ],
+      "anchors": [
+        "понимание кода"
+      ],
+      "it": true
+    },
+    "ru-13785": {
+      "topics": [
+        "cybersecurity"
+      ],
+      "anchors": [
+        "сетевой сегментации"
+      ],
+      "it": true
+    },
+    "ru-13824": {
+      "topics": [
+        "cybersecurity"
+      ],
+      "anchors": [
+        "защите приложения"
+      ],
+      "it": true
+    },
+    "ru-13312": {
+      "topics": [
+        "performance_engineering"
+      ],
+      "anchors": [
+        "утилизацию CPU"
+      ],
+      "it": true
+    },
+    "ru-13605": {
+      "topics": [
+        "data_engineering"
+      ],
+      "anchors": [
+        "подсчета метрик"
+      ],
+      "it": true
+    },
+    "ru-13711": {
+      "topics": [
+        "computer_vision"
+      ],
+      "anchors": [
+        "Face Liveness"
+      ],
+      "it": true
+    },
+    "ru-13298": {
+      "topics": [
+        "distributed_systems"
+      ],
+      "anchors": [
+        "производительность"
+      ],
+      "it": true
+    },
+    "ru-13405": {
+      "topics": [
+        "distributed_databases"
+      ],
+      "anchors": [
+        "распределенная СУБД"
+      ],
+      "it": true
+    },
+    "ru-13708": {
+      "topics": [
+        "mlops"
+      ],
+      "anchors": [
+        "MLOps-платформы"
+      ],
+      "it": true
+    },
+    "devx-1108": {
+      "topics": [],
+      "anchors": [],
+      "it": false
+    },
+    "devx-1468": {
+      "topics": [
+        "cloud"
+      ],
+      "anchors": [
+        "Amazon Web Services"
+      ],
+      "it": true
+    },
+    "devx-1251": {
+      "topics": [
+        "programming_languages"
+      ],
+      "anchors": [
+        "JavaScript"
+      ],
+      "it": true
+    },
+    "devx-1457": {
+      "topics": [
+        "cloud"
+      ],
+      "anchors": [
+        "ressources cloud"
+      ],
+      "it": true
+    },
+    "devx-1039": {
+      "topics": [
+        "backend",
+        "frontend"
+      ],
+      "anchors": [
+        "architecture REST",
+        "HTML5"
+      ],
+      "it": true
+    },
+    "devx-1347": {
+      "topics": [],
+      "anchors": [],
+      "it": false
+    },
+    "devx-1011": {
+      "topics": [
+        "cloud"
+      ],
+      "anchors": [
+        "Google App Engine"
+      ],
+      "it": true
+    },
+    "devx-1312": {
+      "topics": [
+        "cloud",
+        "performance_engineering"
+      ],
+      "anchors": [
+        "environnement virtuel",
+        "mémoire pour la heap"
+      ],
+      "it": true
+    },
+    "devx-1199": {
+      "topics": [
+        "qa"
+      ],
+      "anchors": [
+        "qualité du code"
+      ],
+      "it": true
+    },
+    "devx-1377": {
+      "topics": [
+        "embedded_systems"
+      ],
+      "anchors": [
+        "prototypage électronique"
+      ],
+      "it": true
+    },
+    "hay-progItemContent26375": {
+      "topics": [],
+      "anchors": [],
+      "it": false
+    },
+    "hay-progItemContent26451": {
+      "topics": [],
+      "anchors": [],
+      "it": false
+    },
+    "hay-progItemContent26392": {
+      "topics": [],
+      "anchors": [],
+      "it": false
+    },
+    "hay-progItemContent26359": {
+      "topics": [],
+      "anchors": [],
+      "it": false
+    },
+    "hay-progItemContent26365": {
+      "topics": [],
+      "anchors": [],
+      "it": false
+    },
+    "hay-progItemContent26374": {
+      "topics": [],
+      "anchors": [],
+      "it": false
+    }
+  }
+}
