@@ -1,0 +1,18 @@
+{
+  "Робототехника и автономный транспорт": "robotics",
+  "Архитектура и распределённые системы": "architecture",
+  "Разработка ПО": "software_engineering",
+  "Информационная безопасность": "cybersecurity",
+  "Облака": "cloud",
+  "Java": "java",
+  "Инфраструктура и DevOps": "devops",
+  "Данные и аналитика": "data_science",
+  "Машинное обучение": "machine_learning",
+  "Базы данных": "databases",
+  "Карьера и профессия": "career",
+  "Веб и фронтенд": "web_development",
+  "Сообщество": "community",
+  "Управление и процессы": "process_management",
+  "Тестирование и качество": "qa",
+  "Электроника и IoT": "electronics_and_iot"
+}
