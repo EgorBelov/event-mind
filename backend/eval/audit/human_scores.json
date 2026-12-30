@@ -1,0 +1,830 @@
+{
+  "reviewers": 1,
+  "sha256": "bf4e7d73ea7e449afe47715784c2491caac22c8d8460e6afbc266dc724e27b11",
+  "labels": {
+    "ru-13293": {
+      "topics": [
+        "robotics",
+        "architecture"
+      ],
+      "it": true
+    },
+    "ru-13931": {
+      "topics": [
+        "software_engineering"
+      ],
+      "it": true
+    },
+    "ru-13785": {
+      "topics": [
+        "cybersecurity",
+        "cloud"
+      ],
+      "it": true
+    },
+    "ru-13824": {
+      "topics": [
+        "cybersecurity",
+        "software_engineering"
+      ],
+      "it": true
+    },
+    "ru-13312": {
+      "topics": [
+        "java",
+        "devops"
+      ],
+      "it": true
+    },
+    "ru-13605": {
+      "topics": [
+        "data_science",
+        "architecture"
+      ],
+      "it": true
+    },
+    "ru-13711": {
+      "topics": [
+        "machine_learning",
+        "cybersecurity"
+      ],
+      "it": true
+    },
+    "ru-13298": {
+      "topics": [
+        "devops",
+        "cloud"
+      ],
+      "it": true
+    },
+    "ru-13405": {
+      "topics": [
+        "databases",
+        "architecture"
+      ],
+      "it": true
+    },
+    "ru-13708": {
+      "topics": [
+        "machine_learning",
+        "devops"
+      ],
+      "it": true
+    },
+    "devx-1108": {
+      "topics": [
+        "cloud",
+        "career"
+      ],
+      "it": true
+    },
+    "devx-1468": {
+      "topics": [
+        "cloud",
+        "java"
+      ],
+      "it": true
+    },
+    "devx-1251": {
+      "topics": [
+        "web_development",
+        "community"
+      ],
+      "it": true
+    },
+    "devx-1457": {
+      "topics": [
+        "cloud",
+        "java"
+      ],
+      "it": true
+    },
+    "devx-1039": {
+      "topics": [
+        "web_development",
+        "java"
+      ],
+      "it": true
+    },
+    "devx-1347": {
+      "topics": [
+        "process_management"
+      ],
+      "it": true
+    },
+    "devx-1011": {
+      "topics": [
+        "cloud",
+        "java"
+      ],
+      "it": true
+    },
+    "devx-1312": {
+      "topics": [
+        "java",
+        "devops",
+        "cloud"
+      ],
+      "it": true
+    },
+    "devx-1199": {
+      "topics": [
+        "software_engineering",
+        "qa"
+      ],
+      "it": true
+    },
+    "devx-1377": {
+      "topics": [
+        "electronics_and_iot",
+        "java"
+      ],
+      "it": true
+    },
+    "hay-progItemContent26375": {
+      "topics": [],
+      "it": false
+    },
+    "hay-progItemContent26451": {
+      "topics": [],
+      "it": false
+    },
+    "hay-progItemContent26392": {
+      "topics": [],
+      "it": false
+    },
+    "hay-progItemContent26359": {
+      "topics": [],
+      "it": false
+    },
+    "hay-progItemContent26365": {
+      "topics": [],
+      "it": false
+    },
+    "hay-progItemContent26374": {
+      "topics": [],
+      "it": false
+    }
+  },
+  "agreement": {
+    "strict": {
+      "tp": 8,
+      "fp": 12,
+      "fn": 31,
+      "p": 0.4,
+      "r": 0.2051,
+      "f1": 0.2712
+    },
+    "hierarchical": {
+      "tp": 9.5,
+      "fp": 10.5,
+      "fn": 29.5,
+      "p": 0.475,
+      "r": 0.2436,
+      "f1": 0.322
+    },
+    "matched_edges": 3,
+    "possible_edges": [
+      [
+        "databases",
+        "distributed_databases",
+        "narrower"
+      ],
+      [
+        "devops",
+        "mlops",
+        "narrower"
+      ],
+      [
+        "web_development",
+        "backend",
+        "narrower"
+      ],
+      [
+        "web_development",
+        "frontend",
+        "narrower"
+      ]
+    ],
+    "known": 31,
+    "total": 59
+  },
+  "assistant": {
+    "D2": {
+      "runs": [
+        {
+          "strict": {
+            "tp": 8,
+            "fp": 18,
+            "fn": 12,
+            "p": 0.3077,
+            "r": 0.4,
+            "f1": 0.3478
+          },
+          "hierarchical": {
+            "tp": 9.0,
+            "fp": 17.0,
+            "fn": 11.0,
+            "p": 0.3462,
+            "r": 0.45,
+            "f1": 0.3913
+          },
+          "matched_edges": 2,
+          "possible_edges": [
+            [
+              "distributed_databases",
+              "databases",
+              "broader"
+            ],
+            [
+              "frontend",
+              "web_development",
+              "broader"
+            ]
+          ],
+          "known": 26,
+          "total": 46,
+          "it": {
+            "tp": 14,
+            "fp": 1,
+            "fn": 4,
+            "p": 0.9333,
+            "r": 0.7778,
+            "f1": 0.8485
+          },
+          "evidence": {
+            "tp": 16,
+            "fp": 18,
+            "fn": 4,
+            "p": 0.4706,
+            "r": 0.8,
+            "f1": 0.5926
+          }
+        },
+        {
+          "strict": {
+            "tp": 8,
+            "fp": 19,
+            "fn": 12,
+            "p": 0.2963,
+            "r": 0.4,
+            "f1": 0.3404
+          },
+          "hierarchical": {
+            "tp": 9.0,
+            "fp": 18.0,
+            "fn": 11.0,
+            "p": 0.3333,
+            "r": 0.45,
+            "f1": 0.383
+          },
+          "matched_edges": 2,
+          "possible_edges": [
+            [
+              "distributed_databases",
+              "databases",
+              "broader"
+            ],
+            [
+              "frontend",
+              "web_development",
+              "broader"
+            ]
+          ],
+          "known": 27,
+          "total": 47,
+          "it": {
+            "tp": 14,
+            "fp": 1,
+            "fn": 4,
+            "p": 0.9333,
+            "r": 0.7778,
+            "f1": 0.8485
+          },
+          "evidence": {
+            "tp": 13,
+            "fp": 18,
+            "fn": 7,
+            "p": 0.4194,
+            "r": 0.65,
+            "f1": 0.5098
+          }
+        }
+      ],
+      "stability": 0.7692,
+      "gate_stability": 0.9231
+    },
+    "a0036": {
+      "runs": [
+        {
+          "strict": {
+            "tp": 10,
+            "fp": 15,
+            "fn": 10,
+            "p": 0.4,
+            "r": 0.5,
+            "f1": 0.4444
+          },
+          "hierarchical": {
+            "tp": 10.5,
+            "fp": 14.5,
+            "fn": 9.5,
+            "p": 0.42,
+            "r": 0.525,
+            "f1": 0.4667
+          },
+          "matched_edges": 1,
+          "possible_edges": [
+            [
+              "distributed_databases",
+              "databases",
+              "broader"
+            ]
+          ],
+          "known": 28,
+          "total": 45,
+          "it": {
+            "tp": 15,
+            "fp": 0,
+            "fn": 3,
+            "p": 1.0,
+            "r": 0.8333,
+            "f1": 0.9091
+          },
+          "evidence": {
+            "tp": 14,
+            "fp": 15,
+            "fn": 6,
+            "p": 0.4828,
+            "r": 0.7,
+            "f1": 0.5714
+          }
+        },
+        {
+          "strict": {
+            "tp": 10,
+            "fp": 15,
+            "fn": 10,
+            "p": 0.4,
+            "r": 0.5,
+            "f1": 0.4444
+          },
+          "hierarchical": {
+            "tp": 10.5,
+            "fp": 14.5,
+            "fn": 9.5,
+            "p": 0.42,
+            "r": 0.525,
+            "f1": 0.4667
+          },
+          "matched_edges": 1,
+          "possible_edges": [
+            [
+              "distributed_databases",
+              "databases",
+              "broader"
+            ]
+          ],
+          "known": 28,
+          "total": 45,
+          "it": {
+            "tp": 15,
+            "fp": 1,
+            "fn": 3,
+            "p": 0.9375,
+            "r": 0.8333,
+            "f1": 0.8824
+          },
+          "evidence": {
+            "tp": 14,
+            "fp": 14,
+            "fn": 6,
+            "p": 0.5,
+            "r": 0.7,
+            "f1": 0.5833
+          }
+        }
+      ],
+      "stability": 0.9231,
+      "gate_stability": 0.9615
+    },
+    "a0058": {
+      "runs": [
+        {
+          "strict": {
+            "tp": 10,
+            "fp": 19,
+            "fn": 10,
+            "p": 0.3448,
+            "r": 0.5,
+            "f1": 0.4082
+          },
+          "hierarchical": {
+            "tp": 10.5,
+            "fp": 18.5,
+            "fn": 9.5,
+            "p": 0.3621,
+            "r": 0.525,
+            "f1": 0.4286
+          },
+          "matched_edges": 1,
+          "possible_edges": [
+            [
+              "distributed_databases",
+              "databases",
+              "broader"
+            ]
+          ],
+          "known": 32,
+          "total": 49,
+          "it": {
+            "tp": 17,
+            "fp": 1,
+            "fn": 1,
+            "p": 0.9444,
+            "r": 0.9444,
+            "f1": 0.9444
+          },
+          "evidence": {
+            "tp": 14,
+            "fp": 21,
+            "fn": 6,
+            "p": 0.4,
+            "r": 0.7,
+            "f1": 0.5091
+          }
+        },
+        {
+          "strict": {
+            "tp": 8,
+            "fp": 21,
+            "fn": 12,
+            "p": 0.2759,
+            "r": 0.4,
+            "f1": 0.3265
+          },
+          "hierarchical": {
+            "tp": 8.5,
+            "fp": 20.5,
+            "fn": 11.5,
+            "p": 0.2931,
+            "r": 0.425,
+            "f1": 0.3469
+          },
+          "matched_edges": 1,
+          "possible_edges": [
+            [
+              "distributed_databases",
+              "databases",
+              "broader"
+            ]
+          ],
+          "known": 32,
+          "total": 49,
+          "it": {
+            "tp": 16,
+            "fp": 1,
+            "fn": 2,
+            "p": 0.9412,
+            "r": 0.8889,
+            "f1": 0.9143
+          },
+          "evidence": {
+            "tp": 14,
+            "fp": 20,
+            "fn": 6,
+            "p": 0.4118,
+            "r": 0.7,
+            "f1": 0.5185
+          }
+        }
+      ],
+      "stability": 0.8077,
+      "gate_stability": 0.9615
+    }
+  },
+  "reviewer": {
+    "D2": {
+      "runs": [
+        {
+          "strict": {
+            "tp": 14,
+            "fp": 12,
+            "fn": 25,
+            "p": 0.5385,
+            "r": 0.359,
+            "f1": 0.4308
+          },
+          "hierarchical": {
+            "tp": 15.5,
+            "fp": 10.5,
+            "fn": 23.5,
+            "p": 0.5962,
+            "r": 0.3974,
+            "f1": 0.4769
+          },
+          "matched_edges": 3,
+          "possible_edges": [
+            [
+              "devops",
+              "sre",
+              "narrower"
+            ],
+            [
+              "data_science",
+              "business_analytics",
+              "narrower"
+            ],
+            [
+              "devops",
+              "mlops",
+              "narrower"
+            ]
+          ],
+          "known": 35,
+          "total": 65,
+          "it": {
+            "tp": 15,
+            "fp": 0,
+            "fn": 5,
+            "p": 1.0,
+            "r": 0.75,
+            "f1": 0.8571
+          },
+          "evidence": {
+            "tp": 17,
+            "fp": 17,
+            "fn": 10,
+            "p": 0.5,
+            "r": 0.6296,
+            "f1": 0.5574
+          }
+        },
+        {
+          "strict": {
+            "tp": 17,
+            "fp": 10,
+            "fn": 22,
+            "p": 0.6296,
+            "r": 0.4359,
+            "f1": 0.5152
+          },
+          "hierarchical": {
+            "tp": 17.5,
+            "fp": 9.5,
+            "fn": 21.5,
+            "p": 0.6481,
+            "r": 0.4487,
+            "f1": 0.5303
+          },
+          "matched_edges": 1,
+          "possible_edges": [
+            [
+              "data_science",
+              "business_analytics",
+              "narrower"
+            ]
+          ],
+          "known": 36,
+          "total": 66,
+          "it": {
+            "tp": 15,
+            "fp": 0,
+            "fn": 5,
+            "p": 1.0,
+            "r": 0.75,
+            "f1": 0.8571
+          },
+          "evidence": {
+            "tp": 14,
+            "fp": 17,
+            "fn": 13,
+            "p": 0.4516,
+            "r": 0.5185,
+            "f1": 0.4828
+          }
+        }
+      ],
+      "stability": 0.7692,
+      "gate_stability": 0.9231
+    },
+    "a0036": {
+      "runs": [
+        {
+          "strict": {
+            "tp": 9,
+            "fp": 16,
+            "fn": 30,
+            "p": 0.36,
+            "r": 0.2308,
+            "f1": 0.2812
+          },
+          "hierarchical": {
+            "tp": 10.5,
+            "fp": 14.5,
+            "fn": 28.5,
+            "p": 0.42,
+            "r": 0.2692,
+            "f1": 0.3281
+          },
+          "matched_edges": 3,
+          "possible_edges": [
+            [
+              "data_science",
+              "business_analytics",
+              "narrower"
+            ],
+            [
+              "devops",
+              "sre",
+              "narrower"
+            ],
+            [
+              "devops",
+              "mlops",
+              "narrower"
+            ]
+          ],
+          "known": 37,
+          "total": 64,
+          "it": {
+            "tp": 15,
+            "fp": 0,
+            "fn": 5,
+            "p": 1.0,
+            "r": 0.75,
+            "f1": 0.8571
+          },
+          "evidence": {
+            "tp": 14,
+            "fp": 15,
+            "fn": 13,
+            "p": 0.4828,
+            "r": 0.5185,
+            "f1": 0.5
+          }
+        },
+        {
+          "strict": {
+            "tp": 10,
+            "fp": 15,
+            "fn": 29,
+            "p": 0.4,
+            "r": 0.2564,
+            "f1": 0.3125
+          },
+          "hierarchical": {
+            "tp": 11.5,
+            "fp": 13.5,
+            "fn": 27.5,
+            "p": 0.46,
+            "r": 0.2949,
+            "f1": 0.3594
+          },
+          "matched_edges": 3,
+          "possible_edges": [
+            [
+              "data_science",
+              "business_analytics",
+              "narrower"
+            ],
+            [
+              "devops",
+              "sre",
+              "narrower"
+            ],
+            [
+              "devops",
+              "mlops",
+              "narrower"
+            ]
+          ],
+          "known": 37,
+          "total": 64,
+          "it": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 4,
+            "p": 1.0,
+            "r": 0.8,
+            "f1": 0.8889
+          },
+          "evidence": {
+            "tp": 15,
+            "fp": 13,
+            "fn": 12,
+            "p": 0.5357,
+            "r": 0.5556,
+            "f1": 0.5455
+          }
+        }
+      ],
+      "stability": 0.9231,
+      "gate_stability": 0.9615
+    },
+    "a0058": {
+      "runs": [
+        {
+          "strict": {
+            "tp": 12,
+            "fp": 17,
+            "fn": 27,
+            "p": 0.4138,
+            "r": 0.3077,
+            "f1": 0.3529
+          },
+          "hierarchical": {
+            "tp": 13.0,
+            "fp": 16.0,
+            "fn": 26.0,
+            "p": 0.4483,
+            "r": 0.3333,
+            "f1": 0.3824
+          },
+          "matched_edges": 2,
+          "possible_edges": [
+            [
+              "data_science",
+              "business_analytics",
+              "narrower"
+            ],
+            [
+              "devops",
+              "mlops",
+              "narrower"
+            ]
+          ],
+          "known": 41,
+          "total": 68,
+          "it": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 2,
+            "p": 1.0,
+            "r": 0.9,
+            "f1": 0.9474
+          },
+          "evidence": {
+            "tp": 19,
+            "fp": 16,
+            "fn": 8,
+            "p": 0.5429,
+            "r": 0.7037,
+            "f1": 0.6129
+          }
+        },
+        {
+          "strict": {
+            "tp": 12,
+            "fp": 17,
+            "fn": 27,
+            "p": 0.4138,
+            "r": 0.3077,
+            "f1": 0.3529
+          },
+          "hierarchical": {
+            "tp": 13.0,
+            "fp": 16.0,
+            "fn": 26.0,
+            "p": 0.4483,
+            "r": 0.3333,
+            "f1": 0.3824
+          },
+          "matched_edges": 2,
+          "possible_edges": [
+            [
+              "data_science",
+              "business_analytics",
+              "narrower"
+            ],
+            [
+              "devops",
+              "mlops",
+              "narrower"
+            ]
+          ],
+          "known": 41,
+          "total": 68,
+          "it": {
+            "tp": 17,
+            "fp": 0,
+            "fn": 3,
+            "p": 1.0,
+            "r": 0.85,
+            "f1": 0.9189
+          },
+          "evidence": {
+            "tp": 18,
+            "fp": 16,
+            "fn": 9,
+            "p": 0.5294,
+            "r": 0.6667,
+            "f1": 0.5902
+          }
+        }
+      ],
+      "stability": 0.8077,
+      "gate_stability": 0.9615
+    }
+  }
+}
