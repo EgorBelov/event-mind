@@ -1,0 +1,411 @@
+{
+  "pilot": {
+    "runs": [
+      {
+        "strict": {
+          "tp": 22,
+          "fp": 49,
+          "fn": 17,
+          "p": 0.3099,
+          "r": 0.5641,
+          "f1": 0.4
+        },
+        "hierarchical": {
+          "tp": 23.5,
+          "fp": 47.5,
+          "fn": 15.5,
+          "p": 0.331,
+          "r": 0.6026,
+          "f1": 0.4273
+        },
+        "matched_edges": 3,
+        "possible_edges": [
+          [
+            "machine_learning",
+            "ai_ml",
+            "broader"
+          ],
+          [
+            "machine_learning",
+            "data_science",
+            "broader"
+          ],
+          [
+            "devops",
+            "sre",
+            "narrower"
+          ],
+          [
+            "machine_learning",
+            "ai_ml",
+            "broader"
+          ]
+        ],
+        "known": 65,
+        "total": 110,
+        "it": {
+          "tp": 20,
+          "fp": 0,
+          "fn": 0,
+          "p": 1.0,
+          "r": 1.0,
+          "f1": 1.0
+        }
+      },
+      {
+        "strict": {
+          "tp": 22,
+          "fp": 55,
+          "fn": 17,
+          "p": 0.2857,
+          "r": 0.5641,
+          "f1": 0.3793
+        },
+        "hierarchical": {
+          "tp": 23.5,
+          "fp": 53.5,
+          "fn": 15.5,
+          "p": 0.3052,
+          "r": 0.6026,
+          "f1": 0.4052
+        },
+        "matched_edges": 3,
+        "possible_edges": [
+          [
+            "machine_learning",
+            "ai_ml",
+            "broader"
+          ],
+          [
+            "devops",
+            "sre",
+            "narrower"
+          ],
+          [
+            "machine_learning",
+            "ai_ml",
+            "broader"
+          ]
+        ],
+        "known": 67,
+        "total": 116,
+        "it": {
+          "tp": 20,
+          "fp": 0,
+          "fn": 0,
+          "p": 1.0,
+          "r": 1.0,
+          "f1": 1.0
+        }
+      }
+    ],
+    "stability": 0.5,
+    "gate_stability": 1.0
+  },
+  "runs": [
+    {
+      "topics": {
+        "ru-13293": [
+          "robotics",
+          "distributed_computing",
+          "simulation",
+          "concurrency"
+        ],
+        "ru-13931": [
+          "software_design",
+          "code_readability",
+          "maintainability"
+        ],
+        "ru-13785": [
+          "cybersecurity",
+          "cloud",
+          "devops",
+          "architecture"
+        ],
+        "ru-13824": [
+          "cybersecurity",
+          "product"
+        ],
+        "ru-13312": [
+          "backend",
+          "devops",
+          "sre",
+          "performance_tuning"
+        ],
+        "ru-13605": [
+          "data_engineering",
+          "business_analytics",
+          "architecture",
+          "data_science"
+        ],
+        "ru-13711": [
+          "computer_vision",
+          "cybersecurity",
+          "ai_ml",
+          "data_science"
+        ],
+        "ru-13298": [
+          "databases",
+          "sre",
+          "cloud",
+          "architecture"
+        ],
+        "ru-13405": [
+          "databases",
+          "distributed_systems",
+          "architecture",
+          "rust"
+        ],
+        "ru-13708": [
+          "mlops",
+          "cloud",
+          "devops",
+          "architecture",
+          "ai_ml"
+        ],
+        "devx-1108": [
+          "cloud",
+          "devops",
+          "architecture",
+          "sre"
+        ],
+        "devx-1468": [
+          "cloud",
+          "backend",
+          "devops"
+        ],
+        "devx-1251": [
+          "web_development",
+          "community"
+        ],
+        "devx-1457": [
+          "cloud",
+          "devops"
+        ],
+        "devx-1039": [
+          "backend",
+          "web_development",
+          "mobile",
+          "architecture",
+          "performance"
+        ],
+        "devx-1347": [
+          "product",
+          "agile_methods"
+        ],
+        "devx-1011": [
+          "cloud",
+          "backend",
+          "databases",
+          "web_development",
+          "data_engineering"
+        ],
+        "devx-1312": [
+          "cloud",
+          "devops",
+          "architecture",
+          "backend",
+          "sre"
+        ],
+        "devx-1199": [
+          "qa",
+          "devops"
+        ],
+        "devx-1377": [
+          "iot_embedded",
+          "java_integration",
+          "hardware_interaction"
+        ],
+        "hay-progItemContent26375": [],
+        "hay-progItemContent26451": [],
+        "hay-progItemContent26392": [],
+        "hay-progItemContent26359": [],
+        "hay-progItemContent26365": [],
+        "hay-progItemContent26374": []
+      },
+      "gate": {
+        "ru-13293": true,
+        "ru-13931": true,
+        "ru-13785": true,
+        "ru-13824": true,
+        "ru-13312": true,
+        "ru-13605": true,
+        "ru-13711": true,
+        "ru-13298": true,
+        "ru-13405": true,
+        "ru-13708": true,
+        "devx-1108": true,
+        "devx-1468": true,
+        "devx-1251": true,
+        "devx-1457": true,
+        "devx-1039": true,
+        "devx-1347": true,
+        "devx-1011": true,
+        "devx-1312": true,
+        "devx-1199": true,
+        "devx-1377": true,
+        "hay-progItemContent26375": false,
+        "hay-progItemContent26451": false,
+        "hay-progItemContent26392": false,
+        "hay-progItemContent26359": false,
+        "hay-progItemContent26365": false,
+        "hay-progItemContent26374": false
+      }
+    },
+    {
+      "topics": {
+        "ru-13293": [
+          "robotics",
+          "distributed_computing",
+          "simulation",
+          "concurrency"
+        ],
+        "ru-13931": [
+          "software_design",
+          "code_readability",
+          "code_maintainability"
+        ],
+        "ru-13785": [
+          "cloud",
+          "cybersecurity",
+          "architecture",
+          "devops"
+        ],
+        "ru-13824": [
+          "cybersecurity",
+          "architecture",
+          "product"
+        ],
+        "ru-13312": [
+          "devops",
+          "sre",
+          "backend",
+          "cloud"
+        ],
+        "ru-13605": [
+          "data_engineering",
+          "business_analytics",
+          "data_science",
+          "architecture",
+          "stream_processing"
+        ],
+        "ru-13711": [
+          "computer_vision",
+          "cybersecurity",
+          "ai_ml"
+        ],
+        "ru-13298": [
+          "databases",
+          "sre",
+          "cloud",
+          "architecture"
+        ],
+        "ru-13405": [
+          "databases",
+          "distributed_systems",
+          "architecture",
+          "rust"
+        ],
+        "ru-13708": [
+          "mlops",
+          "cloud",
+          "devops",
+          "architecture",
+          "ai_ml"
+        ],
+        "devx-1108": [
+          "cloud",
+          "devops",
+          "architecture",
+          "product"
+        ],
+        "devx-1468": [
+          "cloud",
+          "backend",
+          "devops"
+        ],
+        "devx-1251": [
+          "web_development",
+          "community_meetup"
+        ],
+        "devx-1457": [
+          "cloud",
+          "devops"
+        ],
+        "devx-1039": [
+          "backend",
+          "web_development",
+          "frontend",
+          "mobile",
+          "architecture",
+          "performance"
+        ],
+        "devx-1347": [
+          "product",
+          "agile_methodology"
+        ],
+        "devx-1011": [
+          "cloud",
+          "backend",
+          "web_development",
+          "architecture",
+          "databases",
+          "data_engineering",
+          "java_development"
+        ],
+        "devx-1312": [
+          "cloud",
+          "devops",
+          "architecture",
+          "backend",
+          "sre",
+          "virtualization"
+        ],
+        "devx-1199": [
+          "qa",
+          "devops",
+          "static_analysis"
+        ],
+        "devx-1377": [
+          "iot",
+          "java",
+          "embedded"
+        ],
+        "hay-progItemContent26375": [],
+        "hay-progItemContent26451": [],
+        "hay-progItemContent26392": [],
+        "hay-progItemContent26359": [],
+        "hay-progItemContent26365": [],
+        "hay-progItemContent26374": []
+      },
+      "gate": {
+        "ru-13293": true,
+        "ru-13931": true,
+        "ru-13785": true,
+        "ru-13824": true,
+        "ru-13312": true,
+        "ru-13605": true,
+        "ru-13711": true,
+        "ru-13298": true,
+        "ru-13405": true,
+        "ru-13708": true,
+        "devx-1108": true,
+        "devx-1468": true,
+        "devx-1251": true,
+        "devx-1457": true,
+        "devx-1039": true,
+        "devx-1347": true,
+        "devx-1011": true,
+        "devx-1312": true,
+        "devx-1199": true,
+        "devx-1377": true,
+        "hay-progItemContent26375": false,
+        "hay-progItemContent26451": false,
+        "hay-progItemContent26392": false,
+        "hay-progItemContent26359": false,
+        "hay-progItemContent26365": false,
+        "hay-progItemContent26374": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,519 @@
+{
+  "pilot": {
+    "runs": [
+      {
+        "strict": {
+          "tp": 14,
+          "fp": 113,
+          "fn": 25,
+          "p": 0.1102,
+          "r": 0.359,
+          "f1": 0.1687
+        },
+        "hierarchical": {
+          "tp": 15.5,
+          "fp": 111.5,
+          "fn": 23.5,
+          "p": 0.122,
+          "r": 0.3974,
+          "f1": 0.1867
+        },
+        "matched_edges": 3,
+        "possible_edges": [
+          [
+            "machine_learning",
+            "ai_ml",
+            "broader"
+          ],
+          [
+            "devops",
+            "sre",
+            "narrower"
+          ],
+          [
+            "devops",
+            "mlops",
+            "narrower"
+          ]
+        ],
+        "known": 47,
+        "total": 166,
+        "it": {
+          "tp": 20,
+          "fp": 0,
+          "fn": 0,
+          "p": 1.0,
+          "r": 1.0,
+          "f1": 1.0
+        }
+      },
+      {
+        "strict": {
+          "tp": 14,
+          "fp": 115,
+          "fn": 25,
+          "p": 0.1085,
+          "r": 0.359,
+          "f1": 0.1667
+        },
+        "hierarchical": {
+          "tp": 16.0,
+          "fp": 113.0,
+          "fn": 23.0,
+          "p": 0.124,
+          "r": 0.4103,
+          "f1": 0.1905
+        },
+        "matched_edges": 4,
+        "possible_edges": [
+          [
+            "devops",
+            "sre",
+            "narrower"
+          ],
+          [
+            "machine_learning",
+            "ai_ml",
+            "broader"
+          ],
+          [
+            "devops",
+            "sre",
+            "narrower"
+          ],
+          [
+            "devops",
+            "mlops",
+            "narrower"
+          ]
+        ],
+        "known": 49,
+        "total": 168,
+        "it": {
+          "tp": 20,
+          "fp": 0,
+          "fn": 0,
+          "p": 1.0,
+          "r": 1.0,
+          "f1": 1.0
+        }
+      }
+    ],
+    "stability": 0.5,
+    "gate_stability": 1.0
+  },
+  "runs": [
+    {
+      "topics": {
+        "ru-13293": [
+          "simulation",
+          "autonomous_systems",
+          "distributed_computing",
+          "pipeline_engineering",
+          "ros",
+          "ytsaurus"
+        ],
+        "ru-13931": [
+          "software_design",
+          "code_readability",
+          "code_review_and_maintainability"
+        ],
+        "ru-13785": [
+          "cybersecurity",
+          "cloud",
+          "cloud_security_architecture",
+          "access_management",
+          "network_segmentation",
+          "secure_ci_cd",
+          "yandex_cloud"
+        ],
+        "ru-13824": [
+          "cybersecurity",
+          "architecture",
+          "threat_modeling",
+          "secure_development"
+        ],
+        "ru-13312": [
+          "jvm_tuning",
+          "container_resource_management",
+          "capacity_planning",
+          "performance_engineering",
+          "containers",
+          "java_runtime"
+        ],
+        "ru-13605": [
+          "data_engineering",
+          "business_analytics",
+          "data_science",
+          "ab_experimentation",
+          "realtime_metrics_computation",
+          "mapreduce"
+        ],
+        "ru-13711": [
+          "computer_vision",
+          "ai_ml",
+          "cybersecurity",
+          "biometrics",
+          "applied_research",
+          "model_benchmarking",
+          "face_liveness",
+          "deepfake_detection"
+        ],
+        "ru-13298": [
+          "databases",
+          "architecture",
+          "sre",
+          "performance_tuning",
+          "kubernetes",
+          "etcd"
+        ],
+        "ru-13405": [
+          "databases",
+          "distributed_systems",
+          "architecture",
+          "reliability",
+          "plugin_development",
+          "tarantool",
+          "rust"
+        ],
+        "ru-13708": [
+          "mlops",
+          "ml_platform_architecture",
+          "platform_engineering",
+          "ci_cd_pipelines",
+          "secrets_management",
+          "gpu_resource_allocation",
+          "kubeflow",
+          "yandex_cloud",
+          "jenkins",
+          "artifactory",
+          "vault"
+        ],
+        "devx-1108": [
+          "cloud",
+          "devops",
+          "role_transformation",
+          "cloud_developer_role",
+          "paas"
+        ],
+        "devx-1468": [
+          "cloud",
+          "backend",
+          "cloud_deployment",
+          "software_lifecycle_management",
+          "aws",
+          "aws_elastic_beanstalk",
+          "eclipse"
+        ],
+        "devx-1251": [
+          "web_development"
+        ],
+        "devx-1457": [
+          "cloud",
+          "cloud_apis",
+          "cloud_administration",
+          "ovh_public_cloud",
+          "jclouds"
+        ],
+        "devx-1039": [
+          "web_development",
+          "frontend",
+          "mobile",
+          "architecture",
+          "performance",
+          "legacy_modernization",
+          "backend_development",
+          "spring_mvc",
+          "jquery",
+          "html5",
+          "jquery_mobile",
+          "java_ee"
+        ],
+        "devx-1347": [
+          "kanban_method",
+          "lean_flow",
+          "theory_of_constraints",
+          "agile_methods",
+          "process_improvement",
+          "change_management",
+          "visual_management",
+          "workflow_management"
+        ],
+        "devx-1011": [
+          "cloud",
+          "backend",
+          "databases",
+          "architecture",
+          "platform_administration",
+          "google_app_engine",
+          "google_apis",
+          "appscale",
+          "java_ide"
+        ],
+        "devx-1312": [
+          "jvm_tuning",
+          "garbage_collection",
+          "cloud_architecture",
+          "capacity_planning",
+          "deployment_automation",
+          "vmware_vsphere",
+          "java_vm_api"
+        ],
+        "devx-1199": [
+          "qa",
+          "devops",
+          "code_quality_audit",
+          "sonar"
+        ],
+        "devx-1377": [
+          "embedded_iot",
+          "java_integration",
+          "hardware_prototyping",
+          "arduino",
+          "java_platform"
+        ],
+        "hay-progItemContent26375": [],
+        "hay-progItemContent26451": [],
+        "hay-progItemContent26392": [],
+        "hay-progItemContent26359": [],
+        "hay-progItemContent26365": [],
+        "hay-progItemContent26374": []
+      },
+      "gate": {
+        "ru-13293": true,
+        "ru-13931": true,
+        "ru-13785": true,
+        "ru-13824": true,
+        "ru-13312": true,
+        "ru-13605": true,
+        "ru-13711": true,
+        "ru-13298": true,
+        "ru-13405": true,
+        "ru-13708": true,
+        "devx-1108": true,
+        "devx-1468": true,
+        "devx-1251": true,
+        "devx-1457": true,
+        "devx-1039": true,
+        "devx-1347": true,
+        "devx-1011": true,
+        "devx-1312": true,
+        "devx-1199": true,
+        "devx-1377": true,
+        "hay-progItemContent26375": false,
+        "hay-progItemContent26451": false,
+        "hay-progItemContent26392": false,
+        "hay-progItemContent26359": false,
+        "hay-progItemContent26365": false,
+        "hay-progItemContent26374": false
+      }
+    },
+    {
+      "topics": {
+        "ru-13293": [
+          "simulation",
+          "autonomous_driving",
+          "distributed_computing",
+          "concurrency",
+          "pipeline_engineering",
+          "ros",
+          "ytsaurus"
+        ],
+        "ru-13931": [
+          "software_design",
+          "code_readability",
+          "code_review_and_maintainability"
+        ],
+        "ru-13785": [
+          "cybersecurity",
+          "cloud",
+          "cloud_security_architecture",
+          "access_management",
+          "network_segmentation",
+          "pipeline_security",
+          "yandex_cloud"
+        ],
+        "ru-13824": [
+          "cybersecurity",
+          "architecture",
+          "threat_modeling",
+          "secure_development"
+        ],
+        "ru-13312": [
+          "jvm_tuning",
+          "containerization",
+          "performance_engineering",
+          "capacity_planning",
+          "sre",
+          "platform_engineering",
+          "containers",
+          "jvm"
+        ],
+        "ru-13605": [
+          "data_engineering",
+          "business_analytics",
+          "data_science",
+          "ab_experimentation",
+          "mapreduce",
+          "realtime_streaming"
+        ],
+        "ru-13711": [
+          "computer_vision",
+          "ai_ml",
+          "cybersecurity",
+          "applied_research"
+        ],
+        "ru-13298": [
+          "databases",
+          "architecture",
+          "sre",
+          "performance_tuning",
+          "kubernetes",
+          "etcd"
+        ],
+        "ru-13405": [
+          "databases",
+          "distributed_systems",
+          "fault_tolerance",
+          "database_architecture_design",
+          "tarantool",
+          "rust"
+        ],
+        "ru-13708": [
+          "mlops",
+          "ml_platform_engineering",
+          "platform_engineering",
+          "ci_cd_automation",
+          "kubeflow",
+          "yandex_cloud",
+          "kubernetes",
+          "vault",
+          "jenkins_artifactory"
+        ],
+        "devx-1108": [
+          "cloud",
+          "devops",
+          "role_transformation",
+          "cloud_developer_role",
+          "paas",
+          "cloud_platform"
+        ],
+        "devx-1468": [
+          "cloud",
+          "backend",
+          "application_deployment",
+          "development_lifecycle_practices",
+          "aws",
+          "aws_elastic_beanstalk",
+          "aws_java_sdk",
+          "eclipse"
+        ],
+        "devx-1251": [
+          "web_development"
+        ],
+        "devx-1457": [
+          "cloud",
+          "cloud_apis",
+          "cloud_administration",
+          "ovh_public_cloud",
+          "jclouds"
+        ],
+        "devx-1039": [
+          "web_development",
+          "frontend",
+          "mobile",
+          "backend",
+          "architecture",
+          "performance",
+          "legacy_modernization",
+          "spring_mvc",
+          "jquery",
+          "html5",
+          "jquery_mobile",
+          "java_ee"
+        ],
+        "devx-1347": [
+          "kanban_method",
+          "process_improvement",
+          "visual_management",
+          "flow_management",
+          "wip_limits",
+          "queueing_theory",
+          "agile_frameworks",
+          "change_management",
+          "process_design",
+          "cadence_setting",
+          "kanban_board"
+        ],
+        "devx-1011": [
+          "cloud",
+          "backend",
+          "databases",
+          "architecture",
+          "platform_administration",
+          "google_app_engine",
+          "google_apis",
+          "appscale",
+          "java_ide"
+        ],
+        "devx-1312": [
+          "java_runtime_tuning",
+          "garbage_collection",
+          "scalability",
+          "capacity_planning",
+          "deployment_industrialization",
+          "vmware_vsphere",
+          "virtualization",
+          "cloud"
+        ],
+        "devx-1199": [
+          "qa",
+          "devops",
+          "code_quality_audit",
+          "sonar"
+        ],
+        "devx-1377": [
+          "embedded_iot",
+          "java_integration",
+          "prototyping",
+          "arduino",
+          "java_platform"
+        ],
+        "hay-progItemContent26375": [],
+        "hay-progItemContent26451": [],
+        "hay-progItemContent26392": [],
+        "hay-progItemContent26359": [],
+        "hay-progItemContent26365": [],
+        "hay-progItemContent26374": []
+      },
+      "gate": {
+        "ru-13293": true,
+        "ru-13931": true,
+        "ru-13785": true,
+        "ru-13824": true,
+        "ru-13312": true,
+        "ru-13605": true,
+        "ru-13711": true,
+        "ru-13298": true,
+        "ru-13405": true,
+        "ru-13708": true,
+        "devx-1108": true,
+        "devx-1468": true,
+        "devx-1251": true,
+        "devx-1457": true,
+        "devx-1039": true,
+        "devx-1347": true,
+        "devx-1011": true,
+        "devx-1312": true,
+        "devx-1199": true,
+        "devx-1377": true,
+        "hay-progItemContent26375": false,
+        "hay-progItemContent26451": false,
+        "hay-progItemContent26392": false,
+        "hay-progItemContent26359": false,
+        "hay-progItemContent26365": false,
+        "hay-progItemContent26374": false
+      }
+    }
+  ]
+}

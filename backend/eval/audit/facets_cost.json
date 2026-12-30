@@ -1,0 +1,35 @@
+{
+  "versions": {
+    "facets": {
+      "calls": {
+        "facets": 52
+      },
+      "tokens": [
+        49562,
+        10319
+      ],
+      "failures": [],
+      "upper_micro_cny": 90838,
+      "median_seconds": 1.2875
+    },
+    "summary": {
+      "calls": {
+        "summary": 52
+      },
+      "tokens": [
+        39787,
+        6096
+      ],
+      "failures": [],
+      "upper_micro_cny": 64171,
+      "median_seconds": 0.98
+    }
+  },
+  "calls": 104,
+  "pending": [],
+  "tokens": [
+    89349,
+    16415
+  ],
+  "upper_micro_cny": 155009
+}
