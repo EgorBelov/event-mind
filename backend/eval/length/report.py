@@ -84,7 +84,7 @@ def summarize(
                 "hits": found,
                 "extra": sum(len(rankings[j]) - hits[j] for j in few),
                 "recall": ratio(sum(n[j] for j in few)),
-                "pool_recall": ratio(sum(slots[j] for j in few)),
+                "pool_recall": None if arm == "current" else ratio(sum(slots[j] for j in few)),
             },
             "false_feeds": sum(bool(rankings[j]) for j in empty),
             "false_items": sum(len(rankings[j]) for j in empty),

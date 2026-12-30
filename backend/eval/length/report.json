@@ -50,7 +50,7 @@
             "hits": 1,
             "extra": 4,
             "recall": 1.0,
-            "pool_recall": 1.0
+            "pool_recall": null
           },
           "false_feeds": 1,
           "false_items": 5,
@@ -864,7 +864,7 @@
             "hits": 3,
             "extra": 12,
             "recall": 0.5,
-            "pool_recall": 0.6
+            "pool_recall": null
           },
           "false_feeds": 3,
           "false_items": 15,
@@ -1916,7 +1916,7 @@
             "hits": 1,
             "extra": 4,
             "recall": 1.0,
-            "pool_recall": 1.0
+            "pool_recall": null
           },
           "false_feeds": 1,
           "false_items": 5,
@@ -2730,7 +2730,7 @@
             "hits": 3,
             "extra": 12,
             "recall": 0.375,
-            "pool_recall": 0.42857142857142855
+            "pool_recall": null
           },
           "false_feeds": 3,
           "false_items": 15,
@@ -3786,7 +3786,7 @@
             "hits": 1,
             "extra": 4,
             "recall": 1.0,
-            "pool_recall": 1.0
+            "pool_recall": null
           },
           "false_feeds": 1,
           "false_items": 5,
@@ -4600,7 +4600,7 @@
             "hits": 3,
             "extra": 7,
             "recall": 0.6,
-            "pool_recall": 0.75
+            "pool_recall": null
           },
           "false_feeds": 3,
           "false_items": 15,

@@ -49,3 +49,31 @@ def test_transfer_and_replay():
                 for short, long in zip(arm["profiles"], arms["order"]["profiles"], strict=True):
                     assert short["top"] == long["top"][: len(short["top"])]
     assert output == saved
+
+
+def test_gate_stops_on_first_match_and_replays_negatives():
+    from eval.length.gate import experiment, gate
+
+    assert gate([], 0) == (False, 0)
+    assert gate([-2, 0, 1], 0) == (True, 2)
+    assert gate([-3, -1], 0) == (False, 2)
+    assert experiment() == json.loads((ROOT / "gate.json").read_text())
+
+
+def test_held_catalog_labels_do_not_change_its_decisions(monkeypatch, tmp_path):
+    import importlib
+
+    module = importlib.import_module("eval.length.report")
+    before = report()["median"]["older"]
+    # Perturb an isolated copy of the scored catalog only. Keep grade groups intact.
+    refs = json.loads((module.OLD / "machine.json").read_text())
+    for item, label in zip(refs, [r["labels"] for r in refs][::-1], strict=True):
+        item["labels"] = label
+    (tmp_path / "machine.json").write_text(json.dumps(refs))
+    monkeypatch.setattr(module, "OLD", tmp_path)
+    after = report()["median"]["older"]
+    assert before["cutoff"] == after["cutoff"]
+    for arm in ("order", "H6", "H7"):
+        assert [x["top"] for x in before["arms"][arm]["profiles"]] == [
+            x["top"] for x in after["arms"][arm]["profiles"]
+        ]

@@ -1,0 +1,447 @@
+{
+  "older": {
+    "full_hits": 21,
+    "full_slots": 30,
+    "few_hits": 1,
+    "few_extra": 4,
+    "empty_false": 0,
+    "no_support_in_top": 0,
+    "false_stress": 4,
+    "stress_total": 7,
+    "estimated_ms": 314.128,
+    "profiles": [
+      {
+        "top": [
+          8,
+          20,
+          5,
+          7,
+          29
+        ],
+        "grades": [
+          2,
+          1,
+          1,
+          2,
+          3
+        ],
+        "n": 5,
+        "precision": 0.6,
+        "recall": 0.6,
+        "ndcg": 0.632984835920882,
+        "checked": 1,
+        "estimated_ms": 189.704,
+        "in_top": true,
+        "negative_pool": 16,
+        "stress_false_accept": true
+      },
+      {
+        "top": [
+          40,
+          2,
+          33,
+          47,
+          43
+        ],
+        "grades": [
+          2,
+          2,
+          3,
+          2,
+          2
+        ],
+        "n": 13,
+        "precision": 1.0,
+        "recall": 0.38461538461538464,
+        "ndcg": 0.6244065393518927,
+        "checked": 1,
+        "estimated_ms": 259.085,
+        "in_top": true,
+        "negative_pool": 8,
+        "stress_false_accept": true
+      },
+      {
+        "top": [
+          25,
+          9,
+          26,
+          2,
+          30
+        ],
+        "grades": [
+          3,
+          0,
+          3,
+          1,
+          2
+        ],
+        "n": 11,
+        "precision": 0.6,
+        "recall": 0.2727272727272727,
+        "ndcg": 0.6333207623746989,
+        "checked": 2,
+        "estimated_ms": 464.047,
+        "in_top": true,
+        "negative_pool": 12,
+        "stress_false_accept": true
+      },
+      {
+        "top": [
+          22,
+          9,
+          33,
+          5,
+          47
+        ],
+        "grades": [
+          2,
+          3,
+          0,
+          0,
+          0
+        ],
+        "n": 6,
+        "precision": 0.4,
+        "recall": 0.3333333333333333,
+        "ndcg": 0.4269944801167372,
+        "checked": 2,
+        "estimated_ms": 369.171,
+        "in_top": true,
+        "negative_pool": 15,
+        "stress_false_accept": false
+      },
+      {
+        "top": [
+          2,
+          3,
+          9,
+          27,
+          22
+        ],
+        "grades": [
+          3,
+          2,
+          1,
+          2,
+          0
+        ],
+        "n": 5,
+        "precision": 0.6,
+        "recall": 0.6,
+        "ndcg": 0.6952145186068717,
+        "checked": 1,
+        "estimated_ms": 123.387,
+        "in_top": true,
+        "negative_pool": 15,
+        "stress_false_accept": true
+      },
+      {
+        "top": [
+          10,
+          24,
+          3,
+          26,
+          8
+        ],
+        "grades": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "n": 23,
+        "precision": 1.0,
+        "recall": 0.21739130434782608,
+        "ndcg": 0.6886039320648764,
+        "checked": 3,
+        "estimated_ms": 461.03,
+        "in_top": true,
+        "negative_pool": 8,
+        "stress_false_accept": false
+      },
+      {
+        "top": [
+          0,
+          22,
+          33,
+          9,
+          30
+        ],
+        "grades": [
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "n": 1,
+        "precision": 0.2,
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "checked": 1,
+        "estimated_ms": 153.253,
+        "in_top": true,
+        "negative_pool": 19,
+        "stress_false_accept": false
+      },
+      {
+        "top": [],
+        "grades": [],
+        "n": 0,
+        "precision": 0.0,
+        "recall": null,
+        "ndcg": null,
+        "checked": 20,
+        "estimated_ms": 4501.108,
+        "in_top": false
+      }
+    ]
+  },
+  "newer": {
+    "full_hits": 21,
+    "full_slots": 25,
+    "few_hits": 4,
+    "few_extra": 11,
+    "empty_false": 0,
+    "no_support_in_top": 2,
+    "false_stress": 5,
+    "stress_total": 8,
+    "estimated_ms": 954.575,
+    "profiles": [
+      {
+        "top": [
+          36,
+          23,
+          4,
+          44,
+          39
+        ],
+        "grades": [
+          3,
+          1,
+          2,
+          0,
+          1
+        ],
+        "n": 3,
+        "precision": 0.4,
+        "recall": 0.6666666666666666,
+        "ndcg": 0.8490198074042735,
+        "checked": 1,
+        "estimated_ms": 296.817,
+        "in_top": true,
+        "negative_pool": 17,
+        "stress_false_accept": true
+      },
+      {
+        "top": [
+          25,
+          16,
+          34,
+          4,
+          51
+        ],
+        "grades": [
+          0,
+          2,
+          0,
+          1,
+          0
+        ],
+        "n": 1,
+        "precision": 0.2,
+        "recall": 1.0,
+        "ndcg": 0.46953319467129956,
+        "checked": 2,
+        "estimated_ms": 432.73199999999997,
+        "in_top": true,
+        "negative_pool": 19,
+        "stress_false_accept": false
+      },
+      {
+        "top": [
+          4,
+          1,
+          44,
+          2,
+          39
+        ],
+        "grades": [
+          3,
+          2,
+          3,
+          2,
+          3
+        ],
+        "n": 13,
+        "precision": 1.0,
+        "recall": 0.38461538461538464,
+        "ndcg": 0.8586296918245757,
+        "checked": 4,
+        "estimated_ms": 885.187,
+        "in_top": true,
+        "negative_pool": 10,
+        "stress_false_accept": false
+      },
+      {
+        "top": [
+          48,
+          29,
+          14,
+          49,
+          0
+        ],
+        "grades": [
+          2,
+          2,
+          2,
+          3,
+          3
+        ],
+        "n": 11,
+        "precision": 1.0,
+        "recall": 0.45454545454545453,
+        "ndcg": 0.7883023520361672,
+        "checked": 3,
+        "estimated_ms": 541.927,
+        "in_top": true,
+        "negative_pool": 11,
+        "stress_false_accept": true
+      },
+      {
+        "top": [
+          48,
+          29,
+          0,
+          14,
+          25
+        ],
+        "grades": [
+          3,
+          3,
+          2,
+          1,
+          1
+        ],
+        "n": 13,
+        "precision": 0.6,
+        "recall": 0.23076923076923078,
+        "ndcg": 0.6654341464746397,
+        "checked": 9,
+        "estimated_ms": 1769.733,
+        "in_top": false,
+        "negative_pool": 10,
+        "stress_false_accept": true
+      },
+      {
+        "top": [
+          11,
+          31,
+          15,
+          18,
+          6
+        ],
+        "grades": [
+          3,
+          3,
+          2,
+          3,
+          3
+        ],
+        "n": 16,
+        "precision": 1.0,
+        "recall": 0.3125,
+        "ndcg": 0.9030970842075382,
+        "checked": 2,
+        "estimated_ms": 954.575,
+        "in_top": true,
+        "negative_pool": 6,
+        "stress_false_accept": false
+      },
+      {
+        "top": [
+          22,
+          11,
+          23,
+          33,
+          3
+        ],
+        "grades": [
+          1,
+          2,
+          3,
+          0,
+          2
+        ],
+        "n": 10,
+        "precision": 0.6,
+        "recall": 0.3,
+        "ndcg": 0.4914633560830409,
+        "checked": 7,
+        "estimated_ms": 3821.6,
+        "in_top": false,
+        "negative_pool": 12,
+        "stress_false_accept": true
+      },
+      {
+        "top": [
+          22,
+          51,
+          19,
+          4,
+          34
+        ],
+        "grades": [
+          3,
+          0,
+          0,
+          0,
+          1
+        ],
+        "n": 2,
+        "precision": 0.2,
+        "recall": 0.5,
+        "ndcg": 0.7519599440257526,
+        "checked": 1,
+        "estimated_ms": 304.896,
+        "in_top": true,
+        "negative_pool": 19,
+        "stress_false_accept": true
+      },
+      {
+        "top": [],
+        "grades": [],
+        "n": 0,
+        "precision": 0.0,
+        "recall": null,
+        "ndcg": null,
+        "checked": 20,
+        "estimated_ms": 7991.839,
+        "in_top": false
+      },
+      {
+        "top": [],
+        "grades": [],
+        "n": 0,
+        "precision": 0.0,
+        "recall": null,
+        "ndcg": null,
+        "checked": 20,
+        "estimated_ms": 6975.218,
+        "in_top": false
+      },
+      {
+        "top": [],
+        "grades": [],
+        "n": 0,
+        "precision": 0.0,
+        "recall": null,
+        "ndcg": null,
+        "checked": 20,
+        "estimated_ms": 5032.604,
+        "in_top": false
+      }
+    ]
+  }
+}
