@@ -44,7 +44,7 @@ def main() -> None:
                     if bool(r["url"]) == (group == "real")
                 }
             )
-            series: Row = {"D2": [], "summary": [], "fallback": []}
+            series: Row = {"D2": [], "summary": [], "fallback": [], "confirmed": []}
             for n in ("0", "1"):
                 payload = payloads("summary", rows, n, base)
                 d2 = {
@@ -55,7 +55,13 @@ def main() -> None:
                 }
                 alternate = {k: decode(calls["summary", n, k], payload[k]) for k in ref}
                 combined = {k: d2[k] or alternate[k] for k in ref}
-                for name, pred in [("D2", d2), ("summary", alternate), ("fallback", combined)]:
+                confirmed = {k: [t for t in d2[k] if t in alternate[k]] for k in ref}
+                for name, pred in [
+                    ("confirmed", confirmed),
+                    ("D2", d2),
+                    ("summary", alternate),
+                    ("fallback", combined),
+                ]:
                     series[name].append(
                         {"topics": pred, "gate": {k: bool(v) for k, v in pred.items()}}
                     )

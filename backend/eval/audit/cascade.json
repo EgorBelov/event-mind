@@ -279,6 +279,104 @@
       "stability": 0.7308,
       "gate_stability": 1.0
     },
+    "confirmed": {
+      "runs": [
+        {
+          "strict": {
+            "tp": 14,
+            "fp": 10,
+            "fn": 25,
+            "p": 0.5833,
+            "r": 0.359,
+            "f1": 0.4444
+          },
+          "hierarchical": {
+            "tp": 16.0,
+            "fp": 8.0,
+            "fn": 23.0,
+            "p": 0.6667,
+            "r": 0.4103,
+            "f1": 0.5079
+          },
+          "matched_edges": 4,
+          "possible_edges": [
+            [
+              "devops",
+              "sre",
+              "narrower"
+            ],
+            [
+              "data_science",
+              "business_analytics",
+              "narrower"
+            ],
+            [
+              "devops",
+              "sre",
+              "narrower"
+            ],
+            [
+              "devops",
+              "mlops",
+              "narrower"
+            ]
+          ],
+          "known": 36,
+          "total": 63,
+          "it": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 4,
+            "p": 1.0,
+            "r": 0.8,
+            "f1": 0.8889
+          }
+        },
+        {
+          "strict": {
+            "tp": 16,
+            "fp": 10,
+            "fn": 23,
+            "p": 0.6154,
+            "r": 0.4103,
+            "f1": 0.4923
+          },
+          "hierarchical": {
+            "tp": 17.0,
+            "fp": 9.0,
+            "fn": 22.0,
+            "p": 0.6538,
+            "r": 0.4359,
+            "f1": 0.5231
+          },
+          "matched_edges": 2,
+          "possible_edges": [
+            [
+              "data_science",
+              "business_analytics",
+              "narrower"
+            ],
+            [
+              "devops",
+              "sre",
+              "narrower"
+            ]
+          ],
+          "known": 37,
+          "total": 65,
+          "it": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 4,
+            "p": 1.0,
+            "r": 0.8,
+            "f1": 0.8889
+          }
+        }
+      ],
+      "stability": 0.8077,
+      "gate_stability": 0.9231
+    },
     "recovered": [
       {
         "devx-1347": [
@@ -496,6 +594,72 @@
       ],
       "stability": 0.8261,
       "gate_stability": 0.9783
+    },
+    "confirmed": {
+      "runs": [
+        {
+          "strict": {
+            "tp": 34,
+            "fp": 18,
+            "fn": 8,
+            "p": 0.6538,
+            "r": 0.8095,
+            "f1": 0.7234
+          },
+          "hierarchical": {
+            "tp": 34.0,
+            "fp": 18.0,
+            "fn": 8.0,
+            "p": 0.6538,
+            "r": 0.8095,
+            "f1": 0.7234
+          },
+          "matched_edges": 0,
+          "possible_edges": [],
+          "known": 74,
+          "total": 94,
+          "it": {
+            "tp": 37,
+            "fp": 0,
+            "fn": 3,
+            "p": 1.0,
+            "r": 0.925,
+            "f1": 0.961
+          }
+        },
+        {
+          "strict": {
+            "tp": 32,
+            "fp": 18,
+            "fn": 10,
+            "p": 0.64,
+            "r": 0.7619,
+            "f1": 0.6957
+          },
+          "hierarchical": {
+            "tp": 32.0,
+            "fp": 18.0,
+            "fn": 10.0,
+            "p": 0.64,
+            "r": 0.7619,
+            "f1": 0.6957
+          },
+          "matched_edges": 0,
+          "possible_edges": [],
+          "known": 74,
+          "total": 92,
+          "it": {
+            "tp": 34,
+            "fp": 1,
+            "fn": 6,
+            "p": 0.9714,
+            "r": 0.85,
+            "f1": 0.9067
+          }
+        }
+      ],
+      "stability": 0.8696,
+      "gate_stability": 0.913
     },
     "recovered": [
       {
@@ -736,6 +900,72 @@
         }
       ],
       "stability": 0.9783,
+      "gate_stability": 1.0
+    },
+    "confirmed": {
+      "runs": [
+        {
+          "strict": {
+            "tp": 34,
+            "fp": 4,
+            "fn": 7,
+            "p": 0.8947,
+            "r": 0.8293,
+            "f1": 0.8608
+          },
+          "hierarchical": {
+            "tp": 34.0,
+            "fp": 4.0,
+            "fn": 7.0,
+            "p": 0.8947,
+            "r": 0.8293,
+            "f1": 0.8608
+          },
+          "matched_edges": 0,
+          "possible_edges": [],
+          "known": 57,
+          "total": 79,
+          "it": {
+            "tp": 31,
+            "fp": 0,
+            "fn": 3,
+            "p": 1.0,
+            "r": 0.9118,
+            "f1": 0.9538
+          }
+        },
+        {
+          "strict": {
+            "tp": 33,
+            "fp": 4,
+            "fn": 8,
+            "p": 0.8919,
+            "r": 0.8049,
+            "f1": 0.8462
+          },
+          "hierarchical": {
+            "tp": 33.0,
+            "fp": 4.0,
+            "fn": 8.0,
+            "p": 0.8919,
+            "r": 0.8049,
+            "f1": 0.8462
+          },
+          "matched_edges": 0,
+          "possible_edges": [],
+          "known": 56,
+          "total": 78,
+          "it": {
+            "tp": 31,
+            "fp": 0,
+            "fn": 3,
+            "p": 1.0,
+            "r": 0.9118,
+            "f1": 0.9538
+          }
+        }
+      ],
+      "stability": 0.9565,
       "gate_stability": 1.0
     },
     "recovered": [
