@@ -1,0 +1,982 @@
+[
+  {
+    "event": 0,
+    "profile": 2,
+    "votes": [
+      0,
+      1,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 0,
+    "profile": 4,
+    "votes": [
+      2,
+      3,
+      2
+    ],
+    "label": 2
+  },
+  {
+    "event": 0,
+    "profile": 7,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 1,
+    "profile": 2,
+    "votes": [
+      3,
+      2,
+      2
+    ],
+    "label": 2
+  },
+  {
+    "event": 1,
+    "profile": 4,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 1,
+    "profile": 5,
+    "votes": [
+      1,
+      2,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 1,
+    "profile": 6,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 3,
+    "profile": 3,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 3,
+    "profile": 4,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 3,
+    "profile": 5,
+    "votes": [
+      1,
+      2,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 3,
+    "profile": 6,
+    "votes": [
+      1,
+      2,
+      2
+    ],
+    "label": 2
+  },
+  {
+    "event": 4,
+    "profile": 1,
+    "votes": [
+      2,
+      1,
+      0
+    ],
+    "label": 1
+  },
+  {
+    "event": 4,
+    "profile": 4,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 4,
+    "profile": 5,
+    "votes": [
+      1,
+      2,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 4,
+    "profile": 6,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 4,
+    "profile": 7,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 5,
+    "profile": 3,
+    "votes": [
+      1,
+      2,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 5,
+    "profile": 4,
+    "votes": [
+      3,
+      2,
+      2
+    ],
+    "label": 2
+  },
+  {
+    "event": 6,
+    "profile": 7,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 7,
+    "profile": 0,
+    "votes": [
+      2,
+      1,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 8,
+    "profile": 3,
+    "votes": [
+      1,
+      2,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 9,
+    "profile": 1,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 9,
+    "profile": 6,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 9,
+    "profile": 7,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 10,
+    "profile": 0,
+    "votes": [
+      1,
+      0,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 10,
+    "profile": 1,
+    "votes": [
+      1,
+      0,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 10,
+    "profile": 5,
+    "votes": [
+      2,
+      3,
+      1
+    ],
+    "label": 2
+  },
+  {
+    "event": 10,
+    "profile": 6,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 12,
+    "profile": 5,
+    "votes": [
+      1,
+      2,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 12,
+    "profile": 6,
+    "votes": [
+      2,
+      3,
+      2
+    ],
+    "label": 2
+  },
+  {
+    "event": 13,
+    "profile": 7,
+    "votes": [
+      1,
+      2,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 14,
+    "profile": 3,
+    "votes": [
+      3,
+      2,
+      2
+    ],
+    "label": 2
+  },
+  {
+    "event": 16,
+    "profile": 1,
+    "votes": [
+      3,
+      2,
+      2
+    ],
+    "label": 2
+  },
+  {
+    "event": 16,
+    "profile": 4,
+    "votes": [
+      1,
+      2,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 17,
+    "profile": 7,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 20,
+    "profile": 5,
+    "votes": [
+      2,
+      1,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 21,
+    "profile": 7,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 22,
+    "profile": 0,
+    "votes": [
+      1,
+      0,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 22,
+    "profile": 3,
+    "votes": [
+      1,
+      2,
+      2
+    ],
+    "label": 2
+  },
+  {
+    "event": 22,
+    "profile": 5,
+    "votes": [
+      0,
+      1,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 22,
+    "profile": 6,
+    "votes": [
+      0,
+      1,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 23,
+    "profile": 0,
+    "votes": [
+      1,
+      2,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 23,
+    "profile": 1,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 23,
+    "profile": 2,
+    "votes": [
+      2,
+      3,
+      2
+    ],
+    "label": 2
+  },
+  {
+    "event": 24,
+    "profile": 5,
+    "votes": [
+      2,
+      3,
+      2
+    ],
+    "label": 2
+  },
+  {
+    "event": 24,
+    "profile": 6,
+    "votes": [
+      1,
+      2,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 25,
+    "profile": 0,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 25,
+    "profile": 1,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 25,
+    "profile": 2,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 25,
+    "profile": 3,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 25,
+    "profile": 4,
+    "votes": [
+      1,
+      2,
+      0
+    ],
+    "label": 1
+  },
+  {
+    "event": 25,
+    "profile": 7,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 26,
+    "profile": 3,
+    "votes": [
+      2,
+      3,
+      2
+    ],
+    "label": 2
+  },
+  {
+    "event": 26,
+    "profile": 7,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 30,
+    "profile": 1,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 31,
+    "profile": 6,
+    "votes": [
+      2,
+      1,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 33,
+    "profile": 0,
+    "votes": [
+      0,
+      2,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 33,
+    "profile": 1,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 33,
+    "profile": 2,
+    "votes": [
+      0,
+      2,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 33,
+    "profile": 4,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 33,
+    "profile": 5,
+    "votes": [
+      0,
+      2,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 33,
+    "profile": 6,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 33,
+    "profile": 7,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 34,
+    "profile": 0,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 34,
+    "profile": 1,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 34,
+    "profile": 2,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 34,
+    "profile": 7,
+    "votes": [
+      1,
+      2,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 35,
+    "profile": 1,
+    "votes": [
+      0,
+      1,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 35,
+    "profile": 2,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 36,
+    "profile": 1,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 36,
+    "profile": 4,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 36,
+    "profile": 5,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 36,
+    "profile": 7,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 37,
+    "profile": 2,
+    "votes": [
+      3,
+      2,
+      2
+    ],
+    "label": 2
+  },
+  {
+    "event": 39,
+    "profile": 1,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 40,
+    "profile": 1,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 43,
+    "profile": 0,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 43,
+    "profile": 2,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 43,
+    "profile": 4,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 43,
+    "profile": 5,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 43,
+    "profile": 7,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 44,
+    "profile": 0,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 44,
+    "profile": 1,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 45,
+    "profile": 4,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 45,
+    "profile": 5,
+    "votes": [
+      2,
+      3,
+      2
+    ],
+    "label": 2
+  },
+  {
+    "event": 46,
+    "profile": 7,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 49,
+    "profile": 1,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 49,
+    "profile": 6,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 49,
+    "profile": 7,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 50,
+    "profile": 4,
+    "votes": [
+      0,
+      1,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 52,
+    "profile": 1,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 56,
+    "profile": 4,
+    "votes": [
+      3,
+      2,
+      2
+    ],
+    "label": 2
+  },
+  {
+    "event": 57,
+    "profile": 3,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 57,
+    "profile": 4,
+    "votes": [
+      2,
+      3,
+      2
+    ],
+    "label": 2
+  },
+  {
+    "event": 57,
+    "profile": 5,
+    "votes": [
+      1,
+      0,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 58,
+    "profile": 6,
+    "votes": [
+      0,
+      1,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 59,
+    "profile": 1,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 59,
+    "profile": 7,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  }
+]

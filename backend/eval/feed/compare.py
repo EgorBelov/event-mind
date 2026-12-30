@@ -59,15 +59,12 @@ def metrics(top: list[int], labels: list[int]) -> dict[str, Any]:
     }
 
 
-async def run(ablation: bool = False) -> None:
-    refs = json.loads((ROOT / "machine.json").read_text())
-    m = Meter(False)
-    enc = Local()
+async def catalog(
+    m: Meter, enc: Local, cards: list[dict[str, str]]
+) -> tuple[list[Event], list[list[float]]]:
     events = []
     originals = []
-    start = perf_counter()
-    for i, row in enumerate(inputs()):
-        assert refs[i]["hash"] == sha256(json.dumps(row).encode()).hexdigest()
+    for i, row in enumerate(cards):
         fields = await extract(m, i, row)
         fields["subjects"] = [Subject(**x) for x in fields["subjects"]]
         a = NormalizedResult(**fields)
@@ -94,6 +91,19 @@ async def run(ablation: bool = False) -> None:
                 meaning=meaning.model_dump(),
             )
         )
+    return events, originals
+
+
+async def run(ablation: bool = False) -> None:
+    refs = json.loads((ROOT / "machine.json").read_text())
+    m = Meter(False)
+    enc = Local()
+    cards = inputs()
+    assert [r["hash"] for r in refs] == [
+        sha256(json.dumps(row).encode()).hexdigest() for row in cards
+    ]
+    start = perf_counter()
+    events, originals = await catalog(m, enc, cards)
     elapsed = perf_counter() - start
     results: dict[str, Any] = {}
     for arm in ["H2"] if ablation else ["current", "text", "H1"]:
