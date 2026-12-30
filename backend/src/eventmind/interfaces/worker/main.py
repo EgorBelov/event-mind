@@ -100,6 +100,7 @@ async def normalize_raw_events(ctx: dict[str, Any], limit: int | None = None) ->
             processed=result.processed,
             events=result.events_created,
             non_it=result.non_it,
+            incomplete=result.incomplete,
             failed=result.failed,
         )
     # Пачка выбрана целиком и был прогресс — вероятно, сырьё ещё есть: ставим
@@ -111,6 +112,7 @@ async def normalize_raw_events(ctx: dict[str, Any], limit: int | None = None) ->
         "processed": result.processed,
         "events_created": result.events_created,
         "non_it": result.non_it,
+        "incomplete": result.incomplete,
         "failed": result.failed,
     }
 

@@ -36,6 +36,7 @@ def _raw_to_entity(m: RawEventModel) -> RawEvent:
         retry_count=m.retry_count,
         created_at=m.created_at,
         duplicate_of=m.duplicate_of,
+        semantic_topics=m.semantic_topics,
     )
 
 
@@ -60,6 +61,7 @@ class SqlAlchemyRawEventRepository:
             source_url=raw.source_url,
             status=raw.status.value,
             retry_count=raw.retry_count,
+            semantic_topics=raw.semantic_topics,
         )
         self._session.add(model)
         await self._session.flush()
@@ -98,6 +100,7 @@ class SqlAlchemyRawEventRepository:
         model.error = raw.error
         model.retry_count = raw.retry_count
         model.duplicate_of = raw.duplicate_of
+        model.semantic_topics = raw.semantic_topics
 
     async def count_by_status(self) -> dict[str, int]:
         result = await self._session.execute(

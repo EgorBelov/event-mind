@@ -22,6 +22,15 @@ class RawEvent:
     created_at: datetime | None = None
     duplicate_of: int | None = None  # events.id, если это дубль другого источника
 
+    semantic_topics: list[str] | None = None
+
+    def mark_incomplete(self, topics: list[str]) -> None:
+        if not topics:
+            raise ValueError("Для неполного анонса нужны темы")
+        self.status = RawEventStatus.INCOMPLETE
+        self.semantic_topics = topics.copy()
+        self.error = None
+
     def mark_normalized(self) -> None:
         self.status = RawEventStatus.NORMALIZED
         self.error = None

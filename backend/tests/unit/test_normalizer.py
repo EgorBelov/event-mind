@@ -162,3 +162,20 @@ async def test_mentions_cannot_resurrect_rejected_event() -> None:
         source_url=None,
     )
     assert not result.is_event and not result.topics
+
+
+def test_publication_requires_metadata_but_analysis_does_not() -> None:
+    raw = _ev(topics=["Testing", "qa", "New Field"], date="", format="unknown",
+              city="unknown", event_type="unknown")
+    original = postprocess(raw)
+    assert original.semantic_topics == ["qa", "new_field"]
+    assert not original.is_event and not original.topics
+    for extra in ({"city": "moscow"}, {"format": "offline"},
+                  {"event_type": "conference"}, {"date": "2027-07-12"}):
+        known = postprocess(raw.model_copy(update=extra), source="2027-07-12")
+        assert known.is_event and known.semantic_topics == original.semantic_topics
+        negative = postprocess(raw.model_copy(update={**extra, "topics": []}))
+        assert not negative.is_event and not negative.semantic_topics
+    unsupported = postprocess(raw.model_copy(update={"date": "2027-07-12"}), source="без года")
+    assert not unsupported.date and not unsupported.is_event
+    assert unsupported.semantic_topics == original.semantic_topics

@@ -170,3 +170,33 @@ async def test_same_event_from_another_source_becomes_duplicate(
         query = select(RawEventModel).where(RawEventModel.source_url == "http://b/1")
         dup = (await s.execute(query)).scalar_one()
     assert dup.status == "duplicate" and dup.duplicate_of == event_id
+
+
+async def test_incomplete_preserves_analysis_without_publication(
+    session_factory: async_sessionmaker,
+) -> None:
+    class Incomplete(FakeNormalizer):
+        async def normalize(self, **kw: str) -> NormalizedResult:
+            from eventmind.application.ingestion.normalizer import postprocess
+            from eventmind.application.ingestion.schemas import NormalizedEvent
+
+            return postprocess(NormalizedEvent(
+                title=kw["title"], description="doc", topics=["testing", "qa"],
+                format="unknown", city="unknown", date="", level="unknown", event_type="unknown",
+            ))
+
+    factory = _factory(session_factory)
+    await LoadSource(factory, FakeQueue()).execute(FakeSource([
+        RawEventDraft(title="Talk", raw_description="doc", source_url="https://example.org/a")
+    ]))
+    case = NormalizeRawEvents(
+        factory, Incomplete(), FakeEmbedding(), CONFIG  # type: ignore[arg-type]
+    )
+    result = await case.execute()
+    assert result.incomplete == 1 and result.non_it == 0 and result.made_progress
+    assert (await case.execute()).processed == 0
+    assert await _count(session_factory, EventModel) == 0
+    assert await _count(session_factory, EventTopicModel) == 0
+    async with session_factory() as session:
+        raw = (await session.execute(select(RawEventModel))).scalars().one()
+        assert raw.status == "incomplete" and raw.semantic_topics == ["qa"]

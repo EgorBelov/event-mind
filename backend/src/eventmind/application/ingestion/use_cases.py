@@ -70,13 +70,14 @@ class NormalizeResult:
     processed: int = 0
     events_created: int = 0
     non_it: int = 0
+    incomplete: int = 0
     failed: int = 0
     duplicates: int = 0  # то же событие уже есть из другого источника
 
     @property
     def made_progress(self) -> bool:
         """Хоть одно сырьё закрыто (event, non-IT, дубль) — есть смысл брать следующую пачку."""
-        return self.events_created + self.non_it + self.duplicates > 0
+        return self.events_created + self.non_it + self.incomplete + self.duplicates > 0
 
 
 @dataclass(slots=True)
@@ -189,9 +190,13 @@ class NormalizeRawEvents:
             return
 
         if not normalized.is_event:
-            raw.mark_non_it()
+            if normalized.semantic_topics:
+                raw.mark_incomplete(normalized.semantic_topics)
+                result.incomplete += 1
+            else:
+                raw.mark_non_it()
+                result.non_it += 1
             await uow.raw_events.update(raw)
-            result.non_it += 1
             return
 
         # Идемпотентность: событие с таким source_url уже есть → просто закрываем сырьё.

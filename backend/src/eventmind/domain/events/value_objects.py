@@ -7,6 +7,7 @@ from enum import Enum
 class RawEventStatus(str, Enum):
     RAW = "raw"                # сырое, ждёт нормализации
     NORMALIZED = "normalized"  # успешно превращено в Event
+    INCOMPLETE = "incomplete"  # темы есть, оснований для публикации недостаточно
     NON_IT = "non_it"          # не IT / не событие — отброшено нормализатором
     FAILED = "failed"          # нормализация упала (DLQ при исчерпании ретраев)
     DUPLICATE = "duplicate"    # то же событие уже есть из другого источника (P1 №8)

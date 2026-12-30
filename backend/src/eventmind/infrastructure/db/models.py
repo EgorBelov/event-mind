@@ -205,6 +205,7 @@ class RawEventModel(Base):
     source_url: Mapped[str | None] = mapped_column(String(1024), nullable=True)
     status: Mapped[str] = mapped_column(String(16), nullable=False, default="raw", index=True)
     error: Mapped[str | None] = mapped_column(Text, nullable=True)
+    semantic_topics: Mapped[list[str] | None] = mapped_column(JSONB(none_as_null=True))
     retry_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     duplicate_of: Mapped[int | None] = mapped_column(
         ForeignKey("events.id", ondelete="SET NULL"), nullable=True

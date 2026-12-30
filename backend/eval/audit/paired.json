@@ -1,0 +1,1013 @@
+{
+  "session_dates": {
+    "ru-13293": "2024-12-03",
+    "ru-13931": "",
+    "ru-13785": "2024-12-03",
+    "ru-13824": "2024-12-02",
+    "ru-13312": "2024-12-02",
+    "ru-13605": "2024-12-02",
+    "ru-13711": "2024-12-03",
+    "ru-13298": "2024-12-02",
+    "ru-13405": "2024-12-03",
+    "ru-13708": "2024-12-02"
+  },
+  "D2": {
+    "semantic": {
+      "runs": [
+        {
+          "strict": {
+            "tp": 18,
+            "fp": 13,
+            "fn": 21,
+            "p": 0.5806,
+            "r": 0.4615,
+            "f1": 0.5143
+          },
+          "hierarchical": {
+            "tp": 19.5,
+            "fp": 11.5,
+            "fn": 19.5,
+            "p": 0.629,
+            "r": 0.5,
+            "f1": 0.5571
+          },
+          "matched_edges": 3,
+          "possible_edges": [
+            [
+              "devops",
+              "sre",
+              "narrower"
+            ],
+            [
+              "data_science",
+              "business_analytics",
+              "narrower"
+            ],
+            [
+              "devops",
+              "mlops",
+              "narrower"
+            ]
+          ],
+          "known": 37,
+          "total": 70,
+          "it": {
+            "tp": 19,
+            "fp": 0,
+            "fn": 1,
+            "p": 1.0,
+            "r": 0.95,
+            "f1": 0.9744
+          }
+        },
+        {
+          "strict": {
+            "tp": 19,
+            "fp": 12,
+            "fn": 20,
+            "p": 0.6129,
+            "r": 0.4872,
+            "f1": 0.5429
+          },
+          "hierarchical": {
+            "tp": 19.5,
+            "fp": 11.5,
+            "fn": 19.5,
+            "p": 0.629,
+            "r": 0.5,
+            "f1": 0.5571
+          },
+          "matched_edges": 1,
+          "possible_edges": [
+            [
+              "data_science",
+              "business_analytics",
+              "narrower"
+            ]
+          ],
+          "known": 39,
+          "total": 70,
+          "it": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 2,
+            "p": 1.0,
+            "r": 0.9,
+            "f1": 0.9474
+          }
+        }
+      ],
+      "stability": 0.7692,
+      "gate_stability": 0.9615
+    },
+    "publication_pairs": [
+      {
+        "ru-13293": [
+          false,
+          true
+        ],
+        "ru-13931": [
+          false,
+          false
+        ],
+        "ru-13785": [
+          false,
+          true
+        ],
+        "ru-13824": [
+          false,
+          true
+        ],
+        "ru-13312": [
+          false,
+          true
+        ],
+        "ru-13605": [
+          false,
+          true
+        ],
+        "ru-13711": [
+          false,
+          true
+        ],
+        "ru-13298": [
+          false,
+          true
+        ],
+        "ru-13405": [
+          false,
+          true
+        ],
+        "ru-13708": [
+          false,
+          true
+        ]
+      },
+      {
+        "ru-13293": [
+          false,
+          true
+        ],
+        "ru-13931": [
+          false,
+          false
+        ],
+        "ru-13785": [
+          false,
+          true
+        ],
+        "ru-13824": [
+          false,
+          true
+        ],
+        "ru-13312": [
+          false,
+          true
+        ],
+        "ru-13605": [
+          false,
+          true
+        ],
+        "ru-13711": [
+          false,
+          true
+        ],
+        "ru-13298": [
+          false,
+          true
+        ],
+        "ru-13405": [
+          false,
+          true
+        ],
+        "ru-13708": [
+          false,
+          true
+        ]
+      }
+    ],
+    "predictions": [
+      {
+        "ru-13293": [
+          "robotics",
+          "distributed_computing"
+        ],
+        "ru-13931": [
+          "code_quality"
+        ],
+        "ru-13785": [
+          "cloud",
+          "cybersecurity"
+        ],
+        "ru-13824": [
+          "cybersecurity"
+        ],
+        "ru-13312": [
+          "backend",
+          "sre"
+        ],
+        "ru-13605": [
+          "data_engineering",
+          "business_analytics"
+        ],
+        "ru-13711": [
+          "computer_vision"
+        ],
+        "ru-13298": [
+          "sre",
+          "devops"
+        ],
+        "ru-13405": [
+          "databases",
+          "architecture"
+        ],
+        "ru-13708": [
+          "mlops"
+        ],
+        "devx-1108": [
+          "cloud"
+        ],
+        "devx-1468": [
+          "cloud",
+          "java"
+        ],
+        "devx-1251": [
+          "javascript"
+        ],
+        "devx-1457": [
+          "cloud"
+        ],
+        "devx-1039": [
+          "web_development",
+          "backend"
+        ],
+        "devx-1347": [],
+        "devx-1011": [
+          "cloud",
+          "backend"
+        ],
+        "devx-1312": [
+          "java",
+          "cloud",
+          "devops"
+        ],
+        "devx-1199": [
+          "qa"
+        ],
+        "devx-1377": [
+          "embedded",
+          "java"
+        ],
+        "hay-progItemContent26375": [],
+        "hay-progItemContent26451": [],
+        "hay-progItemContent26392": [],
+        "hay-progItemContent26359": [],
+        "hay-progItemContent26365": [],
+        "hay-progItemContent26374": []
+      },
+      {
+        "ru-13293": [
+          "robotics",
+          "distributed_computing"
+        ],
+        "ru-13931": [
+          "architecture"
+        ],
+        "ru-13785": [
+          "cloud",
+          "cybersecurity"
+        ],
+        "ru-13824": [
+          "cybersecurity"
+        ],
+        "ru-13312": [
+          "java",
+          "devops"
+        ],
+        "ru-13605": [
+          "data_engineering",
+          "business_analytics"
+        ],
+        "ru-13711": [
+          "computer_vision"
+        ],
+        "ru-13298": [
+          "devops",
+          "sre",
+          "databases"
+        ],
+        "ru-13405": [
+          "databases",
+          "architecture"
+        ],
+        "ru-13708": [
+          "mlops",
+          "devops"
+        ],
+        "devx-1108": [
+          "cloud"
+        ],
+        "devx-1468": [
+          "cloud"
+        ],
+        "devx-1251": [
+          "javascript"
+        ],
+        "devx-1457": [],
+        "devx-1039": [
+          "web_development",
+          "backend"
+        ],
+        "devx-1347": [],
+        "devx-1011": [
+          "cloud",
+          "backend"
+        ],
+        "devx-1312": [
+          "devops",
+          "cloud",
+          "java"
+        ],
+        "devx-1199": [
+          "qa"
+        ],
+        "devx-1377": [
+          "embedded",
+          "java"
+        ],
+        "hay-progItemContent26375": [],
+        "hay-progItemContent26451": [],
+        "hay-progItemContent26392": [],
+        "hay-progItemContent26359": [],
+        "hay-progItemContent26365": [],
+        "hay-progItemContent26374": []
+      }
+    ]
+  },
+  "a0036": {
+    "semantic": {
+      "runs": [
+        {
+          "strict": {
+            "tp": 13,
+            "fp": 16,
+            "fn": 26,
+            "p": 0.4483,
+            "r": 0.3333,
+            "f1": 0.3824
+          },
+          "hierarchical": {
+            "tp": 14.5,
+            "fp": 14.5,
+            "fn": 24.5,
+            "p": 0.5,
+            "r": 0.3718,
+            "f1": 0.4265
+          },
+          "matched_edges": 3,
+          "possible_edges": [
+            [
+              "data_science",
+              "business_analytics",
+              "narrower"
+            ],
+            [
+              "devops",
+              "sre",
+              "narrower"
+            ],
+            [
+              "devops",
+              "mlops",
+              "narrower"
+            ]
+          ],
+          "known": 39,
+          "total": 68,
+          "it": {
+            "tp": 15,
+            "fp": 0,
+            "fn": 5,
+            "p": 1.0,
+            "r": 0.75,
+            "f1": 0.8571
+          }
+        },
+        {
+          "strict": {
+            "tp": 13,
+            "fp": 15,
+            "fn": 26,
+            "p": 0.4643,
+            "r": 0.3333,
+            "f1": 0.3881
+          },
+          "hierarchical": {
+            "tp": 14.5,
+            "fp": 13.5,
+            "fn": 24.5,
+            "p": 0.5179,
+            "r": 0.3718,
+            "f1": 0.4328
+          },
+          "matched_edges": 3,
+          "possible_edges": [
+            [
+              "data_science",
+              "business_analytics",
+              "narrower"
+            ],
+            [
+              "devops",
+              "sre",
+              "narrower"
+            ],
+            [
+              "devops",
+              "mlops",
+              "narrower"
+            ]
+          ],
+          "known": 38,
+          "total": 67,
+          "it": {
+            "tp": 15,
+            "fp": 0,
+            "fn": 5,
+            "p": 1.0,
+            "r": 0.75,
+            "f1": 0.8571
+          }
+        }
+      ],
+      "stability": 0.9615,
+      "gate_stability": 1.0
+    },
+    "publication_pairs": [
+      {
+        "ru-13293": [
+          false,
+          true
+        ],
+        "ru-13931": [
+          false,
+          false
+        ],
+        "ru-13785": [
+          false,
+          true
+        ],
+        "ru-13824": [
+          false,
+          false
+        ],
+        "ru-13312": [
+          false,
+          true
+        ],
+        "ru-13605": [
+          false,
+          true
+        ],
+        "ru-13711": [
+          false,
+          true
+        ],
+        "ru-13298": [
+          false,
+          true
+        ],
+        "ru-13405": [
+          false,
+          true
+        ],
+        "ru-13708": [
+          false,
+          true
+        ]
+      },
+      {
+        "ru-13293": [
+          false,
+          true
+        ],
+        "ru-13931": [
+          false,
+          false
+        ],
+        "ru-13785": [
+          false,
+          true
+        ],
+        "ru-13824": [
+          false,
+          false
+        ],
+        "ru-13312": [
+          false,
+          true
+        ],
+        "ru-13605": [
+          false,
+          true
+        ],
+        "ru-13711": [
+          false,
+          true
+        ],
+        "ru-13298": [
+          false,
+          true
+        ],
+        "ru-13405": [
+          false,
+          true
+        ],
+        "ru-13708": [
+          false,
+          true
+        ]
+      }
+    ],
+    "predictions": [
+      {
+        "ru-13293": [
+          "simulation_modeling",
+          "distributed_systems",
+          "concurrency"
+        ],
+        "ru-13931": [],
+        "ru-13785": [
+          "cloud",
+          "cybersecurity"
+        ],
+        "ru-13824": [],
+        "ru-13312": [
+          "sre",
+          "devops"
+        ],
+        "ru-13605": [
+          "data_engineering",
+          "business_analytics"
+        ],
+        "ru-13711": [
+          "computer_vision",
+          "cybersecurity"
+        ],
+        "ru-13298": [
+          "sre",
+          "databases",
+          "cloud"
+        ],
+        "ru-13405": [
+          "databases",
+          "distributed_systems"
+        ],
+        "ru-13708": [
+          "mlops"
+        ],
+        "devx-1108": [],
+        "devx-1468": [
+          "cloud"
+        ],
+        "devx-1251": [],
+        "devx-1457": [
+          "cloud"
+        ],
+        "devx-1039": [
+          "backend",
+          "frontend",
+          "mobile",
+          "web_development"
+        ],
+        "devx-1347": [],
+        "devx-1011": [
+          "cloud",
+          "backend"
+        ],
+        "devx-1312": [
+          "cloud",
+          "devops"
+        ],
+        "devx-1199": [
+          "qa"
+        ],
+        "devx-1377": [
+          "embedded_systems"
+        ],
+        "hay-progItemContent26375": [],
+        "hay-progItemContent26451": [],
+        "hay-progItemContent26392": [],
+        "hay-progItemContent26359": [],
+        "hay-progItemContent26365": [],
+        "hay-progItemContent26374": []
+      },
+      {
+        "ru-13293": [
+          "simulation_modeling",
+          "distributed_systems",
+          "concurrency"
+        ],
+        "ru-13931": [],
+        "ru-13785": [
+          "cybersecurity",
+          "cloud"
+        ],
+        "ru-13824": [],
+        "ru-13312": [
+          "devops",
+          "sre"
+        ],
+        "ru-13605": [
+          "data_engineering",
+          "business_analytics"
+        ],
+        "ru-13711": [
+          "computer_vision",
+          "cybersecurity"
+        ],
+        "ru-13298": [
+          "sre",
+          "databases",
+          "cloud"
+        ],
+        "ru-13405": [
+          "databases",
+          "distributed_systems"
+        ],
+        "ru-13708": [
+          "mlops"
+        ],
+        "devx-1108": [],
+        "devx-1468": [
+          "cloud"
+        ],
+        "devx-1251": [],
+        "devx-1457": [
+          "cloud"
+        ],
+        "devx-1039": [
+          "backend",
+          "frontend",
+          "mobile",
+          "web_development"
+        ],
+        "devx-1347": [],
+        "devx-1011": [
+          "cloud"
+        ],
+        "devx-1312": [
+          "cloud",
+          "devops"
+        ],
+        "devx-1199": [
+          "qa"
+        ],
+        "devx-1377": [
+          "embedded_systems"
+        ],
+        "hay-progItemContent26375": [],
+        "hay-progItemContent26451": [],
+        "hay-progItemContent26392": [],
+        "hay-progItemContent26359": [],
+        "hay-progItemContent26365": [],
+        "hay-progItemContent26374": []
+      }
+    ]
+  },
+  "a0058": {
+    "semantic": {
+      "runs": [
+        {
+          "strict": {
+            "tp": 16,
+            "fp": 17,
+            "fn": 23,
+            "p": 0.4848,
+            "r": 0.4103,
+            "f1": 0.4444
+          },
+          "hierarchical": {
+            "tp": 17.0,
+            "fp": 16.0,
+            "fn": 22.0,
+            "p": 0.5152,
+            "r": 0.4359,
+            "f1": 0.4722
+          },
+          "matched_edges": 2,
+          "possible_edges": [
+            [
+              "data_science",
+              "business_analytics",
+              "narrower"
+            ],
+            [
+              "devops",
+              "mlops",
+              "narrower"
+            ]
+          ],
+          "known": 43,
+          "total": 72,
+          "it": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 2,
+            "p": 1.0,
+            "r": 0.9,
+            "f1": 0.9474
+          }
+        },
+        {
+          "strict": {
+            "tp": 15,
+            "fp": 18,
+            "fn": 24,
+            "p": 0.4545,
+            "r": 0.3846,
+            "f1": 0.4167
+          },
+          "hierarchical": {
+            "tp": 16.0,
+            "fp": 17.0,
+            "fn": 23.0,
+            "p": 0.4848,
+            "r": 0.4103,
+            "f1": 0.4444
+          },
+          "matched_edges": 2,
+          "possible_edges": [
+            [
+              "data_science",
+              "business_analytics",
+              "narrower"
+            ],
+            [
+              "devops",
+              "mlops",
+              "narrower"
+            ]
+          ],
+          "known": 43,
+          "total": 72,
+          "it": {
+            "tp": 17,
+            "fp": 0,
+            "fn": 3,
+            "p": 1.0,
+            "r": 0.85,
+            "f1": 0.9189
+          }
+        }
+      ],
+      "stability": 0.8846,
+      "gate_stability": 0.9615
+    },
+    "publication_pairs": [
+      {
+        "ru-13293": [
+          false,
+          true
+        ],
+        "ru-13931": [
+          false,
+          false
+        ],
+        "ru-13785": [
+          false,
+          true
+        ],
+        "ru-13824": [
+          false,
+          true
+        ],
+        "ru-13312": [
+          false,
+          true
+        ],
+        "ru-13605": [
+          false,
+          true
+        ],
+        "ru-13711": [
+          false,
+          true
+        ],
+        "ru-13298": [
+          false,
+          true
+        ],
+        "ru-13405": [
+          false,
+          true
+        ],
+        "ru-13708": [
+          false,
+          true
+        ]
+      },
+      {
+        "ru-13293": [
+          false,
+          true
+        ],
+        "ru-13931": [
+          false,
+          false
+        ],
+        "ru-13785": [
+          false,
+          true
+        ],
+        "ru-13824": [
+          false,
+          false
+        ],
+        "ru-13312": [
+          false,
+          true
+        ],
+        "ru-13605": [
+          false,
+          true
+        ],
+        "ru-13711": [
+          false,
+          true
+        ],
+        "ru-13298": [
+          false,
+          true
+        ],
+        "ru-13405": [
+          false,
+          true
+        ],
+        "ru-13708": [
+          false,
+          true
+        ]
+      }
+    ],
+    "predictions": [
+      {
+        "ru-13293": [
+          "simulation",
+          "autonomous_vehicles",
+          "distributed_systems"
+        ],
+        "ru-13931": [],
+        "ru-13785": [
+          "cybersecurity",
+          "cloud"
+        ],
+        "ru-13824": [
+          "cybersecurity"
+        ],
+        "ru-13312": [
+          "sre",
+          "devops"
+        ],
+        "ru-13605": [
+          "data_engineering",
+          "business_analytics"
+        ],
+        "ru-13711": [
+          "computer_vision",
+          "cybersecurity"
+        ],
+        "ru-13298": [
+          "devops",
+          "sre",
+          "databases"
+        ],
+        "ru-13405": [
+          "databases",
+          "architecture"
+        ],
+        "ru-13708": [
+          "mlops"
+        ],
+        "devx-1108": [],
+        "devx-1468": [
+          "cloud"
+        ],
+        "devx-1251": [
+          "web_development"
+        ],
+        "devx-1457": [
+          "cloud"
+        ],
+        "devx-1039": [
+          "backend",
+          "frontend",
+          "mobile",
+          "web_development"
+        ],
+        "devx-1347": [
+          "product"
+        ],
+        "devx-1011": [
+          "cloud",
+          "backend"
+        ],
+        "devx-1312": [
+          "cloud",
+          "devops",
+          "architecture"
+        ],
+        "devx-1199": [
+          "qa"
+        ],
+        "devx-1377": [
+          "embedded_systems"
+        ],
+        "hay-progItemContent26375": [],
+        "hay-progItemContent26451": [],
+        "hay-progItemContent26392": [],
+        "hay-progItemContent26359": [],
+        "hay-progItemContent26365": [],
+        "hay-progItemContent26374": []
+      },
+      {
+        "ru-13293": [
+          "simulation",
+          "autonomous_transport",
+          "distributed_systems"
+        ],
+        "ru-13931": [],
+        "ru-13785": [
+          "cybersecurity",
+          "cloud"
+        ],
+        "ru-13824": [],
+        "ru-13312": [
+          "sre",
+          "devops"
+        ],
+        "ru-13605": [
+          "data_engineering",
+          "business_analytics"
+        ],
+        "ru-13711": [
+          "computer_vision",
+          "cybersecurity"
+        ],
+        "ru-13298": [
+          "devops",
+          "sre",
+          "databases"
+        ],
+        "ru-13405": [
+          "databases",
+          "architecture"
+        ],
+        "ru-13708": [
+          "mlops"
+        ],
+        "devx-1108": [],
+        "devx-1468": [
+          "cloud"
+        ],
+        "devx-1251": [
+          "web_development"
+        ],
+        "devx-1457": [
+          "cloud"
+        ],
+        "devx-1039": [
+          "backend",
+          "frontend",
+          "mobile",
+          "web_development"
+        ],
+        "devx-1347": [
+          "product"
+        ],
+        "devx-1011": [
+          "cloud",
+          "backend"
+        ],
+        "devx-1312": [
+          "cloud",
+          "devops",
+          "architecture"
+        ],
+        "devx-1199": [
+          "qa"
+        ],
+        "devx-1377": [
+          "embedded",
+          "web_development"
+        ],
+        "hay-progItemContent26375": [],
+        "hay-progItemContent26451": [],
+        "hay-progItemContent26392": [],
+        "hay-progItemContent26359": [],
+        "hay-progItemContent26365": [],
+        "hay-progItemContent26374": []
+      }
+    ]
+  }
+}

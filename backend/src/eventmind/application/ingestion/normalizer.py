@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import datetime as _dt
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from eventmind.application.ingestion.schedule import parse_schedule
 from eventmind.application.ingestion.schemas import NormalizedEvent
@@ -37,7 +37,7 @@ _OPEN_SLUG_MAX_LEN = 32
 
 @dataclass(slots=True)
 class NormalizedResult:
-    """Результат нормализации: чистые поля + признак «это IT-событие»."""
+    """Темы анализа хранятся отдельно от допуска и тем публикуемой карточки."""
 
     is_event: bool
     title: str
@@ -61,6 +61,7 @@ class NormalizedResult:
     summary: str = ""
     llm_provider: str = ""
     prompt_version: str = ""
+    semantic_topics: list[str] = field(default_factory=list)
 
 
 def _normalize_enum_field(value: object, *, allowed: frozenset[str] | None, default: str) -> str:
@@ -117,6 +118,14 @@ def _slug_list(values: list[str]) -> list[str]:
     return out
 
 
+def has_event_details(date: str, fmt: str, city: str, event_type: str) -> bool:
+    """Сохранён прежний порог публикации для проверенных и нормализованных полей."""
+    return bool(
+        date or fmt not in ("", "unknown") or city not in ("", "unknown", "any")
+        or event_type not in ("", "unknown")
+    )
+
+
 def postprocess(raw: NormalizedEvent, *, source: str | None = None) -> NormalizedResult:
     """Канонизировать поля LLM-ответа + defence-in-depth «событие vs не-событие»."""
     topics = _slug_list(list(raw.topics))
@@ -143,14 +152,8 @@ def postprocess(raw: NormalizedEvent, *, source: str | None = None) -> Normalize
 
     date = supported_date(_validate_iso_date(raw.date), source)
 
-    # Defence-in-depth: «не событие» = одновременно нет даты/формата/города/типа.
-    if topics:
-        no_date = not date
-        no_format = fmt in ("", "unknown")
-        no_city = city in ("", "unknown", "any")
-        no_type = event_type in ("", "unknown")
-        if no_date and no_format and no_city and no_type:
-            topics = []
+    # Отсутствие реквизитов блокирует публикацию, но не удаляет вывод анализа.
+    publishable = bool(topics) and has_event_details(date, fmt, city, event_type)
 
     start_at, end_at, date_only, utc_offset_minutes = parse_schedule(
         date, raw.date, supported_date(raw.end_at.strip(), source), city, source
@@ -160,7 +163,8 @@ def postprocess(raw: NormalizedEvent, *, source: str | None = None) -> Normalize
         date_text = ""
 
     return NormalizedResult(
-        is_event=bool(topics),
+        is_event=publishable,
+        semantic_topics=canonical(topics),
         title=raw.title.strip(),
         description=raw.description.strip(),
         summary=_clip_summary(raw.summary),
@@ -168,7 +172,7 @@ def postprocess(raw: NormalizedEvent, *, source: str | None = None) -> Normalize
         city=city,
         level=level,
         date=date,
-        topics=topics,
+        topics=topics if publishable else [],
         event_type=event_type,
         target_audience=raw.target_audience.strip(),
         tech_stack=[t for t in raw.tech_stack if isinstance(t, str)],
@@ -296,7 +300,8 @@ class EventNormalizer:
         result = postprocess(
             extracted.value, source=f"{title[:500]}\n{raw_description[:_RAW_MAX_LEN]}"
         )
-        result.topics = canonical(result.topics)
+        if result.is_event:
+            result.topics = result.semantic_topics.copy()
         result.llm_provider = extracted.provider
         result.prompt_version = PROMPT_VERSION
         return result
