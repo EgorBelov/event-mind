@@ -1,0 +1,662 @@
+{
+  "D2": [
+    {
+      "gate": {
+        "ru-13293": true,
+        "ru-13931": false,
+        "ru-13785": false,
+        "ru-13824": true,
+        "ru-13312": true,
+        "ru-13605": true,
+        "ru-13711": true,
+        "ru-13298": true,
+        "ru-13405": true,
+        "ru-13708": true,
+        "devx-1108": true,
+        "devx-1468": true,
+        "devx-1251": true,
+        "devx-1457": false,
+        "devx-1039": true,
+        "devx-1347": false,
+        "devx-1011": true,
+        "devx-1312": true,
+        "devx-1199": false,
+        "devx-1377": true,
+        "hay-progItemContent26375": false,
+        "hay-progItemContent26451": false,
+        "hay-progItemContent26392": false,
+        "hay-progItemContent26359": false,
+        "hay-progItemContent26365": false,
+        "hay-progItemContent26374": false
+      },
+      "topics": {
+        "ru-13293": [
+          "robotics",
+          "distributed_computing"
+        ],
+        "ru-13931": [],
+        "ru-13785": [],
+        "ru-13824": [
+          "cybersecurity"
+        ],
+        "ru-13312": [
+          "backend",
+          "sre"
+        ],
+        "ru-13605": [
+          "data_engineering",
+          "business_analytics"
+        ],
+        "ru-13711": [
+          "computer_vision"
+        ],
+        "ru-13298": [
+          "sre",
+          "devops"
+        ],
+        "ru-13405": [
+          "databases",
+          "architecture"
+        ],
+        "ru-13708": [
+          "mlops"
+        ],
+        "devx-1108": [
+          "cloud"
+        ],
+        "devx-1468": [
+          "cloud",
+          "java"
+        ],
+        "devx-1251": [
+          "javascript"
+        ],
+        "devx-1457": [],
+        "devx-1039": [
+          "web_development",
+          "backend"
+        ],
+        "devx-1347": [],
+        "devx-1011": [
+          "cloud",
+          "backend"
+        ],
+        "devx-1312": [
+          "java",
+          "cloud",
+          "devops"
+        ],
+        "devx-1199": [],
+        "devx-1377": [
+          "embedded",
+          "java"
+        ],
+        "hay-progItemContent26375": [],
+        "hay-progItemContent26451": [],
+        "hay-progItemContent26392": [],
+        "hay-progItemContent26359": [],
+        "hay-progItemContent26365": [],
+        "hay-progItemContent26374": []
+      }
+    },
+    {
+      "gate": {
+        "ru-13293": true,
+        "ru-13931": false,
+        "ru-13785": true,
+        "ru-13824": true,
+        "ru-13312": true,
+        "ru-13605": true,
+        "ru-13711": true,
+        "ru-13298": true,
+        "ru-13405": true,
+        "ru-13708": true,
+        "devx-1108": true,
+        "devx-1468": true,
+        "devx-1251": true,
+        "devx-1457": false,
+        "devx-1039": true,
+        "devx-1347": false,
+        "devx-1011": false,
+        "devx-1312": true,
+        "devx-1199": false,
+        "devx-1377": true,
+        "hay-progItemContent26375": false,
+        "hay-progItemContent26451": false,
+        "hay-progItemContent26392": false,
+        "hay-progItemContent26359": false,
+        "hay-progItemContent26365": false,
+        "hay-progItemContent26374": false
+      },
+      "topics": {
+        "ru-13293": [
+          "robotics",
+          "distributed_computing"
+        ],
+        "ru-13931": [],
+        "ru-13785": [
+          "cloud",
+          "cybersecurity"
+        ],
+        "ru-13824": [
+          "cybersecurity"
+        ],
+        "ru-13312": [
+          "java",
+          "devops"
+        ],
+        "ru-13605": [
+          "data_engineering",
+          "business_analytics"
+        ],
+        "ru-13711": [
+          "computer_vision"
+        ],
+        "ru-13298": [
+          "devops",
+          "sre",
+          "databases"
+        ],
+        "ru-13405": [
+          "databases",
+          "architecture"
+        ],
+        "ru-13708": [
+          "mlops",
+          "devops"
+        ],
+        "devx-1108": [
+          "cloud"
+        ],
+        "devx-1468": [
+          "cloud"
+        ],
+        "devx-1251": [
+          "javascript"
+        ],
+        "devx-1457": [],
+        "devx-1039": [
+          "web_development",
+          "backend"
+        ],
+        "devx-1347": [],
+        "devx-1011": [],
+        "devx-1312": [
+          "devops",
+          "cloud",
+          "java"
+        ],
+        "devx-1199": [],
+        "devx-1377": [
+          "embedded",
+          "java"
+        ],
+        "hay-progItemContent26375": [],
+        "hay-progItemContent26451": [],
+        "hay-progItemContent26392": [],
+        "hay-progItemContent26359": [],
+        "hay-progItemContent26365": [],
+        "hay-progItemContent26374": []
+      }
+    }
+  ],
+  "a0036": [
+    {
+      "gate": {
+        "ru-13293": true,
+        "ru-13931": false,
+        "ru-13785": true,
+        "ru-13824": false,
+        "ru-13312": true,
+        "ru-13605": true,
+        "ru-13711": true,
+        "ru-13298": true,
+        "ru-13405": true,
+        "ru-13708": true,
+        "devx-1108": false,
+        "devx-1468": true,
+        "devx-1251": false,
+        "devx-1457": true,
+        "devx-1039": true,
+        "devx-1347": false,
+        "devx-1011": true,
+        "devx-1312": true,
+        "devx-1199": true,
+        "devx-1377": true,
+        "hay-progItemContent26375": false,
+        "hay-progItemContent26451": false,
+        "hay-progItemContent26392": false,
+        "hay-progItemContent26359": false,
+        "hay-progItemContent26365": false,
+        "hay-progItemContent26374": false
+      },
+      "topics": {
+        "ru-13293": [
+          "simulation_modeling",
+          "distributed_systems",
+          "concurrency"
+        ],
+        "ru-13931": [],
+        "ru-13785": [],
+        "ru-13824": [],
+        "ru-13312": [
+          "sre",
+          "devops"
+        ],
+        "ru-13605": [
+          "data_engineering",
+          "business_analytics"
+        ],
+        "ru-13711": [
+          "computer_vision",
+          "cybersecurity"
+        ],
+        "ru-13298": [
+          "sre",
+          "databases",
+          "cloud"
+        ],
+        "ru-13405": [
+          "databases",
+          "distributed_systems"
+        ],
+        "ru-13708": [
+          "mlops"
+        ],
+        "devx-1108": [],
+        "devx-1468": [
+          "cloud"
+        ],
+        "devx-1251": [],
+        "devx-1457": [],
+        "devx-1039": [
+          "backend",
+          "frontend",
+          "mobile",
+          "web_development"
+        ],
+        "devx-1347": [],
+        "devx-1011": [
+          "cloud",
+          "backend"
+        ],
+        "devx-1312": [
+          "cloud",
+          "devops"
+        ],
+        "devx-1199": [],
+        "devx-1377": [
+          "embedded_systems"
+        ],
+        "hay-progItemContent26375": [],
+        "hay-progItemContent26451": [],
+        "hay-progItemContent26392": [],
+        "hay-progItemContent26359": [],
+        "hay-progItemContent26365": [],
+        "hay-progItemContent26374": []
+      }
+    },
+    {
+      "gate": {
+        "ru-13293": true,
+        "ru-13931": false,
+        "ru-13785": true,
+        "ru-13824": false,
+        "ru-13312": true,
+        "ru-13605": true,
+        "ru-13711": true,
+        "ru-13298": true,
+        "ru-13405": true,
+        "ru-13708": true,
+        "devx-1108": false,
+        "devx-1468": true,
+        "devx-1251": false,
+        "devx-1457": true,
+        "devx-1039": true,
+        "devx-1347": true,
+        "devx-1011": true,
+        "devx-1312": true,
+        "devx-1199": true,
+        "devx-1377": true,
+        "hay-progItemContent26375": false,
+        "hay-progItemContent26451": false,
+        "hay-progItemContent26392": false,
+        "hay-progItemContent26359": false,
+        "hay-progItemContent26365": false,
+        "hay-progItemContent26374": false
+      },
+      "topics": {
+        "ru-13293": [
+          "simulation_modeling",
+          "distributed_systems",
+          "concurrency"
+        ],
+        "ru-13931": [],
+        "ru-13785": [
+          "cybersecurity",
+          "cloud"
+        ],
+        "ru-13824": [],
+        "ru-13312": [
+          "devops",
+          "sre"
+        ],
+        "ru-13605": [
+          "data_engineering",
+          "business_analytics"
+        ],
+        "ru-13711": [
+          "computer_vision",
+          "cybersecurity"
+        ],
+        "ru-13298": [
+          "sre",
+          "databases",
+          "cloud"
+        ],
+        "ru-13405": [
+          "databases",
+          "distributed_systems"
+        ],
+        "ru-13708": [
+          "mlops"
+        ],
+        "devx-1108": [],
+        "devx-1468": [
+          "cloud"
+        ],
+        "devx-1251": [],
+        "devx-1457": [],
+        "devx-1039": [
+          "backend",
+          "frontend",
+          "mobile",
+          "web_development"
+        ],
+        "devx-1347": [],
+        "devx-1011": [],
+        "devx-1312": [
+          "cloud",
+          "devops"
+        ],
+        "devx-1199": [],
+        "devx-1377": [
+          "embedded_systems"
+        ],
+        "hay-progItemContent26375": [],
+        "hay-progItemContent26451": [],
+        "hay-progItemContent26392": [],
+        "hay-progItemContent26359": [],
+        "hay-progItemContent26365": [],
+        "hay-progItemContent26374": []
+      }
+    }
+  ],
+  "a0058": [
+    {
+      "gate": {
+        "ru-13293": true,
+        "ru-13931": false,
+        "ru-13785": true,
+        "ru-13824": true,
+        "ru-13312": true,
+        "ru-13605": true,
+        "ru-13711": true,
+        "ru-13298": true,
+        "ru-13405": true,
+        "ru-13708": true,
+        "devx-1108": false,
+        "devx-1468": true,
+        "devx-1251": true,
+        "devx-1457": true,
+        "devx-1039": true,
+        "devx-1347": true,
+        "devx-1011": true,
+        "devx-1312": true,
+        "devx-1199": true,
+        "devx-1377": true,
+        "hay-progItemContent26375": false,
+        "hay-progItemContent26451": false,
+        "hay-progItemContent26392": false,
+        "hay-progItemContent26359": false,
+        "hay-progItemContent26365": false,
+        "hay-progItemContent26374": false
+      },
+      "topics": {
+        "ru-13293": [
+          "simulation",
+          "autonomous_vehicles",
+          "distributed_systems"
+        ],
+        "ru-13931": [],
+        "ru-13785": [],
+        "ru-13824": [
+          "cybersecurity"
+        ],
+        "ru-13312": [
+          "sre",
+          "devops"
+        ],
+        "ru-13605": [
+          "data_engineering",
+          "business_analytics"
+        ],
+        "ru-13711": [
+          "computer_vision",
+          "cybersecurity"
+        ],
+        "ru-13298": [
+          "devops",
+          "sre",
+          "databases"
+        ],
+        "ru-13405": [
+          "databases",
+          "architecture"
+        ],
+        "ru-13708": [
+          "mlops"
+        ],
+        "devx-1108": [],
+        "devx-1468": [
+          "cloud"
+        ],
+        "devx-1251": [
+          "web_development"
+        ],
+        "devx-1457": [],
+        "devx-1039": [
+          "backend",
+          "frontend",
+          "mobile",
+          "web_development"
+        ],
+        "devx-1347": [
+          "product"
+        ],
+        "devx-1011": [
+          "cloud",
+          "backend"
+        ],
+        "devx-1312": [
+          "cloud",
+          "devops",
+          "architecture"
+        ],
+        "devx-1199": [],
+        "devx-1377": [
+          "embedded_systems"
+        ],
+        "hay-progItemContent26375": [],
+        "hay-progItemContent26451": [],
+        "hay-progItemContent26392": [],
+        "hay-progItemContent26359": [],
+        "hay-progItemContent26365": [],
+        "hay-progItemContent26374": []
+      }
+    },
+    {
+      "gate": {
+        "ru-13293": true,
+        "ru-13931": false,
+        "ru-13785": true,
+        "ru-13824": false,
+        "ru-13312": true,
+        "ru-13605": true,
+        "ru-13711": true,
+        "ru-13298": true,
+        "ru-13405": true,
+        "ru-13708": true,
+        "devx-1108": false,
+        "devx-1468": true,
+        "devx-1251": true,
+        "devx-1457": true,
+        "devx-1039": true,
+        "devx-1347": true,
+        "devx-1011": true,
+        "devx-1312": true,
+        "devx-1199": true,
+        "devx-1377": true,
+        "hay-progItemContent26375": false,
+        "hay-progItemContent26451": false,
+        "hay-progItemContent26392": false,
+        "hay-progItemContent26359": false,
+        "hay-progItemContent26365": false,
+        "hay-progItemContent26374": false
+      },
+      "topics": {
+        "ru-13293": [
+          "simulation",
+          "autonomous_transport",
+          "distributed_systems"
+        ],
+        "ru-13931": [],
+        "ru-13785": [
+          "cybersecurity",
+          "cloud"
+        ],
+        "ru-13824": [],
+        "ru-13312": [
+          "sre",
+          "devops"
+        ],
+        "ru-13605": [
+          "data_engineering",
+          "business_analytics"
+        ],
+        "ru-13711": [
+          "computer_vision",
+          "cybersecurity"
+        ],
+        "ru-13298": [
+          "devops",
+          "sre",
+          "databases"
+        ],
+        "ru-13405": [
+          "databases",
+          "architecture"
+        ],
+        "ru-13708": [
+          "mlops"
+        ],
+        "devx-1108": [],
+        "devx-1468": [
+          "cloud"
+        ],
+        "devx-1251": [
+          "web_development"
+        ],
+        "devx-1457": [],
+        "devx-1039": [
+          "backend",
+          "frontend",
+          "mobile",
+          "web_development"
+        ],
+        "devx-1347": [
+          "product"
+        ],
+        "devx-1011": [],
+        "devx-1312": [
+          "cloud",
+          "devops",
+          "architecture"
+        ],
+        "devx-1199": [],
+        "devx-1377": [
+          "embedded",
+          "web_development"
+        ],
+        "hay-progItemContent26375": [],
+        "hay-progItemContent26451": [],
+        "hay-progItemContent26392": [],
+        "hay-progItemContent26359": [],
+        "hay-progItemContent26365": [],
+        "hay-progItemContent26374": []
+      }
+    }
+  ],
+  "a0047": [
+    {
+      "gate": {
+        "ru-13293": true,
+        "ru-13931": false,
+        "ru-13785": true,
+        "ru-13824": true,
+        "ru-13312": true,
+        "ru-13605": true,
+        "ru-13711": true,
+        "ru-13298": true,
+        "ru-13405": true,
+        "ru-13708": true,
+        "devx-1108": false,
+        "devx-1468": true,
+        "devx-1251": true,
+        "devx-1457": true,
+        "devx-1039": true,
+        "devx-1347": true,
+        "devx-1011": true,
+        "devx-1312": true,
+        "devx-1199": true,
+        "devx-1377": true,
+        "hay-progItemContent26375": false,
+        "hay-progItemContent26451": false,
+        "hay-progItemContent26392": false,
+        "hay-progItemContent26359": false,
+        "hay-progItemContent26365": false,
+        "hay-progItemContent26374": false
+      }
+    },
+    {
+      "gate": {
+        "ru-13293": true,
+        "ru-13931": false,
+        "ru-13785": true,
+        "ru-13824": false,
+        "ru-13312": true,
+        "ru-13605": true,
+        "ru-13711": true,
+        "ru-13298": true,
+        "ru-13405": true,
+        "ru-13708": true,
+        "devx-1108": false,
+        "devx-1468": true,
+        "devx-1251": true,
+        "devx-1457": true,
+        "devx-1039": true,
+        "devx-1347": true,
+        "devx-1011": true,
+        "devx-1312": true,
+        "devx-1199": true,
+        "devx-1377": true,
+        "hay-progItemContent26375": false,
+        "hay-progItemContent26451": false,
+        "hay-progItemContent26392": false,
+        "hay-progItemContent26359": false,
+        "hay-progItemContent26365": false,
+        "hay-progItemContent26374": false
+      }
+    }
+  ]
+}

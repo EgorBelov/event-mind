@@ -1,0 +1,1562 @@
+{
+  "cso": {
+    "n": 70,
+    "complete": 70,
+    "pair": {
+      "tp": 4276,
+      "fp": 1736,
+      "fn": 1736,
+      "p": 0.7112,
+      "r": 0.7112,
+      "f1": 0.7112
+    },
+    "majority_vs_rater": {
+      "tp": 2584,
+      "fp": 422,
+      "fn": 446,
+      "p": 0.8596,
+      "r": 0.8528,
+      "f1": 0.8562
+    },
+    "machine": {
+      "tp": 884,
+      "fp": 779,
+      "fn": 126,
+      "p": 0.5316,
+      "r": 0.8752,
+      "f1": 0.6614
+    }
+  },
+  "legacy_public": {
+    "D2": [
+      {
+        "strict": {
+          "tp": 37,
+          "fp": 23,
+          "fn": 5,
+          "p": 0.6167,
+          "r": 0.881,
+          "f1": 0.7255
+        },
+        "hierarchical": {
+          "tp": 37.0,
+          "fp": 23.0,
+          "fn": 5.0,
+          "p": 0.6167,
+          "r": 0.881,
+          "f1": 0.7255
+        },
+        "matched_edges": 0,
+        "possible_edges": [],
+        "known": 76,
+        "total": 102,
+        "original": {
+          "tp": 37,
+          "fp": 23,
+          "fn": 5,
+          "precision": 0.6167,
+          "recall": 0.881,
+          "f1": 0.7255
+        }
+      },
+      {
+        "strict": {
+          "tp": 37,
+          "fp": 24,
+          "fn": 5,
+          "p": 0.6066,
+          "r": 0.881,
+          "f1": 0.7184
+        },
+        "hierarchical": {
+          "tp": 37.0,
+          "fp": 24.0,
+          "fn": 5.0,
+          "p": 0.6066,
+          "r": 0.881,
+          "f1": 0.7184
+        },
+        "matched_edges": 0,
+        "possible_edges": [],
+        "known": 77,
+        "total": 103,
+        "original": {
+          "tp": 37,
+          "fp": 24,
+          "fn": 5,
+          "precision": 0.6066,
+          "recall": 0.881,
+          "f1": 0.7184
+        }
+      }
+    ],
+    "a0036": [
+      {
+        "strict": {
+          "tp": 27,
+          "fp": 18,
+          "fn": 15,
+          "p": 0.6,
+          "r": 0.6429,
+          "f1": 0.6207
+        },
+        "hierarchical": {
+          "tp": 27.0,
+          "fp": 18.0,
+          "fn": 15.0,
+          "p": 0.6,
+          "r": 0.6429,
+          "f1": 0.6207
+        },
+        "matched_edges": 0,
+        "possible_edges": [],
+        "known": 71,
+        "total": 87,
+        "original": {
+          "tp": 30,
+          "fp": 15,
+          "fn": 12,
+          "precision": 0.6667,
+          "recall": 0.7143,
+          "f1": 0.6897
+        }
+      },
+      {
+        "strict": {
+          "tp": 27,
+          "fp": 19,
+          "fn": 15,
+          "p": 0.587,
+          "r": 0.6429,
+          "f1": 0.6136
+        },
+        "hierarchical": {
+          "tp": 27.0,
+          "fp": 19.0,
+          "fn": 15.0,
+          "p": 0.587,
+          "r": 0.6429,
+          "f1": 0.6136
+        },
+        "matched_edges": 0,
+        "possible_edges": [],
+        "known": 72,
+        "total": 88,
+        "original": {
+          "tp": 30,
+          "fp": 16,
+          "fn": 12,
+          "precision": 0.6522,
+          "recall": 0.7143,
+          "f1": 0.6818
+        }
+      }
+    ],
+    "a0058": [
+      {
+        "strict": {
+          "tp": 32,
+          "fp": 15,
+          "fn": 10,
+          "p": 0.6809,
+          "r": 0.7619,
+          "f1": 0.7191
+        },
+        "hierarchical": {
+          "tp": 32.0,
+          "fp": 15.0,
+          "fn": 10.0,
+          "p": 0.6809,
+          "r": 0.7619,
+          "f1": 0.7191
+        },
+        "matched_edges": 0,
+        "possible_edges": [],
+        "known": 71,
+        "total": 89,
+        "original": {
+          "tp": 32,
+          "fp": 15,
+          "fn": 10,
+          "precision": 0.6809,
+          "recall": 0.7619,
+          "f1": 0.7191
+        }
+      },
+      {
+        "strict": {
+          "tp": 32,
+          "fp": 15,
+          "fn": 10,
+          "p": 0.6809,
+          "r": 0.7619,
+          "f1": 0.7191
+        },
+        "hierarchical": {
+          "tp": 32.0,
+          "fp": 15.0,
+          "fn": 10.0,
+          "p": 0.6809,
+          "r": 0.7619,
+          "f1": 0.7191
+        },
+        "matched_edges": 0,
+        "possible_edges": [],
+        "known": 71,
+        "total": 89,
+        "original": {
+          "tp": 32,
+          "fp": 15,
+          "fn": 10,
+          "precision": 0.6809,
+          "recall": 0.7619,
+          "f1": 0.7191
+        }
+      }
+    ],
+    "a0047": [
+      {
+        "strict": {
+          "tp": 39,
+          "fp": 0,
+          "fn": 1,
+          "p": 1.0,
+          "r": 0.975,
+          "f1": 0.9873
+        },
+        "hierarchical": {
+          "tp": 39.0,
+          "fp": 0.0,
+          "fn": 1.0,
+          "p": 1.0,
+          "r": 0.975,
+          "f1": 0.9873
+        },
+        "matched_edges": 0,
+        "possible_edges": [],
+        "known": 0,
+        "total": 79,
+        "original": {
+          "tp": 39,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.975,
+          "f1": 0.9873
+        }
+      },
+      {
+        "strict": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "p": 1.0,
+          "r": 1.0,
+          "f1": 1.0
+        },
+        "hierarchical": {
+          "tp": 40.0,
+          "fp": 0.0,
+          "fn": 0.0,
+          "p": 1.0,
+          "r": 1.0,
+          "f1": 1.0
+        },
+        "matched_edges": 0,
+        "possible_edges": [],
+        "known": 0,
+        "total": 80,
+        "original": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      }
+    ]
+  },
+  "calls": {
+    "D2": {
+      "n": 52,
+      "status": {
+        "ok": 52
+      },
+      "tokens": [
+        143002,
+        28596
+      ],
+      "median": 2.1094999999999997,
+      "upper_micro_cny": 257386
+    },
+    "eligibility": {
+      "n": 52,
+      "status": {
+        "ok": 52
+      },
+      "tokens": [
+        31878,
+        4409
+      ],
+      "median": 0.976,
+      "upper_micro_cny": 49514
+    },
+    "conditional": {
+      "n": 31,
+      "status": {
+        "ok": 31
+      },
+      "tokens": [
+        35951,
+        3123
+      ],
+      "median": 0.889,
+      "upper_micro_cny": 48443
+    },
+    "dispatch": {
+      "n": 52,
+      "status": {
+        "ok": 52
+      },
+      "tokens": [
+        31826,
+        1629
+      ],
+      "median": 0.7725,
+      "upper_micro_cny": 38342
+    },
+    "student": {
+      "n": 35,
+      "status": {
+        "ok": 35
+      },
+      "tokens": [
+        47279,
+        3852
+      ],
+      "median": 0.983,
+      "upper_micro_cny": 62687
+    }
+  },
+  "pilot": {
+    "all": {
+      "D2": {
+        "runs": [
+          {
+            "it": {
+              "tp": 14,
+              "fp": 1,
+              "fn": 4,
+              "p": 0.9333,
+              "r": 0.7778,
+              "f1": 0.8485
+            },
+            "strict": {
+              "tp": 8,
+              "fp": 18,
+              "fn": 12,
+              "p": 0.3077,
+              "r": 0.4,
+              "f1": 0.3478
+            },
+            "hierarchical": {
+              "tp": 9.0,
+              "fp": 17.0,
+              "fn": 11.0,
+              "p": 0.3462,
+              "r": 0.45,
+              "f1": 0.3913
+            },
+            "matched_edges": 2,
+            "possible_edges": [
+              [
+                "distributed_databases",
+                "databases",
+                "broader"
+              ],
+              [
+                "frontend",
+                "web_development",
+                "broader"
+              ]
+            ],
+            "known": 26,
+            "total": 46,
+            "evidence": {
+              "tp": 16,
+              "fp": 18,
+              "fn": 4,
+              "p": 0.4706,
+              "r": 0.8,
+              "f1": 0.5926
+            }
+          },
+          {
+            "it": {
+              "tp": 14,
+              "fp": 1,
+              "fn": 4,
+              "p": 0.9333,
+              "r": 0.7778,
+              "f1": 0.8485
+            },
+            "strict": {
+              "tp": 8,
+              "fp": 19,
+              "fn": 12,
+              "p": 0.2963,
+              "r": 0.4,
+              "f1": 0.3404
+            },
+            "hierarchical": {
+              "tp": 9.0,
+              "fp": 18.0,
+              "fn": 11.0,
+              "p": 0.3333,
+              "r": 0.45,
+              "f1": 0.383
+            },
+            "matched_edges": 2,
+            "possible_edges": [
+              [
+                "distributed_databases",
+                "databases",
+                "broader"
+              ],
+              [
+                "frontend",
+                "web_development",
+                "broader"
+              ]
+            ],
+            "known": 27,
+            "total": 47,
+            "evidence": {
+              "tp": 13,
+              "fp": 18,
+              "fn": 7,
+              "p": 0.4194,
+              "r": 0.65,
+              "f1": 0.5098
+            }
+          }
+        ],
+        "stability": {
+          "gate": 0.9231,
+          "topics": 0.7692
+        }
+      },
+      "a0036": {
+        "runs": [
+          {
+            "it": {
+              "tp": 15,
+              "fp": 0,
+              "fn": 3,
+              "p": 1.0,
+              "r": 0.8333,
+              "f1": 0.9091
+            },
+            "strict": {
+              "tp": 10,
+              "fp": 15,
+              "fn": 10,
+              "p": 0.4,
+              "r": 0.5,
+              "f1": 0.4444
+            },
+            "hierarchical": {
+              "tp": 10.5,
+              "fp": 14.5,
+              "fn": 9.5,
+              "p": 0.42,
+              "r": 0.525,
+              "f1": 0.4667
+            },
+            "matched_edges": 1,
+            "possible_edges": [
+              [
+                "distributed_databases",
+                "databases",
+                "broader"
+              ]
+            ],
+            "known": 28,
+            "total": 45,
+            "evidence": {
+              "tp": 14,
+              "fp": 15,
+              "fn": 6,
+              "p": 0.4828,
+              "r": 0.7,
+              "f1": 0.5714
+            }
+          },
+          {
+            "it": {
+              "tp": 15,
+              "fp": 1,
+              "fn": 3,
+              "p": 0.9375,
+              "r": 0.8333,
+              "f1": 0.8824
+            },
+            "strict": {
+              "tp": 10,
+              "fp": 15,
+              "fn": 10,
+              "p": 0.4,
+              "r": 0.5,
+              "f1": 0.4444
+            },
+            "hierarchical": {
+              "tp": 10.5,
+              "fp": 14.5,
+              "fn": 9.5,
+              "p": 0.42,
+              "r": 0.525,
+              "f1": 0.4667
+            },
+            "matched_edges": 1,
+            "possible_edges": [
+              [
+                "distributed_databases",
+                "databases",
+                "broader"
+              ]
+            ],
+            "known": 28,
+            "total": 45,
+            "evidence": {
+              "tp": 14,
+              "fp": 14,
+              "fn": 6,
+              "p": 0.5,
+              "r": 0.7,
+              "f1": 0.5833
+            }
+          }
+        ],
+        "stability": {
+          "gate": 0.9615,
+          "topics": 0.9231
+        }
+      },
+      "a0058": {
+        "runs": [
+          {
+            "it": {
+              "tp": 17,
+              "fp": 1,
+              "fn": 1,
+              "p": 0.9444,
+              "r": 0.9444,
+              "f1": 0.9444
+            },
+            "strict": {
+              "tp": 10,
+              "fp": 19,
+              "fn": 10,
+              "p": 0.3448,
+              "r": 0.5,
+              "f1": 0.4082
+            },
+            "hierarchical": {
+              "tp": 10.5,
+              "fp": 18.5,
+              "fn": 9.5,
+              "p": 0.3621,
+              "r": 0.525,
+              "f1": 0.4286
+            },
+            "matched_edges": 1,
+            "possible_edges": [
+              [
+                "distributed_databases",
+                "databases",
+                "broader"
+              ]
+            ],
+            "known": 32,
+            "total": 49,
+            "evidence": {
+              "tp": 14,
+              "fp": 21,
+              "fn": 6,
+              "p": 0.4,
+              "r": 0.7,
+              "f1": 0.5091
+            }
+          },
+          {
+            "it": {
+              "tp": 16,
+              "fp": 1,
+              "fn": 2,
+              "p": 0.9412,
+              "r": 0.8889,
+              "f1": 0.9143
+            },
+            "strict": {
+              "tp": 8,
+              "fp": 21,
+              "fn": 12,
+              "p": 0.2759,
+              "r": 0.4,
+              "f1": 0.3265
+            },
+            "hierarchical": {
+              "tp": 8.5,
+              "fp": 20.5,
+              "fn": 11.5,
+              "p": 0.2931,
+              "r": 0.425,
+              "f1": 0.3469
+            },
+            "matched_edges": 1,
+            "possible_edges": [
+              [
+                "distributed_databases",
+                "databases",
+                "broader"
+              ]
+            ],
+            "known": 32,
+            "total": 49,
+            "evidence": {
+              "tp": 14,
+              "fp": 20,
+              "fn": 6,
+              "p": 0.4118,
+              "r": 0.7,
+              "f1": 0.5185
+            }
+          }
+        ],
+        "stability": {
+          "gate": 0.9615,
+          "topics": 0.8077
+        }
+      },
+      "a0047": {
+        "runs": [
+          {
+            "it": {
+              "tp": 17,
+              "fp": 1,
+              "fn": 1,
+              "p": 0.9444,
+              "r": 0.9444,
+              "f1": 0.9444
+            }
+          },
+          {
+            "it": {
+              "tp": 16,
+              "fp": 1,
+              "fn": 2,
+              "p": 0.9412,
+              "r": 0.8889,
+              "f1": 0.9143
+            }
+          }
+        ],
+        "stability": {
+          "gate": 0.9615
+        }
+      }
+    },
+    "ru-": {
+      "D2": {
+        "runs": [
+          {
+            "it": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 2,
+              "p": 1.0,
+              "r": 0.8,
+              "f1": 0.8889
+            },
+            "strict": {
+              "tp": 4,
+              "fp": 9,
+              "fn": 6,
+              "p": 0.3077,
+              "r": 0.4,
+              "f1": 0.3478
+            },
+            "hierarchical": {
+              "tp": 4.5,
+              "fp": 8.5,
+              "fn": 5.5,
+              "p": 0.3462,
+              "r": 0.45,
+              "f1": 0.3913
+            },
+            "matched_edges": 1,
+            "possible_edges": [
+              [
+                "distributed_databases",
+                "databases",
+                "broader"
+              ]
+            ],
+            "known": 19,
+            "total": 23,
+            "evidence": {
+              "tp": 8,
+              "fp": 9,
+              "fn": 2,
+              "p": 0.4706,
+              "r": 0.8,
+              "f1": 0.5926
+            }
+          },
+          {
+            "it": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 1,
+              "p": 1.0,
+              "r": 0.9,
+              "f1": 0.9474
+            },
+            "strict": {
+              "tp": 5,
+              "fp": 12,
+              "fn": 5,
+              "p": 0.2941,
+              "r": 0.5,
+              "f1": 0.3704
+            },
+            "hierarchical": {
+              "tp": 5.5,
+              "fp": 11.5,
+              "fn": 4.5,
+              "p": 0.3235,
+              "r": 0.55,
+              "f1": 0.4074
+            },
+            "matched_edges": 1,
+            "possible_edges": [
+              [
+                "distributed_databases",
+                "databases",
+                "broader"
+              ]
+            ],
+            "known": 21,
+            "total": 27,
+            "evidence": {
+              "tp": 7,
+              "fp": 11,
+              "fn": 3,
+              "p": 0.3889,
+              "r": 0.7,
+              "f1": 0.5
+            }
+          }
+        ],
+        "stability": {
+          "gate": 0.9,
+          "topics": 0.6
+        }
+      },
+      "a0036": {
+        "runs": [
+          {
+            "it": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 2,
+              "p": 1.0,
+              "r": 0.8,
+              "f1": 0.8889
+            },
+            "strict": {
+              "tp": 4,
+              "fp": 11,
+              "fn": 6,
+              "p": 0.2667,
+              "r": 0.4,
+              "f1": 0.32
+            },
+            "hierarchical": {
+              "tp": 4.5,
+              "fp": 10.5,
+              "fn": 5.5,
+              "p": 0.3,
+              "r": 0.45,
+              "f1": 0.36
+            },
+            "matched_edges": 1,
+            "possible_edges": [
+              [
+                "distributed_databases",
+                "databases",
+                "broader"
+              ]
+            ],
+            "known": 20,
+            "total": 25,
+            "evidence": {
+              "tp": 6,
+              "fp": 11,
+              "fn": 4,
+              "p": 0.3529,
+              "r": 0.6,
+              "f1": 0.4444
+            }
+          },
+          {
+            "it": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 2,
+              "p": 1.0,
+              "r": 0.8,
+              "f1": 0.8889
+            },
+            "strict": {
+              "tp": 5,
+              "fp": 12,
+              "fn": 5,
+              "p": 0.2941,
+              "r": 0.5,
+              "f1": 0.3704
+            },
+            "hierarchical": {
+              "tp": 5.5,
+              "fp": 11.5,
+              "fn": 4.5,
+              "p": 0.3235,
+              "r": 0.55,
+              "f1": 0.4074
+            },
+            "matched_edges": 1,
+            "possible_edges": [
+              [
+                "distributed_databases",
+                "databases",
+                "broader"
+              ]
+            ],
+            "known": 21,
+            "total": 27,
+            "evidence": {
+              "tp": 6,
+              "fp": 11,
+              "fn": 4,
+              "p": 0.3529,
+              "r": 0.6,
+              "f1": 0.4444
+            }
+          }
+        ],
+        "stability": {
+          "gate": 1.0,
+          "topics": 0.9
+        }
+      },
+      "a0058": {
+        "runs": [
+          {
+            "it": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 1,
+              "p": 1.0,
+              "r": 0.9,
+              "f1": 0.9474
+            },
+            "strict": {
+              "tp": 4,
+              "fp": 12,
+              "fn": 6,
+              "p": 0.25,
+              "r": 0.4,
+              "f1": 0.3077
+            },
+            "hierarchical": {
+              "tp": 4.5,
+              "fp": 11.5,
+              "fn": 5.5,
+              "p": 0.2812,
+              "r": 0.45,
+              "f1": 0.3462
+            },
+            "matched_edges": 1,
+            "possible_edges": [
+              [
+                "distributed_databases",
+                "databases",
+                "broader"
+              ]
+            ],
+            "known": 22,
+            "total": 26,
+            "evidence": {
+              "tp": 5,
+              "fp": 14,
+              "fn": 5,
+              "p": 0.2632,
+              "r": 0.5,
+              "f1": 0.3448
+            }
+          },
+          {
+            "it": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 2,
+              "p": 1.0,
+              "r": 0.8,
+              "f1": 0.8889
+            },
+            "strict": {
+              "tp": 4,
+              "fp": 13,
+              "fn": 6,
+              "p": 0.2353,
+              "r": 0.4,
+              "f1": 0.2963
+            },
+            "hierarchical": {
+              "tp": 4.5,
+              "fp": 12.5,
+              "fn": 5.5,
+              "p": 0.2647,
+              "r": 0.45,
+              "f1": 0.3333
+            },
+            "matched_edges": 1,
+            "possible_edges": [
+              [
+                "distributed_databases",
+                "databases",
+                "broader"
+              ]
+            ],
+            "known": 22,
+            "total": 27,
+            "evidence": {
+              "tp": 5,
+              "fp": 13,
+              "fn": 5,
+              "p": 0.2778,
+              "r": 0.5,
+              "f1": 0.3571
+            }
+          }
+        ],
+        "stability": {
+          "gate": 0.9,
+          "topics": 0.7
+        }
+      },
+      "a0047": {
+        "runs": [
+          {
+            "it": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 1,
+              "p": 1.0,
+              "r": 0.9,
+              "f1": 0.9474
+            }
+          },
+          {
+            "it": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 2,
+              "p": 1.0,
+              "r": 0.8,
+              "f1": 0.8889
+            }
+          }
+        ],
+        "stability": {
+          "gate": 0.9
+        }
+      }
+    },
+    "devx-": {
+      "D2": {
+        "runs": [
+          {
+            "it": {
+              "tp": 6,
+              "fp": 1,
+              "fn": 2,
+              "p": 0.8571,
+              "r": 0.75,
+              "f1": 0.8
+            },
+            "strict": {
+              "tp": 4,
+              "fp": 9,
+              "fn": 6,
+              "p": 0.3077,
+              "r": 0.4,
+              "f1": 0.3478
+            },
+            "hierarchical": {
+              "tp": 4.5,
+              "fp": 8.5,
+              "fn": 5.5,
+              "p": 0.3462,
+              "r": 0.45,
+              "f1": 0.3913
+            },
+            "matched_edges": 1,
+            "possible_edges": [
+              [
+                "frontend",
+                "web_development",
+                "broader"
+              ]
+            ],
+            "known": 7,
+            "total": 23,
+            "evidence": {
+              "tp": 8,
+              "fp": 9,
+              "fn": 2,
+              "p": 0.4706,
+              "r": 0.8,
+              "f1": 0.5926
+            }
+          },
+          {
+            "it": {
+              "tp": 5,
+              "fp": 1,
+              "fn": 3,
+              "p": 0.8333,
+              "r": 0.625,
+              "f1": 0.7143
+            },
+            "strict": {
+              "tp": 3,
+              "fp": 7,
+              "fn": 7,
+              "p": 0.3,
+              "r": 0.3,
+              "f1": 0.3
+            },
+            "hierarchical": {
+              "tp": 3.5,
+              "fp": 6.5,
+              "fn": 6.5,
+              "p": 0.35,
+              "r": 0.35,
+              "f1": 0.35
+            },
+            "matched_edges": 1,
+            "possible_edges": [
+              [
+                "frontend",
+                "web_development",
+                "broader"
+              ]
+            ],
+            "known": 6,
+            "total": 20,
+            "evidence": {
+              "tp": 6,
+              "fp": 7,
+              "fn": 4,
+              "p": 0.4615,
+              "r": 0.6,
+              "f1": 0.5217
+            }
+          }
+        ],
+        "stability": {
+          "gate": 0.9,
+          "topics": 0.8
+        }
+      },
+      "a0036": {
+        "runs": [
+          {
+            "it": {
+              "tp": 7,
+              "fp": 0,
+              "fn": 1,
+              "p": 1.0,
+              "r": 0.875,
+              "f1": 0.9333
+            },
+            "strict": {
+              "tp": 6,
+              "fp": 4,
+              "fn": 4,
+              "p": 0.6,
+              "r": 0.6,
+              "f1": 0.6
+            },
+            "hierarchical": {
+              "tp": 6.0,
+              "fp": 4.0,
+              "fn": 4.0,
+              "p": 0.6,
+              "r": 0.6,
+              "f1": 0.6
+            },
+            "matched_edges": 0,
+            "possible_edges": [],
+            "known": 8,
+            "total": 20,
+            "evidence": {
+              "tp": 8,
+              "fp": 4,
+              "fn": 2,
+              "p": 0.6667,
+              "r": 0.8,
+              "f1": 0.7273
+            }
+          },
+          {
+            "it": {
+              "tp": 7,
+              "fp": 1,
+              "fn": 1,
+              "p": 0.875,
+              "r": 0.875,
+              "f1": 0.875
+            },
+            "strict": {
+              "tp": 5,
+              "fp": 3,
+              "fn": 5,
+              "p": 0.625,
+              "r": 0.5,
+              "f1": 0.5556
+            },
+            "hierarchical": {
+              "tp": 5.0,
+              "fp": 3.0,
+              "fn": 5.0,
+              "p": 0.625,
+              "r": 0.5,
+              "f1": 0.5556
+            },
+            "matched_edges": 0,
+            "possible_edges": [],
+            "known": 7,
+            "total": 18,
+            "evidence": {
+              "tp": 8,
+              "fp": 3,
+              "fn": 2,
+              "p": 0.7273,
+              "r": 0.8,
+              "f1": 0.7619
+            }
+          }
+        ],
+        "stability": {
+          "gate": 0.9,
+          "topics": 0.9
+        }
+      },
+      "a0058": {
+        "runs": [
+          {
+            "it": {
+              "tp": 8,
+              "fp": 1,
+              "fn": 0,
+              "p": 0.8889,
+              "r": 1.0,
+              "f1": 0.9412
+            },
+            "strict": {
+              "tp": 6,
+              "fp": 7,
+              "fn": 4,
+              "p": 0.4615,
+              "r": 0.6,
+              "f1": 0.5217
+            },
+            "hierarchical": {
+              "tp": 6.0,
+              "fp": 7.0,
+              "fn": 4.0,
+              "p": 0.4615,
+              "r": 0.6,
+              "f1": 0.5217
+            },
+            "matched_edges": 0,
+            "possible_edges": [],
+            "known": 10,
+            "total": 23,
+            "evidence": {
+              "tp": 9,
+              "fp": 7,
+              "fn": 1,
+              "p": 0.5625,
+              "r": 0.9,
+              "f1": 0.6923
+            }
+          },
+          {
+            "it": {
+              "tp": 8,
+              "fp": 1,
+              "fn": 0,
+              "p": 0.8889,
+              "r": 1.0,
+              "f1": 0.9412
+            },
+            "strict": {
+              "tp": 4,
+              "fp": 8,
+              "fn": 6,
+              "p": 0.3333,
+              "r": 0.4,
+              "f1": 0.3636
+            },
+            "hierarchical": {
+              "tp": 4.0,
+              "fp": 8.0,
+              "fn": 6.0,
+              "p": 0.3333,
+              "r": 0.4,
+              "f1": 0.3636
+            },
+            "matched_edges": 0,
+            "possible_edges": [],
+            "known": 10,
+            "total": 22,
+            "evidence": {
+              "tp": 9,
+              "fp": 7,
+              "fn": 1,
+              "p": 0.5625,
+              "r": 0.9,
+              "f1": 0.6923
+            }
+          }
+        ],
+        "stability": {
+          "gate": 1.0,
+          "topics": 0.8
+        }
+      },
+      "a0047": {
+        "runs": [
+          {
+            "it": {
+              "tp": 8,
+              "fp": 1,
+              "fn": 0,
+              "p": 0.8889,
+              "r": 1.0,
+              "f1": 0.9412
+            }
+          },
+          {
+            "it": {
+              "tp": 8,
+              "fp": 1,
+              "fn": 0,
+              "p": 0.8889,
+              "r": 1.0,
+              "f1": 0.9412
+            }
+          }
+        ],
+        "stability": {
+          "gate": 1.0
+        }
+      }
+    },
+    "hay-": {
+      "D2": {
+        "runs": [
+          {
+            "it": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "p": null,
+              "r": null,
+              "f1": null
+            },
+            "strict": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "p": null,
+              "r": null,
+              "f1": null
+            },
+            "hierarchical": {
+              "tp": 0.0,
+              "fp": 0.0,
+              "fn": 0.0,
+              "p": null,
+              "r": null,
+              "f1": null
+            },
+            "matched_edges": 0,
+            "possible_edges": [],
+            "known": 0,
+            "total": 0,
+            "evidence": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "p": null,
+              "r": null,
+              "f1": null
+            }
+          },
+          {
+            "it": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "p": null,
+              "r": null,
+              "f1": null
+            },
+            "strict": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "p": null,
+              "r": null,
+              "f1": null
+            },
+            "hierarchical": {
+              "tp": 0.0,
+              "fp": 0.0,
+              "fn": 0.0,
+              "p": null,
+              "r": null,
+              "f1": null
+            },
+            "matched_edges": 0,
+            "possible_edges": [],
+            "known": 0,
+            "total": 0,
+            "evidence": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "p": null,
+              "r": null,
+              "f1": null
+            }
+          }
+        ],
+        "stability": {
+          "gate": 1.0,
+          "topics": 1.0
+        }
+      },
+      "a0036": {
+        "runs": [
+          {
+            "it": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "p": null,
+              "r": null,
+              "f1": null
+            },
+            "strict": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "p": null,
+              "r": null,
+              "f1": null
+            },
+            "hierarchical": {
+              "tp": 0.0,
+              "fp": 0.0,
+              "fn": 0.0,
+              "p": null,
+              "r": null,
+              "f1": null
+            },
+            "matched_edges": 0,
+            "possible_edges": [],
+            "known": 0,
+            "total": 0,
+            "evidence": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "p": null,
+              "r": null,
+              "f1": null
+            }
+          },
+          {
+            "it": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "p": null,
+              "r": null,
+              "f1": null
+            },
+            "strict": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "p": null,
+              "r": null,
+              "f1": null
+            },
+            "hierarchical": {
+              "tp": 0.0,
+              "fp": 0.0,
+              "fn": 0.0,
+              "p": null,
+              "r": null,
+              "f1": null
+            },
+            "matched_edges": 0,
+            "possible_edges": [],
+            "known": 0,
+            "total": 0,
+            "evidence": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "p": null,
+              "r": null,
+              "f1": null
+            }
+          }
+        ],
+        "stability": {
+          "gate": 1.0,
+          "topics": 1.0
+        }
+      },
+      "a0058": {
+        "runs": [
+          {
+            "it": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "p": null,
+              "r": null,
+              "f1": null
+            },
+            "strict": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "p": null,
+              "r": null,
+              "f1": null
+            },
+            "hierarchical": {
+              "tp": 0.0,
+              "fp": 0.0,
+              "fn": 0.0,
+              "p": null,
+              "r": null,
+              "f1": null
+            },
+            "matched_edges": 0,
+            "possible_edges": [],
+            "known": 0,
+            "total": 0,
+            "evidence": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "p": null,
+              "r": null,
+              "f1": null
+            }
+          },
+          {
+            "it": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "p": null,
+              "r": null,
+              "f1": null
+            },
+            "strict": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "p": null,
+              "r": null,
+              "f1": null
+            },
+            "hierarchical": {
+              "tp": 0.0,
+              "fp": 0.0,
+              "fn": 0.0,
+              "p": null,
+              "r": null,
+              "f1": null
+            },
+            "matched_edges": 0,
+            "possible_edges": [],
+            "known": 0,
+            "total": 0,
+            "evidence": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "p": null,
+              "r": null,
+              "f1": null
+            }
+          }
+        ],
+        "stability": {
+          "gate": 1.0,
+          "topics": 1.0
+        }
+      },
+      "a0047": {
+        "runs": [
+          {
+            "it": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "p": null,
+              "r": null,
+              "f1": null
+            }
+          },
+          {
+            "it": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "p": null,
+              "r": null,
+              "f1": null
+            }
+          }
+        ],
+        "stability": {
+          "gate": 1.0
+        }
+      }
+    }
+  }
+}

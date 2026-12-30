@@ -2,6 +2,7 @@
 
 import csv
 import json
+import os
 import re
 from hashlib import sha256
 from pathlib import Path
@@ -14,16 +15,17 @@ from bs4 import BeautifulSoup
 from eval.transfer.teaching import folds
 
 ROOT = Path(__file__).parent
-HOME = Path("/workspace/event-mind-review/audit")
+HOME = Path(os.environ.get("Q2I_AUDIT_DIR", "/workspace/event-mind-review/audit"))
 URL = {
     "ru": "https://highload.ru/moscow/2024/abstracts",
     "devx": "https://raw.githubusercontent.com/devoxx/mobile-client/master/devoxx-france-android-client/assets/cache-presentations.json",
     "hay": "https://www.hayfestival.com/m-206-hay-festival-2025.aspx",
     "hol": "https://holyjs.ru/archive/2026%20Autumn/talks/",
     "fos": "https://fosdem.org/2025/schedule/xml",
+    "rmg": "https://www.rmg.co.uk/whats-on",
     "gold.zip": "https://cso.kmi.open.ac.uk/cso-classifier/downloads/GoldStandard.zip",
 }
-LIMIT = {"ru": 40, "devx": 40, "hay": 20, "hol": 35, "fos": 55}
+LIMIT = {"ru": 40, "devx": 40, "hay": 20, "hol": 35, "fos": 55, "rmg": 20}
 PILOT = {"ru": 10, "devx": 10, "hay": 6}
 
 
@@ -59,8 +61,14 @@ def parse(src: str, body: str) -> Any:
                 [t.get("track"), *[v["name"] for v in t.get("tags", [])]],
             )
     else:
-        soup = BeautifulSoup(body, "html.parser")
-        if src == "hol":
+        soup: Any = BeautifulSoup(body, "html.parser")
+        if src == "rmg":
+            for item in soup.select(".event-teaser"):
+                a = item.select_one(".event-teaser__link")
+                desc = item.select_one(".event-teaser__description")
+                if a and desc:
+                    yield digest(a["href"])[:16], a.text, desc.text, []
+        elif src == "hol":
             for t in json.loads(soup.select_one("#__NEXT_DATA__").text)["props"]["pageProps"][
                 "talks"
             ]:
@@ -108,7 +116,7 @@ def grams(value: str) -> set[tuple[str, ...]]:
 def build() -> None:
     raw = HOME / "raw"
     raw.mkdir(parents=True, exist_ok=True)
-    out = []
+    out: list[dict[str, Any]] = []
     manifest: dict[str, Any] = {}
     seen = {" ".join(words(r["title"])) for group in folds() for r in group}
     prior = [grams(r["text"]) for group in folds() for r in group]
@@ -121,7 +129,7 @@ def build() -> None:
         if src == "gold.zip":
             manifest[src] = sha256(file.read_bytes()).hexdigest()
             continue
-        candidates = []
+        candidates: list[dict[str, Any]] = []
         rows = list(parse(src, file.read_text()))
         for uid, title, body, tags in rows:
             title, body = clean(title), clean(body)
@@ -152,7 +160,7 @@ def build() -> None:
             seen.add(key)
             prior.append(g)
             chosen.append(row)
-        split = "development" if src in PILOT else "test"
+        split = "development" if src in PILOT else "museum" if src == "rmg" else "test"
         sample = chosen[: LIMIT[src]]
         manifest[src] = {
             "url": url,
@@ -171,6 +179,15 @@ def build() -> None:
                     blind=digest("blind1" + r["id"])[:12],
                 )
             )
+    print({k: len(v["records"]) for k, v in manifest.items() if isinstance(v, dict)})
+    if "rmg" in manifest:
+        supplement = ROOT / "museum.json"
+        group = manifest.pop("rmg")
+        if supplement.exists() and json.loads(supplement.read_text()) != json.loads(
+            json.dumps(group)
+        ):
+            raise ValueError("Museum source drift")
+        save(supplement, group)
     lock = ROOT / "manifest.json"
     if lock.exists() and json.loads(lock.read_text()) != json.loads(json.dumps(manifest)):
         raise ValueError("Source drift")
@@ -180,9 +197,14 @@ def build() -> None:
     save(
         HOME / "pilot.json", [{k: r[k] for k in ("id", "title", "text")} for r in out if r["pilot"]]
     )
-    for split in ["development", "test"]:
+    for split in ["development", "test", "museum", "first"]:
         subset = [r for r in out if r["split"] == split]
-        save(HOME / (split + ".json"), subset)
+        if split == "first":
+            subset = [r for r in out if r["pilot"]]
+        else:
+            save(HOME / (split + ".json"), subset)
+        if (HOME / (split + ".csv")).exists():
+            continue
         with (HOME / (split + ".csv")).open("w", encoding="utf-8-sig", newline="") as f:
             writer = csv.writer(f, delimiter=";")
             writer.writerow(
@@ -212,7 +234,6 @@ def build() -> None:
                         "",
                     ]
                 )
-    print({k: len(v["records"]) for k, v in manifest.items() if isinstance(v, dict)})
 
 
 if __name__ == "__main__":

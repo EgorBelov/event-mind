@@ -1,0 +1,2222 @@
+[
+  {
+    "key": "D2/0/devx-1011/34a86cc4c5271d8113097c8aee48de113e476d2c6f47a79242b1ba9d44ce7a99",
+    "seconds": 2.522,
+    "tokens": [
+      2700,
+      768
+    ],
+    "status": "ok",
+    "upper_micro_cny": 5772
+  },
+  {
+    "key": "D2/0/devx-1039/83e8d4c1ef8ce2fad9079a63489900c22352cd41517464ca5a3e7de0686488a0",
+    "seconds": 2.602,
+    "tokens": [
+      2836,
+      717
+    ],
+    "status": "ok",
+    "upper_micro_cny": 5704
+  },
+  {
+    "key": "D2/0/devx-1108/13fd1cd5e80c6542dbf8b2be44b98593ff7904ab3672505d273c3f12f12f0768",
+    "seconds": 2.271,
+    "tokens": [
+      2836,
+      529
+    ],
+    "status": "ok",
+    "upper_micro_cny": 4952
+  },
+  {
+    "key": "D2/0/devx-1199/8680f8e7419f7285a47432b42ab2b3edea85d90bcc7e8f9da424b1eddd86f7a1",
+    "seconds": 1.819,
+    "tokens": [
+      2630,
+      460
+    ],
+    "status": "ok",
+    "upper_micro_cny": 4470
+  },
+  {
+    "key": "D2/0/devx-1251/d29e885699687d4346594302cb861cc6e3026af02ad0480906348b2f4216d461",
+    "seconds": 1.703,
+    "tokens": [
+      2617,
+      433
+    ],
+    "status": "ok",
+    "upper_micro_cny": 4349
+  },
+  {
+    "key": "D2/0/devx-1312/ddb738f47ec56b581cf87767561463585c67cce0c56a452dd32224009ec110f7",
+    "seconds": 2.323,
+    "tokens": [
+      2768,
+      708
+    ],
+    "status": "ok",
+    "upper_micro_cny": 5600
+  },
+  {
+    "key": "D2/0/devx-1347/6af3079614bc7bbaa90f8ffdee27ebe07c13698fe4daa14fbba8fc988f3bb98e",
+    "seconds": 2.234,
+    "tokens": [
+      2814,
+      470
+    ],
+    "status": "ok",
+    "upper_micro_cny": 4694
+  },
+  {
+    "key": "D2/0/devx-1377/a889c2577c3e4bdfe84abf3c13132aa48056ebe28cc962084f8ef2672440250c",
+    "seconds": 1.978,
+    "tokens": [
+      2776,
+      490
+    ],
+    "status": "ok",
+    "upper_micro_cny": 4736
+  },
+  {
+    "key": "D2/0/devx-1457/0ed7e250299fb2e2933bcc5dfe687acb4e979911af9c55fe34ae00d3b792fb6d",
+    "seconds": 2.234,
+    "tokens": [
+      2684,
+      475
+    ],
+    "status": "ok",
+    "upper_micro_cny": 4584
+  },
+  {
+    "key": "D2/0/devx-1468/9a21e62adf613338bdb1e4a8eec517570b9e0150e275145f2253247439b9be3a",
+    "seconds": 2.083,
+    "tokens": [
+      2709,
+      522
+    ],
+    "status": "ok",
+    "upper_micro_cny": 4797
+  },
+  {
+    "key": "D2/0/hay-progItemContent26359/3d6871c78be2b4eed4c1a204b2055b402e1132dbf767401aa2c6d97588e5034a",
+    "seconds": 1.816,
+    "tokens": [
+      2708,
+      493
+    ],
+    "status": "ok",
+    "upper_micro_cny": 4680
+  },
+  {
+    "key": "D2/0/hay-progItemContent26365/5124863cf6ea356f6185bf24278dd687347caa1f269c7afe05282b57ea9cd6a7",
+    "seconds": 2.278,
+    "tokens": [
+      2684,
+      513
+    ],
+    "status": "ok",
+    "upper_micro_cny": 4736
+  },
+  {
+    "key": "D2/0/hay-progItemContent26374/f9c1249f77ffe4fc00a785e94dbeee156ae8b20c7483860e2d6e6ccd5f48a7ca",
+    "seconds": 1.855,
+    "tokens": [
+      2728,
+      430
+    ],
+    "status": "ok",
+    "upper_micro_cny": 4448
+  },
+  {
+    "key": "D2/0/hay-progItemContent26375/9640b9235e8f541dfde22ffc8fdf4bf23079377657effae7593cef8deb108dee",
+    "seconds": 1.825,
+    "tokens": [
+      2729,
+      440
+    ],
+    "status": "ok",
+    "upper_micro_cny": 4489
+  },
+  {
+    "key": "D2/0/hay-progItemContent26392/1da6df88d67f2bf380ef76b67745f1a44aff056697f919ab673fa9002351ef19",
+    "seconds": 1.62,
+    "tokens": [
+      2646,
+      374
+    ],
+    "status": "ok",
+    "upper_micro_cny": 4142
+  },
+  {
+    "key": "D2/0/hay-progItemContent26451/44a067212159a39a8fa7a5c45d857b994f4e9ff84f7d1d88ce34d2ff2c67c8b7",
+    "seconds": 1.705,
+    "tokens": [
+      2664,
+      407
+    ],
+    "status": "ok",
+    "upper_micro_cny": 4292
+  },
+  {
+    "key": "D2/0/ru-13293/6c80a148ba4c4f5f8a31af4c00ac82234d7ce5566f9f5dafd675563dc0e2bc28",
+    "seconds": 2.22,
+    "tokens": [
+      2697,
+      588
+    ],
+    "status": "ok",
+    "upper_micro_cny": 5049
+  },
+  {
+    "key": "D2/0/ru-13298/c104b4aeaac8ef233f996fa14e0044d40bf701da056c541396f46bdc654b96ad",
+    "seconds": 2.282,
+    "tokens": [
+      2917,
+      593
+    ],
+    "status": "ok",
+    "upper_micro_cny": 5289
+  },
+  {
+    "key": "D2/0/ru-13312/51d71141a1dba61e20e1f057e4107a80d754f47e85ace1d74eedf5cc2c98225a",
+    "seconds": 2.64,
+    "tokens": [
+      2818,
+      725
+    ],
+    "status": "ok",
+    "upper_micro_cny": 5718
+  },
+  {
+    "key": "D2/0/ru-13405/87bfbe1b3abdb5da42309c200c76e38bc5b60d26bed9d198ea7cd99b67889d65",
+    "seconds": 2.195,
+    "tokens": [
+      2750,
+      635
+    ],
+    "status": "ok",
+    "upper_micro_cny": 5290
+  },
+  {
+    "key": "D2/0/ru-13605/6337f3c51b710d2802b08f5bbe3f5df6e20ce0ad431e0a2c2fa2fed550299551",
+    "seconds": 2.333,
+    "tokens": [
+      2731,
+      613
+    ],
+    "status": "ok",
+    "upper_micro_cny": 5183
+  },
+  {
+    "key": "D2/0/ru-13708/52f20d1b5cd083a517db83c0f457d1103a92e43dbf1c4179030ba3aa4221d6c5",
+    "seconds": 2.41,
+    "tokens": [
+      2819,
+      750
+    ],
+    "status": "ok",
+    "upper_micro_cny": 5819
+  },
+  {
+    "key": "D2/0/ru-13711/e7bd40b2310adca0c9b635145623152edf6e65a15d01cf4f6b74f9bb8fd9b0ea",
+    "seconds": 2.476,
+    "tokens": [
+      2799,
+      656
+    ],
+    "status": "ok",
+    "upper_micro_cny": 5423
+  },
+  {
+    "key": "D2/0/ru-13785/5d30f5d542cf7b7de53bba25fd1c29d9640d89420a3d3906f2d1e2f5acab64b3",
+    "seconds": 2.149,
+    "tokens": [
+      2843,
+      538
+    ],
+    "status": "ok",
+    "upper_micro_cny": 4995
+  },
+  {
+    "key": "D2/0/ru-13824/73ad2327b65fa9dd8e5b7ecbb869456919fc983104cb5ac73cd47351c9e50082",
+    "seconds": 2.457,
+    "tokens": [
+      2959,
+      525
+    ],
+    "status": "ok",
+    "upper_micro_cny": 5059
+  },
+  {
+    "key": "D2/0/ru-13931/d9f54f0d41972f65c5f4ae7e8b5dabbbfe9fd01b24c21b6f4fa321486995d09b",
+    "seconds": 1.884,
+    "tokens": [
+      2639,
+      417
+    ],
+    "status": "ok",
+    "upper_micro_cny": 4307
+  },
+  {
+    "key": "D2/1/devx-1011/0b69cde27a15b4553fe73de9b3b314bf44c662c75ce6cd8d4602a57e1aba28ae",
+    "seconds": 2.101,
+    "tokens": [
+      2700,
+      780
+    ],
+    "status": "ok",
+    "upper_micro_cny": 5820
+  },
+  {
+    "key": "D2/1/devx-1039/1943aff4353e067dd24807706a616ea97cad136d4e927f4cd4f533bd3c2d5df1",
+    "seconds": 2.177,
+    "tokens": [
+      2836,
+      617
+    ],
+    "status": "ok",
+    "upper_micro_cny": 5304
+  },
+  {
+    "key": "D2/1/devx-1108/b30d4642f4725619afc07b42385bc8d9d86fb84f824e2c0f7d5a84e15a001dc9",
+    "seconds": 1.943,
+    "tokens": [
+      2836,
+      559
+    ],
+    "status": "ok",
+    "upper_micro_cny": 5072
+  },
+  {
+    "key": "D2/1/devx-1199/5c4d9d3cb9da36e7a44eabe8cfeb016fd15c8131bdf14a52a360cd9983959233",
+    "seconds": 1.659,
+    "tokens": [
+      2630,
+      457
+    ],
+    "status": "ok",
+    "upper_micro_cny": 4458
+  },
+  {
+    "key": "D2/1/devx-1251/9e0f80ee1a607b44dd339a8ea4e13dee7a58a0b79ee143c1f5ec5211dd39bc15",
+    "seconds": 1.621,
+    "tokens": [
+      2617,
+      434
+    ],
+    "status": "ok",
+    "upper_micro_cny": 4353
+  },
+  {
+    "key": "D2/1/devx-1312/89444de7bd02a4a8340603cf18bfc94f4ae785866b0635054e48cf5b0567eb01",
+    "seconds": 2.364,
+    "tokens": [
+      2768,
+      663
+    ],
+    "status": "ok",
+    "upper_micro_cny": 5420
+  },
+  {
+    "key": "D2/1/devx-1347/9c40ba26afecc72096065951c8d8ab9411f45d1ce7f2b6e2ded8a0b750c60acc",
+    "seconds": 2.034,
+    "tokens": [
+      2814,
+      470
+    ],
+    "status": "ok",
+    "upper_micro_cny": 4694
+  },
+  {
+    "key": "D2/1/devx-1377/29f78bf0698eb5f9f6e634a1638dd191251cb7dac5396cbd84c2b1f1cd30eaa6",
+    "seconds": 1.838,
+    "tokens": [
+      2776,
+      493
+    ],
+    "status": "ok",
+    "upper_micro_cny": 4748
+  },
+  {
+    "key": "D2/1/devx-1457/4f4546aaedbb199a6cd8d01d0be83a7040c290ee3b615b5694ec1468fddd13fe",
+    "seconds": 1.827,
+    "tokens": [
+      2684,
+      501
+    ],
+    "status": "ok",
+    "upper_micro_cny": 4688
+  },
+  {
+    "key": "D2/1/devx-1468/ee17dce9e55621db18f2e0ea10fd643b28835f23f21498004b5d3f19d45d7bbf",
+    "seconds": 1.706,
+    "tokens": [
+      2709,
+      492
+    ],
+    "status": "ok",
+    "upper_micro_cny": 4677
+  },
+  {
+    "key": "D2/1/hay-progItemContent26359/deb6309e2d94dd992197b351dd65cd5c5bd5388c7cf360afda1915fec97c258b",
+    "seconds": 1.642,
+    "tokens": [
+      2708,
+      481
+    ],
+    "status": "ok",
+    "upper_micro_cny": 4632
+  },
+  {
+    "key": "D2/1/hay-progItemContent26365/aa757592608f44ddab024f63f87f837df7ede413c729698be23683db9cfd5e35",
+    "seconds": 1.899,
+    "tokens": [
+      2684,
+      511
+    ],
+    "status": "ok",
+    "upper_micro_cny": 4728
+  },
+  {
+    "key": "D2/1/hay-progItemContent26374/5a93c40991178a838dd2e2bca59b2fc44294aac3f1ac1624037f76befff96cf4",
+    "seconds": 1.851,
+    "tokens": [
+      2728,
+      532
+    ],
+    "status": "ok",
+    "upper_micro_cny": 4856
+  },
+  {
+    "key": "D2/1/hay-progItemContent26375/1d7889d539f7cd87f1d4956fe14972a32a552af74cea5cfdec81f0a9c64d564a",
+    "seconds": 1.858,
+    "tokens": [
+      2729,
+      412
+    ],
+    "status": "ok",
+    "upper_micro_cny": 4377
+  },
+  {
+    "key": "D2/1/hay-progItemContent26392/e7bea98a5c356937b0c8cb7a8088a2da42715b4d5fd252999f94736961621a2d",
+    "seconds": 1.671,
+    "tokens": [
+      2646,
+      403
+    ],
+    "status": "ok",
+    "upper_micro_cny": 4258
+  },
+  {
+    "key": "D2/1/hay-progItemContent26451/6cc64635a4c89a25b70a64de5ed6958bc72529610b4ee8107482ff6361e60bf3",
+    "seconds": 2.229,
+    "tokens": [
+      2664,
+      407
+    ],
+    "status": "ok",
+    "upper_micro_cny": 4292
+  },
+  {
+    "key": "D2/1/ru-13293/e6fb56156f918e3e9dec1b209f258439ac9763e0482a7e74e4b476869db27bca",
+    "seconds": 1.967,
+    "tokens": [
+      2697,
+      590
+    ],
+    "status": "ok",
+    "upper_micro_cny": 5057
+  },
+  {
+    "key": "D2/1/ru-13298/d2f19fc87c8a2c3df1e7bc0a746cdc2728dc602d2962fa72d487393aaf2eb8d5",
+    "seconds": 2.43,
+    "tokens": [
+      2917,
+      695
+    ],
+    "status": "ok",
+    "upper_micro_cny": 5697
+  },
+  {
+    "key": "D2/1/ru-13312/30376a892fc34c02e64d68322d83b9070d5534104baf737b1458e52f1d24fe19",
+    "seconds": 2.3,
+    "tokens": [
+      2818,
+      648
+    ],
+    "status": "ok",
+    "upper_micro_cny": 5410
+  },
+  {
+    "key": "D2/1/ru-13405/6ed6e7a40bcc90e647c50142857eaa4403933ad9a165572d26103cabe2cad709",
+    "seconds": 2.132,
+    "tokens": [
+      2750,
+      637
+    ],
+    "status": "ok",
+    "upper_micro_cny": 5298
+  },
+  {
+    "key": "D2/1/ru-13605/340c15e111c02989f541427ff2aad6eb1390d116b4db1f53bae69c6f9a364beb",
+    "seconds": 2.118,
+    "tokens": [
+      2731,
+      613
+    ],
+    "status": "ok",
+    "upper_micro_cny": 5183
+  },
+  {
+    "key": "D2/1/ru-13708/69f2081baf95963000ee126ae9bacabda736214db4ea808e18962df08ca3c227",
+    "seconds": 2.263,
+    "tokens": [
+      2819,
+      728
+    ],
+    "status": "ok",
+    "upper_micro_cny": 5731
+  },
+  {
+    "key": "D2/1/ru-13711/ad09864d078fbb75234ab591c1ea724c93d963eef2f856113a18114bf7f0eee7",
+    "seconds": 2.426,
+    "tokens": [
+      2799,
+      716
+    ],
+    "status": "ok",
+    "upper_micro_cny": 5663
+  },
+  {
+    "key": "D2/1/ru-13785/04753114c3e8ac65b9fd5432f6fb244565965a67c19130fbcc8950231768a22f",
+    "seconds": 1.904,
+    "tokens": [
+      2843,
+      552
+    ],
+    "status": "ok",
+    "upper_micro_cny": 5051
+  },
+  {
+    "key": "D2/1/ru-13824/69bb060a50560c120b486a45ededbb19862931d158f22f03d5f6f37cfef313eb",
+    "seconds": 2.232,
+    "tokens": [
+      2959,
+      512
+    ],
+    "status": "ok",
+    "upper_micro_cny": 5007
+  },
+  {
+    "key": "D2/1/ru-13931/bfb0e92ba4e6639857f362f69452f94d8d008f672e5cab98cdd74006711938dd",
+    "seconds": 1.796,
+    "tokens": [
+      2639,
+      424
+    ],
+    "status": "ok",
+    "upper_micro_cny": 4335
+  },
+  {
+    "key": "conditional/0/devx-1011/9e253394718f5fbe1bc0d46a6ac14e145240bb4cd9fdb642e3865e6b6a4011fc",
+    "seconds": 0.982,
+    "tokens": [
+      1093,
+      83
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1425
+  },
+  {
+    "key": "conditional/0/devx-1039/f94ab1ef4bfbeba91ca31831ef3fcbb1442bb1d259bf062bc21a64bb5473cb95",
+    "seconds": 1.059,
+    "tokens": [
+      1229,
+      143
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1801
+  },
+  {
+    "key": "conditional/0/devx-1199/c19db4b84d2a0bec6c5152cf40dc8d00d63ff0a29f28e0a2db0b6fe7784a66d1",
+    "seconds": 0.877,
+    "tokens": [
+      1023,
+      81
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1347
+  },
+  {
+    "key": "conditional/0/devx-1312/542e8868a7b4671c5f4a53e37f205e93b70862419a1e3d1e014382e4a3dcf9d9",
+    "seconds": 1.003,
+    "tokens": [
+      1161,
+      98
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1553
+  },
+  {
+    "key": "conditional/0/devx-1377/8f07559d34b9b497339cbbf0dbc6e2480029e4410b5317b297131c8dd9231d91",
+    "seconds": 0.846,
+    "tokens": [
+      1169,
+      72
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1457
+  },
+  {
+    "key": "conditional/0/devx-1457/757540c5928ecb474569dfcffa9a3e206474d5b7b77f6dd26f3c158523953757",
+    "seconds": 0.876,
+    "tokens": [
+      1077,
+      87
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1425
+  },
+  {
+    "key": "conditional/0/devx-1468/2fee781b686ee2d29ccc4a81cc96b8326250096004f48c1742ba0f8ad0e8b326",
+    "seconds": 0.873,
+    "tokens": [
+      1102,
+      85
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1442
+  },
+  {
+    "key": "conditional/0/ru-13293/520d172de450dd12936ae1eaccd6dcd149368266b89e6e33078033fc47ef9ba1",
+    "seconds": 1.001,
+    "tokens": [
+      1090,
+      133
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1622
+  },
+  {
+    "key": "conditional/0/ru-13298/307f3c271ccb979111c9c68ea5524a70c26e57c96796dcbb9f474c91300afe9f",
+    "seconds": 1.119,
+    "tokens": [
+      1310,
+      136
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1854
+  },
+  {
+    "key": "conditional/0/ru-13312/a0f6485cab8f35ef7bb604b59a4b9a7c9dee4c2f40744a0c508e6853008c0d4b",
+    "seconds": 1.305,
+    "tokens": [
+      1211,
+      148
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1803
+  },
+  {
+    "key": "conditional/0/ru-13405/ebfd54bdb33465efeb6a1bdc3af27b50337fb535b91e4d30a71ced3c270dd63a",
+    "seconds": 1.118,
+    "tokens": [
+      1143,
+      95
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1523
+  },
+  {
+    "key": "conditional/0/ru-13605/aaadefa664cb0b69f8b685f17e525260531623405f7deddcc1500d8ccac22aa8",
+    "seconds": 0.983,
+    "tokens": [
+      1124,
+      125
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1624
+  },
+  {
+    "key": "conditional/0/ru-13708/59fcc82dbaf2b813ed4b43b5a3594690e64dfa9467c730d7cbf7681ee68eef07",
+    "seconds": 0.842,
+    "tokens": [
+      1212,
+      77
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1520
+  },
+  {
+    "key": "conditional/0/ru-13711/3c88a2fb28a011fa8143a303e8046997cbbe2a983f33832fd4b7acaed373e1fa",
+    "seconds": 0.874,
+    "tokens": [
+      1192,
+      88
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1544
+  },
+  {
+    "key": "conditional/0/ru-13785/a1b62dd5d381ac164a42d6949c4aad85aa9c11dc3e800243701d2d48f5b02de7",
+    "seconds": 0.889,
+    "tokens": [
+      1236,
+      84
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1572
+  },
+  {
+    "key": "conditional/1/devx-1011/612429260f30d4a89f361b47a1eb5240b95b14688a357fab8b9e7c00e39a5a6e",
+    "seconds": 0.849,
+    "tokens": [
+      1093,
+      67
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1361
+  },
+  {
+    "key": "conditional/1/devx-1039/dfe76c57061b911c1f4236532b75308498a85f05e4f9bb963a6b48e29f66408f",
+    "seconds": 0.932,
+    "tokens": [
+      1229,
+      143
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1801
+  },
+  {
+    "key": "conditional/1/devx-1199/54dbe05898e957b0bbe91f1e7ecbd498692d466f15398998ae1b32e2d9538d0e",
+    "seconds": 0.905,
+    "tokens": [
+      1023,
+      81
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1347
+  },
+  {
+    "key": "conditional/1/devx-1312/34790501ce0b98b0a6fd9b0757985c3f551708ec642211a8e76fa8f93da5c70d",
+    "seconds": 1.062,
+    "tokens": [
+      1161,
+      98
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1553
+  },
+  {
+    "key": "conditional/1/devx-1347/21c3c223ceb0e6d5f2685ba2d628929fcfa1b67922b02a7c3f92e42581088cde",
+    "seconds": 0.862,
+    "tokens": [
+      1207,
+      52
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1415
+  },
+  {
+    "key": "conditional/1/devx-1377/b6abb901f6d5c0b6e0e7ddf085eecd7a4b29d7fffe1d23a3c5c31dfb64f98c5a",
+    "seconds": 0.756,
+    "tokens": [
+      1169,
+      72
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1457
+  },
+  {
+    "key": "conditional/1/devx-1457/8212d148dd4ad33702ef3be1cc0d58e9b9111b1b7816dc0682d3770fd27b112d",
+    "seconds": 0.821,
+    "tokens": [
+      1077,
+      87
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1425
+  },
+  {
+    "key": "conditional/1/devx-1468/7660de816f63e58d8371b68148427be0191aac69776532f858ae894e990ef364",
+    "seconds": 0.815,
+    "tokens": [
+      1102,
+      85
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1442
+  },
+  {
+    "key": "conditional/1/ru-13293/b992f59bac3cc1bcf0a53cc4969a2b001893ac526531a1cd455e9e4bd3e71529",
+    "seconds": 0.862,
+    "tokens": [
+      1090,
+      133
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1622
+  },
+  {
+    "key": "conditional/1/ru-13298/059ae167f4fcf13eb9a830107066d399932af9234d6aabeaf7bc1d4584c337cb",
+    "seconds": 0.903,
+    "tokens": [
+      1310,
+      156
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1934
+  },
+  {
+    "key": "conditional/1/ru-13312/d2368e7a26a9f2ee1e3e376e4c3563b0c939096f060e339f48c388d156b7cb6f",
+    "seconds": 1.035,
+    "tokens": [
+      1211,
+      148
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1803
+  },
+  {
+    "key": "conditional/1/ru-13405/586d9fde57d65cb3304976cfc8da75aef5c129d9e55388df9c3c130f789afd34",
+    "seconds": 1.009,
+    "tokens": [
+      1143,
+      95
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1523
+  },
+  {
+    "key": "conditional/1/ru-13605/0bf7ab4f9ba746cabf9fb0be429d8e3b7a65cc75108d0a1fa4c4f08cc5a12f36",
+    "seconds": 0.837,
+    "tokens": [
+      1124,
+      125
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1624
+  },
+  {
+    "key": "conditional/1/ru-13708/4b670dfc5de40e9fa3455a211b7c8ed0130979a97986f388d2feca9300b82d8b",
+    "seconds": 0.867,
+    "tokens": [
+      1212,
+      77
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1520
+  },
+  {
+    "key": "conditional/1/ru-13711/cc3c6e045c5afd160020bb4a8d6d951756c158538646f1b3eaf35f6da87283bc",
+    "seconds": 0.787,
+    "tokens": [
+      1192,
+      88
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1544
+  },
+  {
+    "key": "conditional/1/ru-13785/491959373397f8d2b62cbf0e30fab8b46d88d9ee76d9e1e8a6dcdb31f46d7087",
+    "seconds": 0.899,
+    "tokens": [
+      1236,
+      81
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1560
+  },
+  {
+    "key": "dispatch/0/devx-1011/2675e5e816950cc4d0f10c41e5022d68a05b430060a8f3f8007723a712d4320b",
+    "seconds": 0.928,
+    "tokens": [
+      562,
+      31
+    ],
+    "status": "ok",
+    "upper_micro_cny": 686
+  },
+  {
+    "key": "dispatch/0/devx-1039/7669f0b2fd3eaa5435544001bd5c79bf67a51f53cac5e3b6f1b777d474f827d8",
+    "seconds": 0.93,
+    "tokens": [
+      698,
+      31
+    ],
+    "status": "ok",
+    "upper_micro_cny": 822
+  },
+  {
+    "key": "dispatch/0/devx-1108/afb74170cde5de3b9848be629837b614772d8bb39d5afd7aeed11a59e42b034c",
+    "seconds": 0.878,
+    "tokens": [
+      698,
+      32
+    ],
+    "status": "ok",
+    "upper_micro_cny": 826
+  },
+  {
+    "key": "dispatch/0/devx-1199/59b61f18b01b7b9dc96427712ad822c5cd61f09c5b272c2efeaf9c93c8ebafac",
+    "seconds": 1.246,
+    "tokens": [
+      492,
+      31
+    ],
+    "status": "ok",
+    "upper_micro_cny": 616
+  },
+  {
+    "key": "dispatch/0/devx-1251/7c0215da0b0b5acf064b9e814027314981c8057c1bde1ba1622340e25f55ff9c",
+    "seconds": 0.772,
+    "tokens": [
+      479,
+      31
+    ],
+    "status": "ok",
+    "upper_micro_cny": 603
+  },
+  {
+    "key": "dispatch/0/devx-1312/f2e4d3232e78bfa46149305c2d9063b902747ca680c77de9da244953c0f7e510",
+    "seconds": 0.853,
+    "tokens": [
+      630,
+      31
+    ],
+    "status": "ok",
+    "upper_micro_cny": 754
+  },
+  {
+    "key": "dispatch/0/devx-1347/01b541f314cff6efb31cc9a6839d199402bb51332b2c6e28bfb90ca524760fb0",
+    "seconds": 0.906,
+    "tokens": [
+      676,
+      31
+    ],
+    "status": "ok",
+    "upper_micro_cny": 800
+  },
+  {
+    "key": "dispatch/0/devx-1377/d2ea3d315e2f3b40f7265d5cd48cd8717963238e96e72f81755855b1c7f4f12d",
+    "seconds": 0.834,
+    "tokens": [
+      638,
+      31
+    ],
+    "status": "ok",
+    "upper_micro_cny": 762
+  },
+  {
+    "key": "dispatch/0/devx-1457/f30df01dcd0097e976aa5168e9f6e043646290abc233fc30a2fe693825a1e557",
+    "seconds": 0.722,
+    "tokens": [
+      546,
+      31
+    ],
+    "status": "ok",
+    "upper_micro_cny": 670
+  },
+  {
+    "key": "dispatch/0/devx-1468/83694efaa651b271a372649ffe46a1b5327562ce5d2c6f9b44d450e131a23e63",
+    "seconds": 0.744,
+    "tokens": [
+      571,
+      31
+    ],
+    "status": "ok",
+    "upper_micro_cny": 695
+  },
+  {
+    "key": "dispatch/0/hay-progItemContent26359/702b34db2a950581e3a6969199c19d48b23e1537fee9917a7d09eaeeecfebf73",
+    "seconds": 0.852,
+    "tokens": [
+      570,
+      32
+    ],
+    "status": "ok",
+    "upper_micro_cny": 698
+  },
+  {
+    "key": "dispatch/0/hay-progItemContent26365/36eea4f8ec5c6efedc72e1ee75a50876596700dbcdc0a6d7e2bd0482c7e1bf30",
+    "seconds": 0.788,
+    "tokens": [
+      546,
+      32
+    ],
+    "status": "ok",
+    "upper_micro_cny": 674
+  },
+  {
+    "key": "dispatch/0/hay-progItemContent26374/ce2bd9f1487f9b554e26c6a2e6c284bf3b6fc76bbae580ff2293dcb7cbd9ae50",
+    "seconds": 0.809,
+    "tokens": [
+      590,
+      32
+    ],
+    "status": "ok",
+    "upper_micro_cny": 718
+  },
+  {
+    "key": "dispatch/0/hay-progItemContent26375/e5c9f2aefe7090cbc02bd1d0076c7db8a4985067b2359c3b859e5ca014ea244d",
+    "seconds": 0.773,
+    "tokens": [
+      591,
+      32
+    ],
+    "status": "ok",
+    "upper_micro_cny": 719
+  },
+  {
+    "key": "dispatch/0/hay-progItemContent26392/ffc7052cad579c3476a10cc9684ae1476d9c1a70cad32ea10da24b670000f600",
+    "seconds": 0.829,
+    "tokens": [
+      508,
+      32
+    ],
+    "status": "ok",
+    "upper_micro_cny": 636
+  },
+  {
+    "key": "dispatch/0/hay-progItemContent26451/1e9474a7840ed683e9e4b31ae61a60ab00d9b8ed874b974e2734b647db0d7d01",
+    "seconds": 0.687,
+    "tokens": [
+      526,
+      32
+    ],
+    "status": "ok",
+    "upper_micro_cny": 654
+  },
+  {
+    "key": "dispatch/0/ru-13293/8946ab9c5dfc48dd9765a03aa1b35f3a0e964ca6d374195d903a9873c858ef34",
+    "seconds": 1.024,
+    "tokens": [
+      559,
+      31
+    ],
+    "status": "ok",
+    "upper_micro_cny": 683
+  },
+  {
+    "key": "dispatch/0/ru-13298/9459e40e97fc86fd33067569eb19e7f0c4f738f826a9d075ccd77770cd968f2f",
+    "seconds": 0.728,
+    "tokens": [
+      779,
+      31
+    ],
+    "status": "ok",
+    "upper_micro_cny": 903
+  },
+  {
+    "key": "dispatch/0/ru-13312/1f44b384c150ff32f64f44a99b52761153525a661ead9cc72122d11ca963a6d7",
+    "seconds": 0.813,
+    "tokens": [
+      680,
+      31
+    ],
+    "status": "ok",
+    "upper_micro_cny": 804
+  },
+  {
+    "key": "dispatch/0/ru-13405/53dc0cafb8140170188625a3c0fa0c14d8d7dea8ed64f82ebf04c2be84cb25de",
+    "seconds": 0.799,
+    "tokens": [
+      612,
+      31
+    ],
+    "status": "ok",
+    "upper_micro_cny": 736
+  },
+  {
+    "key": "dispatch/0/ru-13605/3b9b9b5ea6b4654218452a1380befb2740398894166b4d6c6206c10fb8c63d6d",
+    "seconds": 0.728,
+    "tokens": [
+      593,
+      31
+    ],
+    "status": "ok",
+    "upper_micro_cny": 717
+  },
+  {
+    "key": "dispatch/0/ru-13708/4e6c5c64634be6dd6c633fd02fe04af4dc00a11d1e50b2121cd4026d0c0791d2",
+    "seconds": 0.999,
+    "tokens": [
+      681,
+      31
+    ],
+    "status": "ok",
+    "upper_micro_cny": 805
+  },
+  {
+    "key": "dispatch/0/ru-13711/31ee5844438e52a360f8c41e844dc207d265887ace2f55e4bd91fbdb658b581d",
+    "seconds": 0.782,
+    "tokens": [
+      661,
+      31
+    ],
+    "status": "ok",
+    "upper_micro_cny": 785
+  },
+  {
+    "key": "dispatch/0/ru-13785/628757b166d1add9e73c1ef51d43b55014ef0343992c2dd24f9929ecaff401e5",
+    "seconds": 0.995,
+    "tokens": [
+      705,
+      31
+    ],
+    "status": "ok",
+    "upper_micro_cny": 829
+  },
+  {
+    "key": "dispatch/0/ru-13824/696914b4108ff3cdc7ee3d3f3c5d6d05bbdaaf25f09fb452dd6be084d529ed04",
+    "seconds": 0.673,
+    "tokens": [
+      821,
+      31
+    ],
+    "status": "ok",
+    "upper_micro_cny": 945
+  },
+  {
+    "key": "dispatch/0/ru-13931/d1eb5e207634d574f1d5af3af1c659403294fb40216a6a19cda5cf63d94285e1",
+    "seconds": 0.786,
+    "tokens": [
+      501,
+      32
+    ],
+    "status": "ok",
+    "upper_micro_cny": 629
+  },
+  {
+    "key": "dispatch/1/devx-1011/6f21f3717aac7b56c0a43805e700051e17c9b29afe3edf3dc86bf2f12c762d7e",
+    "seconds": 0.645,
+    "tokens": [
+      562,
+      31
+    ],
+    "status": "ok",
+    "upper_micro_cny": 686
+  },
+  {
+    "key": "dispatch/1/devx-1039/fd3067dcfaf48ac1c60f3a3195f58dd5118d9226a35c9eed5a189ab376b4730c",
+    "seconds": 0.642,
+    "tokens": [
+      698,
+      31
+    ],
+    "status": "ok",
+    "upper_micro_cny": 822
+  },
+  {
+    "key": "dispatch/1/devx-1108/d121223db26139d1a598394650365ed47733d314e94b4d6515dea3695c1322a0",
+    "seconds": 0.554,
+    "tokens": [
+      698,
+      32
+    ],
+    "status": "ok",
+    "upper_micro_cny": 826
+  },
+  {
+    "key": "dispatch/1/devx-1199/deac5273687b9d0563094d150fcccbae2f4c485346343a041c969544da2d0686",
+    "seconds": 0.98,
+    "tokens": [
+      492,
+      31
+    ],
+    "status": "ok",
+    "upper_micro_cny": 616
+  },
+  {
+    "key": "dispatch/1/devx-1251/507d9a106ccf0f1ae8c6c7ee9f6b25480cf24df12ad8e53d5972b8185d22879a",
+    "seconds": 0.665,
+    "tokens": [
+      479,
+      31
+    ],
+    "status": "ok",
+    "upper_micro_cny": 603
+  },
+  {
+    "key": "dispatch/1/devx-1312/5f031c615e8712ff2eb5bc24b1c80406efc6ec7d06c4f8eae4500a561d59153e",
+    "seconds": 0.756,
+    "tokens": [
+      630,
+      31
+    ],
+    "status": "ok",
+    "upper_micro_cny": 754
+  },
+  {
+    "key": "dispatch/1/devx-1347/b296078cd8eab4019cf225c29e37c401379acbf2e83a333ad0d0660f984f88ae",
+    "seconds": 0.673,
+    "tokens": [
+      676,
+      31
+    ],
+    "status": "ok",
+    "upper_micro_cny": 800
+  },
+  {
+    "key": "dispatch/1/devx-1377/4a67a4d89c64195471264163d5af76521198bdb5ade1e6cc819925963f559172",
+    "seconds": 0.878,
+    "tokens": [
+      638,
+      31
+    ],
+    "status": "ok",
+    "upper_micro_cny": 762
+  },
+  {
+    "key": "dispatch/1/devx-1457/13ed83a85c30ec9807dc819c2ce8a47cd701a27b41bac9501d23e70db847a3d7",
+    "seconds": 0.641,
+    "tokens": [
+      546,
+      31
+    ],
+    "status": "ok",
+    "upper_micro_cny": 670
+  },
+  {
+    "key": "dispatch/1/devx-1468/4453aa941a2f47082037267fac09ccb4fae143ad7fe5dc9cdf9d672fc8243a3f",
+    "seconds": 0.703,
+    "tokens": [
+      571,
+      31
+    ],
+    "status": "ok",
+    "upper_micro_cny": 695
+  },
+  {
+    "key": "dispatch/1/hay-progItemContent26359/4d1e07b0d05cc396713cd2fa161d1c4e5989bec5514528bf5453a5b6668e3823",
+    "seconds": 0.839,
+    "tokens": [
+      570,
+      32
+    ],
+    "status": "ok",
+    "upper_micro_cny": 698
+  },
+  {
+    "key": "dispatch/1/hay-progItemContent26365/dbf32bca1c39f0448738d593b17dc279d1605fd121279d9ae4abbf14b4ba3eda",
+    "seconds": 0.748,
+    "tokens": [
+      546,
+      32
+    ],
+    "status": "ok",
+    "upper_micro_cny": 674
+  },
+  {
+    "key": "dispatch/1/hay-progItemContent26374/39b9609cf6d3e2ae7912979fcd4747717fd3451ad6035b88e69b22468e3e5ccb",
+    "seconds": 0.669,
+    "tokens": [
+      590,
+      32
+    ],
+    "status": "ok",
+    "upper_micro_cny": 718
+  },
+  {
+    "key": "dispatch/1/hay-progItemContent26375/02edd63808fc9b789088af3e19924ac8405a84925ffbd1ad455e17f88101dbd8",
+    "seconds": 0.668,
+    "tokens": [
+      591,
+      32
+    ],
+    "status": "ok",
+    "upper_micro_cny": 719
+  },
+  {
+    "key": "dispatch/1/hay-progItemContent26392/b435ca0839eff129b1aca29e2a0352151db1d1d88b6f83036d54ca31e233edf4",
+    "seconds": 1.021,
+    "tokens": [
+      508,
+      32
+    ],
+    "status": "ok",
+    "upper_micro_cny": 636
+  },
+  {
+    "key": "dispatch/1/hay-progItemContent26451/7a42e601b884465d1b5cb16010ac2ce4acb8e390260e96a7e7ce62544a607385",
+    "seconds": 0.992,
+    "tokens": [
+      526,
+      32
+    ],
+    "status": "ok",
+    "upper_micro_cny": 654
+  },
+  {
+    "key": "dispatch/1/ru-13293/f984222d8e85f0a22553b9c487cbdda3405af356c2a0697f5f9c5efbba4a1492",
+    "seconds": 0.713,
+    "tokens": [
+      559,
+      31
+    ],
+    "status": "ok",
+    "upper_micro_cny": 683
+  },
+  {
+    "key": "dispatch/1/ru-13298/89ef859c7146bc466e15128d9d29d6104a606041b0b5f1f22a23719aa8d67cb3",
+    "seconds": 0.686,
+    "tokens": [
+      779,
+      31
+    ],
+    "status": "ok",
+    "upper_micro_cny": 903
+  },
+  {
+    "key": "dispatch/1/ru-13312/6a33b3560a45bfac8f5cddbc5cec63f039a75c7817e938905c69cc40a2bcc8d0",
+    "seconds": 0.692,
+    "tokens": [
+      680,
+      31
+    ],
+    "status": "ok",
+    "upper_micro_cny": 804
+  },
+  {
+    "key": "dispatch/1/ru-13405/985f0c2aeb31a5279cd3f82b415ce0057d9d92032bc14c008d53df782afcd5a8",
+    "seconds": 0.872,
+    "tokens": [
+      612,
+      31
+    ],
+    "status": "ok",
+    "upper_micro_cny": 736
+  },
+  {
+    "key": "dispatch/1/ru-13605/e7e9869dc87360c6714ee7e2c713ccf6636c5499194e2d80b7b1de3f8076ce0d",
+    "seconds": 0.685,
+    "tokens": [
+      593,
+      31
+    ],
+    "status": "ok",
+    "upper_micro_cny": 717
+  },
+  {
+    "key": "dispatch/1/ru-13708/6b0e914184fb20535ce557226fa52bc59b6da3dfb95731b2acec843a5548e183",
+    "seconds": 0.775,
+    "tokens": [
+      681,
+      31
+    ],
+    "status": "ok",
+    "upper_micro_cny": 805
+  },
+  {
+    "key": "dispatch/1/ru-13711/52e9b3086dac077d93fa8c8ddaaeff77320b32afafd734e7341df45e23ccc899",
+    "seconds": 0.757,
+    "tokens": [
+      661,
+      31
+    ],
+    "status": "ok",
+    "upper_micro_cny": 785
+  },
+  {
+    "key": "dispatch/1/ru-13785/75203405250e262077fee093e4bea51a06fb1bb6d537efb4f073147debbec81c",
+    "seconds": 0.681,
+    "tokens": [
+      705,
+      31
+    ],
+    "status": "ok",
+    "upper_micro_cny": 829
+  },
+  {
+    "key": "dispatch/1/ru-13824/f420bb879aaaa2f8fe9772100e2eaf2e92acf51b0105b6f0b534953bb25c0587",
+    "seconds": 0.771,
+    "tokens": [
+      821,
+      32
+    ],
+    "status": "ok",
+    "upper_micro_cny": 949
+  },
+  {
+    "key": "dispatch/1/ru-13931/bf54bacc067efc2884973f8cad3da8bdb10f75a3bf722c3e08d262425c30673a",
+    "seconds": 0.705,
+    "tokens": [
+      501,
+      32
+    ],
+    "status": "ok",
+    "upper_micro_cny": 629
+  },
+  {
+    "key": "eligibility/0/devx-1011/1a9b7620cce523f248859d9573ef626ef4b1bd1e546d79f44d7790003f0f9247",
+    "seconds": 1.059,
+    "tokens": [
+      563,
+      115
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1023
+  },
+  {
+    "key": "eligibility/0/devx-1039/58e8729dbbf16c78f8cc9abd6e2a1b20e3fea049ad866e9c3736e139bd82ee7a",
+    "seconds": 1.081,
+    "tokens": [
+      699,
+      146
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1283
+  },
+  {
+    "key": "eligibility/0/devx-1108/1662212ecd55f25961f273d0f3b7b0137d07182dfa1690dda9d59ec3f64906d1",
+    "seconds": 0.929,
+    "tokens": [
+      699,
+      52
+    ],
+    "status": "ok",
+    "upper_micro_cny": 907
+  },
+  {
+    "key": "eligibility/0/devx-1199/c2bb63e3398ec19eff0397cefb5bf0583079aca385361535d1c51ae2efc1433e",
+    "seconds": 0.836,
+    "tokens": [
+      493,
+      88
+    ],
+    "status": "ok",
+    "upper_micro_cny": 845
+  },
+  {
+    "key": "eligibility/0/devx-1251/013eefc2b74d6d4a859cb4c80302336e13a0e7297f4a2f13bc57e114ec8c6ada",
+    "seconds": 1.232,
+    "tokens": [
+      480,
+      52
+    ],
+    "status": "ok",
+    "upper_micro_cny": 688
+  },
+  {
+    "key": "eligibility/0/devx-1312/a15598f511ef9764386d89218a4123d0f7b1398b4c5554568d8f6bb246b6f97c",
+    "seconds": 0.815,
+    "tokens": [
+      631,
+      89
+    ],
+    "status": "ok",
+    "upper_micro_cny": 987
+  },
+  {
+    "key": "eligibility/0/devx-1347/14bd8b8895ee36054e61d33695384093ff35f5f82432ec47d0e9e63929ff1047",
+    "seconds": 0.719,
+    "tokens": [
+      677,
+      52
+    ],
+    "status": "ok",
+    "upper_micro_cny": 885
+  },
+  {
+    "key": "eligibility/0/devx-1377/7909bd13ef24f07a5f5abe133b24f5673fe898018836de465482561cd2a2a5c0",
+    "seconds": 0.774,
+    "tokens": [
+      639,
+      93
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1011
+  },
+  {
+    "key": "eligibility/0/devx-1457/8b198a76ddbed13273ad905247c123269404746f67706f77df781c531101ad88",
+    "seconds": 1.319,
+    "tokens": [
+      547,
+      97
+    ],
+    "status": "ok",
+    "upper_micro_cny": 935
+  },
+  {
+    "key": "eligibility/0/devx-1468/61b6a9ce1d410abaf3007d88401dfed2568bde1451f665b24b0ca24df21d8201",
+    "seconds": 0.973,
+    "tokens": [
+      572,
+      80
+    ],
+    "status": "ok",
+    "upper_micro_cny": 892
+  },
+  {
+    "key": "eligibility/0/hay-progItemContent26359/d8965ab04474524c163073dd9d1642c8fe8afaec47227c4a9876ac400e29725d",
+    "seconds": 0.708,
+    "tokens": [
+      571,
+      52
+    ],
+    "status": "ok",
+    "upper_micro_cny": 779
+  },
+  {
+    "key": "eligibility/0/hay-progItemContent26365/1c23a377026c83d3a5d38cb7d592a3e40e53bd48439c9f21e29215d90bee6c09",
+    "seconds": 1.02,
+    "tokens": [
+      547,
+      52
+    ],
+    "status": "ok",
+    "upper_micro_cny": 755
+  },
+  {
+    "key": "eligibility/0/hay-progItemContent26374/5cd95b2d45744a2d4f3ae0eaac1a63c688578d0b894d525d4d0d04281a8de8e9",
+    "seconds": 1.12,
+    "tokens": [
+      591,
+      52
+    ],
+    "status": "ok",
+    "upper_micro_cny": 799
+  },
+  {
+    "key": "eligibility/0/hay-progItemContent26375/102efe116533902a60849a7471734cb5de6db6ab0e5327e4dbff8b6aa07f60d8",
+    "seconds": 0.821,
+    "tokens": [
+      592,
+      52
+    ],
+    "status": "ok",
+    "upper_micro_cny": 800
+  },
+  {
+    "key": "eligibility/0/hay-progItemContent26392/007e465e174d09f0973062d435143b4fc303ae4ec749fa860c3abd32cd3ecf1a",
+    "seconds": 1.024,
+    "tokens": [
+      509,
+      52
+    ],
+    "status": "ok",
+    "upper_micro_cny": 717
+  },
+  {
+    "key": "eligibility/0/hay-progItemContent26451/5560307397a0843181899255bc95ffeb8dbd0a981f64c3eb48863306fc6c72e0",
+    "seconds": 1.029,
+    "tokens": [
+      527,
+      52
+    ],
+    "status": "ok",
+    "upper_micro_cny": 735
+  },
+  {
+    "key": "eligibility/0/ru-13293/f5d2f27a786973779d6b67f3fb1d9ab99b7a6e57ae7e657aa0d45b687f68bd85",
+    "seconds": 1.016,
+    "tokens": [
+      560,
+      80
+    ],
+    "status": "ok",
+    "upper_micro_cny": 880
+  },
+  {
+    "key": "eligibility/0/ru-13298/65993f53ba49cf855f92c116eb836fdeacc59a1ec3b50e9ee6658037c9b5cbe1",
+    "seconds": 1.118,
+    "tokens": [
+      780,
+      92
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1148
+  },
+  {
+    "key": "eligibility/0/ru-13312/b243b814678d07f6a12d2374efdec5b58f43f978bd60e212c4331ae3c3ef65f8",
+    "seconds": 1.251,
+    "tokens": [
+      681,
+      178
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1393
+  },
+  {
+    "key": "eligibility/0/ru-13405/727e40ec70c4a0445aecf936df0932638ef0f88c153db3f87312b2fea72723cb",
+    "seconds": 1.077,
+    "tokens": [
+      613,
+      90
+    ],
+    "status": "ok",
+    "upper_micro_cny": 973
+  },
+  {
+    "key": "eligibility/0/ru-13605/5cc39c5943287793e380f0108000f9fa8ee814f9fc449edd007365f39b27cda6",
+    "seconds": 1.164,
+    "tokens": [
+      594,
+      118
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1066
+  },
+  {
+    "key": "eligibility/0/ru-13708/0ca89d9ad773cba460edc3de55e9646348882663dba7a7c1b5b2bf291a6863d7",
+    "seconds": 1.367,
+    "tokens": [
+      682,
+      132
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1210
+  },
+  {
+    "key": "eligibility/0/ru-13711/e53ffad4f65eec8638b12878ffbe5c3e4d1f124638043471079fc0fc55c4f9bc",
+    "seconds": 1.19,
+    "tokens": [
+      662,
+      144
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1238
+  },
+  {
+    "key": "eligibility/0/ru-13785/03361c690df65be5290c7bd74b175d0a17d84754dea4ecb893cc870affe7a757",
+    "seconds": 1.411,
+    "tokens": [
+      706,
+      102
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1114
+  },
+  {
+    "key": "eligibility/0/ru-13824/e569ba485b8eabdd7d4c06dfea4dc63f43e77a63aa011db181fa50b368df0ed8",
+    "seconds": 1.254,
+    "tokens": [
+      822,
+      52
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1030
+  },
+  {
+    "key": "eligibility/0/ru-13931/81a0ed46a2104452d1267a509a03e24db8699c6f57d8f18cb3002a5be5606abc",
+    "seconds": 1.181,
+    "tokens": [
+      502,
+      52
+    ],
+    "status": "ok",
+    "upper_micro_cny": 710
+  },
+  {
+    "key": "eligibility/1/devx-1011/fb39e407e14e673b62e3c0d55c916906b6aaea9f601b50c78a5dde4da438ba38",
+    "seconds": 0.824,
+    "tokens": [
+      563,
+      115
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1023
+  },
+  {
+    "key": "eligibility/1/devx-1039/9d917962687d074b7451559f7a48c4a55c5e710c3a0a7506e8cbea0391d403ce",
+    "seconds": 0.819,
+    "tokens": [
+      699,
+      101
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1103
+  },
+  {
+    "key": "eligibility/1/devx-1108/4208f69b0fd79d198ff4b0932a439bfb380ed7b5b8c2c6c6a9f0ac12078aacf7",
+    "seconds": 0.784,
+    "tokens": [
+      699,
+      52
+    ],
+    "status": "ok",
+    "upper_micro_cny": 907
+  },
+  {
+    "key": "eligibility/1/devx-1199/06fdb369ee59457f9f7fcbab5be2f01960664fd15572d711b8fefda0b56bffe6",
+    "seconds": 0.808,
+    "tokens": [
+      493,
+      88
+    ],
+    "status": "ok",
+    "upper_micro_cny": 845
+  },
+  {
+    "key": "eligibility/1/devx-1251/206ef826991ef66d811548cc1c9f86342604c711418316031c04a232a734eade",
+    "seconds": 1.159,
+    "tokens": [
+      480,
+      52
+    ],
+    "status": "ok",
+    "upper_micro_cny": 688
+  },
+  {
+    "key": "eligibility/1/devx-1312/fbe040b8fe299dc4ef72ec4c92862829134c24b9a4cfad85e518d5d2655ba45f",
+    "seconds": 0.804,
+    "tokens": [
+      631,
+      83
+    ],
+    "status": "ok",
+    "upper_micro_cny": 963
+  },
+  {
+    "key": "eligibility/1/devx-1347/c1179ae448cdc5ece331c4e1435283c7d10050a3f62ace019ba0399f5edd7c64",
+    "seconds": 0.937,
+    "tokens": [
+      677,
+      112
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1125
+  },
+  {
+    "key": "eligibility/1/devx-1377/8519d777a1a113525eac4df4fa522567e30a5ffec2b18e3ccc7e78eee5380211",
+    "seconds": 0.878,
+    "tokens": [
+      639,
+      93
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1011
+  },
+  {
+    "key": "eligibility/1/devx-1457/e5f147890d82e027414788143f7f533dd1522e0d8a0ef463d04dae515b9694eb",
+    "seconds": 1.16,
+    "tokens": [
+      547,
+      65
+    ],
+    "status": "ok",
+    "upper_micro_cny": 807
+  },
+  {
+    "key": "eligibility/1/devx-1468/add7cbb67a057b9d1fa6ddbcb655c239aa33d9c93b1764c658de4a5702b701fa",
+    "seconds": 1.043,
+    "tokens": [
+      572,
+      80
+    ],
+    "status": "ok",
+    "upper_micro_cny": 892
+  },
+  {
+    "key": "eligibility/1/hay-progItemContent26359/dd0292ee48ed61da889a2b600a58e94a00dd86fc710e68ec958bd9a0e6538cd2",
+    "seconds": 0.863,
+    "tokens": [
+      571,
+      52
+    ],
+    "status": "ok",
+    "upper_micro_cny": 779
+  },
+  {
+    "key": "eligibility/1/hay-progItemContent26365/9bfabf84d45eb03eda8fc046360fe20e9d0a6144c0a0014fdb7e1a540b0b39bb",
+    "seconds": 0.807,
+    "tokens": [
+      547,
+      52
+    ],
+    "status": "ok",
+    "upper_micro_cny": 755
+  },
+  {
+    "key": "eligibility/1/hay-progItemContent26374/759d7f9f8392b525fa68c12d2a06964605c6f0b8eb0a6abf047bb754c7ec8c36",
+    "seconds": 0.655,
+    "tokens": [
+      591,
+      52
+    ],
+    "status": "ok",
+    "upper_micro_cny": 799
+  },
+  {
+    "key": "eligibility/1/hay-progItemContent26375/b1ec86734cf7e53d26eb86805ea60dd097c685370198489843adb9dc61539976",
+    "seconds": 0.756,
+    "tokens": [
+      592,
+      52
+    ],
+    "status": "ok",
+    "upper_micro_cny": 800
+  },
+  {
+    "key": "eligibility/1/hay-progItemContent26392/8f31dc4a55ea1f2b91fb35a98c83c9376ae4817f58879e0a6ce86d7bb027333d",
+    "seconds": 0.651,
+    "tokens": [
+      509,
+      52
+    ],
+    "status": "ok",
+    "upper_micro_cny": 717
+  },
+  {
+    "key": "eligibility/1/hay-progItemContent26451/062f234c25d7dc518f6af55483a4d376fbb5853fcc89365604ce87abc85397e4",
+    "seconds": 0.876,
+    "tokens": [
+      527,
+      52
+    ],
+    "status": "ok",
+    "upper_micro_cny": 735
+  },
+  {
+    "key": "eligibility/1/ru-13293/0cef306e91534090dacaa72df9e54a2d94f286dec5859b4a35c2729247f72652",
+    "seconds": 0.701,
+    "tokens": [
+      560,
+      80
+    ],
+    "status": "ok",
+    "upper_micro_cny": 880
+  },
+  {
+    "key": "eligibility/1/ru-13298/1843d466903a85737075a15487f3730acb9947bd575bb8ef3c2d13840875b6a0",
+    "seconds": 1.007,
+    "tokens": [
+      780,
+      92
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1148
+  },
+  {
+    "key": "eligibility/1/ru-13312/677cf02276ee992ae08336e57179a89db5622d2d3675b055a5bfe5c0a7652ccb",
+    "seconds": 0.824,
+    "tokens": [
+      681,
+      178
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1393
+  },
+  {
+    "key": "eligibility/1/ru-13405/5d96fc8912b2a4e241260f7bf06522a7d33e81ea2ac31c20199ee9caadf3dd10",
+    "seconds": 1.009,
+    "tokens": [
+      613,
+      90
+    ],
+    "status": "ok",
+    "upper_micro_cny": 973
+  },
+  {
+    "key": "eligibility/1/ru-13605/610a622ab1b83870d513f64cc75da6c0f3b87591352c6d88be606a5d82ce64b9",
+    "seconds": 0.879,
+    "tokens": [
+      594,
+      118
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1066
+  },
+  {
+    "key": "eligibility/1/ru-13708/2ef86f2b5dd50d12ef3bc07f66cd01fac191396c7bc1b494bae6267c1d45edd5",
+    "seconds": 0.971,
+    "tokens": [
+      682,
+      132
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1210
+  },
+  {
+    "key": "eligibility/1/ru-13711/86a8c21b6fd9ebc34a847c6d1ddd98f4c4a6a4b466fcb85859304b2033a94366",
+    "seconds": 0.74,
+    "tokens": [
+      662,
+      144
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1238
+  },
+  {
+    "key": "eligibility/1/ru-13785/ad5c87b9c755b7c9e85c3f6f54852b22c985d5eaed051b5dad9891d4a2cf815e",
+    "seconds": 1.034,
+    "tokens": [
+      706,
+      102
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1114
+  },
+  {
+    "key": "eligibility/1/ru-13824/ffa99da5d3be8d2a9e14e3df79c4c91e067736f2324e8f4833b235dbd2af83ec",
+    "seconds": 0.979,
+    "tokens": [
+      822,
+      52
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1030
+  },
+  {
+    "key": "eligibility/1/ru-13931/2fd2ccfdf1afd6baffd1efa15cff8ba2a269f0244da7975726a70bc836929a04",
+    "seconds": 1.167,
+    "tokens": [
+      502,
+      52
+    ],
+    "status": "ok",
+    "upper_micro_cny": 710
+  },
+  {
+    "key": "student/0/devx-1011/cbf9a8b17a876a455c369790563400010408c50876cc6019b93eb8159da6e57b",
+    "seconds": 0.858,
+    "tokens": [
+      1304,
+      141
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1868
+  },
+  {
+    "key": "student/0/devx-1039/5d76b57f08b175d3a53196ce6465eb4b0078f03276af7506472b27274feac9fd",
+    "seconds": 1.083,
+    "tokens": [
+      1386,
+      143
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1958
+  },
+  {
+    "key": "student/0/devx-1199/becfbf19f3477410896e2cc5707b26a69c5f9746d15f99d8acb8bb1756aa396f",
+    "seconds": 0.772,
+    "tokens": [
+      1153,
+      81
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1477
+  },
+  {
+    "key": "student/0/devx-1251/1e10299463ccb8555b330e9dd683b04b710f064da2c84b5de4c07ea8ef9df3fd",
+    "seconds": 1.075,
+    "tokens": [
+      1202,
+      72
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1490
+  },
+  {
+    "key": "student/0/devx-1312/5736b434648ecd4b192c57a320da408d90d31e772924f2a27f324610e6358aa5",
+    "seconds": 0.908,
+    "tokens": [
+      1359,
+      138
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1911
+  },
+  {
+    "key": "student/0/devx-1347/a39c575608503339ea9742a98f296978f1552bc2b992cafdd7edb6f11c261400",
+    "seconds": 0.775,
+    "tokens": [
+      1462,
+      77
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1770
+  },
+  {
+    "key": "student/0/devx-1377/79ac5a31dc7352074e7418462ad1036b4bbc6a20572c94766cc055ceb3947c53",
+    "seconds": 0.794,
+    "tokens": [
+      1408,
+      99
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1804
+  },
+  {
+    "key": "student/0/devx-1457/34ae9eba2d662f7f71546568f11e64ff306ff62a41e4d2cb1d7b45ed2aab5188",
+    "seconds": 1.359,
+    "tokens": [
+      1249,
+      88
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1601
+  },
+  {
+    "key": "student/0/devx-1468/c34847af8c5610848bc43e265d7115ba339c22081796d2daf3cf9cfdef99c40d",
+    "seconds": 1.185,
+    "tokens": [
+      1292,
+      85
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1632
+  },
+  {
+    "key": "student/0/ru-13293/78312e0cb07901a2c49e07190594b7ab5e56cd47baea722640fcc9f2d829d09a",
+    "seconds": 1.105,
+    "tokens": [
+      1213,
+      134
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1749
+  },
+  {
+    "key": "student/0/ru-13298/591054cddc92fcc54c5301bf454e8373cce06d47634d6c88b2f527a132297f9f",
+    "seconds": 1.44,
+    "tokens": [
+      1498,
+      164
+    ],
+    "status": "ok",
+    "upper_micro_cny": 2154
+  },
+  {
+    "key": "student/0/ru-13312/f654fa672ae3fb2e5fd9156275ffbc8a8ec8cad442f6329930c44e134fc5bd10",
+    "seconds": 1.425,
+    "tokens": [
+      1370,
+      153
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1982
+  },
+  {
+    "key": "student/0/ru-13405/7c13f1d779039eb86917dd0c9bdb28c6e14cd7f15c251939b83149a38df1a8b2",
+    "seconds": 1.393,
+    "tokens": [
+      1325,
+      115
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1785
+  },
+  {
+    "key": "student/0/ru-13605/bb9e1e10ecb7a084cae3dfeeb60846ebe54fe4c3aba8c1c2d64232eb1755d962",
+    "seconds": 1.035,
+    "tokens": [
+      1333,
+      125
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1833
+  },
+  {
+    "key": "student/0/ru-13708/0e80906644812ebb0e4e32aa7c30fd64d5097f1dfb54cd36241a24dfa1406505",
+    "seconds": 1.302,
+    "tokens": [
+      1465,
+      77
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1773
+  },
+  {
+    "key": "student/0/ru-13711/3835e1928cf370271e8cc754b12e04d917a2b5daf59c871a955fdbfdc79419a3",
+    "seconds": 1.039,
+    "tokens": [
+      1411,
+      106
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1835
+  },
+  {
+    "key": "student/0/ru-13785/ebabe44f6dad9356b5a6f64ab046a40e9b544a9a92a2a04742b432ad331ca747",
+    "seconds": 0.772,
+    "tokens": [
+      1436,
+      97
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1824
+  },
+  {
+    "key": "student/0/ru-13824/9b75fad1ec3ef7abfb047ac1041003842e81d5b284a45b3ce8fa94f92fce3825",
+    "seconds": 0.968,
+    "tokens": [
+      1547,
+      87
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1895
+  },
+  {
+    "key": "student/1/devx-1011/076568b636e022d143dbdcf7183ecdd4eb7a4c578cb34c98b09286cecfc4c965",
+    "seconds": 0.856,
+    "tokens": [
+      1304,
+      141
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1868
+  },
+  {
+    "key": "student/1/devx-1039/b4a9817999bf92d6fc7510e1da46b52664041e174a3b650a8637a5dec6eee908",
+    "seconds": 0.862,
+    "tokens": [
+      1386,
+      143
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1958
+  },
+  {
+    "key": "student/1/devx-1199/04725e978ab39d7f8170a76a33b134327c65dc9eaf74c26776af3b7c599033b2",
+    "seconds": 1.064,
+    "tokens": [
+      1153,
+      81
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1477
+  },
+  {
+    "key": "student/1/devx-1251/bd455a4b85e086d01e6fbeef34f3b5d56ae316fb74877da3f68f1f6d38585a5a",
+    "seconds": 1.088,
+    "tokens": [
+      1202,
+      72
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1490
+  },
+  {
+    "key": "student/1/devx-1312/d48aa23e27882bac8f3cfef3c37c9017c3efc11f43bec68efbad4e81d49c225d",
+    "seconds": 0.946,
+    "tokens": [
+      1359,
+      118
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1831
+  },
+  {
+    "key": "student/1/devx-1347/36947fbde9fb1be3bc646c8f470568d2205ed82b8ccd08a0e99b4a5354f4a6d5",
+    "seconds": 1.163,
+    "tokens": [
+      1462,
+      77
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1770
+  },
+  {
+    "key": "student/1/devx-1377/0f0c7764b255a3787ab5c43fd2b4f8e1d427408e2bf6b781148c2bc9e1f4ddf9",
+    "seconds": 0.891,
+    "tokens": [
+      1408,
+      98
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1800
+  },
+  {
+    "key": "student/1/devx-1457/c60252b2c0be7694d7be4cdcf6d734e4046bd2ce9743a9075ede1b949840987e",
+    "seconds": 0.808,
+    "tokens": [
+      1249,
+      88
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1601
+  },
+  {
+    "key": "student/1/devx-1468/1edf97413e53a92656c60dd9dab3f4f18a7075ff5c2a13f63d007defa0c7d310",
+    "seconds": 0.943,
+    "tokens": [
+      1292,
+      85
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1632
+  },
+  {
+    "key": "student/1/ru-13293/f742b545a6144704907d633c69b19c6c4abe8ac0c59c068797143ef492a8341e",
+    "seconds": 1.143,
+    "tokens": [
+      1213,
+      130
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1733
+  },
+  {
+    "key": "student/1/ru-13298/e7c082c6d5e3bf154c9b5feeaa0717067b687555fa84e0b046dd22d25ead0b63",
+    "seconds": 1.075,
+    "tokens": [
+      1498,
+      164
+    ],
+    "status": "ok",
+    "upper_micro_cny": 2154
+  },
+  {
+    "key": "student/1/ru-13312/452c65d19f1b1c039adb85896c14aee1e3943fb6ddae2ebc7cb47d74618a4dfa",
+    "seconds": 0.983,
+    "tokens": [
+      1370,
+      153
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1982
+  },
+  {
+    "key": "student/1/ru-13405/820cac1675f6530fd551e25ab4b05b79103453fa63f3d62ef769cb21741e6b96",
+    "seconds": 0.924,
+    "tokens": [
+      1325,
+      115
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1785
+  },
+  {
+    "key": "student/1/ru-13605/bb6e8e1c370787738735efbeda9d616c1dee8cfaf412b0a3e9ae1e29e3cbfd5d",
+    "seconds": 0.938,
+    "tokens": [
+      1333,
+      125
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1833
+  },
+  {
+    "key": "student/1/ru-13708/827309266e0cd38c186c68ebf31d7a32e2fb6f2f0823720d3dc87e873f2d2299",
+    "seconds": 0.91,
+    "tokens": [
+      1465,
+      77
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1773
+  },
+  {
+    "key": "student/1/ru-13711/ca33258da1145ff25d5ae2e8e863d009b6386b6318a5fa6af97b5a5169828116",
+    "seconds": 0.886,
+    "tokens": [
+      1411,
+      106
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1835
+  },
+  {
+    "key": "student/1/ru-13785/fbce0460563771f93cb47045a2b809c9ac13edd3b225f5515ff8bd69668d5353",
+    "seconds": 1.033,
+    "tokens": [
+      1436,
+      97
+    ],
+    "status": "ok",
+    "upper_micro_cny": 1824
+  }
+]

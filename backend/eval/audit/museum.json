@@ -1,0 +1,61 @@
+{
+  "url": "https://www.rmg.co.uk/whats-on",
+  "split": "museum",
+  "parsed": 39,
+  "eligible": 13,
+  "unique": 13,
+  "records": [
+    [
+      "rmg-fee26ababeaae12f",
+      "df66231356565a3a89deb98be64431b7f005ffec62e30fbd2a7e8675e018c45d"
+    ],
+    [
+      "rmg-0e40e85355b0ec6d",
+      "c44788354eb30dee582f611b16058d86e77eb103385f564a035254b7eb3c57fd"
+    ],
+    [
+      "rmg-fd4cf1e7c3c139cb",
+      "6e9d3f72234f78bcde195924b20c872850678e8f39d90b458dd93248c290b920"
+    ],
+    [
+      "rmg-52e71f6a5473a4a8",
+      "457e2297fbc6b4c549e30cc6f195a9c00aac3bf7950fef0914703b7cbda20184"
+    ],
+    [
+      "rmg-951d061c035de0d2",
+      "ab2f2697a1b1c2907bc5c840531653d89f55f5ff9c407d6ca8a10078ffaa0372"
+    ],
+    [
+      "rmg-62303b8ba444e07c",
+      "211cb4ee14ae41a149f7174cef084cfd2f780f01e7dcdba9d1ea858631264ea9"
+    ],
+    [
+      "rmg-1392a9ffbe5f394a",
+      "b1415de110be7ea5eeea5461589274558e346a4ae9edfe807a79d98bf4eca484"
+    ],
+    [
+      "rmg-0c08d692e00966c5",
+      "5060d39635198b899a298e599a41a7d70ad99044c82cd1e07157ae336b246944"
+    ],
+    [
+      "rmg-a5b46cfc347570db",
+      "099e156165b2fcf2c82581e346abb2e3ff8ebb7fa9ba404ccccf35be275729aa"
+    ],
+    [
+      "rmg-de5f4df6a3bad765",
+      "9e0b47179e026ee50134fa0348289d7818f559c630b06d63050d487899c2ce7c"
+    ],
+    [
+      "rmg-e83e98a9277f3718",
+      "6368c916a350a120049ad8bcde338674cfc5fbe5e43fddbc9c101ee7353cb6d4"
+    ],
+    [
+      "rmg-90a5e187f9452d3c",
+      "91bdda11c237f0eb7f728e3e3e32f08d4602592ed934fa27e5c4da1bd7549e8d"
+    ],
+    [
+      "rmg-bfc3504a66b4ceb4",
+      "cc10056e2fa1cf9f64d1b8cfe6a4da4cb50a9a675a1a301e6bf4e14bea4807a7"
+    ]
+  ]
+}
