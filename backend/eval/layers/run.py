@@ -148,7 +148,8 @@ async def send(
         except Exception as e:
             status = type(e.__cause__ or e).__name__
     tokens = [
-        sum(v[m] for v in cb.usage_metadata.values()) for m in ["input_tokens", "output_tokens"]
+        sum(v["input_tokens"] for v in cb.usage_metadata.values()),
+        sum(v["output_tokens"] for v in cb.usage_metadata.values()),
     ]
     bill = math.ceil(price * (tokens[0] + 4 * tokens[1]))
     out = {

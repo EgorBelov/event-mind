@@ -1,0 +1,2594 @@
+{
+  "deepseek-v4-flash/D2/0/1": {
+    "signature": "f80846561cdcf0c8632a8d22329bc895e7a95649b0092560df2c03507eeccdda",
+    "status": "ok",
+    "seconds": 1.798,
+    "tokens": [
+      2855,
+      455
+    ],
+    "micro": 4675,
+    "utc": "2026-12-30T12:57:06.329619+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/0/10": {
+    "signature": "fac640dbb9f6e657ac4beec7ab3e39f94dd3c1d0057288744adec8fc2dd32ba0",
+    "status": "ok",
+    "seconds": 2.228,
+    "tokens": [
+      2737,
+      440
+    ],
+    "micro": 4497,
+    "utc": "2026-12-30T12:57:08.829434+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/0/11": {
+    "signature": "1fa9c4c9d5721910b8d6dd82207fb261970d3c064f71334fc465a7b71f35205c",
+    "status": "ok",
+    "seconds": 2.092,
+    "tokens": [
+      2625,
+      466
+    ],
+    "micro": 4489,
+    "utc": "2026-12-30T12:57:11.084429+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/0/12": {
+    "signature": "e37cfe97cc290f0bc57fee7a925482bdd18b033f54ec7c274b2a4df0ead400a9",
+    "status": "ok",
+    "seconds": 2.283,
+    "tokens": [
+      2726,
+      511
+    ],
+    "micro": 4770,
+    "utc": "2026-12-30T12:57:04.004649+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/0/13": {
+    "signature": "28d8e695cdaf8b7a64185e3e32231dc024387c753f7aae00729e3bbc60accfa2",
+    "status": "ok",
+    "seconds": 2.162,
+    "tokens": [
+      2766,
+      595
+    ],
+    "micro": 5146,
+    "utc": "2026-12-30T12:57:04.004649+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/0/14": {
+    "signature": "6683bcd4b47564cb47ec9ed78bb01c5aa7189299d0ffd19644160d14a2ab6ace",
+    "status": "ok",
+    "seconds": 1.465,
+    "tokens": [
+      2624,
+      363
+    ],
+    "micro": 4076,
+    "utc": "2026-12-30T12:57:08.829434+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/0/15": {
+    "signature": "30c0f4b3c0d4b538800bf7a3c33215fe4a9f9bbcbc2f861467301e1a9acdcfac",
+    "status": "ok",
+    "seconds": 2.097,
+    "tokens": [
+      2728,
+      459
+    ],
+    "micro": 4564,
+    "utc": "2026-12-30T12:57:08.829434+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/0/16": {
+    "signature": "0505a7ffe6b39a7c4b8397fe41ce1cb48b7983e7372e53f1bd3f9ed8c528465f",
+    "status": "ok",
+    "seconds": 2.093,
+    "tokens": [
+      2833,
+      571
+    ],
+    "micro": 5117,
+    "utc": "2026-12-30T12:57:06.329619+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/0/17": {
+    "signature": "58609962568496e3b1fb2519c0e7eda96316a57253adf084c90f1706b83717eb",
+    "status": "ok",
+    "seconds": 2.187,
+    "tokens": [
+      2633,
+      477
+    ],
+    "micro": 4541,
+    "utc": "2026-12-30T12:57:11.084429+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/0/18": {
+    "signature": "ed60d7fe591056fae772e69b1f5292ee537ed99da621923467576a54110febca",
+    "status": "ok",
+    "seconds": 1.815,
+    "tokens": [
+      2631,
+      494
+    ],
+    "micro": 4607,
+    "utc": "2026-12-30T12:57:08.829434+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/0/19": {
+    "signature": "b846f3e816942839b61aeb573afbc6d82f30d4bf65cf4617f23bd6138799a1fa",
+    "status": "ok",
+    "seconds": 2.284,
+    "tokens": [
+      2713,
+      558
+    ],
+    "micro": 4945,
+    "utc": "2026-12-30T12:57:04.004649+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/0/2": {
+    "signature": "ffd2ea564c0c0a0b5886aa2dbdf2d1249e72ecaba9325110491aaf5b2c85de40",
+    "status": "ok",
+    "seconds": 1.828,
+    "tokens": [
+      2634,
+      452
+    ],
+    "micro": 4442,
+    "utc": "2026-12-30T12:57:04.004649+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/0/20": {
+    "signature": "2b165e7882e3061d63dbf6cca36ea9da5813126889a5f00096d75c32cb26b75b",
+    "status": "ok",
+    "seconds": 2.027,
+    "tokens": [
+      2748,
+      476
+    ],
+    "micro": 4652,
+    "utc": "2026-12-30T12:57:08.829434+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/0/21": {
+    "signature": "b08b117c424272c2294e50ce9d57bc24d2e35ad25b4effd88f53cd841a5b181e",
+    "status": "ok",
+    "seconds": 2.059,
+    "tokens": [
+      2703,
+      469
+    ],
+    "micro": 4579,
+    "utc": "2026-12-30T12:57:08.829434+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/0/22": {
+    "signature": "9134edb2ea514724964574045e4745c66559f88313140dff5eba9c21838a3861",
+    "status": "ok",
+    "seconds": 1.476,
+    "tokens": [
+      2628,
+      408
+    ],
+    "micro": 4260,
+    "utc": "2026-12-30T12:57:11.084429+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/0/23": {
+    "signature": "7d5ada4c56abfe2e832c740e6110bf8ed58529d28658d8004dd5b3bcbf69ab8b",
+    "status": "ok",
+    "seconds": 1.617,
+    "tokens": [
+      2623,
+      421
+    ],
+    "micro": 4307,
+    "utc": "2026-12-30T12:57:11.084429+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/0/24": {
+    "signature": "fe1354dd540116ee9248fe6fd2b9a55594d815ca8e62b9eb332753a866d1034a",
+    "status": "ok",
+    "seconds": 1.834,
+    "tokens": [
+      2625,
+      365
+    ],
+    "micro": 4085,
+    "utc": "2026-12-30T12:57:11.084429+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/0/3": {
+    "signature": "ee2003d1ea3eaf3a60b9c4336f714b9032c9e79f7b7aa7c54d8e7ffa52565784",
+    "status": "ok",
+    "seconds": 1.764,
+    "tokens": [
+      2696,
+      472
+    ],
+    "micro": 4584,
+    "utc": "2026-12-30T12:57:04.004649+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/0/4": {
+    "signature": "549a3b8714bbfc2ff2c8d495f4ad23939884e9f965a3a943272a1aa5fb994469",
+    "status": "ok",
+    "seconds": 1.195,
+    "tokens": [
+      2622,
+      333
+    ],
+    "micro": 3954,
+    "utc": "2026-12-30T12:57:11.084429+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/0/5": {
+    "signature": "265d62c46668b04dc8467f74148dea96f92e3d9085d83f650e2e7fc8838216a8",
+    "status": "ok",
+    "seconds": 2.076,
+    "tokens": [
+      2744,
+      554
+    ],
+    "micro": 4960,
+    "utc": "2026-12-30T12:57:04.004649+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/0/6": {
+    "signature": "2865cf62ca9f6bdaaa1a983489c62b8b7e52a0e3cf8018b832df54cc39a2e240",
+    "status": "ok",
+    "seconds": 1.96,
+    "tokens": [
+      2857,
+      518
+    ],
+    "micro": 4929,
+    "utc": "2026-12-30T12:57:06.329619+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/0/7": {
+    "signature": "d87488d3fb46ab8032d451096c1a8eaf12ff6c1e484618ee9b467bd88efb2457",
+    "status": "ok",
+    "seconds": 2.256,
+    "tokens": [
+      2729,
+      508
+    ],
+    "micro": 4761,
+    "utc": "2026-12-30T12:57:06.329619+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/0/8": {
+    "signature": "589ab4cca11690cf0cc2304ed8d88b5a5950d7c3f26fda99d7c631e36dc1b86f",
+    "status": "ok",
+    "seconds": 2.071,
+    "tokens": [
+      2712,
+      567
+    ],
+    "micro": 4980,
+    "utc": "2026-12-30T12:57:06.329619+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/0/9": {
+    "signature": "ddce4933e22d42cb50ab333e10c2f1e4c0897649a770aefe9d3eb2ba30531a67",
+    "status": "ok",
+    "seconds": 2.466,
+    "tokens": [
+      2766,
+      564
+    ],
+    "micro": 5022,
+    "utc": "2026-12-30T12:57:06.329619+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/1/1": {
+    "signature": "f80846561cdcf0c8632a8d22329bc895e7a95649b0092560df2c03507eeccdda",
+    "status": "ok",
+    "seconds": 2.072,
+    "tokens": [
+      2855,
+      425
+    ],
+    "micro": 4555,
+    "utc": "2026-12-30T12:59:05.619734+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/1/10": {
+    "signature": "fac640dbb9f6e657ac4beec7ab3e39f94dd3c1d0057288744adec8fc2dd32ba0",
+    "status": "ok",
+    "seconds": 2.203,
+    "tokens": [
+      2737,
+      432
+    ],
+    "micro": 4465,
+    "utc": "2026-12-30T12:59:08.335922+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/1/11": {
+    "signature": "1fa9c4c9d5721910b8d6dd82207fb261970d3c064f71334fc465a7b71f35205c",
+    "status": "ok",
+    "seconds": 1.406,
+    "tokens": [
+      2625,
+      435
+    ],
+    "micro": 4365,
+    "utc": "2026-12-30T12:59:10.560894+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/1/12": {
+    "signature": "e37cfe97cc290f0bc57fee7a925482bdd18b033f54ec7c274b2a4df0ead400a9",
+    "status": "ok",
+    "seconds": 2.456,
+    "tokens": [
+      2726,
+      621
+    ],
+    "micro": 5210,
+    "utc": "2026-12-30T12:59:02.975623+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/1/13": {
+    "signature": "28d8e695cdaf8b7a64185e3e32231dc024387c753f7aae00729e3bbc60accfa2",
+    "status": "ok",
+    "seconds": 2.609,
+    "tokens": [
+      2766,
+      663
+    ],
+    "micro": 5418,
+    "utc": "2026-12-30T12:59:02.975623+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/1/14": {
+    "signature": "6683bcd4b47564cb47ec9ed78bb01c5aa7189299d0ffd19644160d14a2ab6ace",
+    "status": "ok",
+    "seconds": 1.7,
+    "tokens": [
+      2624,
+      399
+    ],
+    "micro": 4220,
+    "utc": "2026-12-30T12:59:08.335922+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/1/15": {
+    "signature": "30c0f4b3c0d4b538800bf7a3c33215fe4a9f9bbcbc2f861467301e1a9acdcfac",
+    "status": "ok",
+    "seconds": 2.078,
+    "tokens": [
+      2728,
+      479
+    ],
+    "micro": 4644,
+    "utc": "2026-12-30T12:59:08.335922+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/1/16": {
+    "signature": "0505a7ffe6b39a7c4b8397fe41ce1cb48b7983e7372e53f1bd3f9ed8c528465f",
+    "status": "ok",
+    "seconds": 2.614,
+    "tokens": [
+      2833,
+      591
+    ],
+    "micro": 5197,
+    "utc": "2026-12-30T12:59:05.619734+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/1/17": {
+    "signature": "58609962568496e3b1fb2519c0e7eda96316a57253adf084c90f1706b83717eb",
+    "status": "ok",
+    "seconds": 1.574,
+    "tokens": [
+      2633,
+      430
+    ],
+    "micro": 4353,
+    "utc": "2026-12-30T12:59:10.560894+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/1/18": {
+    "signature": "ed60d7fe591056fae772e69b1f5292ee537ed99da621923467576a54110febca",
+    "status": "ok",
+    "seconds": 1.732,
+    "tokens": [
+      2631,
+      451
+    ],
+    "micro": 4435,
+    "utc": "2026-12-30T12:59:08.335922+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/1/19": {
+    "signature": "b846f3e816942839b61aeb573afbc6d82f30d4bf65cf4617f23bd6138799a1fa",
+    "status": "ok",
+    "seconds": 2.378,
+    "tokens": [
+      2713,
+      557
+    ],
+    "micro": 4941,
+    "utc": "2026-12-30T12:59:02.975623+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/1/2": {
+    "signature": "ffd2ea564c0c0a0b5886aa2dbdf2d1249e72ecaba9325110491aaf5b2c85de40",
+    "status": "ok",
+    "seconds": 1.581,
+    "tokens": [
+      2634,
+      427
+    ],
+    "micro": 4342,
+    "utc": "2026-12-30T12:59:02.975623+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/1/20": {
+    "signature": "2b165e7882e3061d63dbf6cca36ea9da5813126889a5f00096d75c32cb26b75b",
+    "status": "ok",
+    "seconds": 1.941,
+    "tokens": [
+      2748,
+      503
+    ],
+    "micro": 4760,
+    "utc": "2026-12-30T12:59:08.335922+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/1/21": {
+    "signature": "b08b117c424272c2294e50ce9d57bc24d2e35ad25b4effd88f53cd841a5b181e",
+    "status": "ok",
+    "seconds": 1.779,
+    "tokens": [
+      2703,
+      405
+    ],
+    "micro": 4323,
+    "utc": "2026-12-30T12:59:08.335922+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/1/22": {
+    "signature": "9134edb2ea514724964574045e4745c66559f88313140dff5eba9c21838a3861",
+    "status": "ok",
+    "seconds": 1.597,
+    "tokens": [
+      2628,
+      480
+    ],
+    "micro": 4548,
+    "utc": "2026-12-30T12:59:10.560894+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/1/23": {
+    "signature": "7d5ada4c56abfe2e832c740e6110bf8ed58529d28658d8004dd5b3bcbf69ab8b",
+    "status": "ok",
+    "seconds": 1.703,
+    "tokens": [
+      2623,
+      418
+    ],
+    "micro": 4295,
+    "utc": "2026-12-30T12:59:10.560894+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/1/24": {
+    "signature": "fe1354dd540116ee9248fe6fd2b9a55594d815ca8e62b9eb332753a866d1034a",
+    "status": "ok",
+    "seconds": 1.805,
+    "tokens": [
+      2625,
+      395
+    ],
+    "micro": 4205,
+    "utc": "2026-12-30T12:59:10.560894+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/1/3": {
+    "signature": "ee2003d1ea3eaf3a60b9c4336f714b9032c9e79f7b7aa7c54d8e7ffa52565784",
+    "status": "ok",
+    "seconds": 1.967,
+    "tokens": [
+      2696,
+      504
+    ],
+    "micro": 4712,
+    "utc": "2026-12-30T12:59:02.975623+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/1/4": {
+    "signature": "549a3b8714bbfc2ff2c8d495f4ad23939884e9f965a3a943272a1aa5fb994469",
+    "status": "ok",
+    "seconds": 1.281,
+    "tokens": [
+      2622,
+      329
+    ],
+    "micro": 3938,
+    "utc": "2026-12-30T12:59:10.560894+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/1/5": {
+    "signature": "265d62c46668b04dc8467f74148dea96f92e3d9085d83f650e2e7fc8838216a8",
+    "status": "ok",
+    "seconds": 2.077,
+    "tokens": [
+      2744,
+      561
+    ],
+    "micro": 4988,
+    "utc": "2026-12-30T12:59:02.975623+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/1/6": {
+    "signature": "2865cf62ca9f6bdaaa1a983489c62b8b7e52a0e3cf8018b832df54cc39a2e240",
+    "status": "ok",
+    "seconds": 2.096,
+    "tokens": [
+      2857,
+      504
+    ],
+    "micro": 4873,
+    "utc": "2026-12-30T12:59:05.619734+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/1/7": {
+    "signature": "d87488d3fb46ab8032d451096c1a8eaf12ff6c1e484618ee9b467bd88efb2457",
+    "status": "ok",
+    "seconds": 2.099,
+    "tokens": [
+      2729,
+      447
+    ],
+    "micro": 4517,
+    "utc": "2026-12-30T12:59:05.619734+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/1/8": {
+    "signature": "589ab4cca11690cf0cc2304ed8d88b5a5950d7c3f26fda99d7c631e36dc1b86f",
+    "status": "ok",
+    "seconds": 2.178,
+    "tokens": [
+      2712,
+      564
+    ],
+    "micro": 4968,
+    "utc": "2026-12-30T12:59:05.619734+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/D2/1/9": {
+    "signature": "ddce4933e22d42cb50ab333e10c2f1e4c0897649a770aefe9d3eb2ba30531a67",
+    "status": "ok",
+    "seconds": 1.855,
+    "tokens": [
+      2766,
+      439
+    ],
+    "micro": 4522,
+    "utc": "2026-12-30T12:59:05.619734+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/review/0/1": {
+    "signature": "17713810b24a1b20939cd19c625f4297e7b94f7c4b7f93b8b722686b62ba795f",
+    "status": "ok",
+    "seconds": 0.943,
+    "tokens": [
+      1499,
+      32
+    ],
+    "micro": 1627,
+    "utc": "2026-12-30T12:56:59.101806+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/review/0/10": {
+    "signature": "dd5d8e8b6dde980b6c93a54aa00c00ddf2a15d6418ec8ee3893750bcba2f638c",
+    "status": "ok",
+    "seconds": 0.679,
+    "tokens": [
+      1383,
+      32
+    ],
+    "micro": 1511,
+    "utc": "2026-12-30T12:57:00.805086+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/review/0/11": {
+    "signature": "e83df061da22617d252ac4a369aed117413c1dcede5fcb8f62da2c68c5dc7e82",
+    "status": "ok",
+    "seconds": 1.201,
+    "tokens": [
+      1269,
+      132
+    ],
+    "micro": 1797,
+    "utc": "2026-12-30T12:57:01.919304+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/review/0/12": {
+    "signature": "5d70e3e69916d8487c0042bad2064b1e94a18a3c19c690761da9750112487ad9",
+    "status": "ok",
+    "seconds": 1.578,
+    "tokens": [
+      1371,
+      295
+    ],
+    "micro": 2551,
+    "utc": "2026-12-30T12:56:57.169928+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/review/0/13": {
+    "signature": "0af3484bdda152f1e651e73edf4d3e9e69358583e18ee9c768dc92edf69983a1",
+    "status": "ok",
+    "seconds": 1.908,
+    "tokens": [
+      1412,
+      478
+    ],
+    "micro": 3324,
+    "utc": "2026-12-30T12:56:57.169928+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/review/0/14": {
+    "signature": "2299711d4e2297ba1c206bfa1d8e3660c57b47eebeb8c42700a3eee99cc6519a",
+    "status": "ok",
+    "seconds": 0.719,
+    "tokens": [
+      1268,
+      32
+    ],
+    "micro": 1396,
+    "utc": "2026-12-30T12:57:00.805086+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/review/0/15": {
+    "signature": "ba5b4df996c570e0cbd7292d6f3dcdbecdacd6cefa316e7d0e1cc5ecdd08a54b",
+    "status": "ok",
+    "seconds": 0.657,
+    "tokens": [
+      1372,
+      32
+    ],
+    "micro": 1500,
+    "utc": "2026-12-30T12:57:00.805086+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/review/0/16": {
+    "signature": "b702883f0bb253ed486809f75de28ab37a365936b1d87d74bb33dfca43067cee",
+    "status": "ok",
+    "seconds": 1.476,
+    "tokens": [
+      1477,
+      241
+    ],
+    "micro": 2441,
+    "utc": "2026-12-30T12:56:59.101806+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/review/0/17": {
+    "signature": "519255e30254b13af89eaebf17f0e5b119cf90e93437119e895a90bfcbea50f4",
+    "status": "ok",
+    "seconds": 0.972,
+    "tokens": [
+      1277,
+      143
+    ],
+    "micro": 1849,
+    "utc": "2026-12-30T12:57:01.919304+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/review/0/18": {
+    "signature": "b6ba933274e3674873438fc252f1ce89458e96a9c4ec98d10c927e3816fdf455",
+    "status": "ok",
+    "seconds": 1.084,
+    "tokens": [
+      1275,
+      171
+    ],
+    "micro": 1959,
+    "utc": "2026-12-30T12:57:00.805086+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/review/0/19": {
+    "signature": "df406a313c6b5c2f2cd64c51bb01de381bf70e3e60a2c91c467c4426442ceaae",
+    "status": "ok",
+    "seconds": 1.361,
+    "tokens": [
+      1357,
+      206
+    ],
+    "micro": 2181,
+    "utc": "2026-12-30T12:56:57.169928+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/review/0/2": {
+    "signature": "79abcc8daf12fc2e1d18484fa0d5f560f5e527b4e27f128a6191789ac6b48488",
+    "status": "ok",
+    "seconds": 0.897,
+    "tokens": [
+      1278,
+      32
+    ],
+    "micro": 1406,
+    "utc": "2026-12-30T12:56:57.169928+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/review/0/20": {
+    "signature": "061cad2b3873e8707413f5d2e8ffb2bf2a266d8fb7e51bd1f887ec135bf3b582",
+    "status": "ok",
+    "seconds": 0.759,
+    "tokens": [
+      1392,
+      32
+    ],
+    "micro": 1520,
+    "utc": "2026-12-30T12:57:00.805086+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/review/0/21": {
+    "signature": "721f5281e52e4df03a503da40002cb50316906d4f911c2f9c3edd4a07312287c",
+    "status": "ok",
+    "seconds": 1.031,
+    "tokens": [
+      1347,
+      32
+    ],
+    "micro": 1475,
+    "utc": "2026-12-30T12:57:00.805086+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/review/0/22": {
+    "signature": "182a594ae67c32df2dfe40291e0c5cdac9b797960984144883ed013412203666",
+    "status": "ok",
+    "seconds": 0.985,
+    "tokens": [
+      1272,
+      140
+    ],
+    "micro": 1832,
+    "utc": "2026-12-30T12:57:01.919304+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/review/0/23": {
+    "signature": "5c618992ca050b269471b470acaf909fd776aa841f1b494bf06ef21f923eab1a",
+    "status": "ok",
+    "seconds": 1.145,
+    "tokens": [
+      1267,
+      139
+    ],
+    "micro": 1823,
+    "utc": "2026-12-30T12:57:01.919304+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/review/0/24": {
+    "signature": "a5a4ff78983ac284026e665889b08a63c4550d2dabbcfa88ab1ff0ed5513ab04",
+    "status": "ok",
+    "seconds": 0.776,
+    "tokens": [
+      1269,
+      32
+    ],
+    "micro": 1397,
+    "utc": "2026-12-30T12:57:01.919304+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/review/0/3": {
+    "signature": "ddda173369a58ee12e76d5cdb2bf502a6ed2cd8272aa2553632bdc09d3f4a530",
+    "status": "ok",
+    "seconds": 0.894,
+    "tokens": [
+      1340,
+      32
+    ],
+    "micro": 1468,
+    "utc": "2026-12-30T12:56:57.169928+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/review/0/4": {
+    "signature": "a828025ee0acdaa41b7e047d212e35fcd4c631ac14a8d35f8c70674b4a7f21ef",
+    "status": "ok",
+    "seconds": 0.989,
+    "tokens": [
+      1266,
+      32
+    ],
+    "micro": 1394,
+    "utc": "2026-12-30T12:57:01.919304+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/review/0/5": {
+    "signature": "98f177c1bceb7836e0babf5c3913b01a97416e7965a5fd29f0ad9b98f10b8f02",
+    "status": "ok",
+    "seconds": 1.513,
+    "tokens": [
+      1388,
+      287
+    ],
+    "micro": 2536,
+    "utc": "2026-12-30T12:56:57.169928+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/review/0/6": {
+    "signature": "aee45698ed0d5c1f7753c09384a339834f73cd9005841c77ae58664940ceba96",
+    "status": "ok",
+    "seconds": 1.36,
+    "tokens": [
+      1502,
+      147
+    ],
+    "micro": 2090,
+    "utc": "2026-12-30T12:56:59.101806+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/review/0/7": {
+    "signature": "bc02b336df8ef25fd6cd317f71566e701ab356c32a0ffcab1c205058af2cd007",
+    "status": "ok",
+    "seconds": 1.673,
+    "tokens": [
+      1373,
+      239
+    ],
+    "micro": 2329,
+    "utc": "2026-12-30T12:56:59.101806+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/review/0/8": {
+    "signature": "e085141b5c5b58bcb1f45eece1fff0dd5705b773add7e17f0bf0a10e78478574",
+    "status": "ok",
+    "seconds": 1.265,
+    "tokens": [
+      1356,
+      193
+    ],
+    "micro": 2128,
+    "utc": "2026-12-30T12:56:59.101806+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/review/0/9": {
+    "signature": "e25ebb5ad75f474d704dd112107cbd9044c247507f5f1a296b2b047dd64bb024",
+    "status": "ok",
+    "seconds": 1.436,
+    "tokens": [
+      1410,
+      257
+    ],
+    "micro": 2438,
+    "utc": "2026-12-30T12:56:59.101806+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/0/1": {
+    "signature": "1e0847988f3bcf2c246324ec32de045457c99e8bc4059743a26fcccde6ad9b89",
+    "status": "ok",
+    "seconds": 0.672,
+    "tokens": [
+      1610,
+      65
+    ],
+    "micro": 1870,
+    "utc": "2026-12-30T12:57:15.737274+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/0/10": {
+    "signature": "6b5365d7768d82c1af206f4893e6658644367f5b7e97482b8d5fe96c1e28e319",
+    "status": "ok",
+    "seconds": 0.789,
+    "tokens": [
+      1494,
+      65
+    ],
+    "micro": 1754,
+    "utc": "2026-12-30T12:57:17.175385+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/0/11": {
+    "signature": "97d0d8216a6848101fcb8a37629dfba6cb38c316407ce7e9f6df4b69d04571fc",
+    "status": "ok",
+    "seconds": 1.1,
+    "tokens": [
+      1380,
+      201
+    ],
+    "micro": 2184,
+    "utc": "2026-12-30T12:57:18.251756+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/0/12": {
+    "signature": "498e428e0eae858c4c502838bb45f605b9079deb9738199ece351b714026ddf4",
+    "status": "ok",
+    "seconds": 1.447,
+    "tokens": [
+      1482,
+      315
+    ],
+    "micro": 2742,
+    "utc": "2026-12-30T12:57:13.776765+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/0/13": {
+    "signature": "e41dec48a66ebf32dd4e8ac482a51337a0d72fc5c4c803f8175df1b0d117e162",
+    "status": "ok",
+    "seconds": 1.689,
+    "tokens": [
+      1523,
+      488
+    ],
+    "micro": 3475,
+    "utc": "2026-12-30T12:57:13.776765+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/0/14": {
+    "signature": "3730d0c323a9c10538ff51522a8d1d699038f70e3ac60d2df055a59f033c0658",
+    "status": "ok",
+    "seconds": 0.669,
+    "tokens": [
+      1379,
+      65
+    ],
+    "micro": 1639,
+    "utc": "2026-12-30T12:57:17.175385+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/0/15": {
+    "signature": "4459d1f226049051efce62ae3b3572f9d149fb9baedd258da4db4e3c0b8c6b27",
+    "status": "ok",
+    "seconds": 0.878,
+    "tokens": [
+      1483,
+      65
+    ],
+    "micro": 1743,
+    "utc": "2026-12-30T12:57:17.175385+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/0/16": {
+    "signature": "ef457ef51669fdfc22d6f4fe172b888ead150eae216d2145a17aee1d27928fd3",
+    "status": "ok",
+    "seconds": 1.088,
+    "tokens": [
+      1588,
+      237
+    ],
+    "micro": 2536,
+    "utc": "2026-12-30T12:57:15.737274+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/0/17": {
+    "signature": "11e6db2ea5525277e8611ef15693c27282391c4aab510145ed4f556610fa404b",
+    "status": "ok",
+    "seconds": 1.004,
+    "tokens": [
+      1388,
+      184
+    ],
+    "micro": 2124,
+    "utc": "2026-12-30T12:57:18.251756+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/0/18": {
+    "signature": "5241adb69db679a19e86b0b896c8ad078f452415425df54ab49a990fbf43c6f7",
+    "status": "ok",
+    "seconds": 1.041,
+    "tokens": [
+      1386,
+      191
+    ],
+    "micro": 2150,
+    "utc": "2026-12-30T12:57:17.175385+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/0/19": {
+    "signature": "6804727c82f97f34fa520814ba27a3fef9d55aba56ebf32e25f58edf6047acc4",
+    "status": "ok",
+    "seconds": 1.459,
+    "tokens": [
+      1468,
+      381
+    ],
+    "micro": 2992,
+    "utc": "2026-12-30T12:57:13.776765+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/0/2": {
+    "signature": "4ab504f0a34c322531c28fd56e78552ca0cc36f6f2af7d45f0349ebe0cee07b8",
+    "status": "ok",
+    "seconds": 0.653,
+    "tokens": [
+      1389,
+      65
+    ],
+    "micro": 1649,
+    "utc": "2026-12-30T12:57:13.776765+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/0/20": {
+    "signature": "f9205f060ed377fafa6f5efba08fa1698b7a40bab1ef56be047f18b571a4d62d",
+    "status": "ok",
+    "seconds": 0.821,
+    "tokens": [
+      1503,
+      65
+    ],
+    "micro": 1763,
+    "utc": "2026-12-30T12:57:17.175385+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/0/21": {
+    "signature": "2ba405ffbd61775d7a1b5f0ab5daf61bb71d9c345f28d20e1addfef346d317d7",
+    "status": "ok",
+    "seconds": 0.882,
+    "tokens": [
+      1458,
+      65
+    ],
+    "micro": 1718,
+    "utc": "2026-12-30T12:57:17.175385+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/0/22": {
+    "signature": "971885e48f3683819b319b4ddfbe5d0341ee4aa0c9110a8d9fe996a0a0caa925",
+    "status": "ok",
+    "seconds": 1.023,
+    "tokens": [
+      1383,
+      179
+    ],
+    "micro": 2099,
+    "utc": "2026-12-30T12:57:18.251756+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/0/23": {
+    "signature": "86a06bb1faecc6e61caf24366b8c9ba9644425ea7fb528874cd797b1f1200194",
+    "status": "ok",
+    "seconds": 1.006,
+    "tokens": [
+      1378,
+      171
+    ],
+    "micro": 2062,
+    "utc": "2026-12-30T12:57:18.251756+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/0/24": {
+    "signature": "00ff16df0f370e0c8c454f34fc9a762fa1bbecc594f03dd9d5bcf19253b9b539",
+    "status": "ok",
+    "seconds": 0.827,
+    "tokens": [
+      1380,
+      65
+    ],
+    "micro": 1640,
+    "utc": "2026-12-30T12:57:18.251756+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/0/3": {
+    "signature": "8ca9465a4d29e9bb0df6531ed62ff573337a071eeb6ef2ff58079a88e6d24e8f",
+    "status": "ok",
+    "seconds": 0.661,
+    "tokens": [
+      1451,
+      65
+    ],
+    "micro": 1711,
+    "utc": "2026-12-30T12:57:13.776765+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/0/4": {
+    "signature": "5fad3a161c2c4f1069c58f6f35f9de1f077d49e94b6f93440ebc3e4abd65fbd7",
+    "status": "ok",
+    "seconds": 1.025,
+    "tokens": [
+      1377,
+      65
+    ],
+    "micro": 1637,
+    "utc": "2026-12-30T12:57:18.251756+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/0/5": {
+    "signature": "7d2e7279b25933cf05525cb673b4cffd22b25ce1e7c423900261ef0c13d1c711",
+    "status": "ok",
+    "seconds": 1.931,
+    "tokens": [
+      1499,
+      546
+    ],
+    "micro": 3683,
+    "utc": "2026-12-30T12:57:13.776765+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/0/6": {
+    "signature": "546a2602c087d3ce9bb9c7515662ee4c4362dacfd9c33b8aa6b05847dbc2ca51",
+    "status": "ok",
+    "seconds": 1.212,
+    "tokens": [
+      1613,
+      187
+    ],
+    "micro": 2361,
+    "utc": "2026-12-30T12:57:15.737274+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/0/7": {
+    "signature": "377e84268be6c561eebffad4f138fc05fa301d75552940627af0e4df990a4daf",
+    "status": "ok",
+    "seconds": 1.393,
+    "tokens": [
+      1484,
+      239
+    ],
+    "micro": 2440,
+    "utc": "2026-12-30T12:57:15.737274+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/0/8": {
+    "signature": "6aefc8ccb3bef1fa15fa720c00edf538aca19228f32def2ac12c17f3f2cd3476",
+    "status": "ok",
+    "seconds": 1.176,
+    "tokens": [
+      1467,
+      292
+    ],
+    "micro": 2635,
+    "utc": "2026-12-30T12:57:15.737274+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/0/9": {
+    "signature": "902941c32761cf078df0dc4375bfb9ebf7462ae5c6373e5f097221e86a8edf25",
+    "status": "ok",
+    "seconds": 1.343,
+    "tokens": [
+      1521,
+      281
+    ],
+    "micro": 2645,
+    "utc": "2026-12-30T12:57:15.737274+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/1/1": {
+    "signature": "1e0847988f3bcf2c246324ec32de045457c99e8bc4059743a26fcccde6ad9b89",
+    "status": "ok",
+    "seconds": 0.893,
+    "tokens": [
+      1610,
+      65
+    ],
+    "micro": 1870,
+    "utc": "2026-12-30T12:58:58.466734+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/1/10": {
+    "signature": "6b5365d7768d82c1af206f4893e6658644367f5b7e97482b8d5fe96c1e28e319",
+    "status": "ok",
+    "seconds": 0.736,
+    "tokens": [
+      1494,
+      65
+    ],
+    "micro": 1754,
+    "utc": "2026-12-30T12:58:59.760839+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/1/11": {
+    "signature": "97d0d8216a6848101fcb8a37629dfba6cb38c316407ce7e9f6df4b69d04571fc",
+    "status": "ok",
+    "seconds": 1.32,
+    "tokens": [
+      1380,
+      201
+    ],
+    "micro": 2184,
+    "utc": "2026-12-30T12:59:01.011518+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/1/12": {
+    "signature": "498e428e0eae858c4c502838bb45f605b9079deb9738199ece351b714026ddf4",
+    "status": "ok",
+    "seconds": 1.393,
+    "tokens": [
+      1482,
+      326
+    ],
+    "micro": 2786,
+    "utc": "2026-12-30T12:58:56.287727+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/1/13": {
+    "signature": "e41dec48a66ebf32dd4e8ac482a51337a0d72fc5c4c803f8175df1b0d117e162",
+    "status": "ok",
+    "seconds": 1.896,
+    "tokens": [
+      1523,
+      574
+    ],
+    "micro": 3819,
+    "utc": "2026-12-30T12:58:56.287727+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/1/14": {
+    "signature": "3730d0c323a9c10538ff51522a8d1d699038f70e3ac60d2df055a59f033c0658",
+    "status": "ok",
+    "seconds": 0.828,
+    "tokens": [
+      1379,
+      65
+    ],
+    "micro": 1639,
+    "utc": "2026-12-30T12:58:59.760839+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/1/15": {
+    "signature": "4459d1f226049051efce62ae3b3572f9d149fb9baedd258da4db4e3c0b8c6b27",
+    "status": "ok",
+    "seconds": 0.775,
+    "tokens": [
+      1483,
+      65
+    ],
+    "micro": 1743,
+    "utc": "2026-12-30T12:58:59.760839+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/1/16": {
+    "signature": "ef457ef51669fdfc22d6f4fe172b888ead150eae216d2145a17aee1d27928fd3",
+    "status": "ok",
+    "seconds": 1.189,
+    "tokens": [
+      1588,
+      241
+    ],
+    "micro": 2552,
+    "utc": "2026-12-30T12:58:58.466734+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/1/17": {
+    "signature": "11e6db2ea5525277e8611ef15693c27282391c4aab510145ed4f556610fa404b",
+    "status": "ok",
+    "seconds": 1.199,
+    "tokens": [
+      1388,
+      184
+    ],
+    "micro": 2124,
+    "utc": "2026-12-30T12:59:01.011518+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/1/18": {
+    "signature": "5241adb69db679a19e86b0b896c8ad078f452415425df54ab49a990fbf43c6f7",
+    "status": "ok",
+    "seconds": 1.199,
+    "tokens": [
+      1386,
+      191
+    ],
+    "micro": 2150,
+    "utc": "2026-12-30T12:58:59.760839+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/1/19": {
+    "signature": "6804727c82f97f34fa520814ba27a3fef9d55aba56ebf32e25f58edf6047acc4",
+    "status": "ok",
+    "seconds": 1.538,
+    "tokens": [
+      1468,
+      387
+    ],
+    "micro": 3016,
+    "utc": "2026-12-30T12:58:56.287727+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/1/2": {
+    "signature": "4ab504f0a34c322531c28fd56e78552ca0cc36f6f2af7d45f0349ebe0cee07b8",
+    "status": "ok",
+    "seconds": 0.721,
+    "tokens": [
+      1389,
+      65
+    ],
+    "micro": 1649,
+    "utc": "2026-12-30T12:58:56.287727+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/1/20": {
+    "signature": "f9205f060ed377fafa6f5efba08fa1698b7a40bab1ef56be047f18b571a4d62d",
+    "status": "ok",
+    "seconds": 1.073,
+    "tokens": [
+      1503,
+      65
+    ],
+    "micro": 1763,
+    "utc": "2026-12-30T12:58:59.760839+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/1/21": {
+    "signature": "2ba405ffbd61775d7a1b5f0ab5daf61bb71d9c345f28d20e1addfef346d317d7",
+    "status": "ok",
+    "seconds": 0.748,
+    "tokens": [
+      1458,
+      65
+    ],
+    "micro": 1718,
+    "utc": "2026-12-30T12:58:59.760839+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/1/22": {
+    "signature": "971885e48f3683819b319b4ddfbe5d0341ee4aa0c9110a8d9fe996a0a0caa925",
+    "status": "ok",
+    "seconds": 0.999,
+    "tokens": [
+      1383,
+      179
+    ],
+    "micro": 2099,
+    "utc": "2026-12-30T12:59:01.011518+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/1/23": {
+    "signature": "86a06bb1faecc6e61caf24366b8c9ba9644425ea7fb528874cd797b1f1200194",
+    "status": "ok",
+    "seconds": 0.995,
+    "tokens": [
+      1378,
+      171
+    ],
+    "micro": 2062,
+    "utc": "2026-12-30T12:59:01.011518+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/1/24": {
+    "signature": "00ff16df0f370e0c8c454f34fc9a762fa1bbecc594f03dd9d5bcf19253b9b539",
+    "status": "ok",
+    "seconds": 0.843,
+    "tokens": [
+      1380,
+      65
+    ],
+    "micro": 1640,
+    "utc": "2026-12-30T12:59:01.011518+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/1/3": {
+    "signature": "8ca9465a4d29e9bb0df6531ed62ff573337a071eeb6ef2ff58079a88e6d24e8f",
+    "status": "ok",
+    "seconds": 0.617,
+    "tokens": [
+      1451,
+      65
+    ],
+    "micro": 1711,
+    "utc": "2026-12-30T12:58:56.287727+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/1/4": {
+    "signature": "5fad3a161c2c4f1069c58f6f35f9de1f077d49e94b6f93440ebc3e4abd65fbd7",
+    "status": "ok",
+    "seconds": 1.044,
+    "tokens": [
+      1377,
+      65
+    ],
+    "micro": 1637,
+    "utc": "2026-12-30T12:59:01.011518+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/1/5": {
+    "signature": "7d2e7279b25933cf05525cb673b4cffd22b25ce1e7c423900261ef0c13d1c711",
+    "status": "ok",
+    "seconds": 2.155,
+    "tokens": [
+      1499,
+      503
+    ],
+    "micro": 3511,
+    "utc": "2026-12-30T12:58:56.287727+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/1/6": {
+    "signature": "546a2602c087d3ce9bb9c7515662ee4c4362dacfd9c33b8aa6b05847dbc2ca51",
+    "status": "ok",
+    "seconds": 1.045,
+    "tokens": [
+      1613,
+      189
+    ],
+    "micro": 2369,
+    "utc": "2026-12-30T12:58:58.466734+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/1/7": {
+    "signature": "377e84268be6c561eebffad4f138fc05fa301d75552940627af0e4df990a4daf",
+    "status": "ok",
+    "seconds": 1.176,
+    "tokens": [
+      1484,
+      192
+    ],
+    "micro": 2252,
+    "utc": "2026-12-30T12:58:58.466734+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/1/8": {
+    "signature": "6aefc8ccb3bef1fa15fa720c00edf538aca19228f32def2ac12c17f3f2cd3476",
+    "status": "ok",
+    "seconds": 1.26,
+    "tokens": [
+      1467,
+      308
+    ],
+    "micro": 2699,
+    "utc": "2026-12-30T12:58:58.466734+00:00",
+    "price": 1
+  },
+  "deepseek-v4-flash/typed/1/9": {
+    "signature": "902941c32761cf078df0dc4375bfb9ebf7462ae5c6373e5f097221e86a8edf25",
+    "status": "ok",
+    "seconds": 1.196,
+    "tokens": [
+      1521,
+      281
+    ],
+    "micro": 2645,
+    "utc": "2026-12-30T12:58:58.466734+00:00",
+    "price": 1
+  },
+  "deepseek-v4-pro/D2/0/1": {
+    "signature": "f80846561cdcf0c8632a8d22329bc895e7a95649b0092560df2c03507eeccdda",
+    "status": "ok",
+    "seconds": 7.456,
+    "tokens": [
+      2866,
+      585
+    ],
+    "micro": 23427,
+    "utc": "2026-12-30T12:57:28.360094+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/0/10": {
+    "signature": "fac640dbb9f6e657ac4beec7ab3e39f94dd3c1d0057288744adec8fc2dd32ba0",
+    "status": "ok",
+    "seconds": 7.143,
+    "tokens": [
+      2748,
+      528
+    ],
+    "micro": 21870,
+    "utc": "2026-12-30T12:57:36.527851+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/0/11": {
+    "signature": "1fa9c4c9d5721910b8d6dd82207fb261970d3c064f71334fc465a7b71f35205c",
+    "status": "ok",
+    "seconds": 4.874,
+    "tokens": [
+      2636,
+      443
+    ],
+    "micro": 19836,
+    "utc": "2026-12-30T12:57:43.862031+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/0/12": {
+    "signature": "e37cfe97cc290f0bc57fee7a925482bdd18b033f54ec7c274b2a4df0ead400a9",
+    "status": "ok",
+    "seconds": 7.786,
+    "tokens": [
+      2737,
+      626
+    ],
+    "micro": 23585,
+    "utc": "2026-12-30T12:57:19.844557+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/0/13": {
+    "signature": "28d8e695cdaf8b7a64185e3e32231dc024387c753f7aae00729e3bbc60accfa2",
+    "status": "ok",
+    "seconds": 8.493,
+    "tokens": [
+      2777,
+      722
+    ],
+    "micro": 25493,
+    "utc": "2026-12-30T12:57:19.844557+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/0/14": {
+    "signature": "6683bcd4b47564cb47ec9ed78bb01c5aa7189299d0ffd19644160d14a2ab6ace",
+    "status": "ok",
+    "seconds": 5.121,
+    "tokens": [
+      2635,
+      387
+    ],
+    "micro": 18824,
+    "utc": "2026-12-30T12:57:36.527851+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/0/15": {
+    "signature": "30c0f4b3c0d4b538800bf7a3c33215fe4a9f9bbcbc2f861467301e1a9acdcfac",
+    "status": "ok",
+    "seconds": 6.988,
+    "tokens": [
+      2739,
+      520
+    ],
+    "micro": 21686,
+    "utc": "2026-12-30T12:57:36.527851+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/0/16": {
+    "signature": "0505a7ffe6b39a7c4b8397fe41ce1cb48b7983e7372e53f1bd3f9ed8c528465f",
+    "status": "ok",
+    "seconds": 8.144,
+    "tokens": [
+      2844,
+      701
+    ],
+    "micro": 25416,
+    "utc": "2026-12-30T12:57:28.360094+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/0/17": {
+    "signature": "58609962568496e3b1fb2519c0e7eda96316a57253adf084c90f1706b83717eb",
+    "status": "ok",
+    "seconds": 5.669,
+    "tokens": [
+      2644,
+      455
+    ],
+    "micro": 20088,
+    "utc": "2026-12-30T12:57:43.862031+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/0/18": {
+    "signature": "ed60d7fe591056fae772e69b1f5292ee537ed99da621923467576a54110febca",
+    "status": "ok",
+    "seconds": 6.152,
+    "tokens": [
+      2642,
+      467
+    ],
+    "micro": 20295,
+    "utc": "2026-12-30T12:57:36.527851+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/0/19": {
+    "signature": "b846f3e816942839b61aeb573afbc6d82f30d4bf65cf4617f23bd6138799a1fa",
+    "status": "ok",
+    "seconds": 7.12,
+    "tokens": [
+      2724,
+      581
+    ],
+    "micro": 22716,
+    "utc": "2026-12-30T12:57:19.844557+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/0/2": {
+    "signature": "ffd2ea564c0c0a0b5886aa2dbdf2d1249e72ecaba9325110491aaf5b2c85de40",
+    "status": "ok",
+    "seconds": 5.272,
+    "tokens": [
+      2645,
+      435
+    ],
+    "micro": 19733,
+    "utc": "2026-12-30T12:57:19.844557+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/0/20": {
+    "signature": "2b165e7882e3061d63dbf6cca36ea9da5813126889a5f00096d75c32cb26b75b",
+    "status": "ok",
+    "seconds": 7.149,
+    "tokens": [
+      2759,
+      539
+    ],
+    "micro": 22118,
+    "utc": "2026-12-30T12:57:36.527851+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/0/21": {
+    "signature": "b08b117c424272c2294e50ce9d57bc24d2e35ad25b4effd88f53cd841a5b181e",
+    "status": "ok",
+    "seconds": 7.308,
+    "tokens": [
+      2714,
+      514
+    ],
+    "micro": 21465,
+    "utc": "2026-12-30T12:57:36.527851+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/0/22": {
+    "signature": "9134edb2ea514724964574045e4745c66559f88313140dff5eba9c21838a3861",
+    "status": "ok",
+    "seconds": 6.008,
+    "tokens": [
+      2639,
+      488
+    ],
+    "micro": 20660,
+    "utc": "2026-12-30T12:57:43.862031+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/0/23": {
+    "signature": "7d5ada4c56abfe2e832c740e6110bf8ed58529d28658d8004dd5b3bcbf69ab8b",
+    "status": "ok",
+    "seconds": 5.148,
+    "tokens": [
+      2634,
+      406
+    ],
+    "micro": 19161,
+    "utc": "2026-12-30T12:57:43.862031+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/0/24": {
+    "signature": "fe1354dd540116ee9248fe6fd2b9a55594d815ca8e62b9eb332753a866d1034a",
+    "status": "ok",
+    "seconds": 5.003,
+    "tokens": [
+      2636,
+      390
+    ],
+    "micro": 18882,
+    "utc": "2026-12-30T12:57:43.862031+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/0/3": {
+    "signature": "ee2003d1ea3eaf3a60b9c4336f714b9032c9e79f7b7aa7c54d8e7ffa52565784",
+    "status": "ok",
+    "seconds": 6.481,
+    "tokens": [
+      2707,
+      542
+    ],
+    "micro": 21938,
+    "utc": "2026-12-30T12:57:19.844557+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/0/4": {
+    "signature": "549a3b8714bbfc2ff2c8d495f4ad23939884e9f965a3a943272a1aa5fb994469",
+    "status": "ok",
+    "seconds": 4.682,
+    "tokens": [
+      2633,
+      382
+    ],
+    "micro": 18725,
+    "utc": "2026-12-30T12:57:43.862031+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/0/5": {
+    "signature": "265d62c46668b04dc8467f74148dea96f92e3d9085d83f650e2e7fc8838216a8",
+    "status": "ok",
+    "seconds": 7.662,
+    "tokens": [
+      2755,
+      631
+    ],
+    "micro": 23756,
+    "utc": "2026-12-30T12:57:19.844557+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/0/6": {
+    "signature": "2865cf62ca9f6bdaaa1a983489c62b8b7e52a0e3cf8018b832df54cc39a2e240",
+    "status": "ok",
+    "seconds": 7.727,
+    "tokens": [
+      2868,
+      649
+    ],
+    "micro": 24588,
+    "utc": "2026-12-30T12:57:28.360094+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/0/7": {
+    "signature": "d87488d3fb46ab8032d451096c1a8eaf12ff6c1e484618ee9b467bd88efb2457",
+    "status": "ok",
+    "seconds": 6.761,
+    "tokens": [
+      2740,
+      519
+    ],
+    "micro": 21672,
+    "utc": "2026-12-30T12:57:28.360094+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/0/8": {
+    "signature": "589ab4cca11690cf0cc2304ed8d88b5a5950d7c3f26fda99d7c631e36dc1b86f",
+    "status": "ok",
+    "seconds": 7.294,
+    "tokens": [
+      2723,
+      600
+    ],
+    "micro": 23054,
+    "utc": "2026-12-30T12:57:28.360094+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/0/9": {
+    "signature": "ddce4933e22d42cb50ab333e10c2f1e4c0897649a770aefe9d3eb2ba30531a67",
+    "status": "ok",
+    "seconds": 7.246,
+    "tokens": [
+      2777,
+      617
+    ],
+    "micro": 23603,
+    "utc": "2026-12-30T12:57:28.360094+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/1/1": {
+    "signature": "f80846561cdcf0c8632a8d22329bc895e7a95649b0092560df2c03507eeccdda",
+    "status": "ok",
+    "seconds": 7.145,
+    "tokens": [
+      2866,
+      605
+    ],
+    "micro": 23787,
+    "utc": "2026-12-30T12:58:34.020564+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/1/10": {
+    "signature": "fac640dbb9f6e657ac4beec7ab3e39f94dd3c1d0057288744adec8fc2dd32ba0",
+    "status": "ok",
+    "seconds": 6.846,
+    "tokens": [
+      2748,
+      521
+    ],
+    "micro": 21744,
+    "utc": "2026-12-30T12:58:42.713729+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/1/11": {
+    "signature": "1fa9c4c9d5721910b8d6dd82207fb261970d3c064f71334fc465a7b71f35205c",
+    "status": "ok",
+    "seconds": 4.816,
+    "tokens": [
+      2636,
+      382
+    ],
+    "micro": 18738,
+    "utc": "2026-12-30T12:58:49.936335+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/1/12": {
+    "signature": "e37cfe97cc290f0bc57fee7a925482bdd18b033f54ec7c274b2a4df0ead400a9",
+    "status": "ok",
+    "seconds": 7.536,
+    "tokens": [
+      2737,
+      614
+    ],
+    "micro": 23369,
+    "utc": "2026-12-30T12:58:26.173385+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/1/13": {
+    "signature": "28d8e695cdaf8b7a64185e3e32231dc024387c753f7aae00729e3bbc60accfa2",
+    "status": "ok",
+    "seconds": 7.823,
+    "tokens": [
+      2777,
+      722
+    ],
+    "micro": 25493,
+    "utc": "2026-12-30T12:58:26.173385+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/1/14": {
+    "signature": "6683bcd4b47564cb47ec9ed78bb01c5aa7189299d0ffd19644160d14a2ab6ace",
+    "status": "ok",
+    "seconds": 4.693,
+    "tokens": [
+      2635,
+      387
+    ],
+    "micro": 18824,
+    "utc": "2026-12-30T12:58:42.713729+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/1/15": {
+    "signature": "30c0f4b3c0d4b538800bf7a3c33215fe4a9f9bbcbc2f861467301e1a9acdcfac",
+    "status": "ok",
+    "seconds": 6.523,
+    "tokens": [
+      2739,
+      525
+    ],
+    "micro": 21776,
+    "utc": "2026-12-30T12:58:42.713729+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/1/16": {
+    "signature": "0505a7ffe6b39a7c4b8397fe41ce1cb48b7983e7372e53f1bd3f9ed8c528465f",
+    "status": "ok",
+    "seconds": 8.652,
+    "tokens": [
+      2844,
+      725
+    ],
+    "micro": 25848,
+    "utc": "2026-12-30T12:58:34.020564+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/1/17": {
+    "signature": "58609962568496e3b1fb2519c0e7eda96316a57253adf084c90f1706b83717eb",
+    "status": "ok",
+    "seconds": 5.62,
+    "tokens": [
+      2644,
+      476
+    ],
+    "micro": 20466,
+    "utc": "2026-12-30T12:58:49.936335+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/1/18": {
+    "signature": "ed60d7fe591056fae772e69b1f5292ee537ed99da621923467576a54110febca",
+    "status": "ok",
+    "seconds": 5.973,
+    "tokens": [
+      2642,
+      476
+    ],
+    "micro": 20457,
+    "utc": "2026-12-30T12:58:42.713729+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/1/19": {
+    "signature": "b846f3e816942839b61aeb573afbc6d82f30d4bf65cf4617f23bd6138799a1fa",
+    "status": "ok",
+    "seconds": 6.635,
+    "tokens": [
+      2724,
+      561
+    ],
+    "micro": 22356,
+    "utc": "2026-12-30T12:58:26.173385+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/1/2": {
+    "signature": "ffd2ea564c0c0a0b5886aa2dbdf2d1249e72ecaba9325110491aaf5b2c85de40",
+    "status": "ok",
+    "seconds": 4.651,
+    "tokens": [
+      2645,
+      419
+    ],
+    "micro": 19445,
+    "utc": "2026-12-30T12:58:26.173385+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/1/20": {
+    "signature": "2b165e7882e3061d63dbf6cca36ea9da5813126889a5f00096d75c32cb26b75b",
+    "status": "ok",
+    "seconds": 7.185,
+    "tokens": [
+      2759,
+      546
+    ],
+    "micro": 22244,
+    "utc": "2026-12-30T12:58:42.713729+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/1/21": {
+    "signature": "b08b117c424272c2294e50ce9d57bc24d2e35ad25b4effd88f53cd841a5b181e",
+    "status": "ok",
+    "seconds": 6.385,
+    "tokens": [
+      2714,
+      494
+    ],
+    "micro": 21105,
+    "utc": "2026-12-30T12:58:42.713729+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/1/22": {
+    "signature": "9134edb2ea514724964574045e4745c66559f88313140dff5eba9c21838a3861",
+    "status": "ok",
+    "seconds": 5.716,
+    "tokens": [
+      2639,
+      474
+    ],
+    "micro": 20408,
+    "utc": "2026-12-30T12:58:49.936335+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/1/23": {
+    "signature": "7d5ada4c56abfe2e832c740e6110bf8ed58529d28658d8004dd5b3bcbf69ab8b",
+    "status": "ok",
+    "seconds": 4.926,
+    "tokens": [
+      2634,
+      405
+    ],
+    "micro": 19143,
+    "utc": "2026-12-30T12:58:49.936335+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/1/24": {
+    "signature": "fe1354dd540116ee9248fe6fd2b9a55594d815ca8e62b9eb332753a866d1034a",
+    "status": "ok",
+    "seconds": 4.807,
+    "tokens": [
+      2636,
+      395
+    ],
+    "micro": 18972,
+    "utc": "2026-12-30T12:58:49.936335+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/1/3": {
+    "signature": "ee2003d1ea3eaf3a60b9c4336f714b9032c9e79f7b7aa7c54d8e7ffa52565784",
+    "status": "ok",
+    "seconds": 6.33,
+    "tokens": [
+      2707,
+      516
+    ],
+    "micro": 21470,
+    "utc": "2026-12-30T12:58:26.173385+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/1/4": {
+    "signature": "549a3b8714bbfc2ff2c8d495f4ad23939884e9f965a3a943272a1aa5fb994469",
+    "status": "ok",
+    "seconds": 4.073,
+    "tokens": [
+      2633,
+      320
+    ],
+    "micro": 17609,
+    "utc": "2026-12-30T12:58:49.936335+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/1/5": {
+    "signature": "265d62c46668b04dc8467f74148dea96f92e3d9085d83f650e2e7fc8838216a8",
+    "status": "ok",
+    "seconds": 7.341,
+    "tokens": [
+      2755,
+      621
+    ],
+    "micro": 23576,
+    "utc": "2026-12-30T12:58:26.173385+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/1/6": {
+    "signature": "2865cf62ca9f6bdaaa1a983489c62b8b7e52a0e3cf8018b832df54cc39a2e240",
+    "status": "ok",
+    "seconds": 7.587,
+    "tokens": [
+      2868,
+      650
+    ],
+    "micro": 24606,
+    "utc": "2026-12-30T12:58:34.020564+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/1/7": {
+    "signature": "d87488d3fb46ab8032d451096c1a8eaf12ff6c1e484618ee9b467bd88efb2457",
+    "status": "ok",
+    "seconds": 6.399,
+    "tokens": [
+      2740,
+      519
+    ],
+    "micro": 21672,
+    "utc": "2026-12-30T12:58:34.020564+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/1/8": {
+    "signature": "589ab4cca11690cf0cc2304ed8d88b5a5950d7c3f26fda99d7c631e36dc1b86f",
+    "status": "ok",
+    "seconds": 6.708,
+    "tokens": [
+      2723,
+      615
+    ],
+    "micro": 23324,
+    "utc": "2026-12-30T12:58:34.020564+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/D2/1/9": {
+    "signature": "ddce4933e22d42cb50ab333e10c2f1e4c0897649a770aefe9d3eb2ba30531a67",
+    "status": "ok",
+    "seconds": 7.075,
+    "tokens": [
+      2777,
+      612
+    ],
+    "micro": 23513,
+    "utc": "2026-12-30T12:58:34.020564+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/0/1": {
+    "signature": "1e0847988f3bcf2c246324ec32de045457c99e8bc4059743a26fcccde6ad9b89",
+    "status": "ok",
+    "seconds": 2.081,
+    "tokens": [
+      1621,
+      69
+    ],
+    "micro": 8537,
+    "utc": "2026-12-30T12:57:57.030889+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/0/10": {
+    "signature": "6b5365d7768d82c1af206f4893e6658644367f5b7e97482b8d5fe96c1e28e319",
+    "status": "ok",
+    "seconds": 1.52,
+    "tokens": [
+      1505,
+      69
+    ],
+    "micro": 8015,
+    "utc": "2026-12-30T12:58:01.558981+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/0/11": {
+    "signature": "97d0d8216a6848101fcb8a37629dfba6cb38c316407ce7e9f6df4b69d04571fc",
+    "status": "ok",
+    "seconds": 2.849,
+    "tokens": [
+      1391,
+      190
+    ],
+    "micro": 9680,
+    "utc": "2026-12-30T12:58:04.041459+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/0/12": {
+    "signature": "498e428e0eae858c4c502838bb45f605b9079deb9738199ece351b714026ddf4",
+    "status": "ok",
+    "seconds": 5.044,
+    "tokens": [
+      1493,
+      343
+    ],
+    "micro": 12893,
+    "utc": "2026-12-30T12:57:50.595902+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/0/13": {
+    "signature": "e41dec48a66ebf32dd4e8ac482a51337a0d72fc5c4c803f8175df1b0d117e162",
+    "status": "ok",
+    "seconds": 6.077,
+    "tokens": [
+      1534,
+      453
+    ],
+    "micro": 15057,
+    "utc": "2026-12-30T12:57:50.595902+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/0/14": {
+    "signature": "3730d0c323a9c10538ff51522a8d1d699038f70e3ac60d2df055a59f033c0658",
+    "status": "ok",
+    "seconds": 1.491,
+    "tokens": [
+      1390,
+      69
+    ],
+    "micro": 7497,
+    "utc": "2026-12-30T12:58:01.558981+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/0/15": {
+    "signature": "4459d1f226049051efce62ae3b3572f9d149fb9baedd258da4db4e3c0b8c6b27",
+    "status": "ok",
+    "seconds": 1.518,
+    "tokens": [
+      1494,
+      69
+    ],
+    "micro": 7965,
+    "utc": "2026-12-30T12:58:01.558981+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/0/16": {
+    "signature": "ef457ef51669fdfc22d6f4fe172b888ead150eae216d2145a17aee1d27928fd3",
+    "status": "ok",
+    "seconds": 4.486,
+    "tokens": [
+      1599,
+      305
+    ],
+    "micro": 12686,
+    "utc": "2026-12-30T12:57:57.030889+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/0/17": {
+    "signature": "11e6db2ea5525277e8611ef15693c27282391c4aab510145ed4f556610fa404b",
+    "status": "ok",
+    "seconds": 3.133,
+    "tokens": [
+      1399,
+      194
+    ],
+    "micro": 9788,
+    "utc": "2026-12-30T12:58:04.041459+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/0/18": {
+    "signature": "5241adb69db679a19e86b0b896c8ad078f452415425df54ab49a990fbf43c6f7",
+    "status": "ok",
+    "seconds": 2.448,
+    "tokens": [
+      1397,
+      175
+    ],
+    "micro": 9437,
+    "utc": "2026-12-30T12:58:01.558981+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/0/19": {
+    "signature": "6804727c82f97f34fa520814ba27a3fef9d55aba56ebf32e25f58edf6047acc4",
+    "status": "ok",
+    "seconds": 4.621,
+    "tokens": [
+      1479,
+      363
+    ],
+    "micro": 13190,
+    "utc": "2026-12-30T12:57:50.595902+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/0/2": {
+    "signature": "4ab504f0a34c322531c28fd56e78552ca0cc36f6f2af7d45f0349ebe0cee07b8",
+    "status": "ok",
+    "seconds": 1.981,
+    "tokens": [
+      1400,
+      69
+    ],
+    "micro": 7542,
+    "utc": "2026-12-30T12:57:50.595902+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/0/20": {
+    "signature": "f9205f060ed377fafa6f5efba08fa1698b7a40bab1ef56be047f18b571a4d62d",
+    "status": "ok",
+    "seconds": 1.521,
+    "tokens": [
+      1514,
+      69
+    ],
+    "micro": 8055,
+    "utc": "2026-12-30T12:58:01.558981+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/0/21": {
+    "signature": "2ba405ffbd61775d7a1b5f0ab5daf61bb71d9c345f28d20e1addfef346d317d7",
+    "status": "ok",
+    "seconds": 2.115,
+    "tokens": [
+      1469,
+      69
+    ],
+    "micro": 7853,
+    "utc": "2026-12-30T12:58:01.558981+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/0/22": {
+    "signature": "971885e48f3683819b319b4ddfbe5d0341ee4aa0c9110a8d9fe996a0a0caa925",
+    "status": "ok",
+    "seconds": 2.264,
+    "tokens": [
+      1394,
+      180
+    ],
+    "micro": 9513,
+    "utc": "2026-12-30T12:58:04.041459+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/0/23": {
+    "signature": "86a06bb1faecc6e61caf24366b8c9ba9644425ea7fb528874cd797b1f1200194",
+    "status": "ok",
+    "seconds": 2.679,
+    "tokens": [
+      1389,
+      170
+    ],
+    "micro": 9311,
+    "utc": "2026-12-30T12:58:04.041459+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/0/24": {
+    "signature": "00ff16df0f370e0c8c454f34fc9a762fa1bbecc594f03dd9d5bcf19253b9b539",
+    "status": "ok",
+    "seconds": 1.837,
+    "tokens": [
+      1391,
+      69
+    ],
+    "micro": 7502,
+    "utc": "2026-12-30T12:58:04.041459+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/0/3": {
+    "signature": "8ca9465a4d29e9bb0df6531ed62ff573337a071eeb6ef2ff58079a88e6d24e8f",
+    "status": "ok",
+    "seconds": 1.772,
+    "tokens": [
+      1462,
+      69
+    ],
+    "micro": 7821,
+    "utc": "2026-12-30T12:57:50.595902+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/0/4": {
+    "signature": "5fad3a161c2c4f1069c58f6f35f9de1f077d49e94b6f93440ebc3e4abd65fbd7",
+    "status": "ok",
+    "seconds": 1.958,
+    "tokens": [
+      1388,
+      69
+    ],
+    "micro": 7488,
+    "utc": "2026-12-30T12:58:04.041459+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/0/5": {
+    "signature": "7d2e7279b25933cf05525cb673b4cffd22b25ce1e7c423900261ef0c13d1c711",
+    "status": "ok",
+    "seconds": 6.406,
+    "tokens": [
+      1510,
+      490
+    ],
+    "micro": 15615,
+    "utc": "2026-12-30T12:57:50.595902+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/0/6": {
+    "signature": "546a2602c087d3ce9bb9c7515662ee4c4362dacfd9c33b8aa6b05847dbc2ca51",
+    "status": "ok",
+    "seconds": 4.452,
+    "tokens": [
+      1624,
+      298
+    ],
+    "micro": 12672,
+    "utc": "2026-12-30T12:57:57.030889+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/0/7": {
+    "signature": "377e84268be6c561eebffad4f138fc05fa301d75552940627af0e4df990a4daf",
+    "status": "ok",
+    "seconds": 2.049,
+    "tokens": [
+      1495,
+      69
+    ],
+    "micro": 7970,
+    "utc": "2026-12-30T12:57:57.030889+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/0/8": {
+    "signature": "6aefc8ccb3bef1fa15fa720c00edf538aca19228f32def2ac12c17f3f2cd3476",
+    "status": "ok",
+    "seconds": 4.001,
+    "tokens": [
+      1478,
+      293
+    ],
+    "micro": 11925,
+    "utc": "2026-12-30T12:57:57.030889+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/0/9": {
+    "signature": "902941c32761cf078df0dc4375bfb9ebf7462ae5c6373e5f097221e86a8edf25",
+    "status": "ok",
+    "seconds": 3.989,
+    "tokens": [
+      1532,
+      279
+    ],
+    "micro": 11916,
+    "utc": "2026-12-30T12:57:57.030889+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/1/1": {
+    "signature": "1e0847988f3bcf2c246324ec32de045457c99e8bc4059743a26fcccde6ad9b89",
+    "status": "ok",
+    "seconds": 2.094,
+    "tokens": [
+      1621,
+      69
+    ],
+    "micro": 8537,
+    "utc": "2026-12-30T12:58:14.763611+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/1/10": {
+    "signature": "6b5365d7768d82c1af206f4893e6658644367f5b7e97482b8d5fe96c1e28e319",
+    "status": "ok",
+    "seconds": 1.371,
+    "tokens": [
+      1505,
+      69
+    ],
+    "micro": 8015,
+    "utc": "2026-12-30T12:58:19.503223+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/1/11": {
+    "signature": "97d0d8216a6848101fcb8a37629dfba6cb38c316407ce7e9f6df4b69d04571fc",
+    "status": "ok",
+    "seconds": 2.927,
+    "tokens": [
+      1391,
+      190
+    ],
+    "micro": 9680,
+    "utc": "2026-12-30T12:58:22.219110+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/1/12": {
+    "signature": "498e428e0eae858c4c502838bb45f605b9079deb9738199ece351b714026ddf4",
+    "status": "ok",
+    "seconds": 4.996,
+    "tokens": [
+      1493,
+      338
+    ],
+    "micro": 12803,
+    "utc": "2026-12-30T12:58:07.635859+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/1/13": {
+    "signature": "e41dec48a66ebf32dd4e8ac482a51337a0d72fc5c4c803f8175df1b0d117e162",
+    "status": "ok",
+    "seconds": 7.105,
+    "tokens": [
+      1534,
+      554
+    ],
+    "micro": 16875,
+    "utc": "2026-12-30T12:58:07.635859+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/1/14": {
+    "signature": "3730d0c323a9c10538ff51522a8d1d699038f70e3ac60d2df055a59f033c0658",
+    "status": "ok",
+    "seconds": 1.854,
+    "tokens": [
+      1390,
+      69
+    ],
+    "micro": 7497,
+    "utc": "2026-12-30T12:58:19.503223+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/1/15": {
+    "signature": "4459d1f226049051efce62ae3b3572f9d149fb9baedd258da4db4e3c0b8c6b27",
+    "status": "ok",
+    "seconds": 1.8,
+    "tokens": [
+      1494,
+      69
+    ],
+    "micro": 7965,
+    "utc": "2026-12-30T12:58:19.503223+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/1/16": {
+    "signature": "ef457ef51669fdfc22d6f4fe172b888ead150eae216d2145a17aee1d27928fd3",
+    "status": "ok",
+    "seconds": 4.488,
+    "tokens": [
+      1599,
+      302
+    ],
+    "micro": 12632,
+    "utc": "2026-12-30T12:58:14.763611+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/1/17": {
+    "signature": "11e6db2ea5525277e8611ef15693c27282391c4aab510145ed4f556610fa404b",
+    "status": "ok",
+    "seconds": 3.369,
+    "tokens": [
+      1399,
+      189
+    ],
+    "micro": 9698,
+    "utc": "2026-12-30T12:58:22.219110+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/1/18": {
+    "signature": "5241adb69db679a19e86b0b896c8ad078f452415425df54ab49a990fbf43c6f7",
+    "status": "ok",
+    "seconds": 2.688,
+    "tokens": [
+      1397,
+      174
+    ],
+    "micro": 9419,
+    "utc": "2026-12-30T12:58:19.503223+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/1/19": {
+    "signature": "6804727c82f97f34fa520814ba27a3fef9d55aba56ebf32e25f58edf6047acc4",
+    "status": "ok",
+    "seconds": 4.957,
+    "tokens": [
+      1479,
+      405
+    ],
+    "micro": 13946,
+    "utc": "2026-12-30T12:58:07.635859+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/1/2": {
+    "signature": "4ab504f0a34c322531c28fd56e78552ca0cc36f6f2af7d45f0349ebe0cee07b8",
+    "status": "ok",
+    "seconds": 2.067,
+    "tokens": [
+      1400,
+      69
+    ],
+    "micro": 7542,
+    "utc": "2026-12-30T12:58:07.635859+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/1/20": {
+    "signature": "f9205f060ed377fafa6f5efba08fa1698b7a40bab1ef56be047f18b571a4d62d",
+    "status": "ok",
+    "seconds": 1.801,
+    "tokens": [
+      1514,
+      69
+    ],
+    "micro": 8055,
+    "utc": "2026-12-30T12:58:19.503223+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/1/21": {
+    "signature": "2ba405ffbd61775d7a1b5f0ab5daf61bb71d9c345f28d20e1addfef346d317d7",
+    "status": "ok",
+    "seconds": 1.804,
+    "tokens": [
+      1469,
+      69
+    ],
+    "micro": 7853,
+    "utc": "2026-12-30T12:58:19.503223+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/1/22": {
+    "signature": "971885e48f3683819b319b4ddfbe5d0341ee4aa0c9110a8d9fe996a0a0caa925",
+    "status": "ok",
+    "seconds": 2.736,
+    "tokens": [
+      1394,
+      180
+    ],
+    "micro": 9513,
+    "utc": "2026-12-30T12:58:22.219110+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/1/23": {
+    "signature": "86a06bb1faecc6e61caf24366b8c9ba9644425ea7fb528874cd797b1f1200194",
+    "status": "ok",
+    "seconds": 2.531,
+    "tokens": [
+      1389,
+      170
+    ],
+    "micro": 9311,
+    "utc": "2026-12-30T12:58:22.219110+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/1/24": {
+    "signature": "00ff16df0f370e0c8c454f34fc9a762fa1bbecc594f03dd9d5bcf19253b9b539",
+    "status": "ok",
+    "seconds": 1.976,
+    "tokens": [
+      1391,
+      69
+    ],
+    "micro": 7502,
+    "utc": "2026-12-30T12:58:22.219110+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/1/3": {
+    "signature": "8ca9465a4d29e9bb0df6531ed62ff573337a071eeb6ef2ff58079a88e6d24e8f",
+    "status": "ok",
+    "seconds": 2.153,
+    "tokens": [
+      1462,
+      69
+    ],
+    "micro": 7821,
+    "utc": "2026-12-30T12:58:07.635859+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/1/4": {
+    "signature": "5fad3a161c2c4f1069c58f6f35f9de1f077d49e94b6f93440ebc3e4abd65fbd7",
+    "status": "ok",
+    "seconds": 1.8,
+    "tokens": [
+      1388,
+      69
+    ],
+    "micro": 7488,
+    "utc": "2026-12-30T12:58:22.219110+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/1/5": {
+    "signature": "7d2e7279b25933cf05525cb673b4cffd22b25ce1e7c423900261ef0c13d1c711",
+    "status": "ok",
+    "seconds": 6.531,
+    "tokens": [
+      1510,
+      467
+    ],
+    "micro": 15201,
+    "utc": "2026-12-30T12:58:07.635859+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/1/6": {
+    "signature": "546a2602c087d3ce9bb9c7515662ee4c4362dacfd9c33b8aa6b05847dbc2ca51",
+    "status": "ok",
+    "seconds": 4.707,
+    "tokens": [
+      1624,
+      320
+    ],
+    "micro": 13068,
+    "utc": "2026-12-30T12:58:14.763611+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/1/7": {
+    "signature": "377e84268be6c561eebffad4f138fc05fa301d75552940627af0e4df990a4daf",
+    "status": "ok",
+    "seconds": 2.087,
+    "tokens": [
+      1495,
+      69
+    ],
+    "micro": 7970,
+    "utc": "2026-12-30T12:58:14.763611+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/1/8": {
+    "signature": "6aefc8ccb3bef1fa15fa720c00edf538aca19228f32def2ac12c17f3f2cd3476",
+    "status": "ok",
+    "seconds": 4.237,
+    "tokens": [
+      1478,
+      297
+    ],
+    "micro": 11997,
+    "utc": "2026-12-30T12:58:14.763611+00:00",
+    "price": 4.5
+  },
+  "deepseek-v4-pro/typed/1/9": {
+    "signature": "902941c32761cf078df0dc4375bfb9ebf7462ae5c6373e5f097221e86a8edf25",
+    "status": "ok",
+    "seconds": 1.973,
+    "tokens": [
+      1532,
+      69
+    ],
+    "micro": 8136,
+    "utc": "2026-12-30T12:58:14.763611+00:00",
+    "price": 4.5
+  }
+}
