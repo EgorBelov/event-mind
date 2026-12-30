@@ -96,3 +96,7 @@ H3 выдаёт только положительные баллы (естест
 Из backend выполнить `python -m eval.feed.pair_report` и `python -m eval.feed.coverage`. Для этого достаточно сохранённых [баллов](../backend/eval/feed/pairs.json) и данных H1 из git. В [отчёте](../backend/eval/feed/pair_report.json) отдельно показаны голоса, позиции и оценки калибровки. [Диагностика отбора](../backend/eval/feed/coverage.json) вынесена отдельно.
 
 Для повторного получения баллов нужны журнал H1 и исходные карточки как в предыдущем разделе, onnxruntime, tokenizers и [модель Apache 2.0](https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/tree/1427fd652930e4ba29e8149678df786c240d8825). В каталог H3_MODEL поместить tokenizer.json и onnx/model_quint8_avx2.onnx под именем model.onnx. Запустить `python -m eval.feed.pairs`. Перед загрузкой проверяются контрольные суммы. Внешних вызовов нет.
+
+### Продолжение
+
+[H5. Полнота отбора и порядок встреч](H5.md) — проверка объединения двух источников на новых докладах и повтор на прежней разработке.
