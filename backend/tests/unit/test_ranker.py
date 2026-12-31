@@ -119,3 +119,21 @@ def test_order_explains_mmr_moves_separately_from_series_compaction() -> None:
     assert "чередовать разные темы" in second.order_reasons[0]
     assert "убрали повторы" in second.order_reasons[1]
     assert ranker.rank(UserContext(), events[:1], {}, now=NOW)[0].order_reasons == []
+
+
+def test_cancel_only_save_restores_cold_ranking_and_explanation() -> None:
+    from eventmind.domain.recommender.bayesian import apply_feedback
+
+    saved = apply_feedback(1, 1, None, "save", now=NOW)
+    undone = apply_feedback(*saved, NOW, "save", -1, now=NOW + timedelta(days=1))
+    stats = {"a": undone, "b": undone}
+    user = UserContext(topics={"a"})
+    events = [EventFeatures(id=i, topics=[t]) for i, t in enumerate(("a", "c"), 1)]
+    ranker = HybridRanker()
+    cold = ranker.rank(user, events, {}, now=NOW)
+    for seed in range(3):
+        assert ranker.rank(user, events, stats, now=NOW, rng=random.Random(seed)) == cold
+    assert ranker.explain(user, events[0], stats, now=NOW)["bayesian"] == 0
+    # Взаимно уравновешенные сигналы всё ещё несут информацию.
+    stats["b"] = (3, 3)
+    assert ranker.explain(user, events[0], stats, now=NOW)["bayesian"] > 0

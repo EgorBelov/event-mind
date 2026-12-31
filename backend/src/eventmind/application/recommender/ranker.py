@@ -14,7 +14,12 @@ from datetime import datetime
 
 import structlog
 
-from eventmind.domain.recommender.bayesian import posterior_mean, thompson_score
+from eventmind.domain.recommender.bayesian import (
+    PRIOR_ALPHA,
+    PRIOR_BETA,
+    posterior_mean,
+    thompson_score,
+)
 from eventmind.domain.recommender.mmr import RankedItem, mmr_rerank, series_anti_flood
 from eventmind.domain.recommender.scoring import (
     EventFeatures,
@@ -32,6 +37,11 @@ from eventmind.domain.recommender.weights import ScoringWeights
 _logger = structlog.get_logger("eventmind.recommender")
 
 BayesianStats = dict[str, tuple[float, float]]
+
+
+def _active_stats(stats: BayesianStats) -> BayesianStats:
+    """После отмены сохранения строки могут остаться без единого наблюдения."""
+    return stats if any(pair != (PRIOR_ALPHA, PRIOR_BETA) for pair in stats.values()) else {}
 
 
 @dataclass(slots=True)
@@ -121,7 +131,7 @@ class HybridRanker:
         self, user: UserContext, event: EventFeatures, stats: BayesianStats, *, now: datetime
     ) -> dict[str, float]:
         """Детерминированный разбор балла события по компонентам (P1 №11)."""
-        return self._breakdown(user, event, stats, now=now, rng=None)
+        return self._breakdown(user, event, _active_stats(stats), now=now, rng=None)
 
     def rank(
         self,
@@ -134,6 +144,7 @@ class HybridRanker:
         rng: random.Random | None = None,
     ) -> list[ScoredEvent]:
         if self.strategy == "hybrid":
+            stats = _active_stats(stats)
             rng = rng or random.Random()
         scored: list[ScoredEvent] = []
         by_features: dict[int, EventFeatures] = {}

@@ -700,3 +700,36 @@ def test_link_accounts_with_same_saved_event(settings: Settings) -> None:
         ).raise_for_status()
         assert asyncio.run(_count(settings.database_url, InteractionModel)) == 1
         assert asyncio.run(_topic_signal(settings.database_url)) == 2
+
+
+def test_cancel_only_save_disables_random_exploration(settings: Settings) -> None:
+    from unittest.mock import patch
+
+    from eventmind.application.recommender import ranker
+    from tests.integration.test_bot_api import CHAT_ID, _key, _link_account
+
+    ids = _seed_events(settings.database_url)
+    with TestClient(create_app(settings)) as client, patch.object(
+        ranker, "thompson_score", wraps=ranker.thompson_score
+    ) as sample:
+        _link_account(client, settings, "cancel@example.com")
+
+        def feed() -> list[int]:
+            response = client.get("/api/v1/recommendations")
+            response.raise_for_status()
+            return [item["event_id"] for item in response.json()]
+
+        initial = feed()
+        assert len(initial) == 3
+        sample.assert_not_called()
+        client.post(
+            "/api/v1/interactions", json={"event_id": ids[0], "action": "save"}
+        ).raise_for_status()
+        assert ids[0] not in feed()
+        assert sample.called
+        sample.reset_mock()
+        client.delete(
+            f"/api/v1/bot/saved/{ids[0]}", params={"chat_id": CHAT_ID}, headers=_key(settings)
+        ).raise_for_status()
+        assert feed() == initial
+        sample.assert_not_called()
