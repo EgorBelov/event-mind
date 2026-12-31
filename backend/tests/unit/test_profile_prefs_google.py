@@ -146,15 +146,23 @@ async def test_google_creates_new_verified_account(store: FakeStore) -> None:
     assert store.prefs[user.id] is not None
 
 
-async def test_google_links_existing_password_account(store: FakeStore) -> None:
+async def test_google_cannot_claim_password_account(store: FakeStore) -> None:
     uid = await _register(store, email="user@ex.com")
     verifier = FakeGoogleVerifier(GoogleIdentity(email="user@ex.com", sub="g-999"))
-    user = await AuthenticateWithGoogle(uow_factory(store), verifier).execute("tok")
-    assert user.id == uid
-    assert user.oauth_provider == "google"
-    assert user.oauth_sub == "g-999"
-    # существующий пароль не затёрт
+    with pytest.raises(InvalidCredentials):
+        await AuthenticateWithGoogle(uow_factory(store), verifier).execute("tok")
+    assert store.users[uid].oauth_sub is None
     assert store.users[uid].password_hash is not None
+
+
+@pytest.mark.parametrize("email,sub", [("a@ex.com", "different"), ("b@ex.com", "original")])
+async def test_google_requires_same_identity(store: FakeStore, email: str, sub: str) -> None:
+    original = FakeGoogleVerifier(GoogleIdentity(email="a@ex.com", sub="original"))
+    await AuthenticateWithGoogle(uow_factory(store), original).execute("first")
+    other = FakeGoogleVerifier(GoogleIdentity(email=email, sub=sub))
+    with pytest.raises(InvalidCredentials):
+        await AuthenticateWithGoogle(uow_factory(store), other).execute("second")
+    assert len(store.users) == 1
 
 
 async def test_google_invalid_token_raises(store: FakeStore) -> None:

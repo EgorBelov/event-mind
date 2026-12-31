@@ -40,8 +40,8 @@ class JwtTokenService:
     def create_access_token(self, subject: str, extra: dict[str, str] | None = None) -> str:
         return self._encode(subject, "access", self._access_ttl, extra or {})
 
-    def create_refresh_token(self, subject: str) -> str:
-        return self._encode(subject, "refresh", self._refresh_ttl, {})
+    def create_refresh_token(self, subject: str, extra: dict[str, str] | None = None) -> str:
+        return self._encode(subject, "refresh", self._refresh_ttl, extra or {})
 
     def create_purpose_token(self, subject: str, purpose: str, *, ttl_seconds: int) -> str:
         return self._encode(subject, purpose, ttl_seconds, {})

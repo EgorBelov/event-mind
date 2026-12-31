@@ -48,8 +48,9 @@ router = APIRouter(prefix="/api/v1/auth", tags=["auth"])
 def _issue(response: Response, container: Container, user: User) -> AuthResponse:
     assert user.id is not None
     subject = str(user.id)
-    access = container.token_service.create_access_token(subject)
-    refresh = container.token_service.create_refresh_token(subject)
+    version = {"version": str(user.session_version)}
+    access = container.token_service.create_access_token(subject, version)
+    refresh = container.token_service.create_refresh_token(subject, version)
     set_auth_cookies(
         response,
         access_token=access,
@@ -141,7 +142,7 @@ async def refresh(
 
     async with container.uow_factory() as uow:
         user = await uow.users.get_by_id(int(subject))
-    if user is None or not user.is_active:
+    if user is None or not user.is_active or claims.get("version") != str(user.session_version):
         raise ApiError(HTTP_401_UNAUTHORIZED, "user_inactive", "Пользователь недоступен")
     return _issue(response, container, user)
 

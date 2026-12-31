@@ -126,7 +126,7 @@ class VerifyEmail:
                 raise TokenInvalidOrExpired()
             assert token.user_id is not None
 
-            user = await uow.users.get_by_id(token.user_id)
+            user = await uow.users.get_by_id(token.user_id, lock=True)
             if user is None or user.id is None:
                 raise UserNotFound()
             user.mark_email_verified()
@@ -154,7 +154,7 @@ class AuthenticateUser:
     async def execute(self, *, email: str, password: str) -> User:
         normalized = str(Email(email))
         async with self._uow_factory() as uow:
-            user = await uow.users.get_by_email(normalized)
+            user = await uow.users.get_by_email(normalized, lock=True)
             # Единый путь ошибки — не раскрываем, отсутствует ли аккаунт.
             if user is None or user.password_hash is None:
                 raise InvalidCredentials()
@@ -204,6 +204,7 @@ class RequestPasswordReset:
                     OneTimeToken(
                         user_id=user.id,
                         purpose=TokenPurpose.PASSWORD_RESET.value,
+                        payload={"version": str(user.session_version)},
                         token_hash=token_hash,
                         expires_at=expires_at,
                     )
@@ -246,9 +247,12 @@ class ResetPassword:
                 raise TokenInvalidOrExpired()
             assert token.user_id is not None
 
-            user = await uow.users.get_by_id(token.user_id)
+            user = await uow.users.get_by_id(token.user_id, lock=True)
             if user is None:
                 raise UserNotFound()
+            if token.payload.get("version", "0") != str(user.session_version):
+                raise TokenInvalidOrExpired()
+            user.session_version += 1
             user.set_password_hash(self._hasher.hash(new_password))
             await uow.users.update(user)
 
@@ -417,7 +421,7 @@ class UpdateProfile:
         self, user_id: int, *, city: str | None, preferred_format: str | None
     ) -> User:
         async with self._uow_factory() as uow:
-            user = await uow.users.get_by_id(user_id)
+            user = await uow.users.get_by_id(user_id, lock=True)
             if user is None:
                 raise UserNotFound()
             if city is not None:
@@ -503,10 +507,20 @@ class AuthenticateWithGoogle:
         identity = await self._verifier.verify(id_token)
         if identity is None:
             raise InvalidCredentials()
-        email = str(Email(identity.email))
+        if not identity.sub.strip() or len(identity.sub) > 255:
+            raise InvalidCredentials()
+        try:
+            email = str(Email(identity.email))
+        except ValueError as exc:
+            raise InvalidCredentials() from exc
         async with self._uow_factory() as uow:
-            user = await uow.users.get_by_email(email)
-            if user is None:
+            user = await uow.users.get_by_google_sub(identity.sub)
+            if user is not None:
+                if user.email != email or not user.email_verified:
+                    raise InvalidCredentials()
+            elif await uow.users.get_by_email(email) is not None:
+                raise InvalidCredentials()
+            else:
                 user = await uow.users.add(
                     User(
                         email=email,
@@ -523,10 +537,6 @@ class AuthenticateWithGoogle:
                     )
                 )
                 await uow.preferences.add(NotificationPreference(user_id=user.id))
-            elif not user.oauth_provider:
-                user.oauth_provider = "google"
-                user.oauth_sub = identity.sub
-                await uow.users.update(user)
             user.ensure_can_login()
             await uow.commit()
         return user

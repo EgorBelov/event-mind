@@ -41,11 +41,14 @@ class _Users:
         self._s.users[user.id] = user
         return user
 
-    async def get_by_id(self, user_id: int) -> User | None:
+    async def get_by_id(self, user_id: int, *, lock: bool = False) -> User | None:
         return self._s.users.get(user_id)
 
-    async def get_by_email(self, email: str) -> User | None:
+    async def get_by_email(self, email: str, *, lock: bool = False) -> User | None:
         return next((u for u in self._s.users.values() if u.email == email), None)
+
+    async def get_by_google_sub(self, sub: str) -> User | None:
+        return next((u for u in self._s.users.values() if u.oauth_sub == sub), None)
 
     async def update(self, user: User) -> None:
         assert user.id is not None

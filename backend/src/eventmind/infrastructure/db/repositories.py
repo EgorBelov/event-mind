@@ -34,6 +34,7 @@ def _user_to_entity(m: UserModel) -> User:
     return User(
         id=m.id,
         email=m.email,
+        session_version=m.session_version,
         password_hash=m.password_hash,
         email_verified=m.email_verified,
         is_active=m.is_active,
@@ -104,13 +105,21 @@ class SqlAlchemyUserRepository:
         user.created_at = model.created_at
         return user
 
-    async def get_by_id(self, user_id: int) -> User | None:
-        model = await self._session.get(UserModel, user_id)
+    async def get_by_id(self, user_id: int, *, lock: bool = False) -> User | None:
+        model = await self._session.get(UserModel, user_id, with_for_update=lock)
         return _user_to_entity(model) if model else None
 
-    async def get_by_email(self, email: str) -> User | None:
+    async def get_by_email(self, email: str, *, lock: bool = False) -> User | None:
+        stmt = select(UserModel).where(UserModel.email == email)
+        result = await self._session.execute(stmt.with_for_update() if lock else stmt)
+        model = result.scalar_one_or_none()
+        return _user_to_entity(model) if model else None
+
+    async def get_by_google_sub(self, sub: str) -> User | None:
         result = await self._session.execute(
-            select(UserModel).where(UserModel.email == email)
+            select(UserModel).where(
+                UserModel.oauth_provider == "google", UserModel.oauth_sub == sub
+            )
         )
         model = result.scalar_one_or_none()
         return _user_to_entity(model) if model else None
@@ -122,6 +131,7 @@ class SqlAlchemyUserRepository:
             return
         model.email = user.email
         model.password_hash = user.password_hash
+        model.session_version = user.session_version
         model.email_verified = user.email_verified
         model.is_active = user.is_active
         model.oauth_provider = user.oauth_provider
@@ -305,7 +315,7 @@ class SqlAlchemyTokenRepository:
             select(OneTimeTokenModel).where(
                 OneTimeTokenModel.purpose == purpose,
                 OneTimeTokenModel.token_hash == token_hash,
-            )
+            ).with_for_update()
         )
         model = result.scalar_one_or_none()
         return _token_to_entity(model) if model else None

@@ -37,6 +37,8 @@ class User:
     preferred_format: str | None = None
     created_at: datetime | None = None
 
+    session_version: int = 0
+
     @property
     def is_telegram_only(self) -> bool:
         """Создан в боте: нет ни email, ни пароля, ни соц-логина."""

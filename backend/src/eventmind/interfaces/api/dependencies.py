@@ -418,7 +418,7 @@ async def get_current_user(request: Request, container: ContainerDep) -> User:
 
     async with container.uow_factory() as uow:
         user = await uow.users.get_by_id(int(subject))
-    if user is None or not user.is_active:
+    if user is None or not user.is_active or claims.get("version") != str(user.session_version):
         raise ApiError(HTTP_401_UNAUTHORIZED, "user_inactive", "Пользователь недоступен")
     return user
 

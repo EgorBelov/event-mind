@@ -130,7 +130,11 @@ async def test_password_reset_flow(ctx: dict[str, object]) -> None:
     assert queue.enqueued == ["process_outbox"]
 
     reset = ResetPassword(ctx["uow"], ctx["tokens"], ctx["hasher"], ctx["clock"])  # type: ignore[arg-type]
+    await request.execute(email="a@b.com")
+    other = store.outbox[1][1]["reset_token"]
     await reset.execute(raw_token=str(reset_token), new_password="new-password-1")
+    with pytest.raises(TokenInvalidOrExpired):
+        await reset.execute(raw_token=str(other), new_password="not-allowed-2")
 
     auth = AuthenticateUser(ctx["uow"], ctx["hasher"])  # type: ignore[arg-type]
     assert await auth.execute(email="a@b.com", password="new-password-1")

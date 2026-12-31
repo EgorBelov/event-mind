@@ -33,6 +33,8 @@ EMBEDDING_DIM = 384
 
 class UserModel(Base):
     __tablename__ = "users"
+    __table_args__ = (UniqueConstraint("oauth_provider", "oauth_sub", name="uq_users_oauth"),)
+    session_version: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     # NULL — аккаунт создан в Telegram-боте (B1); уникальность среди заданных.
