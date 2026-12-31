@@ -23,6 +23,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from eventmind.application.accounts.use_cases import UpdateProfile
 from eventmind.application.agent.session import AgentSession
+from eventmind.application.ports.decisions import PendingAction
 from eventmind.application.ports.llm import ToolSpec
 from eventmind.application.ports.recommender import RecommendationUnitOfWorkFactory, UserPrefs
 from eventmind.application.ports.search import SearchRepository
@@ -62,6 +63,7 @@ class ToolContext:
     user_id: int
     session: AgentSession
     now: datetime
+    confirmation: PendingAction | None = None
 
 
 @dataclass(slots=True)
@@ -424,7 +426,11 @@ class UpdateProfileTool(AgentTool):
 
     async def run(self, ctx: ToolContext, args: BaseModel) -> ToolOutput:
         assert isinstance(args, ProfileChangeArgs)
-        profile = await self._apply.execute(ctx.user_id, args.to_changes())
+        profile = await self._apply.execute(
+            ctx.user_id,
+            args.to_changes(),
+            **({"pending": ctx.confirmation} if ctx.confirmation else {}),
+        )
         return ToolOutput(data={"ok": True, "profile": profile_data(profile, None)})
 
 
@@ -473,7 +479,8 @@ class UpdateSettingsTool(AgentTool):
     async def run(self, ctx: ToolContext, args: BaseModel) -> ToolOutput:
         assert isinstance(args, SettingsArgs)
         user = await self._update.execute(
-            ctx.user_id, city=_setting(args.city), preferred_format=_setting(args.format)
+            ctx.user_id, city=_setting(args.city), preferred_format=_setting(args.format),
+            **({"pending": ctx.confirmation} if ctx.confirmation else {})
         )
         return ToolOutput(
             data={"ok": True, "city": user.city, "preferred_format": user.preferred_format}

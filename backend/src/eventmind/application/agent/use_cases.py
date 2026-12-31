@@ -44,9 +44,11 @@ from eventmind.application.ports.agent import (
     ToolCallRecord,
 )
 from eventmind.application.ports.cache import Cache
+from eventmind.application.ports.decisions import StaleProposal
 from eventmind.application.ports.llm import LLMMessage, ToolCall, ToolCallingLLM
 from eventmind.application.ports.recommender import RecommendationUnitOfWorkFactory
 from eventmind.application.ports.security import Clock
+from eventmind.application.recommender.use_cases import recommendation_cache_key
 from eventmind.domain.events.entities import Event
 from eventmind.domain.events.labels import public_text
 from eventmind.domain.recommender.user_model import UserProfile
@@ -135,6 +137,7 @@ class _AgentBase:
         self._sessions = sessions
         self._journal = journal
         self._uow_factory = uow_factory
+        self._cache = cache
         self._topics = _TopicCatalog(uow_factory, cache)
         self._clock = clock
         self._config = config
@@ -181,15 +184,23 @@ class _AgentBase:
         «awaiting_confirmation», так что история остаётся валидной для провайдеров."""
         session = ctx.session
         session.pending = None
-        # Снять предложение до записи в БД. При обрыве после commit повторная
-        # доставка кнопки не должна заново выполнить уже применённую команду.
-        await self._sessions.save(ctx.user_id, session)
+        decisions = self._sessions.decisions
+        if decisions:
+            ctx.confirmation = pending
+        else:
+            # Симулятор без SQL-хранилища сохраняет прежнюю защиту от повтора.
+            await self._sessions.save(ctx.user_id, session)
         tool = self._toolbox.get(pending.tool)
         record = ToolCallRecord(
             tool=pending.tool, arguments=pending.arguments, status="declined", step=0
         )
         if not approve:
-            text = "Хорошо, ничего не меняю."
+            text = pending.reply(False)
+            if decisions:
+                try:
+                    await decisions.decline(ctx.user_id, pending)
+                except StaleProposal:
+                    text = "Это предложение уже неактуально."
         elif tool is None:
             record.status, record.error = "rejected", "tool_not_allowed"
             text = "Это действие больше недоступно."
@@ -199,14 +210,29 @@ class _AgentBase:
                 args = tool.args_model.model_validate(pending.arguments)
                 await tool.run(ctx, args)
                 record.status = "confirmed"
-                text = "✅ Готово. " + pending.description
+                text = pending.reply(True)
+            except StaleProposal:
+                record.status, record.error = "rejected", "stale"
+                text = "Это предложение уже неактуально."
             except Exception as exc:
-                _logger.warning("agent_pending_failed", tool=pending.tool, error=str(exc))
-                record.status, record.error = "error", str(exc)[:500]
-                text = "Не получилось применить изменение — попробуйте позже."
+                _logger.warning("agent_pending_failed", tool=pending.tool, error=type(exc).__name__)
+                # Возможен сбой очистки кэша уже после успешного commit.
+                result = (
+                    await decisions.result(ctx.user_id, pending.id, True) if decisions else None
+                )
+                if result:
+                    await self._cache.delete(recommendation_cache_key(ctx.user_id))
+                    record.status, text = "confirmed", result
+                else:
+                    if decisions:
+                        session.pending = pending
+                    record.status, record.error = "error", type(exc).__name__
+                    text = "Не получилось применить изменение — попробуйте позже."
             record.latency_ms = int((time.perf_counter() - started) * 1000)
         session.messages.append(LLMMessage(role="assistant", content=text))
-        return AgentReply(text=text, stop_reason="resolved", tool_calls=[record])
+        return AgentReply(
+            text=text, stop_reason="resolved", tool_calls=[record], pending=session.pending
+        )
 
 
 class AgentTurn(_AgentBase):
@@ -345,6 +371,10 @@ class AgentTurn(_AgentBase):
                 arguments=args.model_dump(),
                 description=description,
             )
+            if self._sessions.decisions:
+                await self._sessions.decisions.propose(
+                    ctx.user_id, ctx.session.pending, self._config.session_ttl_seconds
+                )
             record.status = "pending"
             return (
                 {"status": "awaiting_confirmation", "description": ctx.session.pending.description},
@@ -382,6 +412,15 @@ class ConfirmAgentAction(_AgentBase):
         started = time.perf_counter()
         session = await self._sessions.load(user_id)
         pending = session.pending
+        if self._sessions.decisions:
+            result = await self._sessions.decisions.result(user_id, action_id, approve)
+            if result is not None:
+                if approve:
+                    await self._cache.delete(recommendation_cache_key(user_id))
+                if pending and pending.id == action_id:
+                    session.pending = None
+                    await self._sessions.save(user_id, session)
+                return AgentReply(text=result, stop_reason="resolved")
         if pending is None or pending.id != action_id:
             return AgentReply(text="Это предложение уже неактуально.", stop_reason="resolved")
         ctx = ToolContext(user_id=user_id, session=session, now=self._clock.now())

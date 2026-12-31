@@ -10,6 +10,7 @@ from collections.abc import Callable
 from types import TracebackType
 from typing import Protocol
 
+from eventmind.application.ports.decisions import PendingAction
 from eventmind.application.ports.repositories import (
     NotificationPreferenceRepository,
     TokenRepository,
@@ -39,6 +40,7 @@ class UnitOfWork(Protocol):
         """Поставить доменное событие в очередь на запись в outbox при commit."""
         ...
 
+    async def approve(self, user_id: int, pending: PendingAction) -> None: ...
     async def commit(self) -> None:
         """Записать изменения + накопленные события в outbox одной транзакцией."""
         ...

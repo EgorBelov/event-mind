@@ -17,6 +17,7 @@ from collections.abc import Sequence
 import structlog
 
 from eventmind.application.ports.cache import Cache
+from eventmind.application.ports.decisions import PendingAction
 from eventmind.application.ports.embedding import EmbeddingProvider
 from eventmind.application.ports.recommender import RecommendationUnitOfWorkFactory
 from eventmind.application.ports.security import Clock
@@ -179,7 +180,9 @@ class ApplyProfileChanges:
         self._clock = clock
         self._planner = planner
 
-    async def execute(self, user_id: int, changes: ProfileChanges) -> UserProfile:
+    async def execute(
+        self, user_id: int, changes: ProfileChanges, *, pending: PendingAction | None = None
+    ) -> UserProfile:
         async with self._uow_factory() as uow:
             current = await uow.get_profile(user_id) or UserProfile(user_id=user_id)
             known_topics = await uow.known_topic_codes(limit=_KNOWN_TOPICS_LIMIT)
@@ -191,6 +194,8 @@ class ApplyProfileChanges:
         profile.embedding = await _embed_profile(self._embedding, profile)
 
         async with self._uow_factory() as uow:
+            if pending:
+                await uow.approve(user_id, pending)
             await uow.save_profile(profile)
             await uow.recompute_user_embedding(user_id)
             await uow.commit()

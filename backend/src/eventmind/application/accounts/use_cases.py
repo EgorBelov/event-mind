@@ -14,6 +14,7 @@ import structlog
 
 from eventmind.application.accounts.config import AccountsConfig
 from eventmind.application.ports.cache import Cache
+from eventmind.application.ports.decisions import PendingAction
 from eventmind.application.ports.oauth import GoogleTokenVerifier
 from eventmind.application.ports.queue import TaskQueue
 from eventmind.application.ports.security import (
@@ -428,12 +429,15 @@ class UpdateProfile:
         self._uow_factory = uow_factory
 
     async def execute(
-        self, user_id: int, *, city: str | None, preferred_format: str | None
+        self, user_id: int, *, city: str | None, preferred_format: str | None,
+        pending: PendingAction | None = None,
     ) -> User:
         async with self._uow_factory() as uow:
             user = await uow.users.get_by_id(user_id, lock=True)
             if user is None:
                 raise UserNotFound()
+            if pending:
+                await uow.approve(user_id, pending)
             if city is not None:
                 user.city = canonicalize_city(city) or None
             if preferred_format is not None:

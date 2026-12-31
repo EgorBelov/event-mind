@@ -7,6 +7,7 @@ from datetime import datetime
 from types import TracebackType
 from typing import Protocol
 
+from eventmind.application.ports.decisions import PendingAction
 from eventmind.domain.events.availability import Availability, WeekAvailability
 from eventmind.domain.events.entities import Event
 from eventmind.domain.recommender.user_model import UserProfile
@@ -52,6 +53,7 @@ class RecommendationUnitOfWork(Protocol):
         exc: BaseException | None,
         tb: TracebackType | None,
     ) -> None: ...
+    async def approve(self, user_id: int, pending: PendingAction) -> None: ...
     async def commit(self) -> None: ...
 
     async def get_user_prefs(self, user_id: int) -> UserPrefs | None: ...

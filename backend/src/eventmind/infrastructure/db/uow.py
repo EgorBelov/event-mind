@@ -11,6 +11,7 @@ from types import TracebackType
 
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
+from eventmind.application.ports.decisions import PendingAction
 from eventmind.application.ports.repositories import (
     NotificationPreferenceRepository,
     TokenRepository,
@@ -18,6 +19,7 @@ from eventmind.application.ports.repositories import (
     UserRepository,
 )
 from eventmind.domain.accounts.events import DomainEvent
+from eventmind.infrastructure.db.decisions import decide
 from eventmind.infrastructure.db.models import OutboxModel
 from eventmind.infrastructure.db.repositories import (
     SqlAlchemyNotificationPreferenceRepository,
@@ -79,6 +81,10 @@ class SqlAlchemyUnitOfWork:
 
     def add_event(self, event: DomainEvent) -> None:
         self._events.append(event)
+
+    async def approve(self, user_id: int, pending: PendingAction) -> None:
+        assert self._session is not None
+        await decide(self._session, user_id, pending, True)
 
     async def commit(self) -> None:
         assert self._session is not None

@@ -49,6 +49,7 @@ from eventmind.config import Settings, get_settings, validate_or_exit
 from eventmind.domain.events.dedup import DedupPolicy
 from eventmind.domain.recommender.weights import ScoringWeights
 from eventmind.infrastructure.cache.redis_cache import RedisCache
+from eventmind.infrastructure.db.decisions import SqlDecisions
 from eventmind.infrastructure.db.engine import create_engine, create_session_factory
 from eventmind.infrastructure.db.events_uow import SqlAlchemyEventsUnitOfWork
 from eventmind.infrastructure.db.notifications import SqlAlchemyNotificationsUnitOfWork
@@ -73,6 +74,7 @@ _logger = structlog.get_logger("eventmind.worker")
 # ── задачи ────────────────────────────────────────────────────────────────────
 async def process_outbox(ctx: dict[str, Any]) -> int:
     processor: OutboxProcessor = ctx["processor"]
+    await ctx["decisions"].purge()
     count = await processor.process_pending()
     if count:
         _logger.info("outbox_processed", count=count)
@@ -240,6 +242,7 @@ def _build_resources(settings: Settings) -> dict[str, Any]:
         "redis": redis,
         "task_queue": task_queue,
         "processor": outbox,
+        "decisions": SqlDecisions(session_factory),
         "sources": sources,
         "load_source": load_source,
         "load_all": LoadAllSources(sources, load_source),

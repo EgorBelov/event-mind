@@ -13,6 +13,7 @@ from sqlalchemy import delete, func, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
+from eventmind.application.ports.decisions import PendingAction
 from eventmind.application.ports.recommender import BayesianStats, UserPrefs
 from eventmind.domain.events.entities import Event
 from eventmind.domain.recommender.bayesian import (
@@ -23,6 +24,7 @@ from eventmind.domain.recommender.bayesian import (
     feedback_delta,
 )
 from eventmind.domain.recommender.user_model import UserProfile, combine_user_embedding
+from eventmind.infrastructure.db.decisions import decide
 from eventmind.infrastructure.db.models import (
     EventModel,
     EventTopicModel,
@@ -84,6 +86,10 @@ class SqlAlchemyRecommendationUnitOfWork:
     def _s(self) -> AsyncSession:
         assert self._session is not None
         return self._session
+
+    async def approve(self, user_id: int, pending: PendingAction) -> None:
+        assert self._session is not None
+        await decide(self._session, user_id, pending, True)
 
     async def commit(self) -> None:
         await self._s.commit()

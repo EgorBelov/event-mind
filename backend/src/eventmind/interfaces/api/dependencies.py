@@ -80,6 +80,7 @@ from eventmind.application.recommender.week import PreviewWeek
 from eventmind.application.search.config import SearchConfig
 from eventmind.application.search.use_cases import GetEvent, NlSearch, SimilarEvents
 from eventmind.domain.accounts.entities import User
+from eventmind.infrastructure.db.decisions import SqlDecisions
 from eventmind.interfaces.api.container import Container
 from eventmind.interfaces.api.errors import ApiError
 
@@ -328,6 +329,7 @@ def _agent_toolbox(container: Container) -> AgentToolbox:
 def _agent_sessions(container: Container) -> AgentSessionStore:
     return AgentSessionStore(
         container.cache,
+        decisions=SqlDecisions(container.session_factory),
         ttl_seconds=container.agent_config.session_ttl_seconds,
         history_limit=container.agent_config.history_limit,
     )

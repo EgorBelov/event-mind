@@ -16,21 +16,13 @@ from typing import Any
 import structlog
 
 from eventmind.application.ports.cache import SessionCache
+from eventmind.application.ports.decisions import DecisionStore
+from eventmind.application.ports.decisions import PendingAction as PendingAction
 from eventmind.application.ports.llm import LLMMessage, ToolCall
 
 _logger = structlog.get_logger("eventmind.agent")
 
 MAX_SHOWN = 60
-
-
-@dataclass(slots=True)
-class PendingAction:
-    """Изменение, которое агент предложил и которое ждёт подтверждения."""
-
-    id: str
-    tool: str
-    arguments: dict[str, Any]
-    description: str
 
 
 @dataclass(slots=True)
@@ -133,7 +125,9 @@ class AgentSessionStore:
         ttl_seconds: int,
         history_limit: int,
         id_factory: Callable[[], str] = new_id,
+        decisions: DecisionStore | None = None,
     ) -> None:
+        self.decisions = decisions
         self._cache = cache
         self._ttl = ttl_seconds
         self._history_limit = history_limit
@@ -157,4 +151,6 @@ class AgentSessionStore:
 
     async def reset(self, user_id: int) -> None:
         async with self.exclusive(user_id):
+            if self.decisions:
+                await self.decisions.reset(user_id)
             await self._cache.delete(_session_key(user_id))

@@ -190,3 +190,94 @@ async def test_session_lock_across_clients(settings: Settings) -> None:
                     pytest.fail("Одновременная запись сессии")
         async with bot.exclusive("agent:lock:1"):
             assert await second.exists("agent:lock:1")
+
+
+def _proposal(client: TestClient) -> dict[str, Any]:
+    _use_llm(client, [_call("update_settings", city="Пермь")])
+    body = client.post("/api/v1/agent/messages", json={"message": "Я в Перми"}).json()
+    return {"action_id": body["pending"]["id"], "approve": True}
+
+
+def test_confirm_retry_after_interrupted_commit(
+    settings: Settings, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from eventmind.infrastructure.db.uow import SqlAlchemyUnitOfWork
+
+    with TestClient(create_app(settings)) as client:
+        _register(client, "receipt@example.com")
+        action = _proposal(client)
+        original = SqlAlchemyUnitOfWork.commit
+        url = "/api/v1/agent/confirm"
+
+        async def fail_before(self: SqlAlchemyUnitOfWork) -> None:
+            raise ConnectionError("before")
+
+        async def fail_after(self: SqlAlchemyUnitOfWork) -> None:
+            await original(self)
+            raise ConnectionError("after")
+
+        monkeypatch.setattr(SqlAlchemyUnitOfWork, "commit", fail_before)
+        assert not client.post(url, json=action).json()["text"].startswith("✅")
+        assert client.get("/api/v1/users/me").json()["city"] is None
+        monkeypatch.setattr(SqlAlchemyUnitOfWork, "commit", fail_after)
+        done = client.post(url, json=action).json()["text"]
+        assert done.startswith("✅")
+        assert client.get("/api/v1/users/me").json()["city"] == "perm"
+        monkeypatch.setattr(SqlAlchemyUnitOfWork, "commit", original)
+        client.patch("/api/v1/users/me", json={"city": "Москва"}).raise_for_status()
+        assert client.post(url, json=action).json()["text"] == done
+        assert client.get("/api/v1/users/me").json()["city"] == "moscow"
+        assert (
+            not client.post(url, json={**action, "approve": False}).json()["text"].startswith("✅")
+        )
+        _register(client, "other@example.com")
+        assert not client.post(url, json=action).json()["text"].startswith("✅")
+        assert client.get("/api/v1/users/me").json()["city"] is None
+
+
+@pytest.mark.parametrize("invalidate", ["expired", "changed"])
+def test_invalid_proposal_cannot_write(settings: Settings, invalidate: str) -> None:
+    async def invalidate_proposal() -> None:
+        engine = create_async_engine(settings.database_url)
+        try:
+            async with engine.begin() as conn:
+                query = (
+                    "UPDATE agent_decisions SET expires_at = now()"
+                    if invalidate == "expired"
+                    else "UPDATE agent_decisions SET fingerprint = 'changed'"
+                )
+                await conn.execute(text(query))
+        finally:
+            await engine.dispose()
+
+    with TestClient(create_app(settings)) as client:
+        _register(client, "expired@example.com")
+        action = _proposal(client)
+        asyncio.run(invalidate_proposal())
+        reply = client.post("/api/v1/agent/confirm", json=action)
+        assert "неактуально" in reply.json()["text"]
+        assert client.get("/api/v1/users/me").json()["city"] is None
+
+
+def test_repeated_confirmation_from_other_channel(settings: Settings) -> None:
+    from concurrent.futures import ThreadPoolExecutor
+
+    from tests.integration.test_bot_api import CHAT_ID as linked_chat
+    from tests.integration.test_bot_api import _key, _link_account
+
+    with TestClient(create_app(settings)) as client:
+        _link_account(client, settings, "dual@example.com")
+        action = _proposal(client)
+        with ThreadPoolExecutor(2) as pool:
+            web = pool.submit(client.post, "/api/v1/agent/confirm", json=action)
+            bot = pool.submit(
+                client.post,
+                "/api/v1/bot/agent/confirm",
+                json={**action, "chat_id": linked_chat},
+                headers=_key(settings),
+            )
+            first, second = web.result(), bot.result()
+        assert first.json()["text"].startswith("✅")
+        assert first.json()["text"] == second.json()["text"]
+        assert asyncio.run(_journal_statuses(settings)).count(("update_settings", "confirmed")) == 1
+        assert client.get("/api/v1/users/me").json()["city"] == "perm"
