@@ -195,7 +195,8 @@ def test_worker_cron_includes_ingest_only_when_scheduled() -> None:
     from eventmind.interfaces.worker.main import build_cron_jobs
 
     names = {job.name for job in build_cron_jobs(Settings(ingest_schedule_hours=""))}
-    assert names == {"cron:cron_schedule_digests", "cron:cron_backfill_embeddings"}
+    assert names == {"cron:cron_schedule_digests", "cron:cron_backfill_embeddings",
+                     "cron:process_outbox"}
     names = {job.name for job in build_cron_jobs(Settings(ingest_schedule_hours="3,15"))}
     assert "cron:cron_ingest_all" in names
 

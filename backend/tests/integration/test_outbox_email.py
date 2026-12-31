@@ -97,3 +97,81 @@ async def test_processor_dispatches_and_marks_processed(
 
     # повторный прогон — уже нечего обрабатывать (идемпотентность пометки)
     assert await processor.process_pending() == 0
+
+
+async def _pending(sf: async_sessionmaker) -> None:
+    async with sf.begin() as s:
+        s.add(OutboxModel(event_type="test", payload={}))
+
+
+async def _expire(sf: async_sessionmaker) -> None:
+    from datetime import UTC, datetime, timedelta
+
+    from sqlalchemy import update
+
+    async with sf.begin() as s:
+        await s.execute(
+            update(OutboxModel).values(available_at=datetime.now(UTC) - timedelta(days=1))
+        )
+
+
+async def test_two_workers_send_once(session_factory: async_sessionmaker) -> None:
+    import asyncio
+
+    await _pending(session_factory)
+    calls = []
+
+    async def send(payload: dict[str, object]) -> None:
+        calls.append(payload)
+        await asyncio.sleep(0.05)
+
+    workers = [
+        OutboxProcessor(SqlAlchemyOutboxStore(session_factory), {"test": send}) for _ in range(2)
+    ]
+    results = await asyncio.gather(*(w.process_pending() for w in workers))
+    assert sum(results) == 1 and calls == [{}]
+
+
+async def test_outbox_fencing_and_ambiguous_result(session_factory: async_sessionmaker) -> None:
+    await _pending(session_factory)
+    store = SqlAlchemyOutboxStore(session_factory)
+    old = await store.claim()
+    assert old is not None
+    await _expire(session_factory)
+    new = await store.claim()
+    assert new is not None and new.attempt == old.attempt + 1
+    assert not await store.begin_send(old)
+    assert await store.begin_send(new)
+    assert not await store.finish(old)
+    await _expire(session_factory)
+    await store.recover()
+    assert not await store.finish(new)
+    assert await store.claim() is None
+    async with session_factory() as s:
+        assert await s.scalar(select(OutboxModel.status)) == "uncertain"
+
+
+@pytest.mark.parametrize("connected", [True, False])
+async def test_retry_only_before_sending(
+    session_factory: async_sessionmaker, connected: bool
+) -> None:
+    from eventmind.application.ports.email import EmailNotSent
+
+    await _pending(session_factory)
+    calls = []
+
+    async def send(payload: dict[str, object]) -> None:
+        calls.append(payload)
+        if connected:
+            raise TimeoutError("after send")
+        raise EmailNotSent()
+
+    worker = OutboxProcessor(SqlAlchemyOutboxStore(session_factory), {"test": send})
+    for _ in range(4):
+        assert await worker.process_pending() == 0
+        await _expire(session_factory)
+    assert len(calls) == (1 if connected else 3)
+    async with session_factory() as s:
+        assert await s.scalar(select(OutboxModel.status)) == (
+            "uncertain" if connected else "failed"
+        )

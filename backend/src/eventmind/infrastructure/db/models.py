@@ -115,6 +115,8 @@ class OneTimeTokenModel(Base):
 
 class OutboxModel(Base):
     __tablename__ = "outbox"
+    attempt: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
+    available_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
     event_type: Mapped[str] = mapped_column(String(64), nullable=False)

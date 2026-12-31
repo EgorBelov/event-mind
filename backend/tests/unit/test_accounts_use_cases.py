@@ -232,3 +232,16 @@ async def test_linking_web_account_absorbs_telegram_only_account(
     assert bot_account.user_id not in store.users
     channel = next(c for c in store.channels.values() if c.type is ChannelType.TELEGRAM)
     assert channel.user_id == web_user.id and channel.address == "777"
+
+
+async def test_queue_outage_after_commit_keeps_registration(ctx: dict[str, object]) -> None:
+    class Offline:
+        async def enqueue(self, task: str, **kwargs: object) -> None:
+            raise ConnectionError("offline")
+
+    ctx["queue"] = Offline()
+    account = await _register_uc(ctx).execute(email="offline@example.com", password="password123")
+    store = ctx["store"]
+    assert isinstance(store, FakeStore)
+    assert account.id in store.users
+    assert len(store.outbox) == 1

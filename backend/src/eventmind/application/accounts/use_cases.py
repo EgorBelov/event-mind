@@ -10,6 +10,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import timedelta
 
+import structlog
+
 from eventmind.application.accounts.config import AccountsConfig
 from eventmind.application.ports.cache import Cache
 from eventmind.application.ports.oauth import GoogleTokenVerifier
@@ -45,6 +47,14 @@ from eventmind.domain.events.taxonomy import canonicalize_city
 
 # Имя фоновой задачи, обрабатывающей outbox (реализована в worker'е).
 PROCESS_OUTBOX_TASK = "process_outbox"
+
+
+async def _wake_outbox(queue: TaskQueue) -> None:
+    # Запись уже зафиксирована. При сбое очереди её подберёт периодическая задача.
+    try:
+        await queue.enqueue(PROCESS_OUTBOX_TASK)
+    except Exception as exc:
+        structlog.get_logger(__name__).warning("outbox_wakeup_failed", error=type(exc).__name__)
 
 
 class RegisterUser:
@@ -98,7 +108,7 @@ class RegisterUser:
             )
             await uow.commit()
 
-        await self._queue.enqueue(PROCESS_OUTBOX_TASK)
+        await _wake_outbox(self._queue)
         return user
 
 
@@ -218,7 +228,7 @@ class RequestPasswordReset:
             await uow.commit()
 
         if enqueued:
-            await self._queue.enqueue(PROCESS_OUTBOX_TASK)
+            await _wake_outbox(self._queue)
 
 
 class ResetPassword:

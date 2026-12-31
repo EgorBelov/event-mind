@@ -20,6 +20,10 @@ class EmailMessage:
     headers: dict[str, str] = field(default_factory=dict)
 
 
+class EmailNotSent(Exception):
+    """Соединение не установлено. Провайдер не мог принять письмо."""
+
+
 class EmailChannel(Protocol):
     async def send(self, message: EmailMessage) -> None: ...
 

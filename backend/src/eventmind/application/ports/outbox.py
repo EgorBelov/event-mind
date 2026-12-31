@@ -3,6 +3,7 @@
 Запись в outbox делает `UnitOfWork` (в транзакции агрегата). Чтение и
 пометку обрабатывает `OutboxProcessor` (обычно в worker'е) через этот порт.
 """
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -16,9 +17,13 @@ class OutboxMessage:
     event_type: str
     payload: dict[str, object]
     created_at: datetime
+    attempt: int
 
 
 class OutboxStore(Protocol):
-    async def fetch_unprocessed(self, limit: int = 100) -> list[OutboxMessage]: ...
-    async def mark_processed(self, message_id: int) -> None: ...
-    async def mark_failed(self, message_id: int, error: str) -> None: ...
+    async def recover(self) -> None: ...
+    async def claim(self) -> OutboxMessage | None: ...
+    async def begin_send(self, message: OutboxMessage) -> bool: ...
+    async def finish(
+        self, message: OutboxMessage, *, error: str | None = None, retry: bool = False
+    ) -> bool: ...

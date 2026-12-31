@@ -311,6 +311,7 @@ validate_or_exit(get_settings(), "worker")
 def build_cron_jobs(settings: Settings) -> list[Any]:
     """Cron worker'а. arq дедуплицирует cron между воркерами — лидер-лок не нужен."""
     jobs: list[Any] = [
+        cron(process_outbox, second=0),
         # Дайджесты: раскладываем задачи в очередь раз в сутки (09:00 UTC).
         cron(cron_schedule_digests, hour={9}, minute={0}),
         # Догрузка эмбеддингов: раз в час; без работы — один лёгкий запрос.
