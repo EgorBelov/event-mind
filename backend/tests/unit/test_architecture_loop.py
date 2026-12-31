@@ -104,7 +104,31 @@ async def test_replay_architectures(monkeypatch):
             await compute(j, rows, load(DIR / f"{name}.json"), i)
             for i in range(len(report["metrics"]))
         ]
-        assert await score(j, rows, {}, runs) == report
+        assert_replay(await score(j, rows, {}, runs), report)
+
+
+def assert_replay(actual, expected):
+    # Между платформами последние разряды весов могут отличаться.
+    # Решения, метрики, ключи и порядок по-прежнему сравниваем точно.
+    expected = deepcopy(expected)
+    for run in expected["details"]:
+        for key, weights in run.get("weights", {}).items():
+            run["weights"][key] = pytest.approx(weights, abs=1e-12, rel=0)
+    assert actual == expected
+
+
+def test_replay_tolerance_only_for_weights():
+    report = {"details": [{"weights": {"a": [0.3]}}], "metrics": [0.3]}
+    other = deepcopy(report)
+    other["details"][0]["weights"]["a"] = [0.1 + 0.2]
+    assert_replay(other, report)
+    other["metrics"] = [0.1 + 0.2]
+    with pytest.raises(AssertionError):
+        assert_replay(other, report)
+    other["metrics"] = [0.3]
+    other["details"][0]["weights"]["a"] = [0.300001]
+    with pytest.raises(AssertionError):
+        assert_replay(other, report)
 
 
 def test_eligibility_quote_and_rejection():
