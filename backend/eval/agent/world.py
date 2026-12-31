@@ -34,6 +34,7 @@ from eventmind.application.agent.tools import (
 )
 from eventmind.application.agent.use_cases import AgentTurn
 from eventmind.application.ports.agent import AgentTurnRecord
+from eventmind.application.ports.decisions import PendingAction, StaleProposal
 from eventmind.application.ports.llm import LLMGateway, ToolCallingLLM
 from eventmind.application.ports.recommender import BayesianStats, UserPrefs
 from eventmind.application.ports.search import SearchQuery
@@ -269,6 +270,11 @@ class WorldUow:
 
     async def __aexit__(self, *exc: object) -> None:
         return None
+
+    async def approve(self, user_id: int, pending: PendingAction) -> None:
+        # Симулятор подтверждает через AgentSessionStore без журнала SQL.
+        # Без зарегистрированного предложения прямое подтверждение запрещено.
+        raise StaleProposal()
 
     async def commit(self) -> None:
         return None
