@@ -1,0 +1,78 @@
+{
+  "requested_model": "deepseek-v4-flash",
+  "event": {
+    "model": "deepseek-flash",
+    "ms": 1570,
+    "usage": {
+      "prompt_tokens": 2167,
+      "completion_tokens": 454,
+      "total_tokens": 2621,
+      "prompt_tokens_details": {
+        "cached_tokens": 1920
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 1920,
+      "prompt_cache_miss_tokens": 247
+    },
+    "text": "",
+    "tools": [
+      {
+        "name": "NormalizedEvent",
+        "args": {
+          "title": "Практикум по серверной разработке",
+          "description": "Онлайн-практикум по серверной разработке: разбор обработки запросов и написание серверного приложения на Python. Ориентирован на начинающих разработчиков.",
+          "summary": "Онлайн-практикум по серверной разработке для начинающих. Участники разбирают обработку запросов и пишут серверное приложение на Python. Ключевые темы — основы бэкенда и работа с HTTP-запросами.",
+          "format": "online",
+          "city": "any",
+          "level": "beginner",
+          "date": "2030-03-15T18:00+03:00",
+          "end_at": "2030-03-15T19:00+03:00",
+          "date_text": "15 марта 2030 года с 18:00 до 19:00 по Москве",
+          "topics": [
+            "backend"
+          ],
+          "event_type": "workshop",
+          "target_audience": "начинающие разработчики",
+          "tech_stack": [
+            "Python"
+          ],
+          "seniority": "junior",
+          "quality_score": 6,
+          "hype_score": 4
+        }
+      }
+    ]
+  },
+  "agent": {
+    "model": "deepseek-flash",
+    "ms": 5681,
+    "usage": {
+      "prompt_tokens": 2219,
+      "completion_tokens": 41,
+      "total_tokens": 2260,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 2219
+    },
+    "text": "",
+    "tools": [
+      {
+        "name": "update_profile",
+        "args": {
+          "add_interests": [
+            "backend"
+          ]
+        }
+      }
+    ]
+  }
+}
