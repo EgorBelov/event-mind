@@ -4,12 +4,14 @@ from __future__ import annotations
 from types import TracebackType
 
 from sqlalchemy import func, select, update
+from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from eventmind.application.ports.notifications import ChannelInfo, DeliveryContext
 from eventmind.domain.accounts.value_objects import ChannelType
 from eventmind.domain.notifications.entities import Notification, NotificationType
 from eventmind.infrastructure.db.models import (
+    DigestDeliveryModel,
     NotificationModel,
     NotificationPreferenceModel,
     UserChannelModel,
@@ -92,6 +94,24 @@ class SqlAlchemyNotificationsUnitOfWork:
             quiet_hours_start=pref.quiet_hours_start,
             quiet_hours_end=pref.quiet_hours_end,
             channels=channels,
+        )
+
+    async def reserve_delivery(self, user_id: int, period: str, channel: str) -> bool:
+        claimed = await self._s.scalar(
+            insert(DigestDeliveryModel)
+            .values(user_id=user_id, period=period, channel=channel, status="uncertain")
+            .on_conflict_do_nothing()
+            .returning(DigestDeliveryModel.user_id)
+        )
+        return claimed is not None
+
+    async def complete_delivery(self, user_id: int, period: str, channel: str) -> None:
+        await self._s.execute(
+            update(DigestDeliveryModel).where(
+                DigestDeliveryModel.user_id == user_id,
+                DigestDeliveryModel.period == period,
+                DigestDeliveryModel.channel == channel,
+            ).values(status="sent")
         )
 
     async def add_notification(self, notification: Notification) -> Notification:

@@ -18,6 +18,7 @@ from eventmind.domain.accounts.value_objects import ChannelType, DigestFrequency
 from eventmind.domain.recommender.bayesian import PRIOR_ALPHA, PRIOR_BETA, SAVE_WEIGHT
 from eventmind.infrastructure.db.models import (
     AgentToolCallModel,
+    DigestDeliveryModel,
     EventTopicModel,
     InteractionModel,
     NotificationModel,
@@ -191,6 +192,14 @@ class SqlAlchemyUserRepository:
             .where(AgentToolCallModel.user_id == source_id)
             .values(user_id=target_id)
         )
+        # Привязка чата не разрешает повторную рассылку за тот же период.
+        deliveries = await s.scalars(
+            select(DigestDeliveryModel).where(DigestDeliveryModel.user_id == source_id)
+        )
+        for delivery in deliveries:
+            key = (target_id, delivery.period, delivery.channel)
+            if await s.get(DigestDeliveryModel, key) is None:
+                delivery.user_id = target_id
         # Bayesian-статы тем: совпавшие темы — суммируем свидетельства сверх prior
         target_stats = {
             m.topic_id: m

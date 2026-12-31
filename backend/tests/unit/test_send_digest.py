@@ -42,6 +42,12 @@ class FakeNotifUoW:
     async def get_delivery_context(self, user_id: int) -> DeliveryContext | None:
         return self._ctx
 
+    async def reserve_delivery(self, user_id: int, period: str, channel: str) -> bool:
+        return True
+
+    async def complete_delivery(self, user_id: int, period: str, channel: str) -> None:
+        pass
+
     async def add_notification(self, notification: Any) -> Any:
         self.added.append(notification)
         return notification
@@ -167,3 +173,24 @@ async def test_unsubscribe(token: str, expected: bool) -> None:
     assert ok is expected
     if expected:
         assert uow.email_disabled_for == [5]
+
+
+async def test_quiet_hours_defer_and_recheck_period() -> None:
+    uow = FakeNotifUoW(_ctx(quiet_hours_start=22, quiet_hours_end=7))
+    report = await _digest(uow, {}, hour=3).execute(1, scheduled="daily:2026-07-10")
+    assert report.defer_seconds == 4 * 3600 + 1
+    assert (await _digest(uow, {}).execute(1, scheduled="daily:2026-07-09")).skipped == "stale"
+    assert (await _digest(uow, {}).execute(1, scheduled="weekly:2026-07-06")).skipped == "stale"
+    assert not uow.added
+
+
+async def test_recheck_subscription_just_before_delivery() -> None:
+    class Unsubscribed(FakeNotifUoW):
+        async def commit(self) -> None:
+            self._ctx = _ctx(email_enabled=False)
+
+    uow = Unsubscribed(_ctx())
+    email = FakeChannel(ChannelType.EMAIL)
+    report = await _digest(uow, {ChannelType.EMAIL: email}).execute(1)
+    assert report.delivered == ["in_app"]
+    assert email.sent == []

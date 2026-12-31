@@ -21,7 +21,7 @@ from datetime import UTC, datetime
 from typing import Any, ClassVar
 
 import structlog
-from arq import cron
+from arq import Retry, cron
 
 from eventmind.application.accounts.email_handlers import (
     make_password_reset_handler,
@@ -231,7 +231,7 @@ def _build_resources(settings: Settings) -> dict[str, Any]:
         settings.public_web_url,
     )
     task_queue = ArqTaskQueue(settings.redis_url)
-    schedule = ScheduleDigests(notif_uow_factory, task_queue)
+    schedule = ScheduleDigests(notif_uow_factory, task_queue, clock)
     sources = build_source_registry(settings)
     load_source = LoadSource(events_uow_factory, task_queue)
 
@@ -262,9 +262,13 @@ def _build_resources(settings: Settings) -> dict[str, Any]:
     }
 
 
-async def send_user_digest(ctx: dict[str, Any], user_id: int) -> dict[str, Any]:
+async def send_user_digest(
+    ctx: dict[str, Any], user_id: int, scheduled: str | None = None
+) -> dict[str, Any]:
     send: SendUserDigest = ctx["send_digest"]
-    report = await send.execute(user_id)
+    report = await send.execute(user_id, scheduled=scheduled)
+    if report.defer_seconds and scheduled is not None:
+        raise Retry(defer=report.defer_seconds)
     _logger.info(
         "digest_sent", user_id=user_id, delivered=report.delivered, skipped=report.skipped
     )

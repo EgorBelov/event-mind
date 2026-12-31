@@ -133,9 +133,17 @@ def test_unsubscribe_disables_email(settings: Settings) -> None:
     assert asyncio.run(_pref()) is False
 
 
-def test_send_digest_writes_inbox_and_delivers_email(settings: Settings) -> None:
+@pytest.mark.parametrize("verified", [True, False])
+def test_send_digest_writes_inbox_and_delivers_email(settings: Settings, verified: bool) -> None:
     with TestClient(create_app(settings)) as client:
         _register(client, "digest@example.com")
+        if verified:
+            from tests.integration.test_auth_api import _read_outbox_token
+
+            token = _read_outbox_token(
+                settings.database_url, "user.registered", "verification_token"
+            )
+            client.post("/api/v1/auth/verify-email", json={"token": token}).raise_for_status()
     uid = _user_id(settings.database_url, "digest@example.com")
 
     # засеять событие
@@ -182,15 +190,16 @@ def test_send_digest_writes_inbox_and_delivers_email(settings: Settings) -> None
                 SystemClock(),
                 settings.public_web_url,
             )
-            report = await send.execute(uid)
-            return report, email
+            reports = await asyncio.gather(send.execute(uid), send.execute(uid))
+            assert sum(x.skipped == "duplicate" for x in reports) == 1
+            assert (await send.execute(uid)).skipped == "duplicate"
+            return next(x for x in reports if not x.skipped), email
         finally:
             await redis.aclose()
 
     report, email = asyncio.run(_send())
     assert "in_app" in report.delivered
-    # email-канал аккаунта verified после регистрации? нет — verify не вызывали,
-    # поэтому доставка в email пропущена (verified=False). Проверяем инбокс.
+    assert email.sent == (["digest@example.com"] if verified else [])
     with TestClient(create_app(settings)) as client:
         # логинимся тем же пользователем, читаем инбокс
         client.post(
@@ -198,5 +207,5 @@ def test_send_digest_writes_inbox_and_delivers_email(settings: Settings) -> None
             json={"email": "digest@example.com", "password": "password123"},
         )
         inbox = client.get("/api/v1/notifications").json()
-    assert inbox["unread"] >= 1
+    assert inbox["unread"] == 1
     assert "рекомендаций" in inbox["items"][0]["title"]
