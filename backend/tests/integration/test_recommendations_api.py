@@ -565,3 +565,74 @@ async def test_task_exclusions_apply_before_pgvector_limit(session_factory) -> N
         excluded_topics=("docker",), require_embedding=True,
     )
     assert [e.id for e in result] == [3, 4]
+
+
+def test_saved_and_changed_interests_roundtrip(settings: Settings) -> None:
+    """One linked account, warm cache, both directions, no model credentials."""
+    from tests.integration.test_bot_api import CHAT_ID, _key, _link_account
+
+    ids = _seed_events(settings.database_url)
+    root = "/api/v1"
+    bot = root + "/bot"
+    profile = root + "/users/me/profile"
+    chat = {"chat_id": CHAT_ID}
+    key = _key(settings)
+    with TestClient(create_app(settings)) as client:
+        _link_account(client, settings, "roundtrip@example.com")
+
+        def feed() -> list[int]:
+            web = client.get(root + "/recommendations")
+            telegram = client.get(bot + "/recommendations", params=chat, headers=key)
+            assert web.status_code == telegram.status_code == 200
+            assert web.json() == telegram.json()
+            return [r["event_id"] for r in web.json()]
+
+        def saved() -> list[int]:
+            web = client.get(root + "/saved")
+            telegram = client.get(bot + "/saved", params=chat, headers=key)
+            assert web.status_code == telegram.status_code == 200
+            assert web.json() == telegram.json()
+            return [r["id"] for r in web.json()["items"]]
+
+        assert set(feed()) == set(ids)
+        assert saved() == []
+        action = {"event_id": ids[0], "action": "save"}
+        assert client.post(root + "/interactions", json=action).is_success
+        assert saved() == [ids[0]]
+        assert ids[0] not in feed()
+        assert client.delete(bot + f"/saved/{ids[0]}", params=chat, headers=key).is_success
+        assert saved() == []
+        action["event_id"] = ids[1]
+        assert client.post(bot + "/interactions", headers=key, json={**action, **chat}).is_success
+        assert saved() == [ids[1]]
+        assert client.delete(root + f"/saved/{ids[1]}").is_success
+        assert saved() == []
+        assert set(feed()) == set(ids)
+
+        blocked = {"about": "", "interests": ["frontend"], "anti_interests": ["backend"]}
+        assert client.put(profile, json=blocked).is_success
+        other = client.get(bot + "/profile", params=chat, headers=key)
+        assert other.json()["anti_interests"] == ["backend"]
+        assert feed() == []
+        changed = {"about": "", "interests": ["backend"], "anti_interests": []}
+        assert client.put(bot + "/profile", headers=key, json={**changed, **chat}).is_success
+        assert set(feed()) == set(ids)
+        after = client.get(profile).json()
+        assert after["interests"] == ["backend"]
+        assert after["anti_interests"] == []
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="R3: повтор save обучает дважды")
+def test_repeated_save_is_one_signal(settings: Settings) -> None:
+    from tests.integration.test_bot_api import CHAT_ID, _key, _link_account
+
+    event_id = _seed_events(settings.database_url)[0]
+    with TestClient(create_app(settings)) as client:
+        _link_account(client, settings, "repeat@example.com")
+        action = {"event_id": event_id, "action": "save"}
+        client.post("/api/v1/interactions", json=action).raise_for_status()
+        client.post(
+            "/api/v1/bot/interactions", json={**action, "chat_id": CHAT_ID}, headers=_key(settings)
+        ).raise_for_status()
+        assert client.get("/api/v1/saved").json()["total"] == 1
+        assert asyncio.run(_count(settings.database_url, InteractionModel)) == 1
