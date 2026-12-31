@@ -12,10 +12,13 @@ JWKS-верификацию — за тем же портом, без правк
 """
 from __future__ import annotations
 
+import json
+
 import httpx
 import structlog
 
 from eventmind.application.ports.oauth import GoogleIdentity
+from eventmind.infrastructure.security.private_http import private_request
 
 _TOKENINFO_URL = "https://oauth2.googleapis.com/tokeninfo"
 _logger = structlog.get_logger("eventmind.oauth")
@@ -31,15 +34,18 @@ class GoogleTokenVerifierHttp:
             _logger.warning("google_oauth_client_id_empty")
             return None
         try:
-            async with httpx.AsyncClient(timeout=self._timeout) as client:
-                resp = await client.get(_TOKENINFO_URL, params={"id_token": id_token})
-            if resp.status_code != 200:
+            status, body = await private_request(
+                httpx.Request("GET", _TOKENINFO_URL, params={"id_token": id_token}), self._timeout
+            )
+            if status != 200:
                 return None
-            data = resp.json()
+            data = json.loads(body)
         except Exception as exc:
-            _logger.warning("google_tokeninfo_failed", error=str(exc))
+            _logger.warning("google_tokeninfo_failed", error=type(exc).__name__)
             return None
 
+        if not isinstance(data, dict):
+            return None
         if data.get("aud") != self._client_id:
             _logger.warning("google_token_aud_mismatch")
             return None
@@ -47,6 +53,6 @@ class GoogleTokenVerifierHttp:
             return None
         email = data.get("email")
         sub = data.get("sub")
-        if not isinstance(email, str) or not isinstance(sub, str):
+        if not isinstance(email, str) or not isinstance(sub, str) or not sub.strip():
             return None
         return GoogleIdentity(email=email, sub=sub)

@@ -115,7 +115,7 @@ class SendUserDigest:
             try:
                 await channel.send(ch.address, message)
             except Exception as exc:
-                _logger.warning("delivery_failed", channel=ch.type.value, error=str(exc))
+                _logger.warning("delivery_failed", channel=ch.type.value, error=type(exc).__name__)
                 continue
             report.delivered.append(ch.type.value)
         return report

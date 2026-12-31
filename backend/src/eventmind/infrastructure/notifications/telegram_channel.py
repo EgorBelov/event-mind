@@ -9,6 +9,7 @@ import httpx
 
 from eventmind.application.ports.notifications import NotificationMessage
 from eventmind.domain.accounts.value_objects import ChannelType
+from eventmind.infrastructure.security.private_http import private_request
 from eventmind.infrastructure.telemetry.metrics import NOTIFICATIONS_DELIVERED_TOTAL
 
 
@@ -23,12 +24,16 @@ class TelegramNotificationChannel:
             raise RuntimeError("BOT_TOKEN не задан — Telegram-доставка недоступна")
         url = f"https://api.telegram.org/bot{self._bot_token}/sendMessage"
         try:
-            async with httpx.AsyncClient(timeout=20.0) as client:
-                resp = await client.post(
-                    url, json={"chat_id": address, "text": message.text}
-                )
-                resp.raise_for_status()
-        except Exception:
-            NOTIFICATIONS_DELIVERED_TOTAL.labels("telegram", "error").inc()
-            raise
-        NOTIFICATIONS_DELIVERED_TOTAL.labels("telegram", "success").inc()
+            status, _ = await private_request(
+                httpx.Request("POST", url, json={"chat_id": address, "text": message.text}), 20.0
+            )
+        except Exception as exc:
+            failure = type(exc).__name__
+        else:
+            if 200 <= status < 300:
+                NOTIFICATIONS_DELIVERED_TOTAL.labels("telegram", "success").inc()
+                return
+            failure = f"HTTP {status}"
+        NOTIFICATIONS_DELIVERED_TOTAL.labels("telegram", "error").inc()
+        # Вне except, чтобы URL не сохранился даже в цепочке исключений.
+        raise RuntimeError(f"Ошибка отправки Telegram ({failure})")
