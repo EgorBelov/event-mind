@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+from typing import Any
 
 from eval.agent.world import USER_ID, World
 from eval.audit.data import digest, save
@@ -13,8 +14,8 @@ from eval.outcome.collect import ROOT, TASKS, cards
 from eventmind.domain.recommender.user_model import UserProfile, profile_embedding_text
 
 
-def tasks(name: str) -> list[list]:
-    return list(old.profiles if name == "older" else new.PROFILES) + TASKS[name]
+def tasks(name: str) -> list[list[Any]]:
+    return [*(old.profiles if name == "older" else new.PROFILES), *TASKS[name]]
 
 
 async def generate() -> None:

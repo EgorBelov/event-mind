@@ -1,0 +1,1722 @@
+{
+  "older": {
+    "historic": {
+      "subjects": {
+        "profiles": [
+          {
+            "top": [
+              29,
+              4,
+              30,
+              16,
+              8
+            ],
+            "grades": [
+              3,
+              0,
+              0,
+              0,
+              2
+            ],
+            "n": 5,
+            "precision": 0.4,
+            "recall": 0.4,
+            "ndcg": 0.6352914511683417,
+            "best_positive": 0.9100545644760132,
+            "best_negative": 0.8925695419311523,
+            "available": 4,
+            "represented": 4,
+            "above_cut": 1,
+            "shown": 1
+          },
+          {
+            "top": [
+              29,
+              43,
+              30,
+              16,
+              47
+            ],
+            "grades": [
+              1,
+              2,
+              3,
+              3,
+              2
+            ],
+            "n": 13,
+            "precision": 0.8,
+            "recall": 0.3076923076923077,
+            "ndcg": 0.6084417613470554,
+            "best_positive": 0.8809648752212524,
+            "best_negative": 0.8912279009819031,
+            "available": 12,
+            "represented": 12,
+            "above_cut": 1,
+            "shown": 1
+          },
+          {
+            "top": [
+              13,
+              29,
+              16,
+              26,
+              4
+            ],
+            "grades": [
+              3,
+              1,
+              1,
+              3,
+              2
+            ],
+            "n": 11,
+            "precision": 0.6,
+            "recall": 0.2727272727272727,
+            "ndcg": 0.6445815692497701,
+            "best_positive": 0.9025896787643433,
+            "best_negative": 0.888449490070343,
+            "available": 8,
+            "represented": 8,
+            "above_cut": 3,
+            "shown": 3
+          },
+          {
+            "top": [
+              9,
+              38,
+              33,
+              22,
+              32
+            ],
+            "grades": [
+              3,
+              3,
+              0,
+              2,
+              3
+            ],
+            "n": 6,
+            "precision": 0.8,
+            "recall": 0.6666666666666666,
+            "ndcg": 0.8875825932815665,
+            "best_positive": 0.8847388029098511,
+            "best_negative": 0.8652057647705078,
+            "available": 5,
+            "represented": 5,
+            "above_cut": 1,
+            "shown": 1
+          },
+          {
+            "top": [
+              3,
+              2,
+              39,
+              29,
+              4
+            ],
+            "grades": [
+              2,
+              3,
+              0,
+              0,
+              0
+            ],
+            "n": 5,
+            "precision": 0.4,
+            "recall": 0.4,
+            "ndcg": 0.4825598132777089,
+            "best_positive": 0.8962240219116211,
+            "best_negative": 0.8864623308181763,
+            "available": 5,
+            "represented": 5,
+            "above_cut": 2,
+            "shown": 2
+          },
+          {
+            "top": [
+              11,
+              40,
+              3,
+              22,
+              26
+            ],
+            "grades": [
+              1,
+              1,
+              2,
+              1,
+              2
+            ],
+            "n": 23,
+            "precision": 0.4,
+            "recall": 0.08695652173913043,
+            "ndcg": 0.36761588252665667,
+            "best_positive": 0.8858478665351868,
+            "best_negative": 0.8926385641098022,
+            "available": 12,
+            "represented": 12,
+            "above_cut": 3,
+            "shown": 3
+          },
+          {
+            "top": [
+              47,
+              13,
+              10,
+              30,
+              2
+            ],
+            "grades": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "n": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "ndcg": 0.0,
+            "best_positive": 0.8351441025733948,
+            "best_negative": 0.8619908094406128,
+            "available": 1,
+            "represented": 1,
+            "above_cut": 0,
+            "shown": 0
+          },
+          {
+            "top": [
+              7,
+              9,
+              10,
+              5,
+              27
+            ],
+            "grades": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "n": 0,
+            "precision": 0.0,
+            "recall": null,
+            "ndcg": null,
+            "best_positive": null,
+            "best_negative": 0.8547935485839844,
+            "available": 0,
+            "represented": 0,
+            "above_cut": 0,
+            "shown": 0
+          }
+        ],
+        "useful_slots": [
+          30,
+          29,
+          29,
+          11,
+          11
+        ],
+        "order_precision": 0.5666666666666667
+      },
+      "H9": {
+        "profiles": [
+          {
+            "top": [
+              7,
+              34,
+              29,
+              5,
+              21
+            ],
+            "grades": [
+              2,
+              1,
+              3,
+              1,
+              1
+            ],
+            "n": 5,
+            "precision": 0.4,
+            "recall": 0.4,
+            "ndcg": 0.61877972894053,
+            "best_positive": 0.9019201993942261,
+            "best_negative": 0.9014925956726074,
+            "available": 4,
+            "represented": 4,
+            "above_cut": 2,
+            "shown": 2
+          },
+          {
+            "top": [
+              29,
+              40,
+              2,
+              25,
+              47
+            ],
+            "grades": [
+              1,
+              2,
+              2,
+              1,
+              2
+            ],
+            "n": 13,
+            "precision": 0.6,
+            "recall": 0.23076923076923078,
+            "ndcg": 0.34452133333249796,
+            "best_positive": 0.9041568040847778,
+            "best_negative": 0.9111713171005249,
+            "available": 12,
+            "represented": 12,
+            "above_cut": 4,
+            "shown": 4
+          },
+          {
+            "top": [
+              25,
+              40,
+              26,
+              32,
+              29
+            ],
+            "grades": [
+              3,
+              1,
+              3,
+              0,
+              1
+            ],
+            "n": 11,
+            "precision": 0.4,
+            "recall": 0.18181818181818182,
+            "ndcg": 0.6032841843265698,
+            "best_positive": 0.932054877281189,
+            "best_negative": 0.9243143796920776,
+            "available": 8,
+            "represented": 8,
+            "above_cut": 3,
+            "shown": 3
+          },
+          {
+            "top": [
+              9,
+              47,
+              38,
+              25,
+              22
+            ],
+            "grades": [
+              3,
+              0,
+              3,
+              0,
+              2
+            ],
+            "n": 6,
+            "precision": 0.6,
+            "recall": 0.5,
+            "ndcg": 0.6713393818934349,
+            "best_positive": 0.9047269821166992,
+            "best_negative": 0.8935682773590088,
+            "available": 5,
+            "represented": 5,
+            "above_cut": 1,
+            "shown": 1
+          },
+          {
+            "top": [
+              2,
+              3,
+              13,
+              26,
+              25
+            ],
+            "grades": [
+              3,
+              2,
+              0,
+              2,
+              0
+            ],
+            "n": 5,
+            "precision": 0.6,
+            "recall": 0.6,
+            "ndcg": 0.6626817015867426,
+            "best_positive": 0.907650887966156,
+            "best_negative": 0.8827637434005737,
+            "available": 5,
+            "represented": 5,
+            "above_cut": 1,
+            "shown": 1
+          },
+          {
+            "top": [
+              11,
+              25,
+              41,
+              9,
+              26
+            ],
+            "grades": [
+              1,
+              2,
+              1,
+              0,
+              2
+            ],
+            "n": 23,
+            "precision": 0.4,
+            "recall": 0.08695652173913043,
+            "ndcg": 0.3544736410616181,
+            "best_positive": 0.9062976837158203,
+            "best_negative": 0.9078011512756348,
+            "available": 12,
+            "represented": 12,
+            "above_cut": 7,
+            "shown": 5
+          },
+          {
+            "top": [
+              0,
+              47,
+              22,
+              30,
+              49
+            ],
+            "grades": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "n": 1,
+            "precision": 0.2,
+            "recall": 1.0,
+            "ndcg": 1.0,
+            "best_positive": 0.885136067867279,
+            "best_negative": 0.8706661462783813,
+            "available": 1,
+            "represented": 1,
+            "above_cut": 0,
+            "shown": 0
+          },
+          {
+            "top": [
+              9,
+              7,
+              5,
+              22,
+              47
+            ],
+            "grades": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "n": 0,
+            "precision": 0.0,
+            "recall": null,
+            "ndcg": null,
+            "best_positive": null,
+            "best_negative": 0.8770743608474731,
+            "available": 0,
+            "represented": 0,
+            "above_cut": 0,
+            "shown": 0
+          }
+        ],
+        "useful_slots": [
+          30,
+          29,
+          29,
+          16,
+          16
+        ],
+        "order_precision": 0.5
+      }
+    },
+    "fresh": {
+      "subjects": {
+        "profiles": [
+          {
+            "top": [
+              23,
+              22,
+              30,
+              25,
+              12
+            ],
+            "grades": [
+              2,
+              0,
+              3,
+              2,
+              1
+            ],
+            "n": 12,
+            "precision": 0.6,
+            "recall": 0.25,
+            "ndcg": 0.5321641743966108,
+            "best_positive": 0.8808293342590332,
+            "best_negative": 0.8640083074569702,
+            "available": 6,
+            "represented": 6,
+            "above_cut": 1,
+            "shown": 1
+          },
+          {
+            "top": [
+              38,
+              4,
+              9,
+              29,
+              16
+            ],
+            "grades": [
+              2,
+              3,
+              1,
+              1,
+              2
+            ],
+            "n": 11,
+            "precision": 0.6,
+            "recall": 0.2727272727272727,
+            "ndcg": 0.7401684661185802,
+            "best_positive": 0.8852266669273376,
+            "best_negative": 0.8733843564987183,
+            "available": 6,
+            "represented": 6,
+            "above_cut": 2,
+            "shown": 2
+          },
+          {
+            "top": [
+              3,
+              26,
+              40,
+              46,
+              29
+            ],
+            "grades": [
+              0,
+              2,
+              0,
+              1,
+              0
+            ],
+            "n": 5,
+            "precision": 0.2,
+            "recall": 0.2,
+            "ndcg": 0.18087952998804313,
+            "best_positive": 0.8646253347396851,
+            "best_negative": 0.880639374256134,
+            "available": 4,
+            "represented": 4,
+            "above_cut": 0,
+            "shown": 0
+          },
+          {
+            "top": [
+              22,
+              29,
+              5,
+              30,
+              8
+            ],
+            "grades": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "n": 0,
+            "precision": 0.0,
+            "recall": null,
+            "ndcg": null,
+            "best_positive": null,
+            "best_negative": 0.8719852566719055,
+            "available": 0,
+            "represented": 0,
+            "above_cut": 0,
+            "shown": 0
+          },
+          {
+            "top": [
+              16,
+              33,
+              23,
+              29,
+              30
+            ],
+            "grades": [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "n": 0,
+            "precision": 0.0,
+            "recall": null,
+            "ndcg": 0.24630238874073,
+            "best_positive": null,
+            "best_negative": 0.865177571773529,
+            "available": 0,
+            "represented": 0,
+            "above_cut": 0,
+            "shown": 0
+          },
+          {
+            "top": [
+              32,
+              3,
+              29,
+              15,
+              22
+            ],
+            "grades": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "n": 0,
+            "precision": 0.0,
+            "recall": null,
+            "ndcg": 0.6131471927654584,
+            "best_positive": null,
+            "best_negative": 0.8917782306671143,
+            "available": 0,
+            "represented": 0,
+            "above_cut": 0,
+            "shown": 0
+          }
+        ],
+        "useful_slots": [
+          15,
+          14,
+          14,
+          3,
+          3
+        ],
+        "order_precision": 0.4666666666666667
+      },
+      "H9": {
+        "profiles": [
+          {
+            "top": [
+              25,
+              23,
+              26,
+              44,
+              30
+            ],
+            "grades": [
+              2,
+              2,
+              1,
+              1,
+              3
+            ],
+            "n": 12,
+            "precision": 0.6,
+            "recall": 0.25,
+            "ndcg": 0.5551032580919809,
+            "best_positive": 0.9417591094970703,
+            "best_negative": 0.9098094701766968,
+            "available": 6,
+            "represented": 6,
+            "above_cut": 4,
+            "shown": 2
+          },
+          {
+            "top": [
+              38,
+              29,
+              30,
+              7,
+              9
+            ],
+            "grades": [
+              2,
+              1,
+              1,
+              2,
+              1
+            ],
+            "n": 11,
+            "precision": 0.4,
+            "recall": 0.18181818181818182,
+            "ndcg": 0.4522881713571311,
+            "best_positive": 0.9001651406288147,
+            "best_negative": 0.8949032425880432,
+            "available": 6,
+            "represented": 6,
+            "above_cut": 1,
+            "shown": 1
+          },
+          {
+            "top": [
+              14,
+              30,
+              3,
+              2,
+              9
+            ],
+            "grades": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "n": 5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "ndcg": 0.0,
+            "best_positive": 0.8825527429580688,
+            "best_negative": 0.8925436735153198,
+            "available": 4,
+            "represented": 4,
+            "above_cut": 0,
+            "shown": 0
+          },
+          {
+            "top": [
+              25,
+              29,
+              36,
+              30,
+              2
+            ],
+            "grades": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "n": 0,
+            "precision": 0.0,
+            "recall": null,
+            "ndcg": null,
+            "best_positive": null,
+            "best_negative": 0.9201261401176453,
+            "available": 0,
+            "represented": 0,
+            "above_cut": 0,
+            "shown": 0
+          },
+          {
+            "top": [
+              47,
+              29,
+              33,
+              14,
+              40
+            ],
+            "grades": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "n": 0,
+            "precision": 0.0,
+            "recall": null,
+            "ndcg": 0.19519002499605084,
+            "best_positive": null,
+            "best_negative": 0.9013864994049072,
+            "available": 0,
+            "represented": 0,
+            "above_cut": 0,
+            "shown": 0
+          },
+          {
+            "top": [
+              32,
+              25,
+              45,
+              27,
+              3
+            ],
+            "grades": [
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "n": 0,
+            "precision": 0.0,
+            "recall": null,
+            "ndcg": 0.8772153153380493,
+            "best_positive": null,
+            "best_negative": 0.9110502600669861,
+            "available": 0,
+            "represented": 0,
+            "above_cut": 0,
+            "shown": 0
+          }
+        ],
+        "useful_slots": [
+          15,
+          14,
+          14,
+          5,
+          3
+        ],
+        "order_precision": 0.3333333333333333
+      }
+    }
+  },
+  "newer": {
+    "historic": {
+      "subjects": {
+        "profiles": [
+          {
+            "top": [
+              43,
+              13,
+              51,
+              7,
+              19
+            ],
+            "grades": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "n": 3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "ndcg": 0.03841786950405419,
+            "best_positive": 0.8737871050834656,
+            "best_negative": 0.8964202404022217,
+            "available": 3,
+            "represented": 3,
+            "above_cut": 0,
+            "shown": 0
+          },
+          {
+            "top": [
+              31,
+              51,
+              1,
+              44,
+              13
+            ],
+            "grades": [
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            "n": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "ndcg": 0.3031246624382913,
+            "best_positive": 0.8521991968154907,
+            "best_negative": 0.8675843477249146,
+            "available": 1,
+            "represented": 1,
+            "above_cut": 0,
+            "shown": 0
+          },
+          {
+            "top": [
+              39,
+              19,
+              51,
+              49,
+              1
+            ],
+            "grades": [
+              3,
+              0,
+              0,
+              2,
+              2
+            ],
+            "n": 13,
+            "precision": 0.6,
+            "recall": 0.23076923076923078,
+            "ndcg": 0.49511239417124187,
+            "best_positive": 0.8895770311355591,
+            "best_negative": 0.8893124461174011,
+            "available": 10,
+            "represented": 9,
+            "above_cut": 1,
+            "shown": 1
+          },
+          {
+            "top": [
+              29,
+              19,
+              49,
+              16,
+              14
+            ],
+            "grades": [
+              2,
+              2,
+              3,
+              2,
+              2
+            ],
+            "n": 11,
+            "precision": 1.0,
+            "recall": 0.45454545454545453,
+            "ndcg": 0.7056613541155211,
+            "best_positive": 0.8884757161140442,
+            "best_negative": 0.864283561706543,
+            "available": 9,
+            "represented": 9,
+            "above_cut": 1,
+            "shown": 1
+          },
+          {
+            "top": [
+              19,
+              29,
+              27,
+              7,
+              8
+            ],
+            "grades": [
+              2,
+              3,
+              3,
+              0,
+              3
+            ],
+            "n": 13,
+            "precision": 0.8,
+            "recall": 0.3076923076923077,
+            "ndcg": 0.66012581857237,
+            "best_positive": 0.8843134641647339,
+            "best_negative": 0.8726831674575806,
+            "available": 10,
+            "represented": 10,
+            "above_cut": 2,
+            "shown": 2
+          },
+          {
+            "top": [
+              18,
+              3,
+              15,
+              31,
+              7
+            ],
+            "grades": [
+              3,
+              1,
+              2,
+              3,
+              2
+            ],
+            "n": 16,
+            "precision": 0.8,
+            "recall": 0.25,
+            "ndcg": 0.644705955856605,
+            "best_positive": 0.8993210792541504,
+            "best_negative": 0.8945295810699463,
+            "available": 14,
+            "represented": 4,
+            "above_cut": 3,
+            "shown": 3
+          },
+          {
+            "top": [
+              15,
+              22,
+              1,
+              3,
+              23
+            ],
+            "grades": [
+              2,
+              1,
+              0,
+              2,
+              3
+            ],
+            "n": 10,
+            "precision": 0.6,
+            "recall": 0.3,
+            "ndcg": 0.4965112388045133,
+            "best_positive": 0.8884372115135193,
+            "best_negative": 0.8577443361282349,
+            "available": 8,
+            "represented": 3,
+            "above_cut": 1,
+            "shown": 1
+          },
+          {
+            "top": [
+              22,
+              43,
+              19,
+              49,
+              17
+            ],
+            "grades": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "n": 2,
+            "precision": 0.2,
+            "recall": 0.5,
+            "ndcg": 0.7125794632086188,
+            "best_positive": 0.889246940612793,
+            "best_negative": 0.8786018490791321,
+            "available": 1,
+            "represented": 1,
+            "above_cut": 1,
+            "shown": 1
+          },
+          {
+            "top": [
+              2,
+              27,
+              49,
+              13,
+              52
+            ],
+            "grades": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "n": 0,
+            "precision": 0.0,
+            "recall": null,
+            "ndcg": null,
+            "best_positive": null,
+            "best_negative": 0.8759799003601074,
+            "available": 0,
+            "represented": 0,
+            "above_cut": 0,
+            "shown": 0
+          },
+          {
+            "top": [
+              35,
+              25,
+              34,
+              30,
+              0
+            ],
+            "grades": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "n": 0,
+            "precision": 0.0,
+            "recall": null,
+            "ndcg": null,
+            "best_positive": null,
+            "best_negative": 0.8621364831924438,
+            "available": 0,
+            "represented": 0,
+            "above_cut": 0,
+            "shown": 0
+          },
+          {
+            "top": [
+              23,
+              49,
+              27,
+              13,
+              34
+            ],
+            "grades": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "n": 0,
+            "precision": 0.0,
+            "recall": null,
+            "ndcg": null,
+            "best_positive": null,
+            "best_negative": 0.8645914793014526,
+            "available": 0,
+            "represented": 0,
+            "above_cut": 0,
+            "shown": 0
+          }
+        ],
+        "useful_slots": [
+          25,
+          25,
+          22,
+          8,
+          8
+        ],
+        "order_precision": 0.76
+      },
+      "H9": {
+        "profiles": [
+          {
+            "top": [
+              36,
+              42,
+              44,
+              4,
+              43
+            ],
+            "grades": [
+              3,
+              0,
+              0,
+              2,
+              0
+            ],
+            "n": 3,
+            "precision": 0.4,
+            "recall": 0.6666666666666666,
+            "ndcg": 0.7396783223424215,
+            "best_positive": 0.8906880617141724,
+            "best_negative": 0.8805994391441345,
+            "available": 3,
+            "represented": 3,
+            "above_cut": 0,
+            "shown": 0
+          },
+          {
+            "top": [
+              40,
+              1,
+              12,
+              58,
+              51
+            ],
+            "grades": [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "n": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "ndcg": 0.12750024571574825,
+            "best_positive": 0.8774770498275757,
+            "best_negative": 0.8882598280906677,
+            "available": 1,
+            "represented": 1,
+            "above_cut": 0,
+            "shown": 0
+          },
+          {
+            "top": [
+              39,
+              50,
+              19,
+              4,
+              36
+            ],
+            "grades": [
+              3,
+              0,
+              0,
+              3,
+              2
+            ],
+            "n": 13,
+            "precision": 0.6,
+            "recall": 0.23076923076923078,
+            "ndcg": 0.5853451641247318,
+            "best_positive": 0.9015480279922485,
+            "best_negative": 0.9002271294593811,
+            "available": 10,
+            "represented": 9,
+            "above_cut": 1,
+            "shown": 1
+          },
+          {
+            "top": [
+              49,
+              44,
+              48,
+              14,
+              58
+            ],
+            "grades": [
+              3,
+              0,
+              2,
+              2,
+              1
+            ],
+            "n": 11,
+            "precision": 0.6,
+            "recall": 0.2727272727272727,
+            "ndcg": 0.6622954424771269,
+            "best_positive": 0.8910551071166992,
+            "best_negative": 0.8891488909721375,
+            "available": 9,
+            "represented": 9,
+            "above_cut": 0,
+            "shown": 0
+          },
+          {
+            "top": [
+              50,
+              49,
+              48,
+              8,
+              19
+            ],
+            "grades": [
+              1,
+              3,
+              3,
+              3,
+              2
+            ],
+            "n": 13,
+            "precision": 0.8,
+            "recall": 0.3076923076923077,
+            "ndcg": 0.6343169226155623,
+            "best_positive": 0.8870645761489868,
+            "best_negative": 0.894474446773529,
+            "available": 10,
+            "represented": 10,
+            "above_cut": 0,
+            "shown": 0
+          },
+          {
+            "top": [
+              24,
+              31,
+              54,
+              45,
+              18
+            ],
+            "grades": [
+              2,
+              3,
+              3,
+              2,
+              3
+            ],
+            "n": 16,
+            "precision": 1.0,
+            "recall": 0.3125,
+            "ndcg": 0.72272653993353,
+            "best_positive": 0.8957012891769409,
+            "best_negative": 0.8736602067947388,
+            "available": 14,
+            "represented": 13,
+            "above_cut": 2,
+            "shown": 2
+          },
+          {
+            "top": [
+              42,
+              22,
+              58,
+              15,
+              12
+            ],
+            "grades": [
+              1,
+              1,
+              1,
+              2,
+              2
+            ],
+            "n": 10,
+            "precision": 0.4,
+            "recall": 0.2,
+            "ndcg": 0.29822949501224943,
+            "best_positive": 0.8763450384140015,
+            "best_negative": 0.8864663243293762,
+            "available": 8,
+            "represented": 7,
+            "above_cut": 0,
+            "shown": 0
+          },
+          {
+            "top": [
+              12,
+              58,
+              42,
+              22,
+              17
+            ],
+            "grades": [
+              0,
+              0,
+              0,
+              3,
+              0
+            ],
+            "n": 2,
+            "precision": 0.2,
+            "recall": 0.5,
+            "ndcg": 0.30689127056847393,
+            "best_positive": 0.889474093914032,
+            "best_negative": 0.9002084732055664,
+            "available": 1,
+            "represented": 1,
+            "above_cut": 0,
+            "shown": 0
+          },
+          {
+            "top": [
+              36,
+              50,
+              26,
+              34,
+              27
+            ],
+            "grades": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "n": 0,
+            "precision": 0.0,
+            "recall": null,
+            "ndcg": null,
+            "best_positive": null,
+            "best_negative": 0.8916573524475098,
+            "available": 0,
+            "represented": 0,
+            "above_cut": 0,
+            "shown": 0
+          },
+          {
+            "top": [
+              25,
+              30,
+              34,
+              35,
+              16
+            ],
+            "grades": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "n": 0,
+            "precision": 0.0,
+            "recall": null,
+            "ndcg": null,
+            "best_positive": null,
+            "best_negative": 0.8788268566131592,
+            "available": 0,
+            "represented": 0,
+            "above_cut": 0,
+            "shown": 0
+          },
+          {
+            "top": [
+              58,
+              26,
+              36,
+              34,
+              42
+            ],
+            "grades": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "n": 0,
+            "precision": 0.0,
+            "recall": null,
+            "ndcg": null,
+            "best_positive": null,
+            "best_negative": 0.8885174989700317,
+            "available": 0,
+            "represented": 0,
+            "above_cut": 0,
+            "shown": 0
+          }
+        ],
+        "useful_slots": [
+          25,
+          25,
+          25,
+          3,
+          3
+        ],
+        "order_precision": 0.68
+      }
+    },
+    "fresh": {
+      "subjects": {
+        "profiles": [
+          {
+            "top": [
+              43,
+              15,
+              3,
+              7,
+              1
+            ],
+            "grades": [
+              1,
+              2,
+              0,
+              2,
+              1
+            ],
+            "n": 14,
+            "precision": 0.4,
+            "recall": 0.14285714285714285,
+            "ndcg": 0.35590015110039297,
+            "best_positive": 0.8773925304412842,
+            "best_negative": 0.8778874278068542,
+            "available": 9,
+            "represented": 4,
+            "above_cut": 0,
+            "shown": 0
+          },
+          {
+            "top": [
+              40,
+              51,
+              13,
+              38,
+              34
+            ],
+            "grades": [
+              2,
+              3,
+              3,
+              3,
+              2
+            ],
+            "n": 10,
+            "precision": 1.0,
+            "recall": 0.5,
+            "ndcg": 0.7904859963654834,
+            "best_positive": 0.8796541690826416,
+            "best_negative": 0.8583831787109375,
+            "available": 8,
+            "represented": 8,
+            "above_cut": 1,
+            "shown": 1
+          },
+          {
+            "top": [
+              19,
+              1,
+              51,
+              8,
+              49
+            ],
+            "grades": [
+              1,
+              0,
+              0,
+              2,
+              3
+            ],
+            "n": 11,
+            "precision": 0.4,
+            "recall": 0.18181818181818182,
+            "ndcg": 0.2618924691804278,
+            "best_positive": 0.8590319156646729,
+            "best_negative": 0.8664088249206543,
+            "available": 8,
+            "represented": 8,
+            "above_cut": 0,
+            "shown": 0
+          },
+          {
+            "top": [
+              49,
+              29,
+              19,
+              56,
+              23
+            ],
+            "grades": [
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            "n": 0,
+            "precision": 0.0,
+            "recall": null,
+            "ndcg": 0.3156484524795145,
+            "best_positive": null,
+            "best_negative": 0.869389533996582,
+            "available": 0,
+            "represented": 0,
+            "above_cut": 0,
+            "shown": 0
+          },
+          {
+            "top": [
+              3,
+              44,
+              15,
+              31,
+              18
+            ],
+            "grades": [
+              0,
+              0,
+              1,
+              1,
+              1
+            ],
+            "n": 0,
+            "precision": 0.0,
+            "recall": null,
+            "ndcg": 0.4468535299918563,
+            "best_positive": null,
+            "best_negative": 0.8692690134048462,
+            "available": 0,
+            "represented": 0,
+            "above_cut": 0,
+            "shown": 0
+          },
+          {
+            "top": [
+              2,
+              13,
+              43,
+              34,
+              1
+            ],
+            "grades": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "n": 0,
+            "precision": 0.0,
+            "recall": null,
+            "ndcg": null,
+            "best_positive": null,
+            "best_negative": 0.8614038228988647,
+            "available": 0,
+            "represented": 0,
+            "above_cut": 0,
+            "shown": 0
+          }
+        ],
+        "useful_slots": [
+          15,
+          15,
+          14,
+          1,
+          1
+        ],
+        "order_precision": 0.6
+      },
+      "H9": {
+        "profiles": [
+          {
+            "top": [
+              24,
+              18,
+              47,
+              12,
+              15
+            ],
+            "grades": [
+              2,
+              2,
+              2,
+              1,
+              2
+            ],
+            "n": 14,
+            "precision": 0.8,
+            "recall": 0.2857142857142857,
+            "ndcg": 0.6215484386969327,
+            "best_positive": 0.9217981100082397,
+            "best_negative": 0.9059334397315979,
+            "available": 9,
+            "represented": 8,
+            "above_cut": 4,
+            "shown": 4
+          },
+          {
+            "top": [
+              51,
+              40,
+              38,
+              13,
+              19
+            ],
+            "grades": [
+              3,
+              2,
+              3,
+              3,
+              0
+            ],
+            "n": 10,
+            "precision": 0.8,
+            "recall": 0.4,
+            "ndcg": 0.8070230709713845,
+            "best_positive": 0.9132643938064575,
+            "best_negative": 0.8945890069007874,
+            "available": 8,
+            "represented": 8,
+            "above_cut": 4,
+            "shown": 4
+          },
+          {
+            "top": [
+              48,
+              50,
+              25,
+              49,
+              58
+            ],
+            "grades": [
+              3,
+              1,
+              0,
+              3,
+              0
+            ],
+            "n": 11,
+            "precision": 0.4,
+            "recall": 0.18181818181818182,
+            "ndcg": 0.557604008449735,
+            "best_positive": 0.893954873085022,
+            "best_negative": 0.8931917548179626,
+            "available": 8,
+            "represented": 8,
+            "above_cut": 1,
+            "shown": 1
+          },
+          {
+            "top": [
+              49,
+              48,
+              5,
+              16,
+              44
+            ],
+            "grades": [
+              0,
+              1,
+              1,
+              0,
+              0
+            ],
+            "n": 0,
+            "precision": 0.0,
+            "recall": null,
+            "ndcg": 0.38356636737133565,
+            "best_positive": null,
+            "best_negative": 0.8998862504959106,
+            "available": 0,
+            "represented": 0,
+            "above_cut": 0,
+            "shown": 0
+          },
+          {
+            "top": [
+              31,
+              44,
+              47,
+              15,
+              28
+            ],
+            "grades": [
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "n": 0,
+            "precision": 0.0,
+            "recall": null,
+            "ndcg": 0.48522855511632257,
+            "best_positive": null,
+            "best_negative": 0.916461706161499,
+            "available": 0,
+            "represented": 0,
+            "above_cut": 0,
+            "shown": 0
+          },
+          {
+            "top": [
+              58,
+              13,
+              36,
+              39,
+              1
+            ],
+            "grades": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "n": 0,
+            "precision": 0.0,
+            "recall": null,
+            "ndcg": null,
+            "best_positive": null,
+            "best_negative": 0.8888808488845825,
+            "available": 0,
+            "represented": 0,
+            "above_cut": 0,
+            "shown": 0
+          }
+        ],
+        "useful_slots": [
+          15,
+          15,
+          15,
+          9,
+          9
+        ],
+        "order_precision": 0.6666666666666667
+      }
+    }
+  }
+}
