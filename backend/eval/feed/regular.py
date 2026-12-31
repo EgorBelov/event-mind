@@ -52,7 +52,8 @@ def summarize(runs: list[list[int]], labels: list[int], excluded: set[int]) -> R
     }
 
 
-async def evaluate(events: list[Event], encoder: Local, refs: list[Row], warm: bool) -> Row:
+async def evaluate(events: list[Event], encoder: Local, refs: list[Row], warm: bool,
+                   *, reset_vector: bool = False) -> Row:
     rows = []
     times = []
     clock = FixedClock(NOW)
@@ -77,6 +78,8 @@ async def evaluate(events: list[Event], encoder: Local, refs: list[Row], warm: b
                 feedback = RecordInteraction(world.uow, world.cache, clock, weights)
                 for i, action in zip(history, ("save", "like", "dislike"), strict=True):
                     await feedback.execute(USER_ID, i + 1, action)
+                if reset_vector:
+                    world.user.embedding = profile.embedding
             feed = GetRecommendations(
                 world.uow, world, Repeatable(seed), world.cache, clock, RecommenderConfig(), weights
             )
