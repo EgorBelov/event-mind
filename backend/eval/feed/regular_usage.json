@@ -1,0 +1,1432 @@
+[
+ {
+  "id": "judge/0/0",
+  "sig": "83d3709b172f7f1b99e356b2dd50159d082af2716c25a18739cfd321e35132be",
+  "tokens": [
+   1063,
+   67
+  ],
+  "seconds": 1.231,
+  "micro": 2662
+ },
+ {
+  "id": "judge/0/1",
+  "sig": "0079c6f450fb1f18992803a333bdb4ec706c866502a1a65f02d345ce8ab78ac5",
+  "tokens": [
+   1062,
+   67
+  ],
+  "seconds": 0.784,
+  "micro": 2660
+ },
+ {
+  "id": "judge/0/2",
+  "sig": "ac662829c8ed8f6ae23bd820cee41fdade02dcd734505ad3b7dbe72e731c054a",
+  "tokens": [
+   594,
+   37
+  ],
+  "seconds": 0.692,
+  "micro": 1484
+ },
+ {
+  "id": "judge/1/0",
+  "sig": "979954d30e4e49d7e1a0db148b08690dd07f2f9b2d30a755971b20fa92e5e1c8",
+  "tokens": [
+   1006,
+   67
+  ],
+  "seconds": 1.265,
+  "micro": 2548
+ },
+ {
+  "id": "judge/1/1",
+  "sig": "b5fb76d425b75869c65e7703a389ff8cdcaef08705af82f3c9100d3fdb6bb30e",
+  "tokens": [
+   1005,
+   67
+  ],
+  "seconds": 0.92,
+  "micro": 2546
+ },
+ {
+  "id": "judge/1/2",
+  "sig": "071a8bf7962778fcc00781aa386531df8971455911f76e5a2dc5f446ba5e6bd4",
+  "tokens": [
+   500,
+   34
+  ],
+  "seconds": 0.637,
+  "micro": 1272
+ },
+ {
+  "id": "judge/10/0",
+  "sig": "6c4f2ad825fb0eb0473fae093d620ee7d71092d0c36374dd562fca3a7e244246",
+  "tokens": [
+   1248,
+   67
+  ],
+  "seconds": 1.015,
+  "micro": 3032
+ },
+ {
+  "id": "judge/10/1",
+  "sig": "5155a4bdef138f69040ce95c356bce2664f07f165a1c68cbf988ca3b5a96f33c",
+  "tokens": [
+   1247,
+   67
+  ],
+  "seconds": 0.72,
+  "micro": 3030
+ },
+ {
+  "id": "judge/10/2",
+  "sig": "e1a91aa0760cd8f4ade3249a86e52e053d9234b8da1771b94b48c5c27aa229c1",
+  "tokens": [
+   790,
+   37
+  ],
+  "seconds": 0.759,
+  "micro": 1876
+ },
+ {
+  "id": "judge/11/0",
+  "sig": "e98fc6ac0774d56ded3fb8dd4fcaf59b44116c3c8d6f8dbccebf957d22476f4b",
+  "tokens": [
+   1041,
+   67
+  ],
+  "seconds": 0.893,
+  "micro": 2618
+ },
+ {
+  "id": "judge/11/1",
+  "sig": "64c9c796432bccb8e9f9cc35bc657beeee253a7b2f3bfde4e753403234891403",
+  "tokens": [
+   1040,
+   67
+  ],
+  "seconds": 0.962,
+  "micro": 2616
+ },
+ {
+  "id": "judge/11/2",
+  "sig": "60bafa1dee8833e965a0206f7e77ad6ae9c78cc6e6a85ce08b480c20b8e9972d",
+  "tokens": [
+   734,
+   46
+  ],
+  "seconds": 0.701,
+  "micro": 1836
+ },
+ {
+  "id": "judge/12/0",
+  "sig": "9c37974fcb22fd4ee2144d27f3a14211e3285d74442cb5db1cf2527554c79d27",
+  "tokens": [
+   1033,
+   67
+  ],
+  "seconds": 0.993,
+  "micro": 2602
+ },
+ {
+  "id": "judge/12/1",
+  "sig": "ffe6b5b97c4b34ac1ac2b144fac094ad152dd4092da6363a3b08d6d3ed5fc301",
+  "tokens": [
+   1032,
+   67
+  ],
+  "seconds": 0.697,
+  "micro": 2600
+ },
+ {
+  "id": "judge/12/2",
+  "sig": "ff65b074864de16f7f36b425d0cf12684d90e76b62db19929004ce0286528436",
+  "tokens": [
+   723,
+   46
+  ],
+  "seconds": 0.79,
+  "micro": 1814
+ },
+ {
+  "id": "judge/13/0",
+  "sig": "6fa6a73d72547b138bb573da141c780827e5282e44925782d9f86792f835e448",
+  "tokens": [
+   1132,
+   67
+  ],
+  "seconds": 0.954,
+  "micro": 2800
+ },
+ {
+  "id": "judge/13/1",
+  "sig": "a337e642e1f46249a778a0ef92ac4cff604659314b97186aefbfe8e1a9d155ae",
+  "tokens": [
+   1131,
+   67
+  ],
+  "seconds": 0.825,
+  "micro": 2798
+ },
+ {
+  "id": "judge/13/2",
+  "sig": "32671f310c2aa9534040093b725e3bfd0732c34a66d87efbef5b0bbcf3ed5e7e",
+  "tokens": [
+   733,
+   40
+  ],
+  "seconds": 0.899,
+  "micro": 1786
+ },
+ {
+  "id": "judge/14/0",
+  "sig": "d5ab9b69b0b12147fe4a25a00f83b1f94f0ea0fd4a6ed43f6d9febd3f16a6b70",
+  "tokens": [
+   1243,
+   67
+  ],
+  "seconds": 1.125,
+  "micro": 3022
+ },
+ {
+  "id": "judge/14/1",
+  "sig": "faee57f30d37465aa6a2c9296dcd98970b18adb96ff90bb63fb2132131260942",
+  "tokens": [
+   1242,
+   67
+  ],
+  "seconds": 0.799,
+  "micro": 3020
+ },
+ {
+  "id": "judge/14/2",
+  "sig": "4e288d6b4b5d9f0a2bd581929eb33a39d3875ed25b56f9245d2140ca6778791d",
+  "tokens": [
+   735,
+   34
+  ],
+  "seconds": 0.591,
+  "micro": 1742
+ },
+ {
+  "id": "judge/15/0",
+  "sig": "17bdce33a4e675a901aa29437326b53d952740ab8568bf326dfb5749c848ef78",
+  "tokens": [
+   1101,
+   67
+  ],
+  "seconds": 0.926,
+  "micro": 2738
+ },
+ {
+  "id": "judge/15/1",
+  "sig": "71c5b892612d1c51fe0deab7e3c1fcae50d064efd9a1b53cd9febea144ced1d7",
+  "tokens": [
+   1100,
+   67
+  ],
+  "seconds": 0.921,
+  "micro": 2736
+ },
+ {
+  "id": "judge/15/2",
+  "sig": "5a0a4b9aa8a53d06ea2aea6e1f2b2d91d9f56dbc9127524bdf4809e22b365b41",
+  "tokens": [
+   593,
+   34
+  ],
+  "seconds": 0.691,
+  "micro": 1458
+ },
+ {
+  "id": "judge/16/0",
+  "sig": "b969e71302ef6834331dc6533674ee83c3f14feb8d88e61e93f8ff6c9731986b",
+  "tokens": [
+   1068,
+   67
+  ],
+  "seconds": 1.023,
+  "micro": 2672
+ },
+ {
+  "id": "judge/16/1",
+  "sig": "dbb9938b2db6b8fea306e4e88e9ec77fb7a6ccf1e916251ab40c5144366dafd5",
+  "tokens": [
+   1067,
+   67
+  ],
+  "seconds": 0.897,
+  "micro": 2670
+ },
+ {
+  "id": "judge/16/2",
+  "sig": "5f3bd3aad4250c872f7c9921582ef70e43dc0b075670c018ed571dd42da7cd56",
+  "tokens": [
+   749,
+   46
+  ],
+  "seconds": 0.647,
+  "micro": 1866
+ },
+ {
+  "id": "judge/17/0",
+  "sig": "afc31efd6dc3a970d497973f9e534bea11e42b974e12f755a3265b10f361848a",
+  "tokens": [
+   1102,
+   67
+  ],
+  "seconds": 1.068,
+  "micro": 2740
+ },
+ {
+  "id": "judge/17/1",
+  "sig": "9badada284f4227a82a334519927932c2572c63ae0a7c865663c9322614c3b22",
+  "tokens": [
+   1101,
+   67
+  ],
+  "seconds": 0.84,
+  "micro": 2738
+ },
+ {
+  "id": "judge/17/2",
+  "sig": "3b1b8de62ea012a3f413f651248b42d2abba3a18fb12e747d1493f7afee15c5a",
+  "tokens": [
+   644,
+   37
+  ],
+  "seconds": 0.593,
+  "micro": 1584
+ },
+ {
+  "id": "judge/18/0",
+  "sig": "01a08ca499e6fb1806a9bc3bc639accdcd5e5611b62226b94ec13ffc35f96efb",
+  "tokens": [
+   1113,
+   67
+  ],
+  "seconds": 0.988,
+  "micro": 2762
+ },
+ {
+  "id": "judge/18/1",
+  "sig": "06c1c49abe84eb8873c40aa863094fef68d94b45bcf2ba60e4e0c9fad8bde726",
+  "tokens": [
+   1112,
+   67
+  ],
+  "seconds": 0.826,
+  "micro": 2760
+ },
+ {
+  "id": "judge/18/2",
+  "sig": "067e95ad1d0e8655942bfba2592dd29c803a2f93d7913dc83860d16098fbf758",
+  "tokens": [
+   707,
+   40
+  ],
+  "seconds": 0.829,
+  "micro": 1734
+ },
+ {
+  "id": "judge/19/0",
+  "sig": "f20a589f52e1b070975e4d3f11d04699811496d8e2db2408082c358185282329",
+  "tokens": [
+   1076,
+   67
+  ],
+  "seconds": 0.796,
+  "micro": 2688
+ },
+ {
+  "id": "judge/19/1",
+  "sig": "727620d8cd2595ff914d2db248495b27450d124b7f976bafc45d8cab4d6ed2fb",
+  "tokens": [
+   1075,
+   67
+  ],
+  "seconds": 0.793,
+  "micro": 2686
+ },
+ {
+  "id": "judge/19/2",
+  "sig": "10f7c88864827c1a2a62cb2628f96a7b2ef33b9fddafae293cf7b7a29b6619ab",
+  "tokens": [
+   570,
+   34
+  ],
+  "seconds": 0.735,
+  "micro": 1412
+ },
+ {
+  "id": "judge/2/0",
+  "sig": "84982e27104cbbcd56320464cdd9c80e3ae5dd02338aed447830821c384248bd",
+  "tokens": [
+   1210,
+   67
+  ],
+  "seconds": 1.164,
+  "micro": 2956
+ },
+ {
+  "id": "judge/2/1",
+  "sig": "e5c89b8d1b645bef0cd60ca92683a776b4e1113e6d578daddac222b77d467411",
+  "tokens": [
+   1209,
+   67
+  ],
+  "seconds": 0.824,
+  "micro": 2954
+ },
+ {
+  "id": "judge/2/2",
+  "sig": "ff4ec039dc738ba7f5a70cff50c5954b6a7c421b68ddd82d5814a84fe75192c3",
+  "tokens": [
+   901,
+   46
+  ],
+  "seconds": 0.838,
+  "micro": 2170
+ },
+ {
+  "id": "judge/20/0",
+  "sig": "91eb3335921707ef0213b43e563279c375fea501713b0071dd8f4f4438b11301",
+  "tokens": [
+   1051,
+   67
+  ],
+  "seconds": 0.733,
+  "micro": 2638
+ },
+ {
+  "id": "judge/20/1",
+  "sig": "27cecc783481169e4d19b185db4a0131bf1c9ab2cc0be0142de064cb9ba3e30c",
+  "tokens": [
+   1050,
+   67
+  ],
+  "seconds": 0.987,
+  "micro": 2636
+ },
+ {
+  "id": "judge/20/2",
+  "sig": "7238f8f864d96246c0874d1b9a10d84298aaed5fc593926fbfa175cd1283afe1",
+  "tokens": [
+   581,
+   37
+  ],
+  "seconds": 0.76,
+  "micro": 1458
+ },
+ {
+  "id": "judge/21/0",
+  "sig": "8d33d4f3feb0ac7cf8f0205457e50fd4c1100e2a018dcc7e776f6be4f43401cb",
+  "tokens": [
+   1085,
+   67
+  ],
+  "seconds": 0.762,
+  "micro": 2706
+ },
+ {
+  "id": "judge/21/1",
+  "sig": "49335e1dcba70f78194ef709f247a6e208db9c00f752aa0e9dc1c40f6a3877b2",
+  "tokens": [
+   1084,
+   67
+  ],
+  "seconds": 0.662,
+  "micro": 2704
+ },
+ {
+  "id": "judge/21/2",
+  "sig": "2b6765449de5a0cc539dc7bac842f37ecd915e441369a2f955d2aa4f5c74d8d2",
+  "tokens": [
+   633,
+   37
+  ],
+  "seconds": 0.618,
+  "micro": 1562
+ },
+ {
+  "id": "judge/22/0",
+  "sig": "258e9e1d81497906884f3c9679926470a54e7cfa2480c1f96ccd2f804ac812a4",
+  "tokens": [
+   1088,
+   67
+  ],
+  "seconds": 0.936,
+  "micro": 2712
+ },
+ {
+  "id": "judge/22/1",
+  "sig": "fc9086182740fd3a27d8e529afee861fd01627aa6eaf1600adc36110f49d3562",
+  "tokens": [
+   1087,
+   67
+  ],
+  "seconds": 0.831,
+  "micro": 2710
+ },
+ {
+  "id": "judge/22/2",
+  "sig": "292731293a0f295166ec56828022a7362233b5eb9d545c20ba1f8713f82806d9",
+  "tokens": [
+   670,
+   40
+  ],
+  "seconds": 0.662,
+  "micro": 1660
+ },
+ {
+  "id": "judge/23/0",
+  "sig": "099dd2167d9ea06fb5144cdba86dd29c1e5b24424f0ee1685bf239c567106241",
+  "tokens": [
+   1258,
+   67
+  ],
+  "seconds": 0.788,
+  "micro": 3052
+ },
+ {
+  "id": "judge/23/1",
+  "sig": "69319bf99ff326e0425611b9ba97626114a5bde5682c690952a2c0337836cb55",
+  "tokens": [
+   1257,
+   67
+  ],
+  "seconds": 0.744,
+  "micro": 3050
+ },
+ {
+  "id": "judge/23/2",
+  "sig": "14996d92b95c31ec7d844deeb8379cfdcd449e014f637b3b88d3f5d46727a47e",
+  "tokens": [
+   745,
+   34
+  ],
+  "seconds": 0.707,
+  "micro": 1762
+ },
+ {
+  "id": "judge/24/0",
+  "sig": "4dcbd29093a494bf7555c9a98312e5ea6d3c62150d19d679669c225185e08bd3",
+  "tokens": [
+   1236,
+   67
+  ],
+  "seconds": 0.774,
+  "micro": 3008
+ },
+ {
+  "id": "judge/24/1",
+  "sig": "bc40f9a76228e0452180c5d8904b02ce92c4def5f664cd9a2062f2dddd095ec6",
+  "tokens": [
+   1235,
+   67
+  ],
+  "seconds": 1.137,
+  "micro": 3006
+ },
+ {
+  "id": "judge/24/2",
+  "sig": "36966f77c4cb22d92dde7559a0cdd1507a8eb6316f47eaede7badc60e3a4d2e2",
+  "tokens": [
+   726,
+   34
+  ],
+  "seconds": 0.615,
+  "micro": 1724
+ },
+ {
+  "id": "judge/25/0",
+  "sig": "e8e38c149da86f9cfe34ebf39c306d22e3fe28cb91592ca8f0c0fec35dc7736f",
+  "tokens": [
+   1238,
+   67
+  ],
+  "seconds": 0.737,
+  "micro": 3012
+ },
+ {
+  "id": "judge/25/1",
+  "sig": "9bb8cba91a8685b893d232b4fee07150dafcfebbd83301cf47d3818bb39f7937",
+  "tokens": [
+   1237,
+   67
+  ],
+  "seconds": 0.628,
+  "micro": 3010
+ },
+ {
+  "id": "judge/25/2",
+  "sig": "fe0ad923872804e20ebf7853459aa65ef068e550c4aa3e3ddb85c2b3debdc2c4",
+  "tokens": [
+   890,
+   43
+  ],
+  "seconds": 0.632,
+  "micro": 2124
+ },
+ {
+  "id": "judge/26/0",
+  "sig": "166411e73172d3663fadc942cea21269bfc59f149f68c0aef6554ad730c469a7",
+  "tokens": [
+   1179,
+   67
+  ],
+  "seconds": 0.849,
+  "micro": 2894
+ },
+ {
+  "id": "judge/26/1",
+  "sig": "5194e3be9db3e41d524fdaf9c8dc09db5d3aa0b159255c8045683b4a81a35504",
+  "tokens": [
+   1178,
+   67
+  ],
+  "seconds": 0.754,
+  "micro": 2892
+ },
+ {
+  "id": "judge/27/0",
+  "sig": "2033d3517df92e6909720cf32f78118e1118c207daddad3bc058ae1d723b9faa",
+  "tokens": [
+   1116,
+   67
+  ],
+  "seconds": 0.884,
+  "micro": 2768
+ },
+ {
+  "id": "judge/27/1",
+  "sig": "19da0380b00ad0b9c39fa0c0da5946cb5a7e082b609471d80e19b80dbd553192",
+  "tokens": [
+   1115,
+   67
+  ],
+  "seconds": 1.076,
+  "micro": 2766
+ },
+ {
+  "id": "judge/28/0",
+  "sig": "82d5388fed3210d08413e325c6d3b969da2d78e638415b9b463a97a9adacd66b",
+  "tokens": [
+   1093,
+   67
+  ],
+  "seconds": 0.936,
+  "micro": 2722
+ },
+ {
+  "id": "judge/28/1",
+  "sig": "63f8cd9f7c6df3d16e0c0c73e708cbcb8563ac0d8b59e9efd09cb85fa031eaf1",
+  "tokens": [
+   1092,
+   67
+  ],
+  "seconds": 0.742,
+  "micro": 2720
+ },
+ {
+  "id": "judge/28/2",
+  "sig": "135c07e9cc4907978e2a2db14876536414602a9c54725e5e576a205b5111797d",
+  "tokens": [
+   585,
+   34
+  ],
+  "seconds": 0.627,
+  "micro": 1442
+ },
+ {
+  "id": "judge/29/0",
+  "sig": "45ecd0979e22cab7cee4393d22d2fe691dff86f1f5689fdb2c4f976110a233e7",
+  "tokens": [
+   1226,
+   67
+  ],
+  "seconds": 1.054,
+  "micro": 2988
+ },
+ {
+  "id": "judge/29/1",
+  "sig": "a660ee875367bfd5111f453a0cf0f75562924df7fc480818e065afa4049c0cd0",
+  "tokens": [
+   1225,
+   67
+  ],
+  "seconds": 0.721,
+  "micro": 2986
+ },
+ {
+  "id": "judge/3/0",
+  "sig": "4f7556b96928a3a6dd12e74380efe72f22ba5f3aa41d2aa7f8548acd507a7529",
+  "tokens": [
+   1325,
+   67
+  ],
+  "seconds": 1.201,
+  "micro": 3186
+ },
+ {
+  "id": "judge/3/1",
+  "sig": "f135a09f136e95b279a56444eb0eafbaa169d701cb8bbf13206c55aaf661d30a",
+  "tokens": [
+   1324,
+   67
+  ],
+  "seconds": 0.802,
+  "micro": 3184
+ },
+ {
+  "id": "judge/3/2",
+  "sig": "fa8630ed66e67545256d2b8bf064678b3d3c1a754cca8072f87b558c5553469a",
+  "tokens": [
+   1002,
+   46
+  ],
+  "seconds": 0.834,
+  "micro": 2372
+ },
+ {
+  "id": "judge/30/0",
+  "sig": "9f195207746e60f1f0d2735d00f57b9c4d50ebbaa9a8add8cc66309ac20afede",
+  "tokens": [
+   1185,
+   67
+  ],
+  "seconds": 0.804,
+  "micro": 2906
+ },
+ {
+  "id": "judge/30/1",
+  "sig": "faee0bcc049220d01553f3b66db99b08811b395fabda53c5325bb6aada588194",
+  "tokens": [
+   1184,
+   67
+  ],
+  "seconds": 0.963,
+  "micro": 2904
+ },
+ {
+  "id": "judge/31/0",
+  "sig": "299498af4a783c9f9eeeee7515541c4201867b49e64211c8d58fe62c1793ca2c",
+  "tokens": [
+   1041,
+   67
+  ],
+  "seconds": 0.83,
+  "micro": 2618
+ },
+ {
+  "id": "judge/31/1",
+  "sig": "a164a4e32eef61b9406e57fa741b94b57150109268f442bbe6f3b27fcf226b11",
+  "tokens": [
+   1040,
+   67
+  ],
+  "seconds": 0.761,
+  "micro": 2616
+ },
+ {
+  "id": "judge/31/2",
+  "sig": "12d0abea3bbd410069e3566910348ba93cdc01e7e97e3d997c250b3128291e0a",
+  "tokens": [
+   591,
+   37
+  ],
+  "seconds": 0.983,
+  "micro": 1478
+ },
+ {
+  "id": "judge/32/0",
+  "sig": "c9fe2d8510547ae79a4f0fabb77f29f1ab506ddaa774387f7a47bb31ff5f2e14",
+  "tokens": [
+   1138,
+   67
+  ],
+  "seconds": 0.804,
+  "micro": 2812
+ },
+ {
+  "id": "judge/32/1",
+  "sig": "74bc16570aed00aea9cb6c774733eb8194e481e34f8f05e0d9d8fad705de60f0",
+  "tokens": [
+   1137,
+   67
+  ],
+  "seconds": 0.883,
+  "micro": 2810
+ },
+ {
+  "id": "judge/33/0",
+  "sig": "b192f454e95f681f8c31788f403247beffd0a17ef12324d8b0bc681c710212d3",
+  "tokens": [
+   1055,
+   67
+  ],
+  "seconds": 1.011,
+  "micro": 2646
+ },
+ {
+  "id": "judge/33/1",
+  "sig": "24eba51c12de2fb7611595a2ab577710ff576720c326fc927ce36745b524cb34",
+  "tokens": [
+   1054,
+   67
+  ],
+  "seconds": 0.675,
+  "micro": 2644
+ },
+ {
+  "id": "judge/33/2",
+  "sig": "754ee9349f312896184e3cb36c0d26c0d91d83b625352462a886c2847181fc01",
+  "tokens": [
+   545,
+   34
+  ],
+  "seconds": 0.831,
+  "micro": 1362
+ },
+ {
+  "id": "judge/34/0",
+  "sig": "4bb54a3ee0d0040f0218c38f49867dbfb8fa9ccf6106984bd63c14684a5db54e",
+  "tokens": [
+   1122,
+   67
+  ],
+  "seconds": 0.779,
+  "micro": 2780
+ },
+ {
+  "id": "judge/34/1",
+  "sig": "2ecdf620b15b5320f01f9c84981c0b26e497a7cf236ace84b1d33dde704898bf",
+  "tokens": [
+   1121,
+   67
+  ],
+  "seconds": 0.818,
+  "micro": 2778
+ },
+ {
+  "id": "judge/34/2",
+  "sig": "b994635f86ed5fbf91d671ddb01afe16ebef7fedfa4d84a8e6301f1fd4f14b92",
+  "tokens": [
+   627,
+   34
+  ],
+  "seconds": 0.91,
+  "micro": 1526
+ },
+ {
+  "id": "judge/35/0",
+  "sig": "1fe6aa15e9ed72b0029e7c889709869d7ab975e5911cb7da6d9d0656136584db",
+  "tokens": [
+   1172,
+   67
+  ],
+  "seconds": 0.849,
+  "micro": 2880
+ },
+ {
+  "id": "judge/35/1",
+  "sig": "0045965ba54f0d9cdece840eabd941952e8ca0f3736f6ac763c233807ef82c40",
+  "tokens": [
+   1171,
+   67
+  ],
+  "seconds": 0.835,
+  "micro": 2878
+ },
+ {
+  "id": "judge/35/2",
+  "sig": "9b834ce335185a5350a79d4c6c581e2a104ff8ed8ce9dac72bfa159fbaf090b0",
+  "tokens": [
+   670,
+   34
+  ],
+  "seconds": 0.607,
+  "micro": 1612
+ },
+ {
+  "id": "judge/36/0",
+  "sig": "1b0808a18184466c3addb7b270f6fbe6f014c19bac5563c2be72c4c880fdeb8d",
+  "tokens": [
+   1072,
+   67
+  ],
+  "seconds": 0.86,
+  "micro": 2680
+ },
+ {
+  "id": "judge/36/1",
+  "sig": "e0cc2361f9f813d607f24045b0ff62fbe221f30d2a2b2ca70c22fad43ffa391d",
+  "tokens": [
+   1071,
+   67
+  ],
+  "seconds": 0.874,
+  "micro": 2678
+ },
+ {
+  "id": "judge/36/2",
+  "sig": "fe168bdc4c0eb6caf754a724cc8995223ef42fa367854c3d9baa7e6282932267",
+  "tokens": [
+   754,
+   46
+  ],
+  "seconds": 1.111,
+  "micro": 1876
+ },
+ {
+  "id": "judge/37/0",
+  "sig": "f6fdfeda1844219e530b0a342358412a24e14936734c71bcef6a4d2e4068cd7c",
+  "tokens": [
+   1095,
+   67
+  ],
+  "seconds": 0.913,
+  "micro": 2726
+ },
+ {
+  "id": "judge/37/1",
+  "sig": "3eebcdbc5ee521f561451c702812307e07d888a1da01a2a289fbe4de18555493",
+  "tokens": [
+   1094,
+   67
+  ],
+  "seconds": 0.718,
+  "micro": 2724
+ },
+ {
+  "id": "judge/37/2",
+  "sig": "7890b79e6002b11b8563e3db62cb54f1e00e1a7e67e8310238ce563e71e4107d",
+  "tokens": [
+   589,
+   34
+  ],
+  "seconds": 0.651,
+  "micro": 1450
+ },
+ {
+  "id": "judge/38/0",
+  "sig": "da824fd62a31235135ef6773048d1b3c12b9eb1ef1a4504174b71e5048fb0702",
+  "tokens": [
+   1110,
+   67
+  ],
+  "seconds": 0.712,
+  "micro": 2756
+ },
+ {
+  "id": "judge/38/1",
+  "sig": "b92384eb41bdca8bc2665383fdd3d7cf654e8532f84c12967822c437f91110ca",
+  "tokens": [
+   1109,
+   67
+  ],
+  "seconds": 0.682,
+  "micro": 2754
+ },
+ {
+  "id": "judge/38/2",
+  "sig": "f87fdaf58706a93f9881641af3961514f44c6db71470a0d415c12c76aabcc1a9",
+  "tokens": [
+   644,
+   37
+  ],
+  "seconds": 0.679,
+  "micro": 1584
+ },
+ {
+  "id": "judge/39/0",
+  "sig": "78a3ce756f3091ec3ed6f54564e37a2f6d96a7199c13133082f08f795276af74",
+  "tokens": [
+   1232,
+   67
+  ],
+  "seconds": 0.898,
+  "micro": 3000
+ },
+ {
+  "id": "judge/39/1",
+  "sig": "08dfcaf2c2f298349b5e89a99f4dac4f697d66bfcca56f6567d04c4255a4f8cf",
+  "tokens": [
+   1231,
+   67
+  ],
+  "seconds": 0.74,
+  "micro": 2998
+ },
+ {
+  "id": "judge/39/2",
+  "sig": "e12478a45e45c8719789bac9bc934bb2bfebba005d632ca6d0af6508cf0522f6",
+  "tokens": [
+   900,
+   46
+  ],
+  "seconds": 0.827,
+  "micro": 2168
+ },
+ {
+  "id": "judge/4/0",
+  "sig": "e16868501f52354415dba7365ac1cdbbb380f54d75d99a4d9f6c67784adc358b",
+  "tokens": [
+   1184,
+   67
+  ],
+  "seconds": 1.176,
+  "micro": 2904
+ },
+ {
+  "id": "judge/4/1",
+  "sig": "d2c1eab37d642f5da175b4864c0cd6f3de31b70629d4adb3ed809d488a836ca2",
+  "tokens": [
+   1183,
+   67
+  ],
+  "seconds": 0.842,
+  "micro": 2902
+ },
+ {
+  "id": "judge/4/2",
+  "sig": "6f7a185fa63bb9fceef9bdcaed0af5a21094a2ff1d8125b79dc8fcd82bfb1cee",
+  "tokens": [
+   817,
+   43
+  ],
+  "seconds": 0.718,
+  "micro": 1978
+ },
+ {
+  "id": "judge/40/0",
+  "sig": "b62478fb6e84d4fe09009f1529ba2f1442c2701cab7bad0a96abdb6b93007c08",
+  "tokens": [
+   1203,
+   67
+  ],
+  "seconds": 0.908,
+  "micro": 2942
+ },
+ {
+  "id": "judge/40/1",
+  "sig": "e7554692e91f6bef9bbc79da85003ac3a92a4b30d4f0f9acf1ed43ed30e8826e",
+  "tokens": [
+   1202,
+   67
+  ],
+  "seconds": 0.973,
+  "micro": 2940
+ },
+ {
+  "id": "judge/40/2",
+  "sig": "55a4d41d5be8974286a0b035fdce2731e0cae8b900519b7e51ae30824800cbc9",
+  "tokens": [
+   743,
+   37
+  ],
+  "seconds": 0.899,
+  "micro": 1782
+ },
+ {
+  "id": "judge/41/0",
+  "sig": "eb9f1625caa434b3d443a9d7975a99bcdadebcce60ef03f0d2d91d56fea7a4da",
+  "tokens": [
+   1075,
+   67
+  ],
+  "seconds": 0.927,
+  "micro": 2686
+ },
+ {
+  "id": "judge/41/1",
+  "sig": "6edce55302be275825ef5327a0a36f375325610d6a3b2be95c1fa9b2857bc291",
+  "tokens": [
+   1074,
+   67
+  ],
+  "seconds": 0.985,
+  "micro": 2684
+ },
+ {
+  "id": "judge/41/2",
+  "sig": "21fd70ead3e42d965a18c92c5e589d6c3e686e08319d84e51229fffb66bcf579",
+  "tokens": [
+   667,
+   40
+  ],
+  "seconds": 0.711,
+  "micro": 1654
+ },
+ {
+  "id": "judge/42/0",
+  "sig": "0a374a24937f504560518ba5961c8d0f65a3046834d028b1373a7f701a322373",
+  "tokens": [
+   983,
+   67
+  ],
+  "seconds": 0.782,
+  "micro": 2502
+ },
+ {
+  "id": "judge/42/1",
+  "sig": "c48c816e29dc6c1d0810d64c74253393fda2de6c5310ec1f755106b320398138",
+  "tokens": [
+   982,
+   67
+  ],
+  "seconds": 0.654,
+  "micro": 2500
+ },
+ {
+  "id": "judge/43/0",
+  "sig": "506af7e223bef128b769fe0c222498b53bb60b3ea28cb7f38b424d33e19b4f0d",
+  "tokens": [
+   1050,
+   67
+  ],
+  "seconds": 0.804,
+  "micro": 2636
+ },
+ {
+  "id": "judge/43/1",
+  "sig": "a753d5d330330095e6059817dbce8859fdcb689c56abd282eb87fce68b02ecb3",
+  "tokens": [
+   1049,
+   67
+  ],
+  "seconds": 0.795,
+  "micro": 2634
+ },
+ {
+  "id": "judge/43/2",
+  "sig": "9896a0a58f3a9dd182e27dc264a7c754b3ceb0b3a4cf5297bd57cbe22acd7e80",
+  "tokens": [
+   646,
+   40
+  ],
+  "seconds": 0.744,
+  "micro": 1612
+ },
+ {
+  "id": "judge/44/0",
+  "sig": "c8d3985236bc10fef263af8e2a0c4ff130b2eaa877d5216c2cc5a625c4f4251d",
+  "tokens": [
+   1203,
+   67
+  ],
+  "seconds": 0.858,
+  "micro": 2942
+ },
+ {
+  "id": "judge/44/1",
+  "sig": "e5faa50c587956cfab2cdd85d92eb072e15fcee10c04b886b9e01a11280a8921",
+  "tokens": [
+   1202,
+   67
+  ],
+  "seconds": 0.835,
+  "micro": 2940
+ },
+ {
+  "id": "judge/44/2",
+  "sig": "96eeda309894da313f0cabcc1f7187da7a72f256b898d115edf20c46efefedf3",
+  "tokens": [
+   701,
+   34
+  ],
+  "seconds": 0.789,
+  "micro": 1674
+ },
+ {
+  "id": "judge/45/0",
+  "sig": "b923162444e274d0d92986b03011fa7cd91d13ef0628d8b235c0bf3da62198e7",
+  "tokens": [
+   1181,
+   67
+  ],
+  "seconds": 0.785,
+  "micro": 2898
+ },
+ {
+  "id": "judge/45/1",
+  "sig": "5f0730d6e3508f7a84c89502ce0838b9c2c32ff3a69af422413d8f7c637351df",
+  "tokens": [
+   1180,
+   67
+  ],
+  "seconds": 1.004,
+  "micro": 2896
+ },
+ {
+  "id": "judge/45/2",
+  "sig": "7427b666e7808078f176e461ac33d60952f18bf0ee9ad030df8a026b73231a4a",
+  "tokens": [
+   679,
+   34
+  ],
+  "seconds": 0.814,
+  "micro": 1630
+ },
+ {
+  "id": "judge/46/0",
+  "sig": "340fe9c3f9a0b69f49667aba8b3ce157a84c227b5f86869da59a6b3c0caab2da",
+  "tokens": [
+   1066,
+   67
+  ],
+  "seconds": 1.187,
+  "micro": 2668
+ },
+ {
+  "id": "judge/46/1",
+  "sig": "6a598ce2fb06aedf03c860c5f5fa9eafc2bc3dbf0fa3c89a697611ec830101e5",
+  "tokens": [
+   1065,
+   67
+  ],
+  "seconds": 0.708,
+  "micro": 2666
+ },
+ {
+  "id": "judge/46/2",
+  "sig": "c01b9476fc17f278680e602d272e0689d80bd65ae306c5df8325e4917c286078",
+  "tokens": [
+   754,
+   46
+  ],
+  "seconds": 0.758,
+  "micro": 1876
+ },
+ {
+  "id": "judge/47/0",
+  "sig": "6f54826cd5b11da9e924ca33ec9c892d1cec89ba387d170a81601f27331c212c",
+  "tokens": [
+   1134,
+   67
+  ],
+  "seconds": 0.715,
+  "micro": 2804
+ },
+ {
+  "id": "judge/47/1",
+  "sig": "11fa99bae4a56d97448416938701079371443cacb00d1f064b4d795ac21efaf1",
+  "tokens": [
+   1133,
+   67
+  ],
+  "seconds": 0.676,
+  "micro": 2802
+ },
+ {
+  "id": "judge/47/2",
+  "sig": "2a4129e59e7042dd81aee963cc6325d61851d56ebe09a671540c0bb28cdf0933",
+  "tokens": [
+   688,
+   37
+  ],
+  "seconds": 0.847,
+  "micro": 1672
+ },
+ {
+  "id": "judge/48/0",
+  "sig": "d895a6305e169f9e341a62be445f0c2f30750a59b359d054cc8d8706fa2e4c69",
+  "tokens": [
+   997,
+   67
+  ],
+  "seconds": 0.811,
+  "micro": 2530
+ },
+ {
+  "id": "judge/48/1",
+  "sig": "f61229da1edc541290b1a51bbfac5735220dfa55f5e3dd937f254d6e40e1e9a1",
+  "tokens": [
+   996,
+   67
+  ],
+  "seconds": 1.1,
+  "micro": 2528
+ },
+ {
+  "id": "judge/48/2",
+  "sig": "166c8a40d2bfd735d5394820df2ec9b7a81aa57e9fdc3116eb639af27b9810e5",
+  "tokens": [
+   858,
+   58
+  ],
+  "seconds": 0.67,
+  "micro": 2180
+ },
+ {
+  "id": "judge/49/0",
+  "sig": "f4fe8f8d4bbd90d96be579d1e1d5c7737fe059f125e7431ddc4a513dba3cf891",
+  "tokens": [
+   1142,
+   67
+  ],
+  "seconds": 0.782,
+  "micro": 2820
+ },
+ {
+  "id": "judge/49/1",
+  "sig": "a50b14124b1f45a54449f99dd35ff0951ce4a5d3706bc6829f701e69e9d8c903",
+  "tokens": [
+   1141,
+   67
+  ],
+  "seconds": 0.67,
+  "micro": 2818
+ },
+ {
+  "id": "judge/49/2",
+  "sig": "55fc4bb93e196bd87722c3f57d7138cc58d1369409815180f7f5898d28073e3e",
+  "tokens": [
+   647,
+   34
+  ],
+  "seconds": 0.679,
+  "micro": 1566
+ },
+ {
+  "id": "judge/5/0",
+  "sig": "8657b85e3d45c24844b8abdd5ba39bb58c01d8479006dfc2dbec43c809db2b09",
+  "tokens": [
+   1097,
+   67
+  ],
+  "seconds": 0.863,
+  "micro": 2730
+ },
+ {
+  "id": "judge/5/1",
+  "sig": "4b0471c70310314291b2b3c33e00fdb030d49c1fd9ea97dc906e89b16e0e385b",
+  "tokens": [
+   1096,
+   67
+  ],
+  "seconds": 0.766,
+  "micro": 2728
+ },
+ {
+  "id": "judge/6/0",
+  "sig": "5606e974bc5955e7ee1ca40f80d983297e63c5d6948e9f4df8fae04fa9f4dc11",
+  "tokens": [
+   1165,
+   67
+  ],
+  "seconds": 0.67,
+  "micro": 2866
+ },
+ {
+  "id": "judge/6/1",
+  "sig": "924ef9200cb8e1290788f233cc1be924095e4c3aee4203cb29c6a054d9eb460e",
+  "tokens": [
+   1164,
+   67
+  ],
+  "seconds": 0.848,
+  "micro": 2864
+ },
+ {
+  "id": "judge/6/2",
+  "sig": "75e1873bd7a3af14d5a6358c4f935e93732d594b3cfb336f543af49a6b47feaa",
+  "tokens": [
+   886,
+   49
+  ],
+  "seconds": 0.954,
+  "micro": 2164
+ },
+ {
+  "id": "judge/7/0",
+  "sig": "961deef074dd03624b1777114b428212abf6b96f8e4e7f68a563240e1a8f6f4e",
+  "tokens": [
+   1283,
+   67
+  ],
+  "seconds": 0.707,
+  "micro": 3102
+ },
+ {
+  "id": "judge/7/1",
+  "sig": "6e6c5293542070c4700fe4491daf44a3f46cc9c694f3bfc521f15c3ecb40cab0",
+  "tokens": [
+   1282,
+   67
+  ],
+  "seconds": 0.972,
+  "micro": 3100
+ },
+ {
+  "id": "judge/7/2",
+  "sig": "df720eb90b9e828f30779bb45a7248eaf6c7357658059a0166357cf316e49e8e",
+  "tokens": [
+   781,
+   34
+  ],
+  "seconds": 0.782,
+  "micro": 1834
+ },
+ {
+  "id": "judge/8/0",
+  "sig": "ca208716c766e5df976630a6f444e2d2d1c308601ba2d0b7e28323abfde17ad0",
+  "tokens": [
+   1116,
+   67
+  ],
+  "seconds": 0.907,
+  "micro": 2768
+ },
+ {
+  "id": "judge/8/1",
+  "sig": "c446e704b1866807c7920f97d9e05f0a8065f7d32861588325de88c35147fa62",
+  "tokens": [
+   1115,
+   67
+  ],
+  "seconds": 0.713,
+  "micro": 2766
+ },
+ {
+  "id": "judge/8/2",
+  "sig": "c2aca6cca49e2faf512ee8117d8047aaa495ea02c799e85a98266d3a961b2972",
+  "tokens": [
+   603,
+   34
+  ],
+  "seconds": 0.789,
+  "micro": 1478
+ },
+ {
+  "id": "judge/9/0",
+  "sig": "ffe468d4088e6a450c9e5d1d7ae6404a26cceca520bdf0c68bb5acfc07b82117",
+  "tokens": [
+   1186,
+   67
+  ],
+  "seconds": 0.831,
+  "micro": 2908
+ },
+ {
+  "id": "judge/9/1",
+  "sig": "a56813efb917d0b1740f3c5cc39230f5cd28e4f16254592fd7f365baa08ba9e5",
+  "tokens": [
+   1185,
+   67
+  ],
+  "seconds": 0.831,
+  "micro": 2906
+ },
+ {
+  "id": "judge/9/2",
+  "sig": "436c9b5388f5dabfc8adc4d847c8f4b7b3cc94a42ba3799d1a0e72649b4d7764",
+  "tokens": [
+   688,
+   34
+  ],
+  "seconds": 0.758,
+  "micro": 1648
+ }
+]
