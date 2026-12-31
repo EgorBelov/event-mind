@@ -1,0 +1,762 @@
+[
+  {
+    "event": 1,
+    "task": 0,
+    "votes": [
+      2,
+      1,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 1,
+    "task": 1,
+    "votes": [
+      1,
+      0,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 2,
+    "task": 0,
+    "votes": [
+      2,
+      1,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 2,
+    "task": 1,
+    "votes": [
+      1,
+      0,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 3,
+    "task": 0,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 4,
+    "task": 1,
+    "votes": [
+      2,
+      1,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 4,
+    "task": 4,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 4,
+    "task": 5,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 5,
+    "task": 0,
+    "votes": [
+      1,
+      0,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 6,
+    "task": 1,
+    "votes": [
+      1,
+      0,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 8,
+    "task": 0,
+    "votes": [
+      1,
+      0,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 8,
+    "task": 1,
+    "votes": [
+      1,
+      0,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 11,
+    "task": 1,
+    "votes": [
+      1,
+      0,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 12,
+    "task": 1,
+    "votes": [
+      1,
+      0,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 13,
+    "task": 0,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 14,
+    "task": 0,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 14,
+    "task": 1,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 14,
+    "task": 3,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 15,
+    "task": 0,
+    "votes": [
+      2,
+      1,
+      2
+    ],
+    "label": 2
+  },
+  {
+    "event": 15,
+    "task": 1,
+    "votes": [
+      1,
+      0,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 15,
+    "task": 4,
+    "votes": [
+      0,
+      1,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 16,
+    "task": 0,
+    "votes": [
+      1,
+      0,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 17,
+    "task": 0,
+    "votes": [
+      1,
+      0,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 17,
+    "task": 1,
+    "votes": [
+      1,
+      0,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 19,
+    "task": 0,
+    "votes": [
+      2,
+      1,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 22,
+    "task": 2,
+    "votes": [
+      1,
+      2,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 23,
+    "task": 1,
+    "votes": [
+      1,
+      0,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 24,
+    "task": 4,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 25,
+    "task": 2,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 26,
+    "task": 0,
+    "votes": [
+      2,
+      1,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 26,
+    "task": 1,
+    "votes": [
+      1,
+      0,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 26,
+    "task": 2,
+    "votes": [
+      2,
+      1,
+      2
+    ],
+    "label": 2
+  },
+  {
+    "event": 27,
+    "task": 1,
+    "votes": [
+      1,
+      0,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 28,
+    "task": 0,
+    "votes": [
+      0,
+      1,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 28,
+    "task": 4,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 29,
+    "task": 3,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 30,
+    "task": 1,
+    "votes": [
+      3,
+      2,
+      2
+    ],
+    "label": 2
+  },
+  {
+    "event": 31,
+    "task": 1,
+    "votes": [
+      2,
+      1,
+      2
+    ],
+    "label": 2
+  },
+  {
+    "event": 31,
+    "task": 4,
+    "votes": [
+      1,
+      2,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 32,
+    "task": 0,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 33,
+    "task": 2,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 34,
+    "task": 1,
+    "votes": [
+      3,
+      2,
+      2
+    ],
+    "label": 2
+  },
+  {
+    "event": 35,
+    "task": 1,
+    "votes": [
+      2,
+      1,
+      2
+    ],
+    "label": 2
+  },
+  {
+    "event": 36,
+    "task": 0,
+    "votes": [
+      3,
+      2,
+      2
+    ],
+    "label": 2
+  },
+  {
+    "event": 36,
+    "task": 1,
+    "votes": [
+      2,
+      1,
+      2
+    ],
+    "label": 2
+  },
+  {
+    "event": 36,
+    "task": 2,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 37,
+    "task": 0,
+    "votes": [
+      2,
+      0,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 37,
+    "task": 1,
+    "votes": [
+      1,
+      0,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 38,
+    "task": 2,
+    "votes": [
+      0,
+      1,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 39,
+    "task": 1,
+    "votes": [
+      2,
+      1,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 40,
+    "task": 0,
+    "votes": [
+      1,
+      0,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 40,
+    "task": 1,
+    "votes": [
+      3,
+      2,
+      2
+    ],
+    "label": 2
+  },
+  {
+    "event": 41,
+    "task": 1,
+    "votes": [
+      1,
+      0,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 42,
+    "task": 1,
+    "votes": [
+      1,
+      0,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 43,
+    "task": 0,
+    "votes": [
+      1,
+      2,
+      0
+    ],
+    "label": 1
+  },
+  {
+    "event": 43,
+    "task": 5,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 44,
+    "task": 0,
+    "votes": [
+      2,
+      1,
+      2
+    ],
+    "label": 2
+  },
+  {
+    "event": 44,
+    "task": 1,
+    "votes": [
+      2,
+      1,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 45,
+    "task": 1,
+    "votes": [
+      1,
+      0,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 45,
+    "task": 4,
+    "votes": [
+      1,
+      0,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 47,
+    "task": 1,
+    "votes": [
+      1,
+      0,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 47,
+    "task": 4,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 48,
+    "task": 0,
+    "votes": [
+      1,
+      0,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 48,
+    "task": 1,
+    "votes": [
+      1,
+      0,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 49,
+    "task": 1,
+    "votes": [
+      1,
+      0,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 49,
+    "task": 3,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 51,
+    "task": 0,
+    "votes": [
+      2,
+      1,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 52,
+    "task": 1,
+    "votes": [
+      1,
+      0,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 53,
+    "task": 0,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 53,
+    "task": 4,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 54,
+    "task": 1,
+    "votes": [
+      1,
+      0,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 56,
+    "task": 2,
+    "votes": [
+      3,
+      2,
+      1
+    ],
+    "label": 2
+  },
+  {
+    "event": 57,
+    "task": 1,
+    "votes": [
+      1,
+      0,
+      1
+    ],
+    "label": 1
+  },
+  {
+    "event": 58,
+    "task": 1,
+    "votes": [
+      1,
+      0,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 58,
+    "task": 3,
+    "votes": [
+      0,
+      1,
+      0
+    ],
+    "label": 0
+  },
+  {
+    "event": 59,
+    "task": 0,
+    "votes": [
+      1,
+      0,
+      1
+    ],
+    "label": 1
+  }
+]

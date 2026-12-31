@@ -1,0 +1,7365 @@
+{
+  "median": {
+    "older": {
+      "trained_on": "newer",
+      "thresholds": {
+        "subjects": {
+          "cut": 0.8807788688777147,
+          "pairs": 166
+        },
+        "H9": {
+          "cut": 0.8925498930712982,
+          "pairs": 210
+        }
+      },
+      "historic": {
+        "full": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "few": [
+          6
+        ],
+        "empty": [
+          7
+        ],
+        "rows": [
+          {
+            "current": {
+              "top": [
+                8,
+                5,
+                9,
+                20,
+                28
+              ],
+              "grades": [
+                2,
+                1,
+                0,
+                1,
+                1
+              ],
+              "n": 5,
+              "precision": 0.2,
+              "recall": 0.2,
+              "ndcg": 0.3463081694972968
+            },
+            "H5": {
+              "top": [
+                8,
+                20,
+                5,
+                7,
+                29
+              ],
+              "grades": [
+                2,
+                1,
+                1,
+                2,
+                3
+              ],
+              "n": 5,
+              "precision": 0.6,
+              "recall": 0.6,
+              "ndcg": 0.632984835920882
+            },
+            "subjects": {
+              "top": [
+                29,
+                4,
+                30,
+                16
+              ],
+              "grades": [
+                3,
+                0,
+                0,
+                0
+              ],
+              "n": 5,
+              "precision": 0.2,
+              "recall": 0.2,
+              "ndcg": 0.5449431188864663,
+              "stress_false": true
+            },
+            "H9": {
+              "top": [
+                7,
+                29,
+                34
+              ],
+              "grades": [
+                2,
+                3,
+                1
+              ],
+              "n": 5,
+              "precision": 0.4,
+              "recall": 0.4,
+              "ndcg": 0.6162923871527328,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                2,
+                40,
+                33,
+                47,
+                16
+              ],
+              "grades": [
+                2,
+                2,
+                3,
+                2,
+                3
+              ],
+              "n": 13,
+              "precision": 1.0,
+              "recall": 0.38461538461538464,
+              "ndcg": 0.7134964491487285
+            },
+            "H5": {
+              "top": [
+                40,
+                2,
+                33,
+                47,
+                43
+              ],
+              "grades": [
+                2,
+                2,
+                3,
+                2,
+                2
+              ],
+              "n": 13,
+              "precision": 1.0,
+              "recall": 0.38461538461538464,
+              "ndcg": 0.6244065393518927
+            },
+            "subjects": {
+              "top": [
+                43,
+                29
+              ],
+              "grades": [
+                2,
+                1
+              ],
+              "n": 13,
+              "precision": 0.2,
+              "recall": 0.07692307692307693,
+              "ndcg": 0.2090454031707522,
+              "stress_false": true
+            },
+            "H9": {
+              "top": [
+                40,
+                2,
+                33,
+                47,
+                26
+              ],
+              "grades": [
+                2,
+                2,
+                3,
+                2,
+                1
+              ],
+              "n": 13,
+              "precision": 0.8,
+              "recall": 0.3076923076923077,
+              "ndcg": 0.5798615844534748,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                9,
+                30,
+                25,
+                26,
+                2
+              ],
+              "grades": [
+                0,
+                2,
+                3,
+                3,
+                1
+              ],
+              "n": 11,
+              "precision": 0.6,
+              "recall": 0.2727272727272727,
+              "ndcg": 0.46063633472622073
+            },
+            "H5": {
+              "top": [
+                25,
+                9,
+                26,
+                2,
+                30
+              ],
+              "grades": [
+                3,
+                0,
+                3,
+                1,
+                2
+              ],
+              "n": 11,
+              "precision": 0.6,
+              "recall": 0.2727272727272727,
+              "ndcg": 0.6333207623746989
+            },
+            "subjects": {
+              "top": [
+                26,
+                4,
+                29,
+                16,
+                13
+              ],
+              "grades": [
+                3,
+                2,
+                1,
+                1,
+                3
+              ],
+              "n": 11,
+              "precision": 0.6,
+              "recall": 0.2727272727272727,
+              "ndcg": 0.6563778041219434,
+              "stress_false": true
+            },
+            "H9": {
+              "top": [
+                25,
+                26,
+                2,
+                30,
+                29
+              ],
+              "grades": [
+                3,
+                3,
+                1,
+                2,
+                1
+              ],
+              "n": 11,
+              "precision": 0.6,
+              "recall": 0.2727272727272727,
+              "ndcg": 0.7121061870901423,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                22,
+                9,
+                38,
+                5,
+                28
+              ],
+              "grades": [
+                2,
+                3,
+                3,
+                0,
+                2
+              ],
+              "n": 6,
+              "precision": 0.8,
+              "recall": 0.6666666666666666,
+              "ndcg": 0.6953192289796334
+            },
+            "H5": {
+              "top": [
+                22,
+                9,
+                33,
+                5,
+                47
+              ],
+              "grades": [
+                2,
+                3,
+                0,
+                0,
+                0
+              ],
+              "n": 6,
+              "precision": 0.4,
+              "recall": 0.3333333333333333,
+              "ndcg": 0.4269944801167372
+            },
+            "subjects": {
+              "top": [
+                9
+              ],
+              "grades": [
+                3
+              ],
+              "n": 6,
+              "precision": 0.2,
+              "recall": 0.16666666666666666,
+              "ndcg": 0.40301463303053875,
+              "stress_false": false
+            },
+            "H9": {
+              "top": [
+                9,
+                47
+              ],
+              "grades": [
+                3,
+                0
+              ],
+              "n": 6,
+              "precision": 0.2,
+              "recall": 0.16666666666666666,
+              "ndcg": 0.40301463303053875,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                2,
+                3,
+                9,
+                30,
+                27
+              ],
+              "grades": [
+                3,
+                2,
+                1,
+                0,
+                2
+              ],
+              "n": 5,
+              "precision": 0.6,
+              "recall": 0.6,
+              "ndcg": 0.6866602582038152
+            },
+            "H5": {
+              "top": [
+                2,
+                3,
+                9,
+                27,
+                22
+              ],
+              "grades": [
+                3,
+                2,
+                1,
+                2,
+                0
+              ],
+              "n": 5,
+              "precision": 0.6,
+              "recall": 0.6,
+              "ndcg": 0.6952145186068717
+            },
+            "subjects": {
+              "top": [
+                2,
+                3,
+                4,
+                29,
+                39
+              ],
+              "grades": [
+                3,
+                2,
+                0,
+                0,
+                0
+              ],
+              "n": 5,
+              "precision": 0.4,
+              "recall": 0.4,
+              "ndcg": 0.5786149716347786,
+              "stress_false": true
+            },
+            "H9": {
+              "top": [
+                2
+              ],
+              "grades": [
+                3
+              ],
+              "n": 5,
+              "precision": 0.2,
+              "recall": 0.2,
+              "ndcg": 0.4554594382818066,
+              "stress_false": false
+            }
+          },
+          {
+            "current": {
+              "top": [
+                28,
+                10,
+                8,
+                26,
+                23
+              ],
+              "grades": [
+                2,
+                2,
+                2,
+                2,
+                2
+              ],
+              "n": 23,
+              "precision": 1.0,
+              "recall": 0.21739130434782608,
+              "ndcg": 0.6886039320648764
+            },
+            "H5": {
+              "top": [
+                10,
+                24,
+                3,
+                26,
+                8
+              ],
+              "grades": [
+                2,
+                2,
+                2,
+                2,
+                2
+              ],
+              "n": 23,
+              "precision": 1.0,
+              "recall": 0.21739130434782608,
+              "ndcg": 0.6886039320648764
+            },
+            "subjects": {
+              "top": [
+                3,
+                26,
+                23,
+                40,
+                22
+              ],
+              "grades": [
+                2,
+                2,
+                2,
+                1,
+                1
+              ],
+              "n": 23,
+              "precision": 0.6,
+              "recall": 0.13043478260869565,
+              "ndcg": 0.5613162171756824,
+              "stress_false": true
+            },
+            "H9": {
+              "top": [
+                10,
+                26,
+                8,
+                28,
+                25
+              ],
+              "grades": [
+                2,
+                2,
+                2,
+                2,
+                2
+              ],
+              "n": 23,
+              "precision": 1.0,
+              "recall": 0.21739130434782608,
+              "ndcg": 0.6886039320648764,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                0,
+                22,
+                9,
+                2,
+                33
+              ],
+              "grades": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "n": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "ndcg": 1.0
+            },
+            "H5": {
+              "top": [
+                0,
+                22,
+                33,
+                9,
+                30
+              ],
+              "grades": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "n": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "ndcg": 1.0
+            },
+            "subjects": {
+              "top": [],
+              "grades": [],
+              "n": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.0,
+              "stress_false": false
+            },
+            "H9": {
+              "top": [],
+              "grades": [],
+              "n": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.0,
+              "stress_false": false
+            }
+          },
+          {
+            "current": {
+              "top": [
+                28,
+                14,
+                9,
+                5,
+                23
+              ],
+              "grades": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null
+            },
+            "H5": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null
+            },
+            "subjects": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null,
+              "stress_false": null
+            },
+            "H9": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null,
+              "stress_false": null
+            }
+          }
+        ],
+        "summary": {
+          "current": {
+            "precision": 0.7,
+            "recall": 0.390233438059525,
+            "ndcg": 0.5985040621034284,
+            "first": 0.8333333333333334,
+            "delta_95": [
+              0.0,
+              0.0
+            ],
+            "few_hits": 1,
+            "few_extra": 4,
+            "empty_false": 1
+          },
+          "H5": {
+            "precision": 0.7,
+            "recall": 0.4013445491706361,
+            "ndcg": 0.6169208447393265,
+            "first": 1,
+            "delta_95": [
+              -0.2,
+              0.2
+            ],
+            "few_hits": 1,
+            "few_extra": 4,
+            "empty_false": 0
+          },
+          "subjects": {
+            "precision": 0.3666666666666667,
+            "recall": 0.20779196648761866,
+            "ndcg": 0.4922186913366936,
+            "first": 1,
+            "delta_95": [
+              -0.566667,
+              -0.1
+            ],
+            "few_hits": 0,
+            "few_extra": 0,
+            "empty_false": 0,
+            "stress_false": 5
+          },
+          "H9": {
+            "precision": 0.5333333333333333,
+            "recall": 0.2607462585723455,
+            "ndcg": 0.5758896936789286,
+            "first": 1,
+            "delta_95": [
+              -0.4,
+              0.033333
+            ],
+            "few_hits": 0,
+            "few_extra": 0,
+            "empty_false": 0,
+            "stress_false": 5
+          }
+        }
+      },
+      "fresh": {
+        "full": [
+          0,
+          1,
+          2
+        ],
+        "few": [],
+        "empty": [
+          3,
+          4,
+          5
+        ],
+        "rows": [
+          {
+            "current": {
+              "top": [
+                9,
+                26,
+                28,
+                7,
+                22
+              ],
+              "grades": [
+                1,
+                1,
+                2,
+                2,
+                0
+              ],
+              "n": 12,
+              "precision": 0.4,
+              "recall": 0.16666666666666666,
+              "ndcg": 0.28778265950359994
+            },
+            "H5": {
+              "top": [
+                9,
+                26,
+                22,
+                30,
+                25
+              ],
+              "grades": [
+                1,
+                1,
+                0,
+                3,
+                2
+              ],
+              "n": 12,
+              "precision": 0.4,
+              "recall": 0.16666666666666666,
+              "ndcg": 0.3777856512614058
+            },
+            "subjects": {
+              "top": [
+                23
+              ],
+              "grades": [
+                2
+              ],
+              "n": 12,
+              "precision": 0.2,
+              "recall": 0.08333333333333333,
+              "ndcg": 0.19519690212077423,
+              "stress_false": false
+            },
+            "H9": {
+              "top": [
+                9,
+                26,
+                30,
+                25,
+                44
+              ],
+              "grades": [
+                1,
+                1,
+                3,
+                2,
+                1
+              ],
+              "n": 12,
+              "precision": 0.4,
+              "recall": 0.16666666666666666,
+              "ndcg": 0.4430847507670853,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                9,
+                4,
+                16,
+                5,
+                7
+              ],
+              "grades": [
+                1,
+                3,
+                2,
+                2,
+                2
+              ],
+              "n": 11,
+              "precision": 0.8,
+              "recall": 0.36363636363636365,
+              "ndcg": 0.729374942502743
+            },
+            "H5": {
+              "top": [
+                9,
+                4,
+                7,
+                16,
+                25
+              ],
+              "grades": [
+                1,
+                3,
+                2,
+                2,
+                2
+              ],
+              "n": 11,
+              "precision": 0.8,
+              "recall": 0.36363636363636365,
+              "ndcg": 0.729374942502743
+            },
+            "subjects": {
+              "top": [
+                4,
+                38
+              ],
+              "grades": [
+                3,
+                2
+              ],
+              "n": 11,
+              "precision": 0.4,
+              "recall": 0.18181818181818182,
+              "ndcg": 0.6922949021905377,
+              "stress_false": false
+            },
+            "H9": {
+              "top": [
+                29,
+                38,
+                30
+              ],
+              "grades": [
+                1,
+                2,
+                1
+              ],
+              "n": 11,
+              "precision": 0.2,
+              "recall": 0.09090909090909091,
+              "ndcg": 0.2641253087797426,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                22,
+                9,
+                26,
+                30,
+                28
+              ],
+              "grades": [
+                0,
+                0,
+                2,
+                0,
+                2
+              ],
+              "n": 5,
+              "precision": 0.4,
+              "recall": 0.4,
+              "ndcg": 0.2071218577575468
+            },
+            "H5": {
+              "top": [
+                22,
+                9,
+                30,
+                26,
+                17
+              ],
+              "grades": [
+                0,
+                0,
+                0,
+                2,
+                3
+              ],
+              "n": 5,
+              "precision": 0.4,
+              "recall": 0.4,
+              "ndcg": 0.31139601537629175
+            },
+            "subjects": {
+              "top": [],
+              "grades": [],
+              "n": 5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.0,
+              "stress_false": false
+            },
+            "H9": {
+              "top": [],
+              "grades": [],
+              "n": 5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.0,
+              "stress_false": false
+            }
+          },
+          {
+            "current": {
+              "top": [
+                8,
+                28,
+                5,
+                30,
+                9
+              ],
+              "grades": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null
+            },
+            "H5": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null
+            },
+            "subjects": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null,
+              "stress_false": null
+            },
+            "H9": {
+              "top": [
+                2,
+                30,
+                29,
+                9,
+                25
+              ],
+              "grades": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null,
+              "stress_false": null
+            }
+          },
+          {
+            "current": {
+              "top": [
+                2,
+                16,
+                40,
+                33,
+                30
+              ],
+              "grades": [
+                1,
+                0,
+                0,
+                1,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.5585075862632192
+            },
+            "H5": {
+              "top": [
+                16,
+                33,
+                40,
+                2,
+                30
+              ],
+              "grades": [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.4144299250118475
+            },
+            "subjects": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.0,
+              "stress_false": null
+            },
+            "H9": {
+              "top": [
+                47
+              ],
+              "grades": [
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.0,
+              "stress_false": null
+            }
+          },
+          {
+            "current": {
+              "top": [
+                9,
+                32,
+                17,
+                6,
+                38
+              ],
+              "grades": [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.38685280723454163
+            },
+            "H5": {
+              "top": [
+                32,
+                9,
+                17,
+                6,
+                25
+              ],
+              "grades": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.6131471927654584
+            },
+            "subjects": {
+              "top": [
+                32
+              ],
+              "grades": [
+                1
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.6131471927654584,
+              "stress_false": null
+            },
+            "H9": {
+              "top": [
+                32,
+                25,
+                45
+              ],
+              "grades": [
+                1,
+                0,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.6131471927654584,
+              "stress_false": null
+            }
+          }
+        ],
+        "summary": {
+          "current": {
+            "precision": 0.5333333333333333,
+            "recall": 0.3101010101010101,
+            "ndcg": 0.4080931532546299,
+            "first": 0,
+            "delta_95": [
+              0.0,
+              0.0
+            ],
+            "few_hits": 0,
+            "few_extra": 0,
+            "empty_false": 3
+          },
+          "H5": {
+            "precision": 0.5333333333333333,
+            "recall": 0.3101010101010101,
+            "ndcg": 0.4728522030468135,
+            "first": 0,
+            "delta_95": [
+              0.0,
+              0.0
+            ],
+            "few_hits": 0,
+            "few_extra": 0,
+            "empty_false": 2
+          },
+          "subjects": {
+            "precision": 0.2,
+            "recall": 0.08838383838383838,
+            "ndcg": 0.295830601437104,
+            "first": 0.6666666666666666,
+            "delta_95": [
+              -0.4,
+              -0.2
+            ],
+            "few_hits": 0,
+            "few_extra": 0,
+            "empty_false": 1,
+            "stress_false": 0
+          },
+          "H9": {
+            "precision": 0.2,
+            "recall": 0.08585858585858586,
+            "ndcg": 0.2357366865156093,
+            "first": 0,
+            "delta_95": [
+              -0.6,
+              0.0
+            ],
+            "few_hits": 0,
+            "few_extra": 0,
+            "empty_false": 3,
+            "stress_false": 2
+          }
+        }
+      }
+    },
+    "newer": {
+      "trained_on": "older",
+      "thresholds": {
+        "subjects": {
+          "cut": 0.8795030385835546,
+          "pairs": 160
+        },
+        "H9": {
+          "cut": 0.8924778012797737,
+          "pairs": 152
+        }
+      },
+      "historic": {
+        "full": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "few": [
+          0,
+          1,
+          7
+        ],
+        "empty": [
+          8,
+          9,
+          10
+        ],
+        "rows": [
+          {
+            "current": {
+              "top": [
+                36,
+                39,
+                2,
+                23,
+                13
+              ],
+              "grades": [
+                3,
+                1,
+                0,
+                1,
+                0
+              ],
+              "n": 3,
+              "precision": 0.2,
+              "recall": 0.3333333333333333,
+              "ndcg": 0.7191237448801492
+            },
+            "H5": {
+              "top": [
+                36,
+                23,
+                4,
+                44,
+                39
+              ],
+              "grades": [
+                3,
+                1,
+                2,
+                0,
+                1
+              ],
+              "n": 3,
+              "precision": 0.4,
+              "recall": 0.6666666666666666,
+              "ndcg": 0.8490198074042735
+            },
+            "subjects": {
+              "top": [
+                13,
+                43,
+                7,
+                51
+              ],
+              "grades": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "n": 3,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.04460176527358992,
+              "stress_false": true
+            },
+            "H9": {
+              "top": [],
+              "grades": [],
+              "n": 3,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.0,
+              "stress_false": false
+            }
+          },
+          {
+            "current": {
+              "top": [
+                25,
+                2,
+                34,
+                30,
+                13
+              ],
+              "grades": [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "n": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.12750024571574825
+            },
+            "H5": {
+              "top": [
+                25,
+                16,
+                34,
+                4,
+                51
+              ],
+              "grades": [
+                0,
+                2,
+                0,
+                1,
+                0
+              ],
+              "n": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "ndcg": 0.46953319467129956
+            },
+            "subjects": {
+              "top": [],
+              "grades": [],
+              "n": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.0,
+              "stress_false": false
+            },
+            "H9": {
+              "top": [],
+              "grades": [],
+              "n": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.0,
+              "stress_false": false
+            }
+          },
+          {
+            "current": {
+              "top": [
+                4,
+                39,
+                23,
+                2,
+                44
+              ],
+              "grades": [
+                3,
+                3,
+                2,
+                2,
+                3
+              ],
+              "n": 13,
+              "precision": 1.0,
+              "recall": 0.38461538461538464,
+              "ndcg": 0.8860613086902124
+            },
+            "H5": {
+              "top": [
+                4,
+                1,
+                44,
+                2,
+                39
+              ],
+              "grades": [
+                3,
+                2,
+                3,
+                2,
+                3
+              ],
+              "n": 13,
+              "precision": 1.0,
+              "recall": 0.38461538461538464,
+              "ndcg": 0.8586296918245757
+            },
+            "subjects": {
+              "top": [
+                39,
+                19,
+                51
+              ],
+              "grades": [
+                3,
+                0,
+                0
+              ],
+              "n": 13,
+              "precision": 0.2,
+              "recall": 0.07692307692307693,
+              "ndcg": 0.3666495063604039,
+              "stress_false": true
+            },
+            "H9": {
+              "top": [
+                39,
+                19,
+                50
+              ],
+              "grades": [
+                3,
+                0,
+                0
+              ],
+              "n": 13,
+              "precision": 0.2,
+              "recall": 0.07692307692307693,
+              "ndcg": 0.3666495063604039,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                48,
+                29,
+                14,
+                56,
+                0
+              ],
+              "grades": [
+                2,
+                2,
+                2,
+                2,
+                3
+              ],
+              "n": 11,
+              "precision": 1.0,
+              "recall": 0.45454545454545453,
+              "ndcg": 0.6762133787668817
+            },
+            "H5": {
+              "top": [
+                48,
+                29,
+                14,
+                49,
+                0
+              ],
+              "grades": [
+                2,
+                2,
+                2,
+                3,
+                3
+              ],
+              "n": 11,
+              "precision": 1.0,
+              "recall": 0.45454545454545453,
+              "ndcg": 0.7883023520361672
+            },
+            "subjects": {
+              "top": [
+                29
+              ],
+              "grades": [
+                2
+              ],
+              "n": 11,
+              "precision": 0.2,
+              "recall": 0.09090909090909091,
+              "ndcg": 0.19519690212077423,
+              "stress_false": false
+            },
+            "H9": {
+              "top": [],
+              "grades": [],
+              "n": 11,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.0,
+              "stress_false": false
+            }
+          },
+          {
+            "current": {
+              "top": [
+                48,
+                0,
+                29,
+                25,
+                14
+              ],
+              "grades": [
+                3,
+                2,
+                3,
+                1,
+                1
+              ],
+              "n": 13,
+              "precision": 0.6,
+              "recall": 0.23076923076923078,
+              "ndcg": 0.6400591967045143
+            },
+            "H5": {
+              "top": [
+                48,
+                29,
+                0,
+                14,
+                25
+              ],
+              "grades": [
+                3,
+                3,
+                2,
+                1,
+                1
+              ],
+              "n": 13,
+              "precision": 0.6,
+              "recall": 0.23076923076923078,
+              "ndcg": 0.6654341464746397
+            },
+            "subjects": {
+              "top": [
+                29,
+                19
+              ],
+              "grades": [
+                3,
+                2
+              ],
+              "n": 13,
+              "precision": 0.4,
+              "recall": 0.15384615384615385,
+              "ndcg": 0.4308686044455565,
+              "stress_false": false
+            },
+            "H9": {
+              "top": [
+                50
+              ],
+              "grades": [
+                1
+              ],
+              "n": 13,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.04845145789623087,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                11,
+                31,
+                22,
+                15,
+                2
+              ],
+              "grades": [
+                3,
+                3,
+                1,
+                2,
+                0
+              ],
+              "n": 16,
+              "precision": 0.6,
+              "recall": 0.1875,
+              "ndcg": 0.639972920317419
+            },
+            "H5": {
+              "top": [
+                11,
+                31,
+                15,
+                18,
+                6
+              ],
+              "grades": [
+                3,
+                3,
+                2,
+                3,
+                3
+              ],
+              "n": 16,
+              "precision": 1.0,
+              "recall": 0.3125,
+              "ndcg": 0.9030970842075382
+            },
+            "subjects": {
+              "top": [
+                31,
+                15,
+                18,
+                3
+              ],
+              "grades": [
+                3,
+                2,
+                3,
+                1
+              ],
+              "n": 16,
+              "precision": 0.6,
+              "recall": 0.1875,
+              "ndcg": 0.6213156142027512,
+              "stress_false": true
+            },
+            "H9": {
+              "top": [
+                31,
+                24
+              ],
+              "grades": [
+                3,
+                2
+              ],
+              "n": 16,
+              "precision": 0.4,
+              "recall": 0.125,
+              "ndcg": 0.4308686044455565,
+              "stress_false": false
+            }
+          },
+          {
+            "current": {
+              "top": [
+                22,
+                23,
+                4,
+                11,
+                33
+              ],
+              "grades": [
+                1,
+                3,
+                0,
+                2,
+                0
+              ],
+              "n": 10,
+              "precision": 0.4,
+              "recall": 0.2,
+              "ndcg": 0.4364952751491568
+            },
+            "H5": {
+              "top": [
+                22,
+                11,
+                23,
+                33,
+                3
+              ],
+              "grades": [
+                1,
+                2,
+                3,
+                0,
+                2
+              ],
+              "n": 10,
+              "precision": 0.6,
+              "recall": 0.3,
+              "ndcg": 0.4914633560830409
+            },
+            "subjects": {
+              "top": [
+                15
+              ],
+              "grades": [
+                2
+              ],
+              "n": 10,
+              "precision": 0.2,
+              "recall": 0.1,
+              "ndcg": 0.19519690212077423,
+              "stress_false": false
+            },
+            "H9": {
+              "top": [],
+              "grades": [],
+              "n": 10,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.0,
+              "stress_false": false
+            }
+          },
+          {
+            "current": {
+              "top": [
+                22,
+                2,
+                34,
+                39,
+                51
+              ],
+              "grades": [
+                3,
+                2,
+                1,
+                0,
+                0
+              ],
+              "n": 2,
+              "precision": 0.4,
+              "recall": 1.0,
+              "ndcg": 0.9561583899187895
+            },
+            "H5": {
+              "top": [
+                22,
+                51,
+                19,
+                4,
+                34
+              ],
+              "grades": [
+                3,
+                0,
+                0,
+                0,
+                1
+              ],
+              "n": 2,
+              "precision": 0.2,
+              "recall": 0.5,
+              "ndcg": 0.7519599440257526
+            },
+            "subjects": {
+              "top": [
+                22
+              ],
+              "grades": [
+                3
+              ],
+              "n": 2,
+              "precision": 0.2,
+              "recall": 0.5,
+              "ndcg": 0.7125794632086188,
+              "stress_false": false
+            },
+            "H9": {
+              "top": [
+                58,
+                12
+              ],
+              "grades": [
+                0,
+                0
+              ],
+              "n": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.0,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                36,
+                27,
+                2,
+                39,
+                34
+              ],
+              "grades": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null
+            },
+            "H5": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null
+            },
+            "subjects": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null,
+              "stress_false": null
+            },
+            "H9": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null,
+              "stress_false": null
+            }
+          },
+          {
+            "current": {
+              "top": [
+                30,
+                25,
+                34,
+                2,
+                39
+              ],
+              "grades": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null
+            },
+            "H5": {
+              "top": [
+                30,
+                25,
+                39,
+                44,
+                4
+              ],
+              "grades": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null
+            },
+            "subjects": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null,
+              "stress_false": null
+            },
+            "H9": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null,
+              "stress_false": null
+            }
+          },
+          {
+            "current": {
+              "top": [
+                34,
+                39,
+                16,
+                22,
+                36
+              ],
+              "grades": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null
+            },
+            "H5": {
+              "top": [
+                39,
+                22,
+                49,
+                53,
+                52
+              ],
+              "grades": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null
+            },
+            "subjects": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null,
+              "stress_false": null
+            },
+            "H9": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null,
+              "stress_false": null
+            }
+          }
+        ],
+        "summary": {
+          "current": {
+            "precision": 0.72,
+            "recall": 0.291486013986014,
+            "ndcg": 0.6557604159256368,
+            "first": 0.8,
+            "delta_95": [
+              0.0,
+              0.0
+            ],
+            "few_hits": 3,
+            "few_extra": 12,
+            "empty_false": 3
+          },
+          "H5": {
+            "precision": 0.84,
+            "recall": 0.33648601398601397,
+            "ndcg": 0.7413853261251924,
+            "first": 0.8,
+            "delta_95": [
+              0.0,
+              0.28
+            ],
+            "few_hits": 4,
+            "few_extra": 11,
+            "empty_false": 2
+          },
+          "subjects": {
+            "precision": 0.32,
+            "recall": 0.12183566433566434,
+            "ndcg": 0.361845505850052,
+            "first": 1,
+            "delta_95": [
+              -0.68,
+              -0.12
+            ],
+            "few_hits": 1,
+            "few_extra": 4,
+            "empty_false": 0,
+            "stress_false": 3
+          },
+          "H9": {
+            "precision": 0.12000000000000001,
+            "recall": 0.04038461538461539,
+            "ndcg": 0.16919391374043827,
+            "first": 0.4,
+            "delta_95": [
+              -0.84,
+              -0.36
+            ],
+            "few_hits": 0,
+            "few_extra": 2,
+            "empty_false": 0,
+            "stress_false": 3
+          }
+        }
+      },
+      "fresh": {
+        "full": [
+          0,
+          1,
+          2
+        ],
+        "few": [],
+        "empty": [
+          3,
+          4,
+          5
+        ],
+        "rows": [
+          {
+            "current": {
+              "top": [
+                2,
+                11,
+                22,
+                15,
+                33
+              ],
+              "grades": [
+                1,
+                1,
+                1,
+                2,
+                1
+              ],
+              "n": 14,
+              "precision": 0.2,
+              "recall": 0.07142857142857142,
+              "ndcg": 0.29659013738956924
+            },
+            "H5": {
+              "top": [
+                11,
+                7,
+                6,
+                15,
+                2
+              ],
+              "grades": [
+                1,
+                2,
+                2,
+                2,
+                1
+              ],
+              "n": 14,
+              "precision": 0.6,
+              "recall": 0.21428571428571427,
+              "ndcg": 0.47267367657606435
+            },
+            "subjects": {
+              "top": [],
+              "grades": [],
+              "n": 14,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.0,
+              "stress_false": false
+            },
+            "H9": {
+              "top": [
+                15,
+                18,
+                24,
+                47,
+                28
+              ],
+              "grades": [
+                2,
+                2,
+                2,
+                2,
+                1
+              ],
+              "n": 14,
+              "precision": 0.8,
+              "recall": 0.2857142857142857,
+              "ndcg": 0.6283717105436261,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                51,
+                13,
+                38,
+                25,
+                40
+              ],
+              "grades": [
+                3,
+                3,
+                3,
+                3,
+                2
+              ],
+              "n": 10,
+              "precision": 1.0,
+              "recall": 0.5,
+              "ndcg": 1.0
+            },
+            "H5": {
+              "top": [
+                51,
+                40,
+                13,
+                38,
+                25
+              ],
+              "grades": [
+                3,
+                2,
+                3,
+                3,
+                3
+              ],
+              "n": 10,
+              "precision": 1.0,
+              "recall": 0.5,
+              "ndcg": 0.9488624617780657
+            },
+            "subjects": {
+              "top": [
+                40
+              ],
+              "grades": [
+                2
+              ],
+              "n": 10,
+              "precision": 0.2,
+              "recall": 0.1,
+              "ndcg": 0.1571355027258874,
+              "stress_false": false
+            },
+            "H9": {
+              "top": [
+                51,
+                40,
+                13,
+                38,
+                19
+              ],
+              "grades": [
+                3,
+                2,
+                3,
+                3,
+                0
+              ],
+              "n": 10,
+              "precision": 0.8,
+              "recall": 0.4,
+              "ndcg": 0.8070230709713845,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                29,
+                56,
+                25,
+                48,
+                14
+              ],
+              "grades": [
+                3,
+                2,
+                0,
+                3,
+                2
+              ],
+              "n": 11,
+              "precision": 0.8,
+              "recall": 0.36363636363636365,
+              "ndcg": 0.6844866281369031
+            },
+            "H5": {
+              "top": [
+                29,
+                56,
+                14,
+                48,
+                49
+              ],
+              "grades": [
+                3,
+                2,
+                2,
+                3,
+                3
+              ],
+              "n": 11,
+              "precision": 1.0,
+              "recall": 0.45454545454545453,
+              "ndcg": 0.8441054599608074
+            },
+            "subjects": {
+              "top": [],
+              "grades": [],
+              "n": 11,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.0,
+              "stress_false": false
+            },
+            "H9": {
+              "top": [
+                48,
+                50
+              ],
+              "grades": [
+                3,
+                1
+              ],
+              "n": 11,
+              "precision": 0.2,
+              "recall": 0.09090909090909091,
+              "ndcg": 0.39969666103112766,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                29,
+                56,
+                48,
+                49,
+                0
+              ],
+              "grades": [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.38356636737133565
+            },
+            "H5": {
+              "top": [
+                29,
+                49,
+                48,
+                56,
+                0
+              ],
+              "grades": [
+                0,
+                0,
+                1,
+                1,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.3156484524795145
+            },
+            "subjects": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.0,
+              "stress_false": null
+            },
+            "H9": {
+              "top": [
+                49,
+                48,
+                5
+              ],
+              "grades": [
+                0,
+                1,
+                1
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.38356636737133565,
+              "stress_false": null
+            }
+          },
+          {
+            "current": {
+              "top": [
+                2,
+                44,
+                4,
+                36,
+                31
+              ],
+              "grades": [
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.13120507751234178
+            },
+            "H5": {
+              "top": [
+                18,
+                31,
+                2,
+                15,
+                11
+              ],
+              "grades": [
+                1,
+                1,
+                0,
+                1,
+                1
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.830419897363192
+            },
+            "subjects": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.0,
+              "stress_false": null
+            },
+            "H9": {
+              "top": [
+                31,
+                44
+              ],
+              "grades": [
+                1,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.3391602052736161,
+              "stress_false": null
+            }
+          },
+          {
+            "current": {
+              "top": [
+                39,
+                2,
+                13,
+                44,
+                4
+              ],
+              "grades": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null
+            },
+            "H5": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null
+            },
+            "subjects": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null,
+              "stress_false": null
+            },
+            "H9": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null,
+              "stress_false": null
+            }
+          }
+        ],
+        "summary": {
+          "current": {
+            "precision": 0.6666666666666667,
+            "recall": 0.3116883116883117,
+            "ndcg": 0.6603589218421575,
+            "first": 0.6666666666666666,
+            "delta_95": [
+              0.0,
+              0.0
+            ],
+            "few_hits": 0,
+            "few_extra": 0,
+            "empty_false": 3
+          },
+          "H5": {
+            "precision": 0.8666666666666667,
+            "recall": 0.38961038961038963,
+            "ndcg": 0.7552138661049792,
+            "first": 0.6666666666666666,
+            "delta_95": [
+              0.0,
+              0.4
+            ],
+            "few_hits": 0,
+            "few_extra": 0,
+            "empty_false": 2
+          },
+          "subjects": {
+            "precision": 0.06666666666666667,
+            "recall": 0.03333333333333333,
+            "ndcg": 0.05237850090862913,
+            "first": 0.3333333333333333,
+            "delta_95": [
+              -0.8,
+              -0.2
+            ],
+            "few_hits": 0,
+            "few_extra": 0,
+            "empty_false": 0,
+            "stress_false": 0
+          },
+          "H9": {
+            "precision": 0.6000000000000001,
+            "recall": 0.25887445887445887,
+            "ndcg": 0.6116971475153794,
+            "first": 1,
+            "delta_95": [
+              -0.6,
+              0.6
+            ],
+            "few_hits": 0,
+            "few_extra": 0,
+            "empty_false": 2,
+            "stress_false": 3
+          }
+        }
+      }
+    }
+  },
+  "first": {
+    "older": {
+      "trained_on": "newer",
+      "thresholds": {
+        "subjects": {
+          "cut": 0.8795570970373631,
+          "pairs": 166
+        },
+        "H9": {
+          "cut": 0.892495014173622,
+          "pairs": 210
+        }
+      },
+      "historic": {
+        "full": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "few": [
+          6
+        ],
+        "empty": [
+          7
+        ],
+        "rows": [
+          {
+            "current": {
+              "top": [
+                8,
+                5,
+                9,
+                20,
+                28
+              ],
+              "grades": [
+                2,
+                1,
+                0,
+                1,
+                1
+              ],
+              "n": 5,
+              "precision": 0.2,
+              "recall": 0.2,
+              "ndcg": 0.3463081694972968
+            },
+            "H5": {
+              "top": [
+                8,
+                20,
+                5,
+                7,
+                29
+              ],
+              "grades": [
+                2,
+                1,
+                1,
+                2,
+                3
+              ],
+              "n": 5,
+              "precision": 0.6,
+              "recall": 0.6,
+              "ndcg": 0.632984835920882
+            },
+            "subjects": {
+              "top": [
+                29,
+                4,
+                30,
+                16
+              ],
+              "grades": [
+                3,
+                0,
+                0,
+                0
+              ],
+              "n": 5,
+              "precision": 0.2,
+              "recall": 0.2,
+              "ndcg": 0.5449431188864663,
+              "stress_false": true
+            },
+            "H9": {
+              "top": [
+                7,
+                29,
+                34
+              ],
+              "grades": [
+                2,
+                3,
+                1
+              ],
+              "n": 5,
+              "precision": 0.4,
+              "recall": 0.4,
+              "ndcg": 0.6162923871527328,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                2,
+                40,
+                33,
+                47,
+                16
+              ],
+              "grades": [
+                2,
+                2,
+                3,
+                2,
+                3
+              ],
+              "n": 14,
+              "precision": 1.0,
+              "recall": 0.35714285714285715,
+              "ndcg": 0.6491156881900592
+            },
+            "H5": {
+              "top": [
+                40,
+                2,
+                33,
+                47,
+                43
+              ],
+              "grades": [
+                2,
+                2,
+                3,
+                2,
+                2
+              ],
+              "n": 14,
+              "precision": 1.0,
+              "recall": 0.35714285714285715,
+              "ndcg": 0.5680646077290985
+            },
+            "subjects": {
+              "top": [
+                43,
+                29
+              ],
+              "grades": [
+                2,
+                1
+              ],
+              "n": 14,
+              "precision": 0.2,
+              "recall": 0.07142857142857142,
+              "ndcg": 0.19018265739661114,
+              "stress_false": true
+            },
+            "H9": {
+              "top": [
+                40,
+                2,
+                33,
+                47,
+                26
+              ],
+              "grades": [
+                2,
+                2,
+                3,
+                2,
+                1
+              ],
+              "n": 14,
+              "precision": 0.8,
+              "recall": 0.2857142857142857,
+              "ndcg": 0.5275390674986181,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                9,
+                30,
+                25,
+                26,
+                2
+              ],
+              "grades": [
+                0,
+                2,
+                3,
+                3,
+                1
+              ],
+              "n": 11,
+              "precision": 0.6,
+              "recall": 0.2727272727272727,
+              "ndcg": 0.426100434153218
+            },
+            "H5": {
+              "top": [
+                25,
+                9,
+                26,
+                2,
+                30
+              ],
+              "grades": [
+                3,
+                0,
+                3,
+                1,
+                2
+              ],
+              "n": 11,
+              "precision": 0.6,
+              "recall": 0.2727272727272727,
+              "ndcg": 0.5858379625361002
+            },
+            "subjects": {
+              "top": [
+                26,
+                4,
+                29,
+                23,
+                16
+              ],
+              "grades": [
+                3,
+                2,
+                1,
+                2,
+                1
+              ],
+              "n": 11,
+              "precision": 0.6,
+              "recall": 0.2727272727272727,
+              "ndcg": 0.5364386372565949,
+              "stress_false": true
+            },
+            "H9": {
+              "top": [
+                25,
+                26,
+                2,
+                30,
+                29
+              ],
+              "grades": [
+                3,
+                3,
+                1,
+                2,
+                1
+              ],
+              "n": 11,
+              "precision": 0.6,
+              "recall": 0.2727272727272727,
+              "ndcg": 0.6587165028191821,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                22,
+                9,
+                38,
+                5,
+                28
+              ],
+              "grades": [
+                2,
+                3,
+                3,
+                0,
+                2
+              ],
+              "n": 6,
+              "precision": 0.8,
+              "recall": 0.6666666666666666,
+              "ndcg": 0.6953192289796334
+            },
+            "H5": {
+              "top": [
+                22,
+                9,
+                33,
+                5,
+                47
+              ],
+              "grades": [
+                2,
+                3,
+                0,
+                0,
+                0
+              ],
+              "n": 6,
+              "precision": 0.4,
+              "recall": 0.3333333333333333,
+              "ndcg": 0.4269944801167372
+            },
+            "subjects": {
+              "top": [
+                9
+              ],
+              "grades": [
+                3
+              ],
+              "n": 6,
+              "precision": 0.2,
+              "recall": 0.16666666666666666,
+              "ndcg": 0.40301463303053875,
+              "stress_false": false
+            },
+            "H9": {
+              "top": [
+                9,
+                47
+              ],
+              "grades": [
+                3,
+                0
+              ],
+              "n": 6,
+              "precision": 0.2,
+              "recall": 0.16666666666666666,
+              "ndcg": 0.40301463303053875,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                2,
+                3,
+                9,
+                30,
+                27
+              ],
+              "grades": [
+                3,
+                2,
+                1,
+                0,
+                2
+              ],
+              "n": 6,
+              "precision": 0.6,
+              "recall": 0.5,
+              "ndcg": 0.6866602582038152
+            },
+            "H5": {
+              "top": [
+                2,
+                3,
+                9,
+                27,
+                22
+              ],
+              "grades": [
+                3,
+                2,
+                1,
+                2,
+                0
+              ],
+              "n": 6,
+              "precision": 0.6,
+              "recall": 0.5,
+              "ndcg": 0.6952145186068717
+            },
+            "subjects": {
+              "top": [
+                2,
+                3,
+                4,
+                13,
+                29
+              ],
+              "grades": [
+                3,
+                2,
+                0,
+                0,
+                0
+              ],
+              "n": 6,
+              "precision": 0.4,
+              "recall": 0.3333333333333333,
+              "ndcg": 0.5786149716347786,
+              "stress_false": true
+            },
+            "H9": {
+              "top": [
+                2
+              ],
+              "grades": [
+                3
+              ],
+              "n": 6,
+              "precision": 0.2,
+              "recall": 0.16666666666666666,
+              "ndcg": 0.4554594382818066,
+              "stress_false": false
+            }
+          },
+          {
+            "current": {
+              "top": [
+                28,
+                10,
+                8,
+                26,
+                23
+              ],
+              "grades": [
+                2,
+                2,
+                2,
+                2,
+                2
+              ],
+              "n": 23,
+              "precision": 1.0,
+              "recall": 0.21739130434782608,
+              "ndcg": 0.575530086035005
+            },
+            "H5": {
+              "top": [
+                10,
+                24,
+                3,
+                26,
+                8
+              ],
+              "grades": [
+                2,
+                2,
+                2,
+                2,
+                2
+              ],
+              "n": 23,
+              "precision": 1.0,
+              "recall": 0.21739130434782608,
+              "ndcg": 0.575530086035005
+            },
+            "subjects": {
+              "top": [
+                3,
+                26,
+                23,
+                40,
+                30
+              ],
+              "grades": [
+                2,
+                2,
+                2,
+                1,
+                2
+              ],
+              "n": 23,
+              "precision": 0.8,
+              "recall": 0.17391304347826086,
+              "ndcg": 0.5194855994003623,
+              "stress_false": true
+            },
+            "H9": {
+              "top": [
+                10,
+                26,
+                8,
+                28,
+                25
+              ],
+              "grades": [
+                2,
+                2,
+                2,
+                2,
+                2
+              ],
+              "n": 23,
+              "precision": 1.0,
+              "recall": 0.21739130434782608,
+              "ndcg": 0.575530086035005,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                0,
+                22,
+                9,
+                2,
+                33
+              ],
+              "grades": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "n": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "ndcg": 1.0
+            },
+            "H5": {
+              "top": [
+                0,
+                22,
+                33,
+                9,
+                30
+              ],
+              "grades": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "n": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "ndcg": 1.0
+            },
+            "subjects": {
+              "top": [],
+              "grades": [],
+              "n": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.0,
+              "stress_false": false
+            },
+            "H9": {
+              "top": [],
+              "grades": [],
+              "n": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.0,
+              "stress_false": false
+            }
+          },
+          {
+            "current": {
+              "top": [
+                28,
+                14,
+                9,
+                5,
+                23
+              ],
+              "grades": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null
+            },
+            "H5": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null
+            },
+            "subjects": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null,
+              "stress_false": null
+            },
+            "H9": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null,
+              "stress_false": null
+            }
+          }
+        ],
+        "summary": {
+          "current": {
+            "precision": 0.7,
+            "recall": 0.36898801681410376,
+            "ndcg": 0.5631723108431712,
+            "first": 0.8333333333333334,
+            "delta_95": [
+              0.0,
+              0.0
+            ],
+            "few_hits": 1,
+            "few_extra": 4,
+            "empty_false": 1
+          },
+          "H5": {
+            "precision": 0.7,
+            "recall": 0.3800991279252149,
+            "ndcg": 0.5807710818241157,
+            "first": 1,
+            "delta_95": [
+              -0.2,
+              0.2
+            ],
+            "few_hits": 1,
+            "few_extra": 4,
+            "empty_false": 0
+          },
+          "subjects": {
+            "precision": 0.4,
+            "recall": 0.20301148127235083,
+            "ndcg": 0.462113269600892,
+            "first": 1,
+            "delta_95": [
+              -0.533333,
+              -0.066667
+            ],
+            "few_hits": 0,
+            "few_extra": 0,
+            "empty_false": 0,
+            "stress_false": 5
+          },
+          "H9": {
+            "precision": 0.5333333333333333,
+            "recall": 0.2515276993537863,
+            "ndcg": 0.5394253524696473,
+            "first": 1,
+            "delta_95": [
+              -0.4,
+              0.033333
+            ],
+            "few_hits": 0,
+            "few_extra": 0,
+            "empty_false": 0,
+            "stress_false": 5
+          }
+        }
+      },
+      "fresh": {
+        "full": [
+          0,
+          1,
+          2
+        ],
+        "few": [],
+        "empty": [
+          3,
+          4,
+          5
+        ],
+        "rows": [
+          {
+            "current": {
+              "top": [
+                9,
+                26,
+                28,
+                7,
+                22
+              ],
+              "grades": [
+                2,
+                1,
+                2,
+                2,
+                1
+              ],
+              "n": 15,
+              "precision": 0.6,
+              "recall": 0.2,
+              "ndcg": 0.35668775633991245
+            },
+            "H5": {
+              "top": [
+                9,
+                26,
+                22,
+                30,
+                25
+              ],
+              "grades": [
+                2,
+                1,
+                1,
+                3,
+                2
+              ],
+              "n": 15,
+              "precision": 0.6,
+              "recall": 0.2,
+              "ndcg": 0.43506756561525356
+            },
+            "subjects": {
+              "top": [
+                23
+              ],
+              "grades": [
+                2
+              ],
+              "n": 15,
+              "precision": 0.2,
+              "recall": 0.06666666666666667,
+              "ndcg": 0.1571355027258874,
+              "stress_false": false
+            },
+            "H9": {
+              "top": [
+                9,
+                26,
+                30,
+                25,
+                44
+              ],
+              "grades": [
+                2,
+                1,
+                3,
+                2,
+                1
+              ],
+              "n": 15,
+              "precision": 0.6,
+              "recall": 0.2,
+              "ndcg": 0.46144475815717073,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                9,
+                4,
+                16,
+                5,
+                7
+              ],
+              "grades": [
+                1,
+                3,
+                3,
+                2,
+                2
+              ],
+              "n": 13,
+              "precision": 0.8,
+              "recall": 0.3076923076923077,
+              "ndcg": 0.6545588859738241
+            },
+            "H5": {
+              "top": [
+                9,
+                4,
+                7,
+                16,
+                25
+              ],
+              "grades": [
+                1,
+                3,
+                2,
+                3,
+                2
+              ],
+              "n": 13,
+              "precision": 0.8,
+              "recall": 0.3076923076923077,
+              "ndcg": 0.6385941079689866
+            },
+            "subjects": {
+              "top": [
+                4,
+                38
+              ],
+              "grades": [
+                3,
+                2
+              ],
+              "n": 13,
+              "precision": 0.4,
+              "recall": 0.15384615384615385,
+              "ndcg": 0.5119891715035313,
+              "stress_false": false
+            },
+            "H9": {
+              "top": [
+                29,
+                38,
+                30
+              ],
+              "grades": [
+                2,
+                2,
+                1
+              ],
+              "n": 13,
+              "precision": 0.4,
+              "recall": 0.15384615384615385,
+              "ndcg": 0.31048185498826186,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                22,
+                9,
+                26,
+                30,
+                28
+              ],
+              "grades": [
+                0,
+                1,
+                2,
+                0,
+                2
+              ],
+              "n": 7,
+              "precision": 0.4,
+              "recall": 0.2857142857142857,
+              "ndcg": 0.25623911885890394
+            },
+            "H5": {
+              "top": [
+                22,
+                9,
+                30,
+                26,
+                17
+              ],
+              "grades": [
+                0,
+                1,
+                0,
+                2,
+                3
+              ],
+              "n": 7,
+              "precision": 0.4,
+              "recall": 0.2857142857142857,
+              "ndcg": 0.36051327647764886
+            },
+            "subjects": {
+              "top": [
+                3
+              ],
+              "grades": [
+                0
+              ],
+              "n": 7,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.0,
+              "stress_false": true
+            },
+            "H9": {
+              "top": [
+                14
+              ],
+              "grades": [
+                0
+              ],
+              "n": 7,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.0,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                8,
+                28,
+                5,
+                30,
+                9
+              ],
+              "grades": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.0
+            },
+            "H5": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.0
+            },
+            "subjects": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.0,
+              "stress_false": null
+            },
+            "H9": {
+              "top": [
+                2,
+                30,
+                29,
+                9,
+                25
+              ],
+              "grades": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.0,
+              "stress_false": null
+            }
+          },
+          {
+            "current": {
+              "top": [
+                2,
+                16,
+                40,
+                33,
+                30
+              ],
+              "grades": [
+                1,
+                0,
+                0,
+                1,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.5585075862632192
+            },
+            "H5": {
+              "top": [
+                16,
+                33,
+                40,
+                2,
+                30
+              ],
+              "grades": [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.4144299250118475
+            },
+            "subjects": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.0,
+              "stress_false": null
+            },
+            "H9": {
+              "top": [
+                47
+              ],
+              "grades": [
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.0,
+              "stress_false": null
+            }
+          },
+          {
+            "current": {
+              "top": [
+                9,
+                32,
+                17,
+                6,
+                38
+              ],
+              "grades": [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.6309297535714575
+            },
+            "H5": {
+              "top": [
+                32,
+                9,
+                17,
+                6,
+                25
+              ],
+              "grades": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 1.0
+            },
+            "subjects": {
+              "top": [
+                32
+              ],
+              "grades": [
+                1
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 1.0,
+              "stress_false": null
+            },
+            "H9": {
+              "top": [
+                32,
+                25,
+                45
+              ],
+              "grades": [
+                1,
+                0,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 1.0,
+              "stress_false": null
+            }
+          }
+        ],
+        "summary": {
+          "current": {
+            "precision": 0.6,
+            "recall": 0.2644688644688645,
+            "ndcg": 0.4224952537242135,
+            "first": 0.3333333333333333,
+            "delta_95": [
+              0.0,
+              0.0
+            ],
+            "few_hits": 0,
+            "few_extra": 0,
+            "empty_false": 3
+          },
+          "H5": {
+            "precision": 0.6,
+            "recall": 0.2644688644688645,
+            "ndcg": 0.47805831668729637,
+            "first": 0.3333333333333333,
+            "delta_95": [
+              0.0,
+              0.0
+            ],
+            "few_hits": 0,
+            "few_extra": 0,
+            "empty_false": 2
+          },
+          "subjects": {
+            "precision": 0.2,
+            "recall": 0.0735042735042735,
+            "ndcg": 0.22304155807647288,
+            "first": 0.6666666666666666,
+            "delta_95": [
+              -0.4,
+              -0.4
+            ],
+            "few_hits": 0,
+            "few_extra": 0,
+            "empty_false": 1,
+            "stress_false": 1
+          },
+          "H9": {
+            "precision": 0.3333333333333333,
+            "recall": 0.11794871794871796,
+            "ndcg": 0.25730887104847755,
+            "first": 0.6666666666666666,
+            "delta_95": [
+              -0.4,
+              0.0
+            ],
+            "few_hits": 0,
+            "few_extra": 0,
+            "empty_false": 3,
+            "stress_false": 3
+          }
+        }
+      }
+    },
+    "newer": {
+      "trained_on": "older",
+      "thresholds": {
+        "subjects": {
+          "cut": 0.8793320772831593,
+          "pairs": 160
+        },
+        "H9": {
+          "cut": 0.8927603753504362,
+          "pairs": 152
+        }
+      },
+      "historic": {
+        "full": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "few": [
+          0,
+          1,
+          7
+        ],
+        "empty": [
+          8,
+          9,
+          10
+        ],
+        "rows": [
+          {
+            "current": {
+              "top": [
+                36,
+                39,
+                2,
+                23,
+                13
+              ],
+              "grades": [
+                3,
+                1,
+                0,
+                1,
+                0
+              ],
+              "n": 4,
+              "precision": 0.2,
+              "recall": 0.25,
+              "ndcg": 0.667811922310961
+            },
+            "H5": {
+              "top": [
+                36,
+                23,
+                4,
+                44,
+                39
+              ],
+              "grades": [
+                3,
+                1,
+                2,
+                0,
+                1
+              ],
+              "n": 4,
+              "precision": 0.4,
+              "recall": 0.5,
+              "ndcg": 0.7884394774882937
+            },
+            "subjects": {
+              "top": [
+                13,
+                43,
+                7,
+                51
+              ],
+              "grades": [
+                0,
+                0,
+                2,
+                0
+              ],
+              "n": 4,
+              "precision": 0.2,
+              "recall": 0.25,
+              "ndcg": 0.12425785193944258,
+              "stress_false": true
+            },
+            "H9": {
+              "top": [],
+              "grades": [],
+              "n": 4,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.0,
+              "stress_false": false
+            }
+          },
+          {
+            "current": {
+              "top": [
+                25,
+                2,
+                34,
+                30,
+                13
+              ],
+              "grades": [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "n": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.06179334619033848
+            },
+            "H5": {
+              "top": [
+                25,
+                16,
+                34,
+                4,
+                51
+              ],
+              "grades": [
+                0,
+                3,
+                0,
+                2,
+                0
+              ],
+              "n": 2,
+              "precision": 0.4,
+              "recall": 1.0,
+              "ndcg": 0.5590949859949954
+            },
+            "subjects": {
+              "top": [],
+              "grades": [],
+              "n": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.0,
+              "stress_false": false
+            },
+            "H9": {
+              "top": [],
+              "grades": [],
+              "n": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.0,
+              "stress_false": false
+            }
+          },
+          {
+            "current": {
+              "top": [
+                4,
+                39,
+                23,
+                2,
+                44
+              ],
+              "grades": [
+                3,
+                3,
+                2,
+                2,
+                3
+              ],
+              "n": 13,
+              "precision": 1.0,
+              "recall": 0.38461538461538464,
+              "ndcg": 0.8196294557259916
+            },
+            "H5": {
+              "top": [
+                4,
+                1,
+                44,
+                2,
+                39
+              ],
+              "grades": [
+                3,
+                3,
+                3,
+                2,
+                3
+              ],
+              "n": 13,
+              "precision": 1.0,
+              "recall": 0.38461538461538464,
+              "ndcg": 0.9165323715184533
+            },
+            "subjects": {
+              "top": [
+                39,
+                19,
+                51
+              ],
+              "grades": [
+                3,
+                0,
+                0
+              ],
+              "n": 13,
+              "precision": 0.2,
+              "recall": 0.07692307692307693,
+              "ndcg": 0.3391602052736161,
+              "stress_false": true
+            },
+            "H9": {
+              "top": [
+                39,
+                19,
+                50
+              ],
+              "grades": [
+                3,
+                0,
+                0
+              ],
+              "n": 13,
+              "precision": 0.2,
+              "recall": 0.07692307692307693,
+              "ndcg": 0.3391602052736161,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                48,
+                29,
+                14,
+                56,
+                0
+              ],
+              "grades": [
+                2,
+                2,
+                3,
+                2,
+                3
+              ],
+              "n": 10,
+              "precision": 1.0,
+              "recall": 0.5,
+              "ndcg": 0.7134964491487285
+            },
+            "H5": {
+              "top": [
+                48,
+                29,
+                14,
+                49,
+                0
+              ],
+              "grades": [
+                2,
+                2,
+                3,
+                3,
+                3
+              ],
+              "n": 10,
+              "precision": 1.0,
+              "recall": 0.5,
+              "ndcg": 0.8126787091526164
+            },
+            "subjects": {
+              "top": [
+                29,
+                19
+              ],
+              "grades": [
+                2,
+                2
+              ],
+              "n": 10,
+              "precision": 0.4,
+              "recall": 0.2,
+              "ndcg": 0.2816950954860805,
+              "stress_false": false
+            },
+            "H9": {
+              "top": [],
+              "grades": [],
+              "n": 10,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.0,
+              "stress_false": false
+            }
+          },
+          {
+            "current": {
+              "top": [
+                48,
+                0,
+                29,
+                25,
+                14
+              ],
+              "grades": [
+                3,
+                2,
+                3,
+                1,
+                1
+              ],
+              "n": 13,
+              "precision": 0.6,
+              "recall": 0.23076923076923078,
+              "ndcg": 0.6400591967045143
+            },
+            "H5": {
+              "top": [
+                48,
+                29,
+                0,
+                14,
+                25
+              ],
+              "grades": [
+                3,
+                3,
+                2,
+                1,
+                1
+              ],
+              "n": 13,
+              "precision": 0.6,
+              "recall": 0.23076923076923078,
+              "ndcg": 0.6654341464746397
+            },
+            "subjects": {
+              "top": [
+                29,
+                19
+              ],
+              "grades": [
+                3,
+                2
+              ],
+              "n": 13,
+              "precision": 0.4,
+              "recall": 0.15384615384615385,
+              "ndcg": 0.4308686044455565,
+              "stress_false": false
+            },
+            "H9": {
+              "top": [
+                50
+              ],
+              "grades": [
+                0
+              ],
+              "n": 13,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.0,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                11,
+                31,
+                22,
+                15,
+                2
+              ],
+              "grades": [
+                3,
+                3,
+                0,
+                2,
+                0
+              ],
+              "n": 17,
+              "precision": 0.6,
+              "recall": 0.17647058823529413,
+              "ndcg": 0.6157471913693036
+            },
+            "H5": {
+              "top": [
+                11,
+                31,
+                15,
+                18,
+                6
+              ],
+              "grades": [
+                3,
+                3,
+                2,
+                3,
+                3
+              ],
+              "n": 17,
+              "precision": 1.0,
+              "recall": 0.29411764705882354,
+              "ndcg": 0.9030970842075382
+            },
+            "subjects": {
+              "top": [
+                31,
+                15,
+                18,
+                3
+              ],
+              "grades": [
+                3,
+                2,
+                3,
+                1
+              ],
+              "n": 17,
+              "precision": 0.6,
+              "recall": 0.17647058823529413,
+              "ndcg": 0.6213156142027512,
+              "stress_false": true
+            },
+            "H9": {
+              "top": [
+                24
+              ],
+              "grades": [
+                2
+              ],
+              "n": 17,
+              "precision": 0.2,
+              "recall": 0.058823529411764705,
+              "ndcg": 0.1453543736886926,
+              "stress_false": false
+            }
+          },
+          {
+            "current": {
+              "top": [
+                22,
+                23,
+                4,
+                11,
+                33
+              ],
+              "grades": [
+                0,
+                3,
+                0,
+                2,
+                0
+              ],
+              "n": 10,
+              "precision": 0.4,
+              "recall": 0.2,
+              "ndcg": 0.37142964110889876
+            },
+            "H5": {
+              "top": [
+                22,
+                11,
+                23,
+                33,
+                3
+              ],
+              "grades": [
+                0,
+                2,
+                3,
+                0,
+                1
+              ],
+              "n": 10,
+              "precision": 0.4,
+              "recall": 0.2,
+              "ndcg": 0.37605607567684446
+            },
+            "subjects": {
+              "top": [
+                15
+              ],
+              "grades": [
+                2
+              ],
+              "n": 10,
+              "precision": 0.2,
+              "recall": 0.1,
+              "ndcg": 0.19519690212077423,
+              "stress_false": false
+            },
+            "H9": {
+              "top": [],
+              "grades": [],
+              "n": 10,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.0,
+              "stress_false": false
+            }
+          },
+          {
+            "current": {
+              "top": [
+                22,
+                2,
+                34,
+                39,
+                51
+              ],
+              "grades": [
+                3,
+                2,
+                1,
+                0,
+                0
+              ],
+              "n": 2,
+              "precision": 0.4,
+              "recall": 1.0,
+              "ndcg": 0.9561583899187895
+            },
+            "H5": {
+              "top": [
+                22,
+                51,
+                19,
+                4,
+                34
+              ],
+              "grades": [
+                3,
+                0,
+                0,
+                0,
+                1
+              ],
+              "n": 2,
+              "precision": 0.2,
+              "recall": 0.5,
+              "ndcg": 0.7519599440257526
+            },
+            "subjects": {
+              "top": [
+                22
+              ],
+              "grades": [
+                3
+              ],
+              "n": 2,
+              "precision": 0.2,
+              "recall": 0.5,
+              "ndcg": 0.7125794632086188,
+              "stress_false": false
+            },
+            "H9": {
+              "top": [
+                58,
+                12
+              ],
+              "grades": [
+                0,
+                0
+              ],
+              "n": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.0,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                36,
+                27,
+                2,
+                39,
+                34
+              ],
+              "grades": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null
+            },
+            "H5": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null
+            },
+            "subjects": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null,
+              "stress_false": null
+            },
+            "H9": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null,
+              "stress_false": null
+            }
+          },
+          {
+            "current": {
+              "top": [
+                30,
+                25,
+                34,
+                2,
+                39
+              ],
+              "grades": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null
+            },
+            "H5": {
+              "top": [
+                30,
+                25,
+                39,
+                44,
+                4
+              ],
+              "grades": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null
+            },
+            "subjects": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null,
+              "stress_false": null
+            },
+            "H9": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null,
+              "stress_false": null
+            }
+          },
+          {
+            "current": {
+              "top": [
+                34,
+                39,
+                16,
+                22,
+                36
+              ],
+              "grades": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null
+            },
+            "H5": {
+              "top": [
+                39,
+                22,
+                49,
+                53,
+                52
+              ],
+              "grades": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null
+            },
+            "subjects": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null,
+              "stress_false": null
+            },
+            "H9": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null,
+              "stress_false": null
+            }
+          }
+        ],
+        "summary": {
+          "current": {
+            "precision": 0.72,
+            "recall": 0.2983710407239819,
+            "ndcg": 0.6320723868114874,
+            "first": 0.8,
+            "delta_95": [
+              0.0,
+              0.0
+            ],
+            "few_hits": 3,
+            "few_extra": 12,
+            "empty_false": 3
+          },
+          "H5": {
+            "precision": 0.8,
+            "recall": 0.3219004524886878,
+            "ndcg": 0.7347596774060184,
+            "first": 0.8,
+            "delta_95": [
+              0.0,
+              0.24
+            ],
+            "few_hits": 5,
+            "few_extra": 10,
+            "empty_false": 2
+          },
+          "subjects": {
+            "precision": 0.36,
+            "recall": 0.141447963800905,
+            "ndcg": 0.3736472843057557,
+            "first": 1,
+            "delta_95": [
+              -0.64,
+              -0.12
+            ],
+            "few_hits": 2,
+            "few_extra": 3,
+            "empty_false": 0,
+            "stress_false": 3
+          },
+          "H9": {
+            "precision": 0.08,
+            "recall": 0.027149321266968326,
+            "ndcg": 0.09690291579246174,
+            "first": 0.4,
+            "delta_95": [
+              -0.84,
+              -0.44
+            ],
+            "few_hits": 0,
+            "few_extra": 2,
+            "empty_false": 0,
+            "stress_false": 3
+          }
+        }
+      },
+      "fresh": {
+        "full": [
+          0,
+          1,
+          2
+        ],
+        "few": [],
+        "empty": [
+          3,
+          4,
+          5
+        ],
+        "rows": [
+          {
+            "current": {
+              "top": [
+                2,
+                11,
+                22,
+                15,
+                33
+              ],
+              "grades": [
+                2,
+                1,
+                1,
+                2,
+                1
+              ],
+              "n": 20,
+              "precision": 0.4,
+              "recall": 0.1,
+              "ndcg": 0.37801911672682725
+            },
+            "H5": {
+              "top": [
+                11,
+                7,
+                6,
+                15,
+                2
+              ],
+              "grades": [
+                1,
+                2,
+                2,
+                2,
+                2
+              ],
+              "n": 20,
+              "precision": 0.8,
+              "recall": 0.2,
+              "ndcg": 0.4453988179544888
+            },
+            "subjects": {
+              "top": [],
+              "grades": [],
+              "n": 20,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.0,
+              "stress_false": false
+            },
+            "H9": {
+              "top": [
+                15,
+                18,
+                24,
+                47,
+                28
+              ],
+              "grades": [
+                2,
+                2,
+                2,
+                2,
+                0
+              ],
+              "n": 20,
+              "precision": 0.8,
+              "recall": 0.2,
+              "ndcg": 0.5000176164860974,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                51,
+                13,
+                38,
+                25,
+                40
+              ],
+              "grades": [
+                3,
+                3,
+                3,
+                3,
+                3
+              ],
+              "n": 13,
+              "precision": 1.0,
+              "recall": 0.38461538461538464,
+              "ndcg": 1.0
+            },
+            "H5": {
+              "top": [
+                51,
+                40,
+                13,
+                38,
+                25
+              ],
+              "grades": [
+                3,
+                3,
+                3,
+                3,
+                3
+              ],
+              "n": 13,
+              "precision": 1.0,
+              "recall": 0.38461538461538464,
+              "ndcg": 1.0
+            },
+            "subjects": {
+              "top": [
+                40
+              ],
+              "grades": [
+                3
+              ],
+              "n": 13,
+              "precision": 0.2,
+              "recall": 0.07692307692307693,
+              "ndcg": 0.3391602052736161,
+              "stress_false": false
+            },
+            "H9": {
+              "top": [
+                51,
+                40,
+                13,
+                38,
+                19
+              ],
+              "grades": [
+                3,
+                3,
+                3,
+                3,
+                0
+              ],
+              "n": 13,
+              "precision": 0.8,
+              "recall": 0.3076923076923077,
+              "ndcg": 0.8687949224876581,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                29,
+                56,
+                25,
+                48,
+                14
+              ],
+              "grades": [
+                3,
+                3,
+                0,
+                3,
+                2
+              ],
+              "n": 11,
+              "precision": 0.8,
+              "recall": 0.36363636363636365,
+              "ndcg": 0.7554455673561394
+            },
+            "H5": {
+              "top": [
+                29,
+                56,
+                14,
+                48,
+                49
+              ],
+              "grades": [
+                3,
+                3,
+                2,
+                3,
+                3
+              ],
+              "n": 11,
+              "precision": 1.0,
+              "recall": 0.45454545454545453,
+              "ndcg": 0.9030970842075382
+            },
+            "subjects": {
+              "top": [],
+              "grades": [],
+              "n": 11,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.0,
+              "stress_false": false
+            },
+            "H9": {
+              "top": [
+                48,
+                50
+              ],
+              "grades": [
+                3,
+                1
+              ],
+              "n": 11,
+              "precision": 0.2,
+              "recall": 0.09090909090909091,
+              "ndcg": 0.3697296716642629,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                29,
+                56,
+                48,
+                49,
+                0
+              ],
+              "grades": [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.38356636737133565
+            },
+            "H5": {
+              "top": [
+                29,
+                49,
+                48,
+                56,
+                0
+              ],
+              "grades": [
+                0,
+                0,
+                1,
+                1,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.3156484524795145
+            },
+            "subjects": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.0,
+              "stress_false": null
+            },
+            "H9": {
+              "top": [
+                49,
+                48,
+                5
+              ],
+              "grades": [
+                0,
+                1,
+                1
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.38356636737133565,
+              "stress_false": null
+            }
+          },
+          {
+            "current": {
+              "top": [
+                2,
+                44,
+                4,
+                36,
+                31
+              ],
+              "grades": [
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.13120507751234178
+            },
+            "H5": {
+              "top": [
+                18,
+                31,
+                2,
+                15,
+                11
+              ],
+              "grades": [
+                1,
+                1,
+                0,
+                0,
+                1
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.6843515475204855
+            },
+            "subjects": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.0,
+              "stress_false": null
+            },
+            "H9": {
+              "top": [
+                31,
+                44
+              ],
+              "grades": [
+                1,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.3391602052736161,
+              "stress_false": null
+            }
+          },
+          {
+            "current": {
+              "top": [
+                39,
+                2,
+                13,
+                44,
+                4
+              ],
+              "grades": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null
+            },
+            "H5": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null
+            },
+            "subjects": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null,
+              "stress_false": null
+            },
+            "H9": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null,
+              "stress_false": null
+            }
+          }
+        ],
+        "summary": {
+          "current": {
+            "precision": 0.7333333333333334,
+            "recall": 0.28275058275058274,
+            "ndcg": 0.7111548946943222,
+            "first": 1,
+            "delta_95": [
+              0.0,
+              0.0
+            ],
+            "few_hits": 0,
+            "few_extra": 0,
+            "empty_false": 3
+          },
+          "H5": {
+            "precision": 0.9333333333333333,
+            "recall": 0.3463869463869464,
+            "ndcg": 0.7828319673873423,
+            "first": 0.6666666666666666,
+            "delta_95": [
+              0.0,
+              0.4
+            ],
+            "few_hits": 0,
+            "few_extra": 0,
+            "empty_false": 2
+          },
+          "subjects": {
+            "precision": 0.06666666666666667,
+            "recall": 0.025641025641025644,
+            "ndcg": 0.11305340175787204,
+            "first": 0.3333333333333333,
+            "delta_95": [
+              -0.8,
+              -0.4
+            ],
+            "few_hits": 0,
+            "few_extra": 0,
+            "empty_false": 0,
+            "stress_false": 0
+          },
+          "H9": {
+            "precision": 0.6000000000000001,
+            "recall": 0.19953379953379954,
+            "ndcg": 0.5795140702126729,
+            "first": 1,
+            "delta_95": [
+              -0.6,
+              0.4
+            ],
+            "few_hits": 0,
+            "few_extra": 0,
+            "empty_false": 2,
+            "stress_false": 3
+          }
+        }
+      }
+    }
+  },
+  "second": {
+    "older": {
+      "trained_on": "newer",
+      "thresholds": {
+        "subjects": {
+          "cut": 0.8759397502235861,
+          "pairs": 166
+        },
+        "H9": {
+          "cut": 0.8901975494144405,
+          "pairs": 210
+        }
+      },
+      "historic": {
+        "full": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "few": [
+          6
+        ],
+        "empty": [
+          7
+        ],
+        "rows": [
+          {
+            "current": {
+              "top": [
+                8,
+                5,
+                9,
+                20,
+                28
+              ],
+              "grades": [
+                3,
+                1,
+                0,
+                3,
+                1
+              ],
+              "n": 7,
+              "precision": 0.4,
+              "recall": 0.2857142857142857,
+              "ndcg": 0.5778667785649751
+            },
+            "H5": {
+              "top": [
+                8,
+                20,
+                5,
+                7,
+                29
+              ],
+              "grades": [
+                3,
+                3,
+                1,
+                2,
+                3
+              ],
+              "n": 7,
+              "precision": 0.8,
+              "recall": 0.5714285714285714,
+              "ndcg": 0.8336828077815833
+            },
+            "subjects": {
+              "top": [
+                8,
+                29,
+                4,
+                30,
+                23
+              ],
+              "grades": [
+                3,
+                3,
+                0,
+                0,
+                0
+              ],
+              "n": 7,
+              "precision": 0.4,
+              "recall": 0.2857142857142857,
+              "ndcg": 0.5979795890554701,
+              "stress_false": true
+            },
+            "H9": {
+              "top": [
+                7,
+                29,
+                34
+              ],
+              "grades": [
+                2,
+                3,
+                2
+              ],
+              "n": 7,
+              "precision": 0.6,
+              "recall": 0.42857142857142855,
+              "ndcg": 0.46703333678389725,
+              "stress_false": false
+            }
+          },
+          {
+            "current": {
+              "top": [
+                2,
+                40,
+                33,
+                47,
+                16
+              ],
+              "grades": [
+                2,
+                2,
+                3,
+                2,
+                3
+              ],
+              "n": 14,
+              "precision": 1.0,
+              "recall": 0.35714285714285715,
+              "ndcg": 0.6491156881900592
+            },
+            "H5": {
+              "top": [
+                40,
+                2,
+                33,
+                47,
+                43
+              ],
+              "grades": [
+                2,
+                2,
+                3,
+                2,
+                3
+              ],
+              "n": 14,
+              "precision": 1.0,
+              "recall": 0.35714285714285715,
+              "ndcg": 0.6491156881900592
+            },
+            "subjects": {
+              "top": [
+                43,
+                29,
+                30
+              ],
+              "grades": [
+                3,
+                1,
+                3
+              ],
+              "n": 14,
+              "precision": 0.4,
+              "recall": 0.14285714285714285,
+              "ndcg": 0.5830214142113296,
+              "stress_false": true
+            },
+            "H9": {
+              "top": [
+                40,
+                2,
+                33,
+                47,
+                26
+              ],
+              "grades": [
+                2,
+                2,
+                3,
+                2,
+                2
+              ],
+              "n": 14,
+              "precision": 1.0,
+              "recall": 0.35714285714285715,
+              "ndcg": 0.5680646077290985,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                9,
+                30,
+                25,
+                26,
+                2
+              ],
+              "grades": [
+                1,
+                2,
+                3,
+                3,
+                1
+              ],
+              "n": 15,
+              "precision": 0.6,
+              "recall": 0.2,
+              "ndcg": 0.5130148356348498
+            },
+            "H5": {
+              "top": [
+                25,
+                9,
+                26,
+                2,
+                30
+              ],
+              "grades": [
+                3,
+                1,
+                3,
+                1,
+                2
+              ],
+              "n": 15,
+              "precision": 0.6,
+              "recall": 0.2,
+              "ndcg": 0.6663679170454225
+            },
+            "subjects": {
+              "top": [
+                9,
+                26,
+                4,
+                29,
+                23
+              ],
+              "grades": [
+                1,
+                3,
+                2,
+                2,
+                2
+              ],
+              "n": 15,
+              "precision": 0.8,
+              "recall": 0.26666666666666666,
+              "ndcg": 0.49073922277747695,
+              "stress_false": true
+            },
+            "H9": {
+              "top": [
+                25,
+                26,
+                2,
+                30,
+                4
+              ],
+              "grades": [
+                3,
+                3,
+                1,
+                2,
+                2
+              ],
+              "n": 15,
+              "precision": 0.8,
+              "recall": 0.26666666666666666,
+              "ndcg": 0.7526317273206227,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                22,
+                9,
+                38,
+                5,
+                28
+              ],
+              "grades": [
+                2,
+                3,
+                3,
+                1,
+                2
+              ],
+              "n": 6,
+              "precision": 0.8,
+              "recall": 0.6666666666666666,
+              "ndcg": 0.7201147939806054
+            },
+            "H5": {
+              "top": [
+                22,
+                9,
+                33,
+                5,
+                47
+              ],
+              "grades": [
+                2,
+                3,
+                0,
+                1,
+                0
+              ],
+              "n": 6,
+              "precision": 0.4,
+              "recall": 0.3333333333333333,
+              "ndcg": 0.4517900451177092
+            },
+            "subjects": {
+              "top": [
+                9
+              ],
+              "grades": [
+                3
+              ],
+              "n": 6,
+              "precision": 0.2,
+              "recall": 0.16666666666666666,
+              "ndcg": 0.40301463303053875,
+              "stress_false": false
+            },
+            "H9": {
+              "top": [
+                9,
+                47
+              ],
+              "grades": [
+                3,
+                0
+              ],
+              "n": 6,
+              "precision": 0.2,
+              "recall": 0.16666666666666666,
+              "ndcg": 0.40301463303053875,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                2,
+                3,
+                9,
+                30,
+                27
+              ],
+              "grades": [
+                3,
+                2,
+                1,
+                0,
+                2
+              ],
+              "n": 5,
+              "precision": 0.6,
+              "recall": 0.6,
+              "ndcg": 0.6866602582038152
+            },
+            "H5": {
+              "top": [
+                2,
+                3,
+                9,
+                27,
+                22
+              ],
+              "grades": [
+                3,
+                2,
+                1,
+                2,
+                0
+              ],
+              "n": 5,
+              "precision": 0.6,
+              "recall": 0.6,
+              "ndcg": 0.6952145186068717
+            },
+            "subjects": {
+              "top": [
+                2,
+                3,
+                4,
+                13,
+                29
+              ],
+              "grades": [
+                3,
+                2,
+                0,
+                0,
+                0
+              ],
+              "n": 5,
+              "precision": 0.4,
+              "recall": 0.4,
+              "ndcg": 0.5786149716347786,
+              "stress_false": true
+            },
+            "H9": {
+              "top": [
+                2,
+                3
+              ],
+              "grades": [
+                3,
+                2
+              ],
+              "n": 5,
+              "precision": 0.4,
+              "recall": 0.4,
+              "ndcg": 0.5786149716347786,
+              "stress_false": false
+            }
+          },
+          {
+            "current": {
+              "top": [
+                28,
+                10,
+                8,
+                26,
+                23
+              ],
+              "grades": [
+                2,
+                2,
+                2,
+                2,
+                2
+              ],
+              "n": 31,
+              "precision": 1.0,
+              "recall": 0.16129032258064516,
+              "ndcg": 0.4633076059118402
+            },
+            "H5": {
+              "top": [
+                10,
+                24,
+                3,
+                26,
+                8
+              ],
+              "grades": [
+                2,
+                2,
+                2,
+                2,
+                2
+              ],
+              "n": 31,
+              "precision": 1.0,
+              "recall": 0.16129032258064516,
+              "ndcg": 0.4633076059118402
+            },
+            "subjects": {
+              "top": [
+                10,
+                3,
+                26,
+                8,
+                23
+              ],
+              "grades": [
+                2,
+                2,
+                2,
+                2,
+                2
+              ],
+              "n": 31,
+              "precision": 1.0,
+              "recall": 0.16129032258064516,
+              "ndcg": 0.4633076059118402,
+              "stress_false": true
+            },
+            "H9": {
+              "top": [
+                10,
+                3,
+                26,
+                8,
+                28
+              ],
+              "grades": [
+                2,
+                2,
+                2,
+                2,
+                2
+              ],
+              "n": 31,
+              "precision": 1.0,
+              "recall": 0.16129032258064516,
+              "ndcg": 0.4633076059118402,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                0,
+                22,
+                9,
+                2,
+                33
+              ],
+              "grades": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "n": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "ndcg": 0.9173194127129571
+            },
+            "H5": {
+              "top": [
+                0,
+                22,
+                33,
+                9,
+                30
+              ],
+              "grades": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "n": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "ndcg": 0.9173194127129571
+            },
+            "subjects": {
+              "top": [],
+              "grades": [],
+              "n": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.0,
+              "stress_false": false
+            },
+            "H9": {
+              "top": [],
+              "grades": [],
+              "n": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.0,
+              "stress_false": false
+            }
+          },
+          {
+            "current": {
+              "top": [
+                28,
+                14,
+                9,
+                5,
+                23
+              ],
+              "grades": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null
+            },
+            "H5": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null
+            },
+            "subjects": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null,
+              "stress_false": null
+            },
+            "H9": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null,
+              "stress_false": null
+            }
+          }
+        ],
+        "summary": {
+          "current": {
+            "precision": 0.7333333333333334,
+            "recall": 0.3784690220174091,
+            "ndcg": 0.6016799934143575,
+            "first": 0.8333333333333334,
+            "delta_95": [
+              0.0,
+              0.0
+            ],
+            "few_hits": 1,
+            "few_extra": 4,
+            "empty_false": 1
+          },
+          "H5": {
+            "precision": 0.7333333333333334,
+            "recall": 0.37053251408090115,
+            "ndcg": 0.626579763775581,
+            "first": 1,
+            "delta_95": [
+              -0.2,
+              0.2
+            ],
+            "few_hits": 1,
+            "few_extra": 4,
+            "empty_false": 0
+          },
+          "subjects": {
+            "precision": 0.5333333333333333,
+            "recall": 0.23719918074756785,
+            "ndcg": 0.5194462394369057,
+            "first": 0.8333333333333334,
+            "delta_95": [
+              -0.433333,
+              0.033333
+            ],
+            "few_hits": 0,
+            "few_extra": 0,
+            "empty_false": 0,
+            "stress_false": 5
+          },
+          "H9": {
+            "precision": 0.6666666666666666,
+            "recall": 0.2967229902713774,
+            "ndcg": 0.5387778137351293,
+            "first": 1,
+            "delta_95": [
+              -0.3,
+              0.133333
+            ],
+            "few_hits": 0,
+            "few_extra": 0,
+            "empty_false": 0,
+            "stress_false": 4
+          }
+        }
+      },
+      "fresh": {
+        "full": [
+          0,
+          1
+        ],
+        "few": [
+          2,
+          4
+        ],
+        "empty": [
+          3,
+          5
+        ],
+        "rows": [
+          {
+            "current": {
+              "top": [
+                9,
+                26,
+                28,
+                7,
+                22
+              ],
+              "grades": [
+                1,
+                2,
+                2,
+                2,
+                0
+              ],
+              "n": 17,
+              "precision": 0.6,
+              "recall": 0.17647058823529413,
+              "ndcg": 0.36988634840558127
+            },
+            "H5": {
+              "top": [
+                9,
+                26,
+                22,
+                30,
+                25
+              ],
+              "grades": [
+                1,
+                2,
+                0,
+                3,
+                2
+              ],
+              "n": 17,
+              "precision": 0.6,
+              "recall": 0.17647058823529413,
+              "ndcg": 0.4598893401633871
+            },
+            "subjects": {
+              "top": [
+                23
+              ],
+              "grades": [
+                2
+              ],
+              "n": 17,
+              "precision": 0.2,
+              "recall": 0.058823529411764705,
+              "ndcg": 0.19519690212077423,
+              "stress_false": false
+            },
+            "H9": {
+              "top": [
+                9,
+                26,
+                30,
+                25,
+                44
+              ],
+              "grades": [
+                1,
+                2,
+                3,
+                2,
+                1
+              ],
+              "n": 17,
+              "precision": 0.6,
+              "recall": 0.17647058823529413,
+              "ndcg": 0.5251884396690666,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                9,
+                4,
+                16,
+                5,
+                7
+              ],
+              "grades": [
+                1,
+                3,
+                2,
+                2,
+                1
+              ],
+              "n": 9,
+              "precision": 0.6,
+              "recall": 0.3333333333333333,
+              "ndcg": 0.6691427209814927
+            },
+            "H5": {
+              "top": [
+                9,
+                4,
+                7,
+                16,
+                25
+              ],
+              "grades": [
+                1,
+                3,
+                1,
+                2,
+                2
+              ],
+              "n": 9,
+              "precision": 0.6,
+              "recall": 0.3333333333333333,
+              "ndcg": 0.6515259255189622
+            },
+            "subjects": {
+              "top": [
+                4,
+                38
+              ],
+              "grades": [
+                3,
+                2
+              ],
+              "n": 9,
+              "precision": 0.4,
+              "recall": 0.2222222222222222,
+              "ndcg": 0.6922949021905377,
+              "stress_false": false
+            },
+            "H9": {
+              "top": [
+                7,
+                29,
+                38,
+                30
+              ],
+              "grades": [
+                1,
+                1,
+                2,
+                1
+              ],
+              "n": 9,
+              "precision": 0.2,
+              "recall": 0.1111111111111111,
+              "ndcg": 0.2772675502447812,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                22,
+                9,
+                26,
+                30,
+                28
+              ],
+              "grades": [
+                0,
+                0,
+                2,
+                0,
+                2
+              ],
+              "n": 4,
+              "precision": 0.4,
+              "recall": 0.5,
+              "ndcg": 0.22039684962685738
+            },
+            "H5": {
+              "top": [
+                22,
+                9,
+                30,
+                26,
+                17
+              ],
+              "grades": [
+                0,
+                0,
+                0,
+                2,
+                3
+              ],
+              "n": 4,
+              "precision": 0.4,
+              "recall": 0.5,
+              "ndcg": 0.331354215911046
+            },
+            "subjects": {
+              "top": [
+                3
+              ],
+              "grades": [
+                0
+              ],
+              "n": 4,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.0,
+              "stress_false": true
+            },
+            "H9": {
+              "top": [
+                14
+              ],
+              "grades": [
+                1
+              ],
+              "n": 4,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.08283856795962839,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                8,
+                28,
+                5,
+                30,
+                9
+              ],
+              "grades": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null
+            },
+            "H5": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null
+            },
+            "subjects": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null,
+              "stress_false": null
+            },
+            "H9": {
+              "top": [
+                2,
+                30,
+                29,
+                9,
+                25
+              ],
+              "grades": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null,
+              "stress_false": null
+            }
+          },
+          {
+            "current": {
+              "top": [
+                2,
+                16,
+                40,
+                33,
+                30
+              ],
+              "grades": [
+                1,
+                1,
+                1,
+                2,
+                0
+              ],
+              "n": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "ndcg": 0.6917222807262043
+            },
+            "H5": {
+              "top": [
+                16,
+                33,
+                40,
+                2,
+                30
+              ],
+              "grades": [
+                1,
+                2,
+                1,
+                1,
+                0
+              ],
+              "n": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "ndcg": 0.7726578571095908
+            },
+            "subjects": {
+              "top": [],
+              "grades": [],
+              "n": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.0,
+              "stress_false": false
+            },
+            "H9": {
+              "top": [
+                47
+              ],
+              "grades": [
+                0
+              ],
+              "n": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.0,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                9,
+                32,
+                17,
+                6,
+                38
+              ],
+              "grades": [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.21398626473452756
+            },
+            "H5": {
+              "top": [
+                32,
+                9,
+                17,
+                6,
+                25
+              ],
+              "grades": [
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.4703652827859579
+            },
+            "subjects": {
+              "top": [
+                32
+              ],
+              "grades": [
+                1
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.3391602052736161,
+              "stress_false": null
+            },
+            "H9": {
+              "top": [
+                32,
+                25,
+                45
+              ],
+              "grades": [
+                1,
+                1,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.5531464700081437,
+              "stress_false": null
+            }
+          }
+        ],
+        "summary": {
+          "current": {
+            "precision": 0.6,
+            "recall": 0.2549019607843137,
+            "ndcg": 0.519514534693537,
+            "first": 0,
+            "delta_95": [
+              0.0,
+              0.0
+            ],
+            "few_hits": 3,
+            "few_extra": 7,
+            "empty_false": 2
+          },
+          "H5": {
+            "precision": 0.6,
+            "recall": 0.2549019607843137,
+            "ndcg": 0.5557076328411746,
+            "first": 0,
+            "delta_95": [
+              0.0,
+              0.0
+            ],
+            "few_hits": 3,
+            "few_extra": 7,
+            "empty_false": 1
+          },
+          "subjects": {
+            "precision": 0.30000000000000004,
+            "recall": 0.14052287581699346,
+            "ndcg": 0.44374590215565596,
+            "first": 1,
+            "delta_95": [
+              -0.4,
+              -0.2
+            ],
+            "few_hits": 0,
+            "few_extra": 1,
+            "empty_false": 1,
+            "stress_false": 1
+          },
+          "H9": {
+            "precision": 0.4,
+            "recall": 0.1437908496732026,
+            "ndcg": 0.4012279949569239,
+            "first": 0,
+            "delta_95": [
+              -0.4,
+              0.0
+            ],
+            "few_hits": 0,
+            "few_extra": 2,
+            "empty_false": 2,
+            "stress_false": 4
+          }
+        }
+      }
+    },
+    "newer": {
+      "trained_on": "older",
+      "thresholds": {
+        "subjects": {
+          "cut": 0.8718595474671723,
+          "pairs": 160
+        },
+        "H9": {
+          "cut": 0.8871736170718925,
+          "pairs": 152
+        }
+      },
+      "historic": {
+        "full": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "few": [
+          1,
+          7
+        ],
+        "empty": [
+          8,
+          9,
+          10
+        ],
+        "rows": [
+          {
+            "current": {
+              "top": [
+                36,
+                39,
+                2,
+                23,
+                13
+              ],
+              "grades": [
+                3,
+                1,
+                0,
+                2,
+                0
+              ],
+              "n": 5,
+              "precision": 0.4,
+              "recall": 0.4,
+              "ndcg": 0.6946436200397391
+            },
+            "H5": {
+              "top": [
+                36,
+                23,
+                4,
+                44,
+                39
+              ],
+              "grades": [
+                3,
+                2,
+                2,
+                1,
+                1
+              ],
+              "n": 5,
+              "precision": 0.6,
+              "recall": 0.6,
+              "ndcg": 0.872712285110806
+            },
+            "subjects": {
+              "top": [
+                4,
+                39,
+                13,
+                2,
+                43
+              ],
+              "grades": [
+                2,
+                1,
+                0,
+                0,
+                1
+              ],
+              "n": 5,
+              "precision": 0.2,
+              "recall": 0.2,
+              "ndcg": 0.31278042281332497,
+              "stress_false": true
+            },
+            "H9": {
+              "top": [
+                36
+              ],
+              "grades": [
+                3
+              ],
+              "n": 5,
+              "precision": 0.2,
+              "recall": 0.2,
+              "ndcg": 0.5449431188864663,
+              "stress_false": false
+            }
+          },
+          {
+            "current": {
+              "top": [
+                25,
+                2,
+                34,
+                30,
+                13
+              ],
+              "grades": [
+                1,
+                1,
+                1,
+                1,
+                0
+              ],
+              "n": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.5176573656780945
+            },
+            "H5": {
+              "top": [
+                25,
+                16,
+                34,
+                4,
+                51
+              ],
+              "grades": [
+                1,
+                2,
+                1,
+                1,
+                0
+              ],
+              "n": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "ndcg": 0.7726578571095908
+            },
+            "subjects": {
+              "top": [],
+              "grades": [],
+              "n": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.0,
+              "stress_false": false
+            },
+            "H9": {
+              "top": [
+                40
+              ],
+              "grades": [
+                1
+              ],
+              "n": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.20208310829219417,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                4,
+                39,
+                23,
+                2,
+                44
+              ],
+              "grades": [
+                3,
+                3,
+                3,
+                2,
+                3
+              ],
+              "n": 14,
+              "precision": 1.0,
+              "recall": 0.35714285714285715,
+              "ndcg": 0.9165323715184533
+            },
+            "H5": {
+              "top": [
+                4,
+                1,
+                44,
+                2,
+                39
+              ],
+              "grades": [
+                3,
+                2,
+                3,
+                2,
+                3
+              ],
+              "n": 14,
+              "precision": 1.0,
+              "recall": 0.35714285714285715,
+              "ndcg": 0.7942545059558663
+            },
+            "subjects": {
+              "top": [
+                1,
+                39,
+                19,
+                51,
+                49
+              ],
+              "grades": [
+                2,
+                3,
+                0,
+                0,
+                2
+              ],
+              "n": 14,
+              "precision": 0.6,
+              "recall": 0.21428571428571427,
+              "ndcg": 0.4155713859285095,
+              "stress_false": true
+            },
+            "H9": {
+              "top": [
+                4,
+                39,
+                19,
+                50
+              ],
+              "grades": [
+                3,
+                3,
+                0,
+                0
+              ],
+              "n": 14,
+              "precision": 0.4,
+              "recall": 0.14285714285714285,
+              "ndcg": 0.5531464700081437,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                48,
+                29,
+                14,
+                56,
+                0
+              ],
+              "grades": [
+                2,
+                2,
+                2,
+                2,
+                3
+              ],
+              "n": 13,
+              "precision": 1.0,
+              "recall": 0.38461538461538464,
+              "ndcg": 0.5983494111400031
+            },
+            "H5": {
+              "top": [
+                48,
+                29,
+                14,
+                49,
+                0
+              ],
+              "grades": [
+                2,
+                2,
+                2,
+                3,
+                3
+              ],
+              "n": 13,
+              "precision": 1.0,
+              "recall": 0.38461538461538464,
+              "ndcg": 0.6975316711438911
+            },
+            "subjects": {
+              "top": [
+                29,
+                49,
+                16,
+                19
+              ],
+              "grades": [
+                2,
+                3,
+                2,
+                2
+              ],
+              "n": 13,
+              "precision": 0.8,
+              "recall": 0.3076923076923077,
+              "ndcg": 0.5877414536261972,
+              "stress_false": false
+            },
+            "H9": {
+              "top": [
+                49,
+                44
+              ],
+              "grades": [
+                3,
+                0
+              ],
+              "n": 13,
+              "precision": 0.2,
+              "recall": 0.07692307692307693,
+              "ndcg": 0.40301463303053875,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                48,
+                0,
+                29,
+                25,
+                14
+              ],
+              "grades": [
+                3,
+                3,
+                3,
+                2,
+                1
+              ],
+              "n": 15,
+              "precision": 0.8,
+              "recall": 0.26666666666666666,
+              "ndcg": 0.8040708765078747
+            },
+            "H5": {
+              "top": [
+                48,
+                29,
+                0,
+                14,
+                25
+              ],
+              "grades": [
+                3,
+                3,
+                3,
+                1,
+                2
+              ],
+              "n": 15,
+              "precision": 0.8,
+              "recall": 0.26666666666666666,
+              "ndcg": 0.7998242272706277
+            },
+            "subjects": {
+              "top": [
+                29,
+                19,
+                27,
+                7
+              ],
+              "grades": [
+                3,
+                2,
+                3,
+                0
+              ],
+              "n": 15,
+              "precision": 0.6,
+              "recall": 0.2,
+              "ndcg": 0.6004487070823645,
+              "stress_false": true
+            },
+            "H9": {
+              "top": [
+                50
+              ],
+              "grades": [
+                1
+              ],
+              "n": 15,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.04845145789623087,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                11,
+                31,
+                22,
+                15,
+                2
+              ],
+              "grades": [
+                3,
+                3,
+                1,
+                2,
+                0
+              ],
+              "n": 21,
+              "precision": 0.6,
+              "recall": 0.14285714285714285,
+              "ndcg": 0.639972920317419
+            },
+            "H5": {
+              "top": [
+                11,
+                31,
+                15,
+                18,
+                6
+              ],
+              "grades": [
+                3,
+                3,
+                2,
+                3,
+                3
+              ],
+              "n": 21,
+              "precision": 1.0,
+              "recall": 0.23809523809523808,
+              "ndcg": 0.9030970842075382
+            },
+            "subjects": {
+              "top": [
+                31,
+                15,
+                18,
+                3
+              ],
+              "grades": [
+                3,
+                2,
+                3,
+                2
+              ],
+              "n": 21,
+              "precision": 0.8,
+              "recall": 0.19047619047619047,
+              "ndcg": 0.6630494284435244,
+              "stress_false": false
+            },
+            "H9": {
+              "top": [
+                31,
+                18,
+                45,
+                54,
+                24
+              ],
+              "grades": [
+                3,
+                3,
+                3,
+                3,
+                3
+              ],
+              "n": 21,
+              "precision": 1.0,
+              "recall": 0.23809523809523808,
+              "ndcg": 1.0,
+              "stress_false": false
+            }
+          },
+          {
+            "current": {
+              "top": [
+                22,
+                23,
+                4,
+                11,
+                33
+              ],
+              "grades": [
+                1,
+                3,
+                1,
+                2,
+                1
+              ],
+              "n": 11,
+              "precision": 0.4,
+              "recall": 0.18181818181818182,
+              "ndcg": 0.43729337406231816
+            },
+            "H5": {
+              "top": [
+                22,
+                11,
+                23,
+                33,
+                3
+              ],
+              "grades": [
+                1,
+                2,
+                3,
+                1,
+                2
+              ],
+              "n": 11,
+              "precision": 0.6,
+              "recall": 0.2727272727272727,
+              "ndcg": 0.45966837134122335
+            },
+            "subjects": {
+              "top": [
+                15
+              ],
+              "grades": [
+                2
+              ],
+              "n": 11,
+              "precision": 0.2,
+              "recall": 0.09090909090909091,
+              "ndcg": 0.17272055701308803,
+              "stress_false": false
+            },
+            "H9": {
+              "top": [],
+              "grades": [],
+              "n": 11,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.0,
+              "stress_false": false
+            }
+          },
+          {
+            "current": {
+              "top": [
+                22,
+                2,
+                34,
+                39,
+                51
+              ],
+              "grades": [
+                3,
+                2,
+                2,
+                0,
+                0
+              ],
+              "n": 4,
+              "precision": 0.6,
+              "recall": 0.75,
+              "ndcg": 0.8609237794637837
+            },
+            "H5": {
+              "top": [
+                22,
+                51,
+                19,
+                4,
+                34
+              ],
+              "grades": [
+                3,
+                0,
+                0,
+                1,
+                2
+              ],
+              "n": 4,
+              "precision": 0.4,
+              "recall": 0.5,
+              "ndcg": 0.7116856027293952
+            },
+            "subjects": {
+              "top": [
+                22,
+                19,
+                49,
+                43
+              ],
+              "grades": [
+                3,
+                0,
+                1,
+                1
+              ],
+              "n": 4,
+              "precision": 0.2,
+              "recall": 0.25,
+              "ndcg": 0.6569658890217945,
+              "stress_false": true
+            },
+            "H9": {
+              "top": [
+                22,
+                58,
+                42,
+                12
+              ],
+              "grades": [
+                3,
+                0,
+                0,
+                0
+              ],
+              "n": 4,
+              "precision": 0.2,
+              "recall": 0.25,
+              "ndcg": 0.5798699757173987,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                36,
+                27,
+                2,
+                39,
+                34
+              ],
+              "grades": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null
+            },
+            "H5": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null
+            },
+            "subjects": {
+              "top": [
+                27,
+                2
+              ],
+              "grades": [
+                0,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null,
+              "stress_false": null
+            },
+            "H9": {
+              "top": [
+                36,
+                50
+              ],
+              "grades": [
+                0,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null,
+              "stress_false": null
+            }
+          },
+          {
+            "current": {
+              "top": [
+                30,
+                25,
+                34,
+                2,
+                39
+              ],
+              "grades": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null
+            },
+            "H5": {
+              "top": [
+                30,
+                25,
+                39,
+                44,
+                4
+              ],
+              "grades": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null
+            },
+            "subjects": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null,
+              "stress_false": null
+            },
+            "H9": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null,
+              "stress_false": null
+            }
+          },
+          {
+            "current": {
+              "top": [
+                34,
+                39,
+                16,
+                22,
+                36
+              ],
+              "grades": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null
+            },
+            "H5": {
+              "top": [
+                39,
+                22,
+                49,
+                53,
+                52
+              ],
+              "grades": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null
+            },
+            "subjects": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null,
+              "stress_false": null
+            },
+            "H9": {
+              "top": [
+                58
+              ],
+              "grades": [
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": null,
+              "stress_false": null
+            }
+          }
+        ],
+        "summary": {
+          "current": {
+            "precision": 0.7,
+            "recall": 0.28885003885003885,
+            "ndcg": 0.6818104289309679,
+            "first": 0.8333333333333334,
+            "delta_95": [
+              0.0,
+              0.0
+            ],
+            "few_hits": 3,
+            "few_extra": 7,
+            "empty_false": 3
+          },
+          "H5": {
+            "precision": 0.8333333333333334,
+            "recall": 0.3532079032079032,
+            "ndcg": 0.7545146908383255,
+            "first": 0.8333333333333334,
+            "delta_95": [
+              0.033333,
+              0.266667
+            ],
+            "few_hits": 3,
+            "few_extra": 7,
+            "empty_false": 2
+          },
+          "subjects": {
+            "precision": 0.5333333333333333,
+            "recall": 0.20056055056055055,
+            "ndcg": 0.4587186591511681,
+            "first": 1,
+            "delta_95": [
+              -0.3,
+              0.0
+            ],
+            "few_hits": 1,
+            "few_extra": 3,
+            "empty_false": 1,
+            "stress_false": 4
+          },
+          "H9": {
+            "precision": 0.3,
+            "recall": 0.10964590964590964,
+            "ndcg": 0.4249259466368966,
+            "first": 0.6666666666666666,
+            "delta_95": [
+              -0.7,
+              -0.033333
+            ],
+            "few_hits": 1,
+            "few_extra": 4,
+            "empty_false": 2,
+            "stress_false": 5
+          }
+        }
+      },
+      "fresh": {
+        "full": [
+          0,
+          1,
+          2
+        ],
+        "few": [
+          4
+        ],
+        "empty": [
+          3,
+          5
+        ],
+        "rows": [
+          {
+            "current": {
+              "top": [
+                2,
+                11,
+                22,
+                15,
+                33
+              ],
+              "grades": [
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "n": 13,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.2295346440216255
+            },
+            "H5": {
+              "top": [
+                11,
+                7,
+                6,
+                15,
+                2
+              ],
+              "grades": [
+                1,
+                2,
+                2,
+                1,
+                1
+              ],
+              "n": 13,
+              "precision": 0.4,
+              "recall": 0.15384615384615385,
+              "ndcg": 0.40561818320812054
+            },
+            "subjects": {
+              "top": [
+                15,
+                43
+              ],
+              "grades": [
+                1,
+                2
+              ],
+              "n": 13,
+              "precision": 0.2,
+              "recall": 0.07692307692307693,
+              "ndcg": 0.22520080028785217,
+              "stress_false": true
+            },
+            "H9": {
+              "top": [
+                15,
+                18,
+                24,
+                47,
+                28
+              ],
+              "grades": [
+                1,
+                2,
+                2,
+                2,
+                1
+              ],
+              "n": 13,
+              "precision": 0.6,
+              "recall": 0.23076923076923078,
+              "ndcg": 0.47267367657606435,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                51,
+                13,
+                38,
+                25,
+                40
+              ],
+              "grades": [
+                3,
+                3,
+                3,
+                3,
+                2
+              ],
+              "n": 7,
+              "precision": 1.0,
+              "recall": 0.7142857142857143,
+              "ndcg": 1.0
+            },
+            "H5": {
+              "top": [
+                51,
+                40,
+                13,
+                38,
+                25
+              ],
+              "grades": [
+                3,
+                2,
+                3,
+                3,
+                3
+              ],
+              "n": 7,
+              "precision": 1.0,
+              "recall": 0.7142857142857143,
+              "ndcg": 0.9488624617780657
+            },
+            "subjects": {
+              "top": [
+                40
+              ],
+              "grades": [
+                2
+              ],
+              "n": 7,
+              "precision": 0.2,
+              "recall": 0.14285714285714285,
+              "ndcg": 0.1571355027258874,
+              "stress_false": false
+            },
+            "H9": {
+              "top": [
+                51,
+                40,
+                13,
+                38,
+                58
+              ],
+              "grades": [
+                3,
+                2,
+                3,
+                3,
+                0
+              ],
+              "n": 7,
+              "precision": 0.8,
+              "recall": 0.5714285714285714,
+              "ndcg": 0.8070230709713845,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                29,
+                56,
+                25,
+                48,
+                14
+              ],
+              "grades": [
+                3,
+                2,
+                1,
+                3,
+                2
+              ],
+              "n": 11,
+              "precision": 0.8,
+              "recall": 0.36363636363636365,
+              "ndcg": 0.7106758785912176
+            },
+            "H5": {
+              "top": [
+                29,
+                56,
+                14,
+                48,
+                49
+              ],
+              "grades": [
+                3,
+                2,
+                2,
+                3,
+                3
+              ],
+              "n": 11,
+              "precision": 1.0,
+              "recall": 0.45454545454545453,
+              "ndcg": 0.8441054599608074
+            },
+            "subjects": {
+              "top": [],
+              "grades": [],
+              "n": 11,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.0,
+              "stress_false": false
+            },
+            "H9": {
+              "top": [
+                48,
+                49,
+                25,
+                50
+              ],
+              "grades": [
+                3,
+                3,
+                1,
+                1
+              ],
+              "n": 11,
+              "precision": 0.4,
+              "recall": 0.18181818181818182,
+              "ndcg": 0.6467270319981572,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                29,
+                56,
+                48,
+                49,
+                0
+              ],
+              "grades": [
+                1,
+                1,
+                1,
+                1,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.8687949224876582
+            },
+            "H5": {
+              "top": [
+                29,
+                49,
+                48,
+                56,
+                0
+              ],
+              "grades": [
+                1,
+                1,
+                1,
+                1,
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.8687949224876582
+            },
+            "subjects": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.0,
+              "stress_false": null
+            },
+            "H9": {
+              "top": [
+                49,
+                48,
+                16,
+                5
+              ],
+              "grades": [
+                1,
+                1,
+                0,
+                1
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.6992148198508501,
+              "stress_false": null
+            }
+          },
+          {
+            "current": {
+              "top": [
+                2,
+                44,
+                4,
+                36,
+                31
+              ],
+              "grades": [
+                0,
+                0,
+                1,
+                0,
+                2
+              ],
+              "n": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "ndcg": 0.3355708073586487
+            },
+            "H5": {
+              "top": [
+                18,
+                31,
+                2,
+                15,
+                11
+              ],
+              "grades": [
+                1,
+                2,
+                0,
+                1,
+                1
+              ],
+              "n": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "ndcg": 0.749792720701011
+            },
+            "subjects": {
+              "top": [],
+              "grades": [],
+              "n": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "ndcg": 0.0,
+              "stress_false": false
+            },
+            "H9": {
+              "top": [
+                31,
+                44
+              ],
+              "grades": [
+                2,
+                0
+              ],
+              "n": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "ndcg": 0.6062493248765826,
+              "stress_false": true
+            }
+          },
+          {
+            "current": {
+              "top": [
+                39,
+                2,
+                13,
+                44,
+                4
+              ],
+              "grades": [
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.23719771276929622
+            },
+            "H5": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.0
+            },
+            "subjects": {
+              "top": [],
+              "grades": [],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.0,
+              "stress_false": null
+            },
+            "H9": {
+              "top": [
+                58
+              ],
+              "grades": [
+                0
+              ],
+              "n": 0,
+              "precision": 0.0,
+              "recall": null,
+              "ndcg": 0.0,
+              "stress_false": null
+            }
+          }
+        ],
+        "summary": {
+          "current": {
+            "precision": 0.6,
+            "recall": 0.3593073593073593,
+            "ndcg": 0.6467368408709477,
+            "first": 0.6666666666666666,
+            "delta_95": [
+              0.0,
+              0.0
+            ],
+            "few_hits": 1,
+            "few_extra": 4,
+            "empty_false": 2
+          },
+          "H5": {
+            "precision": 0.8,
+            "recall": 0.4408924408924409,
+            "ndcg": 0.7328620349823312,
+            "first": 0.6666666666666666,
+            "delta_95": [
+              0.0,
+              0.4
+            ],
+            "few_hits": 1,
+            "few_extra": 4,
+            "empty_false": 1
+          },
+          "subjects": {
+            "precision": 0.13333333333333333,
+            "recall": 0.07326007326007326,
+            "ndcg": 0.1274454343379132,
+            "first": 0.3333333333333333,
+            "delta_95": [
+              -0.8,
+              0.2
+            ],
+            "few_hits": 0,
+            "few_extra": 0,
+            "empty_false": 0,
+            "stress_false": 1
+          },
+          "H9": {
+            "precision": 0.6,
+            "recall": 0.328005328005328,
+            "ndcg": 0.6421412598485353,
+            "first": 0.6666666666666666,
+            "delta_95": [
+              -0.4,
+              0.6
+            ],
+            "few_hits": 1,
+            "few_extra": 1,
+            "empty_false": 2,
+            "stress_false": 4
+          }
+        }
+      }
+    }
+  }
+}

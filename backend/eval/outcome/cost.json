@@ -1,0 +1,20 @@
+{
+  "outcome": {
+    "requests": 110,
+    "tokens": [
+      75255,
+      27914
+    ],
+    "micro": 373822,
+    "median_s": 1.4369999999999998
+  },
+  "judge": {
+    "requests": 303,
+    "tokens": [
+      216063,
+      13740
+    ],
+    "micro": 542046,
+    "median_s": 0.642
+  }
+}
