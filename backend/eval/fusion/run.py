@@ -33,7 +33,9 @@ def fuse(primary: list[int], secondary: list[int], k: int) -> list[int]:
     return sorted(first.keys() | second.keys(), key=key)[:k]
 
 
-async def evaluate(w: World, availability: Availability | None = None) -> dict[str, Any]:
+async def evaluate(
+    w: World, availability: Availability | None = None, *, full_order: bool = False
+) -> dict[str, Any]:
     user = w.user.embedding
     assert user is not None
     profile = w.user.profile
@@ -118,6 +120,7 @@ async def evaluate(w: World, availability: Availability | None = None) -> dict[s
         "H5": fusion if passed else [],
     }
     return {
+        **({"order": fuse(base, focus, len(combined))} if full_order else {}),
         "retrieval": retrieval,
         "results": results,
         "passed": passed,
