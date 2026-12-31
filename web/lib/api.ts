@@ -63,6 +63,14 @@ export const api = {
     request<AuthResponse>("POST", "/api/v1/auth/register", { email, password }),
   login: (email: string, password: string) =>
     request<AuthResponse>("POST", "/api/v1/auth/login", { email, password }),
+  verifyEmail: (token: string) =>
+    request<MessageResponse>("POST", "/api/v1/auth/verify-email", { token }),
+  requestReset: (email: string) =>
+    request<MessageResponse>("POST", "/api/v1/auth/password-reset", { email }),
+  resetPassword: (token: string, newPassword: string) =>
+    request<MessageResponse>("POST", "/api/v1/auth/password-reset/confirm", {
+      token, new_password: newPassword,
+    }),
   googleLogin: (idToken: string) =>
     request<AuthResponse>("POST", "/api/v1/auth/google", { id_token: idToken }),
   logout: () => request<MessageResponse>("POST", "/api/v1/auth/logout"),

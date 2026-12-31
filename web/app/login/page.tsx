@@ -8,7 +8,9 @@ import { api, ApiError } from "@/lib/api";
 function LoginForm() {
   const router = useRouter();
   const params = useSearchParams();
-  const next = params.get("next") ?? "/feed";
+  const requested = params.get("next") ?? "";
+  const next = ["/feed", "/assistant", "/search", "/saved", "/inbox", "/settings"]
+    .includes(requested) ? requested : "/feed";
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -59,6 +61,7 @@ function LoginForm() {
             {busy ? "Входим…" : "Войти"}
           </button>
         </form>
+        <p><Link href="/reset-password">Забыли пароль?</Link></p>
         <p className="notice" style={{ marginTop: "1rem" }}>
           Нет аккаунта? <Link href="/register">Зарегистрироваться</Link>
         </p>

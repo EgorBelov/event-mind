@@ -93,7 +93,7 @@ async def test_processor_dispatches_and_marks_processed(
     assert len(channel.sent) == 1
     msg = channel.sent[0]
     assert msg.to == "proc@b.com"
-    assert "raw-xyz" in msg.html  # ссылка верификации содержит токен
+    assert "verify-email#token=raw-xyz" in msg.html
 
     # повторный прогон — уже нечего обрабатывать (идемпотентность пометки)
     assert await processor.process_pending() == 0

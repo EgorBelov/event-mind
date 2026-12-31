@@ -16,7 +16,7 @@ def make_user_registered_handler(
     async def handle(payload: dict[str, object]) -> None:
         to = str(payload["email"])
         token = str(payload["verification_token"])
-        verify_url = f"{public_web_url.rstrip('/')}/verify-email?token={token}"
+        verify_url = f"{public_web_url.rstrip('/')}/verify-email#token={token}"
         await channel.send(renderer.render_verification(to, verify_url))
 
     return handle
@@ -28,7 +28,7 @@ def make_password_reset_handler(
     async def handle(payload: dict[str, object]) -> None:
         to = str(payload["email"])
         token = str(payload["reset_token"])
-        reset_url = f"{public_web_url.rstrip('/')}/reset-password?token={token}"
+        reset_url = f"{public_web_url.rstrip('/')}/reset-password#token={token}"
         await channel.send(renderer.render_password_reset(to, reset_url))
 
     return handle

@@ -67,11 +67,11 @@ class Jinja2EmailRenderer:
     def render_verification(self, to: str, verify_url: str) -> EmailMessage:
         return self._render(
             to=to,
-            subject="Подтвердите email — EventMind",
+            subject="Подтвердите почту — EventMind",
             heading="Добро пожаловать в EventMind",
             intro="Подтвердите адрес, чтобы начать получать персональные рекомендации.",
             url=verify_url,
-            label="Подтвердить email",
+            label="Подтвердить почту",
         )
 
     def render_password_reset(self, to: str, reset_url: str) -> EmailMessage:
