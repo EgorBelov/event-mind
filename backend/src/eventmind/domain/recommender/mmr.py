@@ -43,24 +43,24 @@ def mmr_rerank(
 
     picked: list[RankedItem] = []
     remaining = list(head)
+    # После выбора следующего события меняется только один член максимума.
+    # None отличается от нуля: все известные сходства могут быть отрицательными.
+    maxima: list[float | None] = [None] * len(head)
     while remaining:
         best_idx = 0
         best_value = float("-inf")
         for idx, cand in enumerate(remaining):
             rel = norm_rel[cand.event_id]
-            if not picked or cand.embedding is None:
-                penalty = 0.0
-            else:
-                sims = [
-                    cosine_similarity(cand.embedding, p.embedding)
-                    for p in picked
-                    if p.embedding is not None
-                ]
-                penalty = max(sims) if sims else 0.0
+            if picked and cand.embedding is not None and picked[-1].embedding is not None:
+                similarity = cosine_similarity(cand.embedding, picked[-1].embedding)
+                previous = maxima[idx]
+                maxima[idx] = similarity if previous is None else max(previous, similarity)
+            penalty = maxima[idx] or 0.0
             value = lambda_ * rel - (1.0 - lambda_) * penalty
             if value > best_value:
                 best_value, best_idx = value, idx
         picked.append(remaining.pop(best_idx))
+        maxima.pop(best_idx)
     return picked + tail
 
 

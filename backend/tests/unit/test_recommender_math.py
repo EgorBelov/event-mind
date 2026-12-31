@@ -123,3 +123,47 @@ def test_series_anti_flood_keeps_closest_to_now() -> None:
     assert 2 in ids  # ближайший выпуск серии py остаётся
     assert 1 not in ids  # дальний выпуск отсеян
     assert 3 in ids  # без серии — не трогаем
+
+
+def test_mmr_same_order_as_full_recomputation() -> None:
+    """Сравнение с определением MMR, включая ничьи и отрицательные сходства."""
+    rng = random.Random(42)
+    for count in (1, 2, 8, 30, 40):
+        for weight in (0.0, 0.5, 0.7):
+            items = [
+                RankedItem(
+                    i, rng.choice([1.0, 1.0, 2.0]),
+                    rng.choice([None, [1.0], [-1.0], [0.0], [0.5, 1.0]]),
+                )
+                for i in range(count)
+            ]
+            remaining = items[:30]
+            chosen: list[RankedItem] = []
+            low = min(i.score for i in remaining)
+            span = max(i.score for i in remaining) - low or 1.0
+
+            def value(
+                item: RankedItem, chosen: list[RankedItem] = chosen, weight: float = weight,
+                low: float = low, span: float = span,
+            ) -> float:
+                penalty = max(
+                    (cosine_similarity(item.embedding, other.embedding)
+                     for other in chosen if other.embedding is not None),
+                    default=0.0,
+                )
+                return weight * ((item.score - low) / span) - (1 - weight) * penalty
+
+            while remaining:
+                best = max(remaining, key=value)
+                chosen.append(best)
+                remaining.remove(best)
+            assert mmr_rerank(items, lambda_=weight) == chosen + items[30:]
+
+
+def test_mmr_compares_each_pair_only_once() -> None:
+    from unittest.mock import patch
+
+    items = [RankedItem(i, 1.0, [float(i), 1.0]) for i in range(35)]
+    with patch("eventmind.domain.recommender.mmr.cosine_similarity", wraps=cosine_similarity) as fn:
+        mmr_rerank(items)
+    assert fn.call_count == 30 * 29 // 2
