@@ -10,6 +10,7 @@ from eval.feed.compare import Local, catalog
 from eval.feed.regular import Row, evaluate
 from eval.feed.regular_labels import LABELS
 from eventmind.application.recommender import ranker, use_cases
+from eventmind.domain.recommender.bayesian import posterior_mean
 
 
 def without_time(result: Row) -> Row:
@@ -30,7 +31,7 @@ async def main() -> None:
             if mode == "mean":
                 stack.enter_context(patch.object(
                     ranker, "thompson_score",
-                    lambda stats, topics, *, rng: ranker.posterior_mean(stats, topics),
+                    lambda stats, topics, *, rng: posterior_mean(stats, topics),
                 ))
             elif mode == "no_bayes":
                 stack.enter_context(patch.object(ranker, "thompson_score", return_value=0.0))
