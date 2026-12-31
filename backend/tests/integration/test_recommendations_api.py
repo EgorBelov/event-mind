@@ -7,7 +7,7 @@ from datetime import UTC, datetime, timedelta
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import func, select
-from sqlalchemy.ext.asyncio import create_async_engine
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
 from eventmind.config import Settings
 from eventmind.infrastructure.db.models import (
@@ -29,8 +29,6 @@ def _seed_events(db_url: str) -> list[int]:
     """Засеять topic backend + 3 события (разное quality) с эмбеддингами."""
 
     async def _run() -> list[int]:
-        from sqlalchemy.ext.asyncio import async_sessionmaker
-
         engine = create_async_engine(db_url)
         sf = async_sessionmaker(engine, expire_on_commit=False)
         ids: list[int] = []
@@ -153,7 +151,7 @@ def test_switch_strategy_ignores_previous_feed(settings: Settings, strategy: str
 
 
 async def test_mixed_candidates_keep_unembedded_matches_and_respect_filters(
-    session_factory,
+    session_factory: async_sessionmaker[AsyncSession],
 ) -> None:
     from eventmind.infrastructure.db.models import UserModel
     from eventmind.infrastructure.recommender.candidate_generator import PgvectorCandidateGenerator
@@ -191,7 +189,8 @@ async def test_mixed_candidates_keep_unembedded_matches_and_respect_filters(
             user_embedding=vector, city="moscow", limit=20, now=NOW,
             exclude_interacted_by=uid, topic_codes=("backend",),
         )
-        assert sorted(ev.id for ev in all_events) == [1, 2, 3, 4, 5, 6, 9]
+        assert len(all_events) == 7
+        assert {ev.id for ev in all_events} == {1, 2, 3, 4, 5, 6, 9}
 
 
 def test_explain_replays_the_feed_after_feedback(settings: Settings) -> None:
@@ -458,9 +457,16 @@ def test_week_both_channels_filter_before_limit_and_preserve_profile(settings: S
         assert asyncio.run(_count(settings.database_url, UserTopicStatModel)) == 0
         assert client.post(url, json={**body, "skills": []}).json()["steps"] == []
         assert client.post(url, json={**body, "budget_minutes": 59}).json()["steps"] == []
-        for invalid in [{"budget_minutes": 0}, {"windows": []}, {"break_minutes": -1},
-                        {"user_id": 1}, {"windows": periods * 4}, {"skills": [" "]},
-                        {"windows": [{"start": "2030-01-03T11:00", "end": "2030-01-03T12:00"}]}]:
+        invalid_cases: list[dict[str, object]] = [
+            {"budget_minutes": 0},
+            {"windows": []},
+            {"break_minutes": -1},
+            {"user_id": 1},
+            {"windows": periods * 4},
+            {"skills": [" "]},
+            {"windows": [{"start": "2030-01-03T11:00", "end": "2030-01-03T12:00"}]},
+        ]
+        for invalid in invalid_cases:
             assert client.post(url, json={**body, **invalid}).status_code == 422
         assert client.post("/api/v1/interactions", json={
             "action": "hide", "event_id": ids[2], "scope": "event",
@@ -524,7 +530,9 @@ def test_task_feed_for_both_channels(settings: Settings, monkeypatch: pytest.Mon
         assert asyncio.run(_count(settings.database_url, UserTopicStatModel)) == 0
 
 
-async def test_task_exclusions_apply_before_pgvector_limit(session_factory) -> None:
+async def test_task_exclusions_apply_before_pgvector_limit(
+    session_factory: async_sessionmaker[AsyncSession],
+) -> None:
     from eventmind.infrastructure.recommender.candidate_generator import PgvectorCandidateGenerator
 
     async with session_factory() as session:
@@ -558,6 +566,7 @@ async def test_task_exclusions_apply_before_pgvector_limit(session_factory) -> N
 
     async with session_factory() as session:
         first = await session.get(EventModel, 1)
+        assert first is not None
         first.tech_stack = [" Docker "]
         await session.commit()
     result = await generator.generate(
