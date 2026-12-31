@@ -5,7 +5,7 @@
 """
 from __future__ import annotations
 
-from sqlalchemy import delete, select, update
+from sqlalchemy import delete, func, select, tuple_, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from eventmind.domain.accounts.entities import (
@@ -15,9 +15,10 @@ from eventmind.domain.accounts.entities import (
     UserChannel,
 )
 from eventmind.domain.accounts.value_objects import ChannelType, DigestFrequency
-from eventmind.domain.recommender.bayesian import PRIOR_ALPHA, PRIOR_BETA
+from eventmind.domain.recommender.bayesian import PRIOR_ALPHA, PRIOR_BETA, SAVE_WEIGHT
 from eventmind.infrastructure.db.models import (
     AgentToolCallModel,
+    EventTopicModel,
     InteractionModel,
     NotificationModel,
     NotificationPreferenceModel,
@@ -141,7 +142,40 @@ class SqlAlchemyUserRepository:
 
     async def absorb(self, source_id: int, target_id: int) -> None:
         s = self._session
-        # оценки, уведомления, журнал агента — просто переносим
+        await s.execute(
+            select(UserModel.id)
+            .where(UserModel.id.in_([source_id, target_id]))
+            .order_by(UserModel.id)
+            .with_for_update()
+        )
+        # При привязке аккаунтов оставляем активное состояние веб-аккаунта.
+        overlap = select(InteractionModel.event_id, InteractionModel.action).where(
+            InteractionModel.user_id == target_id, InteractionModel.action.in_(("save", "hide"))
+        )
+        duplicates = await s.execute(
+            delete(InteractionModel)
+            .where(
+                InteractionModel.user_id == source_id,
+                tuple_(InteractionModel.event_id, InteractionModel.action).in_(overlap),
+            )
+            .returning(InteractionModel.event_id, InteractionModel.action)
+        )
+        saved = [eid for eid, action in duplicates if action == "save"]
+        if saved:
+            from collections import Counter
+
+            counts = Counter(await s.scalars(
+                select(EventTopicModel.topic_id).where(EventTopicModel.event_id.in_(saved))
+            ))
+            for topic_id, count in counts.items():
+                await s.execute(
+                    update(UserTopicStatModel)
+                    .where(UserTopicStatModel.user_id == source_id,
+                           UserTopicStatModel.topic_id == topic_id)
+                    .values(alpha=func.greatest(PRIOR_ALPHA, UserTopicStatModel.alpha
+                                                - SAVE_WEIGHT * count))
+                )
+
         await s.execute(
             update(InteractionModel)
             .where(InteractionModel.user_id == source_id)

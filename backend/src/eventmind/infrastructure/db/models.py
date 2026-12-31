@@ -225,6 +225,8 @@ class RawEventModel(Base):
 class InteractionModel(Base):
     __tablename__ = "interactions"
     __table_args__ = (
+        Index("uq_event_save", "user_id", "event_id", unique=True,
+              postgresql_where=text("action = 'save'")),
         Index("uq_event_hide", "user_id", "event_id", unique=True,
               postgresql_where=text("action = 'hide'")),
     )

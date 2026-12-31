@@ -361,13 +361,14 @@ class RecordInteraction:
     ) -> None:
         check_feedback(action, reason, scope)
         async with self._uow_factory() as uow:
+            created = False
             if action == "unhide":
                 await uow.remove_interactions(user_id, event_id, "hide")
             elif action == "hide":
                 await uow.record_interaction(user_id, event_id, action, reason=reason)
             else:
-                await uow.record_interaction(user_id, event_id, action)
-            if action in ("like", "dislike", "save"):
+                created = await uow.record_interaction(user_id, event_id, action)
+            if created and action in ("like", "dislike", "save"):
                 codes = await uow.get_event_topic_codes(event_id)
                 await uow.apply_feedback_to_stats(
                     user_id,

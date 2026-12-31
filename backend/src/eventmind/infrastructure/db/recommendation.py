@@ -150,10 +150,18 @@ class SqlAlchemyRecommendationUnitOfWork:
         topics = await self.get_event_topic_codes(event_id)
         return event_model_to_entity(row[0], topics), row.reason
 
+    async def _lock_account(self, user_id: int) -> None:
+        # Один порядок изменений статистики и вектора даже для разных событий.
+        if await self._s.scalar(
+            select(UserModel.id).where(UserModel.id == user_id).with_for_update()
+        ) is None:
+            raise ValueError("Аккаунт недоступен")
+
     async def record_interaction(
         self, user_id: int, event_id: int, action: str, *, reason: str | None = None
-    ) -> None:
-        if action == "hide":
+    ) -> bool:
+        await self._lock_account(user_id)
+        if action in ("hide", "save"):
             exists = await self._s.scalar(
                 select(EventModel.id).where(EventModel.id == event_id).with_for_update(
                     read=True, key_share=True
@@ -161,13 +169,15 @@ class SqlAlchemyRecommendationUnitOfWork:
             )
             if exists is None:
                 raise ValueError("Эта встреча больше недоступна")
-            await self._s.execute(
+            created = await self._s.scalar(
                 insert(InteractionModel)
                 .values(user_id=user_id, event_id=event_id, action=action, reason=reason)
                 .on_conflict_do_nothing()
+                .returning(InteractionModel.id)
             )
-        else:
-            self._s.add(InteractionModel(user_id=user_id, event_id=event_id, action=action))
+            return created is not None
+        self._s.add(InteractionModel(user_id=user_id, event_id=event_id, action=action))
+        return True
 
     async def apply_feedback_to_stats(
         self,
@@ -303,21 +313,15 @@ class SqlAlchemyRecommendationUnitOfWork:
         return [event_model_to_entity(m, topics.get(m.id, [])) for m in models], total
 
     async def remove_interactions(self, user_id: int, event_id: int, action: str) -> int:
-        where = (
-            InteractionModel.user_id == user_id,
-            InteractionModel.event_id == event_id,
-            InteractionModel.action == action,
+        await self._lock_account(user_id)
+        deleted = await self._s.scalars(
+            delete(InteractionModel).where(
+                InteractionModel.user_id == user_id,
+                InteractionModel.event_id == event_id,
+                InteractionModel.action == action,
+            ).returning(InteractionModel.id)
         )
-        count = int(
-            (
-                await self._s.execute(
-                    select(func.count()).select_from(InteractionModel).where(*where)
-                )
-            ).scalar_one()
-        )
-        if count:
-            await self._s.execute(delete(InteractionModel).where(*where))
-        return count
+        return len(deleted.all())
 
     async def known_topic_codes(self, *, limit: int) -> list[str]:
         rows = await self._s.execute(

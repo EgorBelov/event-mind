@@ -300,12 +300,13 @@ class WorldUow:
 
     async def record_interaction(
         self, user_id: int, event_id: int, action: str, *, reason: str | None = None
-    ) -> None:
-        if action == "hide" and (event_id, action) in self._w.user.interactions:
-            return
+    ) -> bool:
+        if action in ("hide", "save") and (event_id, action) in self._w.user.interactions:
+            return False
         if action == "hide" and reason:
             self._w.user.hide_reasons[event_id] = reason
         self._w.user.interactions.append((event_id, action))
+        return True
 
     async def apply_feedback_to_stats(
         self,

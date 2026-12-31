@@ -631,7 +631,6 @@ def test_saved_and_changed_interests_roundtrip(settings: Settings) -> None:
         assert after["anti_interests"] == []
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="R3: повтор save обучает дважды")
 def test_repeated_save_is_one_signal(settings: Settings) -> None:
     from tests.integration.test_bot_api import CHAT_ID, _key, _link_account
 
@@ -645,3 +644,59 @@ def test_repeated_save_is_one_signal(settings: Settings) -> None:
         ).raise_for_status()
         assert client.get("/api/v1/saved").json()["total"] == 1
         assert asyncio.run(_count(settings.database_url, InteractionModel)) == 1
+
+
+async def _topic_signal(db_url: str) -> float:
+    engine = create_async_engine(db_url)
+    try:
+        async with engine.connect() as conn:
+            return float((await conn.execute(select(UserTopicStatModel.alpha))).scalar_one())
+    finally:
+        await engine.dispose()
+
+
+def test_save_and_cancel_concurrently(settings: Settings) -> None:
+    from concurrent.futures import ThreadPoolExecutor
+
+    from tests.integration.test_bot_api import CHAT_ID, _key, _link_account
+
+    event_id = _seed_events(settings.database_url)[0]
+    with TestClient(create_app(settings)) as client, ThreadPoolExecutor(2) as pool:
+        _link_account(client, settings, "parallel@example.com")
+        action = {"event_id": event_id, "action": "save"}
+        web = pool.submit(client.post, "/api/v1/interactions", json=action)
+        bot = pool.submit(
+            client.post, "/api/v1/bot/interactions",
+            json={**action, "chat_id": CHAT_ID}, headers=_key(settings),
+        )
+        assert web.result().is_success and bot.result().is_success
+        assert asyncio.run(_topic_signal(settings.database_url)) == 2
+        path = f"/api/v1/saved/{event_id}"
+        deletes = list(pool.map(client.delete, [path, path]))
+        assert sorted(x.status_code for x in deletes) == [200, 404]
+        assert asyncio.run(_topic_signal(settings.database_url)) == 1
+        assert client.get("/api/v1/saved").json()["total"] == 0
+        client.post("/api/v1/interactions", json=action).raise_for_status()
+        assert asyncio.run(_topic_signal(settings.database_url)) == 2
+
+
+def test_link_accounts_with_same_saved_event(settings: Settings) -> None:
+    from tests.integration.test_bot_api import CHAT_ID, _key
+
+    event_id = _seed_events(settings.database_url)[0]
+    with TestClient(create_app(settings)) as client:
+        _register(client, "merge@example.com")
+        action = {"event_id": event_id, "action": "save"}
+        client.post("/api/v1/interactions", json=action).raise_for_status()
+        chat = {"chat_id": CHAT_ID}
+        client.post("/api/v1/bot/register", json=chat, headers=_key(settings)).raise_for_status()
+        client.post(
+            "/api/v1/bot/interactions", json={**action, **chat}, headers=_key(settings)
+        ).raise_for_status()
+        token = client.post("/api/v1/channels/telegram/link-token").json()["token"]
+        client.post(
+            "/api/v1/channels/telegram/confirm",
+            json={**chat, "token": token}, headers=_key(settings),
+        ).raise_for_status()
+        assert asyncio.run(_count(settings.database_url, InteractionModel)) == 1
+        assert asyncio.run(_topic_signal(settings.database_url)) == 2
