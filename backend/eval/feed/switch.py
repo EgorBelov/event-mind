@@ -2,9 +2,11 @@
 import argparse
 import asyncio
 import json
+from collections.abc import Callable, Sequence
 from hashlib import sha256
 from statistics import mean, median
 from time import perf_counter
+from typing import Any
 
 from eval.agent.world import USER_ID, FixedClock, World
 from eval.feed.collect import ROOT, Meter
@@ -34,23 +36,28 @@ class Cached(Local):
         return self.vectors[text]
 
 
-def profile(j: int) -> UserProfile:
-    role, level, stack, interests, anti, goal = CASES[j]
+def profile(j: int, cases: Sequence[Any] = CASES) -> UserProfile:
+    role, level, stack, interests, anti, goal = cases[j]
     return UserProfile(USER_ID, role=role, level=level, stack=stack, interests=interests,
                        anti_interests=anti, goals=[goal])
 
 
-async def evaluate(events: list[Event], encoder: Local, refs: list[Row], mode: str) -> Row:
+async def evaluate(
+    events: list[Event], encoder: Local, refs: list[Row], mode: str, *,
+    cases: Sequence[Any] = CASES,
+    after_edit: Callable[[World, UserProfile], None] | None = None,
+) -> Row:
     rows = []
     times = []
     clock = FixedClock(NOW)
     weights = ScoringWeights()
-    for j in range(len(CASES)):
-        old, target = profile(j ^ 1), profile(j)
-        history = [i for i, r in enumerate(refs) if r["labels"][j ^ 1] >= 2][:2]
+    for j in range(len(cases)):
+        previous = j if mode == "stable" else j ^ 1
+        old, target = profile(previous, cases), profile(j, cases)
+        history = [i for i, r in enumerate(refs) if r["labels"][previous] >= 2][:2]
         if mode == "cold":
             history = []
-        change = mode in ("switch", "block")
+        change = mode in ("switch", "block", "stable")
         pool = [e for i, e in enumerate(events) if change or i not in history]
         banned = old.interests if mode == "block" else []
         forbidden = set(history) | {
@@ -60,7 +67,7 @@ async def evaluate(events: list[Event], encoder: Local, refs: list[Row], mode: s
         runs = []
         for seed in range(20):
             world = World(pool, now=NOW)
-            start = profile(j ^ 1 if change else j)
+            start = profile(previous if change else j, cases)
             start.embedding = await encoder.embed_text(profile_embedding_text(start))
             world.user.profile = start
             world.user.embedding = start.embedding
@@ -83,6 +90,8 @@ async def evaluate(events: list[Event], encoder: Local, refs: list[Row], mode: s
                 saved = world.user.profile
                 assert saved.interests == target.interests and saved.goals == target.goals
                 assert saved.anti_interests == banned
+                if after_edit:
+                    after_edit(world, start)
             t = perf_counter()
             runs.append([x.event_id - 1 for x in await feed.execute(USER_ID)])
             times.append((perf_counter() - t) * 1000)
