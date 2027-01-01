@@ -111,7 +111,7 @@ async def week(limit: int, budget: int, gap: int, long: bool) -> dict[str, objec
     def coverage(plan: tuple[Event, ...]) -> int:
         duration = timedelta()
         previous = None
-        found = set()
+        found: set[str] = set()
         for event in plan:
             if not event.start_at or not event.end_at:
                 return -1

@@ -99,6 +99,8 @@ class Event:
         return self.start_at.isoformat() if self.start_at and not self.date_only else None
 
 
+LEVELS = {"beginner": 1, "junior": 1, "middle": 2, "advanced": 3, "senior": 3}
+
+
 def event_level(event: Event) -> int | None:
-    levels = {"beginner": 1, "junior": 1, "middle": 2, "advanced": 3, "senior": 3}
-    return levels.get(event.level) or levels.get(event.seniority or "")
+    return LEVELS.get(event.level) or LEVELS.get(event.seniority or "")

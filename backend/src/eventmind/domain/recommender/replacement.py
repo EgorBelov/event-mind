@@ -2,6 +2,7 @@
 from datetime import datetime, timedelta, timezone
 
 from eventmind.domain.events.entities import Event, event_level
+from eventmind.domain.events.labels import skill_code
 
 _MOSCOW = timezone(timedelta(hours=3))
 
@@ -28,8 +29,8 @@ def replacement_reason(
         return None
     if candidate.start_at and not candidate.date_only and candidate.start_at < now:
         return None
-    topics = set(original.topics) - {"any", "unknown", ""}
-    other = set(candidate.topics) - {"any", "unknown", ""}
+    topics = set(map(skill_code, original.topics)) - {"any", "unknown", ""}
+    other = set(map(skill_code, candidate.topics)) - {"any", "unknown", ""}
     common = topics & other
     if reason == "topic":
         if topics and other and not common:

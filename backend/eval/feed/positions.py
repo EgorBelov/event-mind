@@ -33,14 +33,14 @@ async def main() -> None:
             for i, ref in enumerate(refs):
                 if ref["labels"][j] >= 2:
                     rows.append(
-                        dict(
-                            mode=mode,
-                            question=j,
-                            event=i,
-                            cosine=sims[i],
-                            raw_position=order.index(i) + 1,
-                            position=ranked.index(i) + 1 if i in ranked else None,
-                        )
+                        {
+                            "mode": mode,
+                            "question": j,
+                            "event": i,
+                            "cosine": sims[i],
+                            "raw_position": order.index(i) + 1,
+                            "position": ranked.index(i) + 1 if i in ranked else None,
+                        }
                     )
     (ROOT / "positions.json").write_text(json.dumps(rows, indent=1) + "\n")
 

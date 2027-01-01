@@ -70,15 +70,29 @@ class PreviewWeek:
             )
         context = build_user_context(prefs, stats)
         context.skill_gaps = wanted
-        events = await self._candidates.generate(
-            user_embedding=prefs.embedding, city=prefs.city, topic_codes=tuple(sorted(wanted)),
-            limit=self._config.candidate_limit, now=now, exclude_interacted_by=user_id,
-            availability=availability, excluded_topics=tuple(prefs.anti_interests),
-        )
+
+        async def collect(skills: set[str]) -> list[Event]:
+            return await self._candidates.generate(
+                user_embedding=prefs.embedding, city=prefs.city, topic_codes=tuple(sorted(skills)),
+                limit=self._config.candidate_limit, now=now, exclude_interacted_by=user_id,
+                availability=availability, excluded_topics=tuple(prefs.anti_interests),
+                max_minutes=budget_minutes,
+            )
+
+        events = await collect(wanted)
+        # При заполненном пуле популярная тема может вытеснить все остальные.
+        # Один дополнительный отбор только по ещё не представленным целям.
+        if events and len(events) == self._config.candidate_limit:
+            missing = wanted.difference(
+                skill_code(t) for e in events for t in (*e.topics, *e.tech_stack)
+            )
+            if missing:
+                events.extend(await collect(missing))
         options = []
         by_id = {}
         for event in events:
-            if event.id is None or not event.start_at or not event.end_at or event.date_only:
+            if (event.id is None or event.id in by_id or not event.start_at
+                    or not event.end_at or event.date_only):
                 continue
             tags = {skill_code(s) for s in [*event.topics, *event.tech_stack]}
             matches = wanted & tags

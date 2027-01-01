@@ -41,6 +41,8 @@ class CandidateGenerator(Protocol):
         only_ids: tuple[int, ...] | None = None,
         excluded_topics: tuple[str, ...] = (),
         require_embedding: bool = False,
+        replacement_for: tuple[Event, str] | None = None,
+        max_minutes: int | None = None,
         availability: Availability | WeekAvailability | None = None,
     ) -> list[Event]: ...
 

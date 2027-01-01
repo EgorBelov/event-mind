@@ -96,3 +96,10 @@ async def test_new_workshop_preferred_and_reason_preserved_until_expiry() -> Non
     world.cache.data.clear()  # Имитируем истечение срока хранения подборки.
     expired = await feed.replacement(USER_ID, 1, version)
     assert expired.item is None and "Обновите ленту" in expired.detail
+
+
+def test_equivalent_codes_do_not_count_as_a_new_topic() -> None:
+    original = replace(ORIGINAL, topics=["k8s"])
+    candidate = replace(OTHER, topics=["kubernetes"], event_type="workshop")
+    assert replacement_reason(original, candidate, "topic", now=NOW) is None
+    assert replacement_reason(original, candidate, "practice", now=NOW)

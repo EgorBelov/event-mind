@@ -763,3 +763,55 @@ def test_profile_excludes_compound_technology_and_display_name(settings: Setting
             response = client.get("/api/v1/recommendations")
             response.raise_for_status()
             assert [row["event_id"] for row in response.json()] == expected
+
+
+async def test_reason_and_week_conditions_precede_sql_limit(
+    session_factory: async_sessionmaker[AsyncSession],
+) -> None:
+    from dataclasses import replace
+
+    from eval.feed.boundaries import BASE, HOUR, OPTIONS, SPAN, START
+    from eval.feed.compare import NOW as clock
+
+    from eventmind.domain.recommender.replacement import replacement_reason
+    from eventmind.infrastructure.recommender.candidate_generator import PgvectorCandidateGenerator
+
+    # Одна подходящая карточка на каждую причину после более популярной неподходящей.
+    cards = {
+        "same": replace(BASE, quality_score=9),
+        **OPTIONS,
+        "long": replace(BASE, tech_stack=["Second Tool"], end_at=START + 3*HOUR),
+        "short": replace(BASE, tech_stack=[" Second / Tool "], quality_score=1),
+    }
+    ids = {}
+    async with session_factory() as session:
+        topics = {t: TopicModel(code=t, title=t) for t in ("first", "other")}
+        session.add_all(topics.values())
+        await session.flush()
+        for name, card in cards.items():
+            row = EventModel(
+                source="test", title=name, description="", city="any", format="online",
+                start_at=card.start_at, end_at=card.end_at, tech_stack=card.tech_stack,
+                level=card.level if name != "hard" else "any",
+                seniority="junior" if name == "hard" else None,
+                event_type=card.event_type, quality_score=card.quality_score,
+            )
+            session.add(row)
+            await session.flush()
+            ids[name] = row.id
+            session.add(EventTopicModel(event_id=row.id, topic_id=topics[card.topics[0]].id))
+        await session.commit()
+
+    generator = PgvectorCandidateGenerator(session_factory)
+    original = replace(BASE, id=0)
+    for reason in OPTIONS:
+        result = await generator.generate(
+            user_embedding=None, city=None, limit=1, now=clock, replacement_for=(original, reason)
+        )
+        assert [e.id for e in result] == [ids[reason]]
+        assert replacement_reason(original, result[0], reason, now=clock)
+    result = await generator.generate(
+        user_embedding=None, city=None, limit=1, now=clock, availability=SPAN,
+        topic_codes=("second_tool",), max_minutes=60,
+    )
+    assert [e.id for e in result] == [ids["short"]]

@@ -93,8 +93,8 @@ def skill_name(code: str) -> str:
     return ""
 
 
-def exclusion_codes(values: tuple[str, ...]) -> set[str]:
-    """Равнозначные коды запретов и подписи из уже существующего каталога."""
+def equivalent_codes(values: tuple[str, ...]) -> set[str]:
+    """Равнозначные коды тем и подписи из уже существующего каталога."""
     blocked = {skill_code(v) for v in values} - {""}
     return blocked | {
         slugify_code(alias)

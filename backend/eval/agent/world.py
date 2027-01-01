@@ -14,7 +14,7 @@ import asyncio
 from collections import Counter
 from collections.abc import Awaitable, Callable, Sequence
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from eval.real.data import CorpusEvent
@@ -56,11 +56,12 @@ from eventmind.application.recommender.use_cases import (
 from eventmind.application.search.use_cases import NlSearch
 from eventmind.domain.events.availability import Availability, WeekAvailability
 from eventmind.domain.events.entities import Event
-from eventmind.domain.events.labels import exclusion_codes
+from eventmind.domain.events.labels import equivalent_codes
 from eventmind.domain.events.schedule import visible_until
 from eventmind.domain.events.taxonomy import canonicalize_city, slugify_code
 from eventmind.domain.recommender.bayesian import PRIOR_ALPHA, PRIOR_BETA, feedback_delta
 from eventmind.domain.recommender.candidates import merge_candidates
+from eventmind.domain.recommender.replacement import replacement_reason
 from eventmind.domain.recommender.scoring import cosine_similarity
 from eventmind.domain.recommender.user_model import UserProfile, combine_user_embedding
 from eventmind.domain.recommender.weights import ScoringWeights
@@ -200,6 +201,8 @@ class World:
         only_ids: tuple[int, ...] | None = None,
         excluded_topics: tuple[str, ...] = (),
         require_embedding: bool = False,
+        replacement_for: tuple[Event, str] | None = None,
+        max_minutes: int | None = None,
         availability: Availability | WeekAvailability | None = None,
     ) -> list[Event]:
         excluded = (
@@ -207,7 +210,7 @@ class World:
             if exclude_interacted_by is not None
             else set()
         )
-        blocked = exclusion_codes(excluded_topics)
+        blocked = equivalent_codes(excluded_topics)
         pool = [
             e for e in self.events.values()
             if self._upcoming(e, now) and e.id not in excluded
@@ -220,6 +223,19 @@ class World:
             ))
         ]
 
+        if replacement_for:
+            original, reason = replacement_for
+            pool = [e for e in pool if replacement_reason(original, e, reason, now=now)]
+        if max_minutes is not None:
+            duration = timedelta(minutes=max_minutes)
+            pool = [e for e in pool if e.start_at and e.end_at
+                    and e.end_at - e.start_at <= duration]
+        week = isinstance(availability, WeekAvailability)
+        topics = equivalent_codes(topic_codes) if week else set(topic_codes)
+        if week and topic_codes:
+            pool = [e for e in pool if topics.intersection(e.topics)
+                    or topics.intersection(map(slugify_code, e.tech_stack))]
+
         def quality(e: Event) -> tuple[int, bool, datetime, int]:
             return -(e.quality_score or 0), e.start_at is None, e.start_at or now, e.id or 0
 
@@ -227,12 +243,7 @@ class World:
         if user_embedding is not None:
             primary = [e for e in pool if e.embedding is not None]
             primary.sort(key=lambda e: (-cosine_similarity(user_embedding, e.embedding), e.id or 0))
-        topics = set(topic_codes)
-        topical = [
-            e for e in pool if topics.intersection(e.topics)
-            or (isinstance(availability, WeekAvailability)
-                and topics.intersection(t.lower() for t in e.tech_stack))
-        ]
+        topical = [e for e in pool if topics and (week or topics.intersection(e.topics))]
         topical.sort(key=quality)
         if city and city not in ("any", "unknown"):
             topical.sort(key=lambda e: e.city != city and e.format not in ("online", "hybrid"))

@@ -1,14 +1,14 @@
 """Ограниченный отбор по вектору или качеству, темам и новым поступлениям."""
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import datetime, timedelta
 
-from sqlalchemy import ColumnElement, and_, func, or_, select
+from sqlalchemy import ColumnElement, and_, case, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from eventmind.domain.events.availability import Availability, WeekAvailability
-from eventmind.domain.events.entities import Event
-from eventmind.domain.events.labels import exclusion_codes
+from eventmind.domain.events.entities import LEVELS, Event, event_level
+from eventmind.domain.events.labels import equivalent_codes
 from eventmind.domain.recommender.candidates import merge_candidates
 from eventmind.infrastructure.db.models import (
     EventModel,
@@ -53,6 +53,56 @@ def event_model_to_entity(m: EventModel, topics: list[str]) -> Event:
     )
 
 
+def _topics(codes: set[str]) -> ColumnElement[bool]:
+    return EventModel.id.in_(
+        select(EventTopicModel.event_id)
+        .join(TopicModel, EventTopicModel.topic_id == TopicModel.id)
+        .where(TopicModel.code.in_(codes))
+    )
+
+
+def _technology(codes: set[str]) -> ColumnElement[bool]:
+    tech = func.jsonb_array_elements_text(EventModel.tech_stack).column_valued()
+    # Эквивалент slugify_code для исходных названий из JSONB.
+    normalized = func.btrim(func.regexp_replace(func.lower(tech), r"[\s_/\\,;:]+", "_", "g"), "_")
+    return select(1).where(normalized.in_(codes)).exists()
+
+
+def _replacement(original: Event, reason: str, now: datetime) -> list[ColumnElement[bool]]:
+    """Убираем заведомо неподходящие записи. Окончательная проверка в replacement_reason."""
+    topics = set(original.topics) - {"any", "unknown", ""}
+    common = _topics(equivalent_codes(tuple(topics)))
+    filters = [
+        EventModel.id != original.id,
+        or_(EventModel.start_at.is_(None), EventModel.date_only, EventModel.start_at >= now),
+    ]
+    if reason == "topic":
+        other = select(EventTopicModel.event_id).join(
+            TopicModel, EventTopicModel.topic_id == TopicModel.id
+        ).where(TopicModel.code.not_in({"any", "unknown", ""}))
+        return [*filters, ~common, EventModel.id.in_(other)]
+    filters.append(common)
+    if reason == "practice":
+        filters.append(EventModel.event_type == "workshop")
+    elif reason in ("known", "hard"):
+        target = 1 if reason == "hard" else (event_level(original) or 0) + 1
+        level = func.coalesce(case(LEVELS, value=EventModel.level),
+                              case(LEVELS, value=EventModel.seniority))
+        filters.append(level == target)
+    elif reason == "time" and original.start_at:
+        start = original.start_at
+        end = start + timedelta(days=1) if original.date_only else original.end_at
+        filters.extend([EventModel.date_only.is_(False), EventModel.start_at.isnot(None)])
+        if end:
+            filters.append(or_(
+                EventModel.start_at >= end,
+                and_(EventModel.start_at < start, or_(
+                    EventModel.end_at.is_(None), EventModel.end_at <= start,
+                )),
+            ))
+    return filters
+
+
 class PgvectorCandidateGenerator:
     def __init__(self, session_factory: async_sessionmaker[AsyncSession]) -> None:
         self._session_factory = session_factory
@@ -69,27 +119,25 @@ class PgvectorCandidateGenerator:
         only_ids: tuple[int, ...] | None = None,
         excluded_topics: tuple[str, ...] = (),
         require_embedding: bool = False,
+        replacement_for: tuple[Event, str] | None = None,
+        max_minutes: int | None = None,
         availability: Availability | WeekAvailability | None = None,
     ) -> list[Event]:
         filters = [upcoming(now)]
         if require_embedding:
             filters.append(EventModel.embedding.isnot(None))
         if excluded_topics:
-            codes = exclusion_codes(excluded_topics)
-            blocked = (
-                select(EventTopicModel.event_id)
-                .join(TopicModel, EventTopicModel.topic_id == TopicModel.id)
-                .where(TopicModel.code.in_(codes))
-            )
-            tech = func.jsonb_array_elements_text(EventModel.tech_stack).column_valued()
-            # Эквивалент slugify_code для исходных названий из JSONB.
-            normalized = func.btrim(
-                func.regexp_replace(func.lower(tech), r"[\s_/\\,;:]+", "_", "g"), "_"
-            )
-            filters.extend([
-                EventModel.id.not_in(blocked),
-                ~select(1).where(normalized.in_(codes)).exists(),
-            ])
+            codes = equivalent_codes(excluded_topics)
+            filters.extend([~_topics(codes), ~_technology(codes)])
+        if replacement_for:
+            filters.extend(_replacement(*replacement_for, now))
+        if max_minutes is not None:
+            duration = timedelta(minutes=max_minutes)
+            filters.append(EventModel.end_at - EventModel.start_at <= duration)
+        week = isinstance(availability, WeekAvailability)
+        if week and topic_codes:
+            wanted = equivalent_codes(topic_codes)
+            filters.append(or_(_topics(wanted), _technology(wanted)))
         if only_ids is not None:
             filters.append(EventModel.id.in_(only_ids))
         if availability is not None:
@@ -135,17 +183,7 @@ class PgvectorCandidateGenerator:
             primary_ids = (await session.scalars(primary)).all()
             topical_ids: list[int] = []
             if topic_codes:
-                matching = (
-                    select(EventTopicModel.event_id)
-                    .join(TopicModel, EventTopicModel.topic_id == TopicModel.id)
-                    .where(TopicModel.code.in_(topic_codes))
-                )
-                match: ColumnElement[bool] = EventModel.id.in_(matching)
-                if isinstance(availability, WeekAvailability):
-                    # Технология может встретиться только в списке инструментов занятия.
-                    tech = func.jsonb_array_elements_text(EventModel.tech_stack).column_valued()
-                    match = or_(match, select(1).where(func.lower(tech).in_(topic_codes)).exists())
-                topical = base.where(match)
+                topical = base if week else base.where(_topics(set(topic_codes)))
                 if city and city not in ("any", "unknown"):
                     local = or_(
                         EventModel.city == city, EventModel.format.in_(("online", "hybrid"))

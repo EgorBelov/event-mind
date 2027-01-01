@@ -295,7 +295,7 @@ class GetRecommendations:
             topic_codes=tuple(sorted(topics)) if similarities is None else (),
             user_embedding=prefs.embedding if similarities is None else None, city=prefs.city,
             limit=self._config.candidate_limit, now=now, exclude_interacted_by=user_id,
-            availability=window,
+            availability=window, replacement_for=(original, reason),
         )
         excluded = set(prefs.anti_interests)
         options: list[tuple[Event, str, dict[str, float]]] = []
