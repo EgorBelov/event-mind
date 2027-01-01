@@ -28,3 +28,34 @@ def test_archived_search_and_task_runs() -> None:
     assert all(not r["missing"] and r["ordered"] is not False for r in report["constraints"])
     for cold, new in zip(report["cold"], report["new"], strict=True):
         assert cold["top"] == new["top"]
+
+
+def test_absence_only_removes_and_keeps_missed_candidates_visible_in_report() -> None:
+    from eval.feed.absence import compare, totals
+
+    labels = [1, 0, 0, 0, 0, 2, 3]
+    arm = compare(list(range(6)), {i: float(i) for i in range(6)}, labels)
+    assert arm["control"]["available_hits"] == 1
+    assert arm["control"]["recall"] == 0
+    assert arm["filtered"]["top"] == [1, 2, 3, 4, 5]
+    assert totals([arm["filtered"]])["max_recall"] == 0.5
+
+
+def test_absence_reports_reproduce_votes_and_pair_decisions() -> None:
+    from statistics import median
+
+    from eval.feed.absence import compare
+    from eval.feed.absence_labels import LABELS, QUESTIONS
+
+    archive = json.loads(LABELS.read_text())
+    assert [r["phrase"] for r in archive["filters"]] == QUESTIONS
+    for name, refs in (("new", archive["votes"]),
+                       ("original", json.loads((ROOT / "machine.json").read_text()))):
+        report = json.loads((ROOT / f"absence_{name}.json").read_text())
+        assert len(refs) == 50 and len(report) == len(refs[0]["labels"])
+        for i, row in enumerate(report):
+            labels = [r["labels"][i] for r in refs]
+            assert labels == [median(r["votes"][i]) for r in refs]
+            scores = {int(k): v for k, v in row["scores"].items()}
+            for arm in row["arms"].values():
+                assert compare(arm["ids"], scores, labels) == arm
