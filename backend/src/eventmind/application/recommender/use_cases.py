@@ -154,7 +154,7 @@ class GetRecommendations:
         # Один ключ на аккаунт сохраняет единый сброс по всем каналам.
         self._policy = {
             "semantic": config.encoder_version if config.semantic_profile else None,
-            "retrieval": "mixed-v3",
+            "retrieval": "mixed-v4",
             "decisions": 3,
             "strategy": ranker.strategy,
             "weights": asdict(weights),

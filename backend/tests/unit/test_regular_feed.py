@@ -37,3 +37,26 @@ def test_empty_and_forbidden_beyond_first_five() -> None:
     assert row["n"] == 0 and row["recall"] is None and row["ndcg"] is None
     assert row["violations"] == 1
     assert row["precision"] == row["first"] == 0
+
+
+async def test_exclusion_uses_profile_codes_before_candidate_limit() -> None:
+    from datetime import timedelta
+
+    from eval.agent.world import World
+    from eval.feed.compare import NOW
+
+    from eventmind.domain.events.entities import Event
+
+    events = [
+        Event(id=i, title="Встреча", source="test", start_at=NOW + timedelta(days=1),
+              description="", format="online", city="any", level="any", date="",
+              tech_stack=[tech], topics=[topic], quality_score=10 - i)
+        for i, (tech, topic) in enumerate([
+            ("  Multi / Word ", "other"), ("", "backend"), ("Multi Word Pro", "other")
+        ], 1)
+    ]
+    chosen = await World(events, now=NOW).generate(
+        user_embedding=None, city=None, limit=1, now=NOW,
+        excluded_topics=("multi_word", "серверная_разработка"),
+    )
+    assert [e.id for e in chosen] == [3]

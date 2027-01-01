@@ -56,8 +56,9 @@ from eventmind.application.recommender.use_cases import (
 from eventmind.application.search.use_cases import NlSearch
 from eventmind.domain.events.availability import Availability, WeekAvailability
 from eventmind.domain.events.entities import Event
+from eventmind.domain.events.labels import exclusion_codes
 from eventmind.domain.events.schedule import visible_until
-from eventmind.domain.events.taxonomy import canonicalize_city
+from eventmind.domain.events.taxonomy import canonicalize_city, slugify_code
 from eventmind.domain.recommender.bayesian import PRIOR_ALPHA, PRIOR_BETA, feedback_delta
 from eventmind.domain.recommender.candidates import merge_candidates
 from eventmind.domain.recommender.scoring import cosine_similarity
@@ -206,13 +207,14 @@ class World:
             if exclude_interacted_by is not None
             else set()
         )
+        blocked = exclusion_codes(excluded_topics)
         pool = [
             e for e in self.events.values()
             if self._upcoming(e, now) and e.id not in excluded
             and (only_ids is None or e.id in only_ids)
             and (not require_embedding or e.embedding is not None)
-            and not any(t in excluded_topics for t in e.topics)
-            and not any(t.strip().lower() in excluded_topics for t in e.tech_stack)
+            and not any(t in blocked for t in e.topics)
+            and not any(slugify_code(t) in blocked for t in e.tech_stack)
             and (availability is None or availability.fits(
                 e.start_at, e.end_at, date_only=e.date_only, now=now
             ))

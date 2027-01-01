@@ -8,6 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from eventmind.domain.events.availability import Availability, WeekAvailability
 from eventmind.domain.events.entities import Event
+from eventmind.domain.events.labels import exclusion_codes
 from eventmind.domain.recommender.candidates import merge_candidates
 from eventmind.infrastructure.db.models import (
     EventModel,
@@ -74,15 +75,20 @@ class PgvectorCandidateGenerator:
         if require_embedding:
             filters.append(EventModel.embedding.isnot(None))
         if excluded_topics:
+            codes = exclusion_codes(excluded_topics)
             blocked = (
                 select(EventTopicModel.event_id)
                 .join(TopicModel, EventTopicModel.topic_id == TopicModel.id)
-                .where(TopicModel.code.in_(excluded_topics))
+                .where(TopicModel.code.in_(codes))
             )
             tech = func.jsonb_array_elements_text(EventModel.tech_stack).column_valued()
+            # Эквивалент slugify_code для исходных названий из JSONB.
+            normalized = func.btrim(
+                func.regexp_replace(func.lower(tech), r"[\s_/\\,;:]+", "_", "g"), "_"
+            )
             filters.extend([
                 EventModel.id.not_in(blocked),
-                ~select(1).where(func.lower(func.trim(tech)).in_(excluded_topics)).exists(),
+                ~select(1).where(normalized.in_(codes)).exists(),
             ])
         if only_ids is not None:
             filters.append(EventModel.id.in_(only_ids))
@@ -90,6 +96,10 @@ class PgvectorCandidateGenerator:
             # До LIMIT каждого источника. NULL сравнения отсекают неизвестные границы.
             windows = (
                 (availability,) if isinstance(availability, Availability) else availability.windows
+            )
+            # Эквивалент slugify_code для исходных названий из JSONB.
+            normalized = func.btrim(
+                func.regexp_replace(func.lower(tech), r"[\s_/\\,;:]+", "_", "g"), "_"
             )
             filters.extend([
                 EventModel.date_only.is_(False),

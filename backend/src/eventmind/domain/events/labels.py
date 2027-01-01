@@ -91,3 +91,13 @@ def skill_name(code: str) -> str:
     if code in {"python", "kubernetes", "docker", "kafka", "airflow", "rust", "java", "redis"}:
         return code.capitalize()
     return ""
+
+
+def exclusion_codes(values: tuple[str, ...]) -> set[str]:
+    """Равнозначные коды запретов и подписи из уже существующего каталога."""
+    blocked = {skill_code(v) for v in values} - {""}
+    return blocked | {
+        slugify_code(alias)
+        for code, name in _TOPICS.items() if skill_code(code) in blocked
+        for alias in (code, name)
+    }

@@ -733,3 +733,33 @@ def test_cancel_only_save_disables_random_exploration(settings: Settings) -> Non
         ).raise_for_status()
         assert feed() == initial
         sample.assert_not_called()
+
+
+def test_profile_excludes_compound_technology_and_display_name(settings: Settings) -> None:
+    ids = _seed_events(settings.database_url)
+
+    async def set_stack() -> None:
+        engine = create_async_engine(settings.database_url)
+        try:
+            async with engine.begin() as conn:
+                for eid, value in zip(ids, (" Multi / Word ", "Multi Word Pro", "MULTI\\WORD"),
+                                      strict=True):
+                    await conn.execute(
+                        EventModel.__table__.update().where(EventModel.id == eid)
+                        .values(tech_stack=[value])
+                    )
+        finally:
+            await engine.dispose()
+
+    asyncio.run(set_stack())
+    with TestClient(create_app(settings)) as client:
+        _register(client, "exclude@example.com")
+        for label, expected in (
+            ("Multi Word", [ids[1]]), ("Серверная разработка", []), ("", ids),
+        ):
+            client.put("/api/v1/users/me/profile", json={
+                "about": "", "interests": [], "anti_interests": [label] if label else [],
+            }).raise_for_status()
+            response = client.get("/api/v1/recommendations")
+            response.raise_for_status()
+            assert [row["event_id"] for row in response.json()] == expected
