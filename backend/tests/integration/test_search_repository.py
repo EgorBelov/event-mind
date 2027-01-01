@@ -134,3 +134,75 @@ async def test_local_day_and_interval_shared_by_search_and_feed(settings: Settin
     )
     assert {e.title for e in dated} == {"day", "night", "long", "evening"}
     await engine.dispose()
+
+
+def test_literal_search_does_not_expand_sql_wildcards(settings: Settings) -> None:
+    ids = _seed(settings.database_url)
+
+    async def run() -> None:
+        engine = create_async_engine(settings.database_url)
+        try:
+            async with engine.begin() as conn:
+                await conn.execute(
+                    EventModel.__table__.update().where(EventModel.id == ids["go"])
+                    .values(description="Покрытие 90% и имя_поля")
+                )
+            repo = SqlAlchemySearchRepository(async_sessionmaker(engine, expire_on_commit=False))
+            for term in ("%", "_", "ИМЯ_ПОЛЯ"):
+                rows = await repo.search(SearchQuery(free_text=term), limit=5, now=NOW)
+                assert [e.id for e in rows] == [ids["go"]]
+        finally:
+            await engine.dispose()
+
+    asyncio.run(run())
+
+
+def test_flash_date_only_search_through_api(settings: Settings) -> None:
+    import json
+    from unittest.mock import AsyncMock, Mock
+
+    from eval.feed.request_labels import ANSWERS
+    from fastapi.testclient import TestClient
+
+    from eventmind.application.search.schemas import SearchFilters
+    from eventmind.interfaces.api.app import create_app
+
+    day = datetime(2030, 1, 2, tzinfo=UTC)
+    saved = next(x for x in json.loads(ANSWERS.read_text())
+                 if x["phrase"] == "Вебинары онлайн 2 января 2030 года")
+
+    async def seed() -> None:
+        engine = create_async_engine(settings.database_url)
+        try:
+            async with async_sessionmaker(engine)() as session:
+                for title, hour, fmt, kind in (
+                    ("Поздний", 17, "online", "webinar"),
+                    ("Другой формат", 8, "offline", "webinar"),
+                    ("Другой день", 31, "online", "webinar"),
+                    ("Другой тип", 6, "online", "conference"),
+                    ("Ранний", 10, "online", "webinar"),
+                ):
+                    start = day + timedelta(hours=hour)
+                    session.add(EventModel(
+                        source="seed", title=title, description="", format=fmt, city="any",
+                        level="any", start_at=start, date=start.date().isoformat(),
+                        event_type=kind, tech_stack=[], embedding=GO,
+                    ))
+                await session.commit()
+        finally:
+            await engine.dispose()
+
+    asyncio.run(seed())
+    with TestClient(create_app(settings)) as client:
+        container = client.app.state.container
+        container.clock = Mock(now=lambda: day - timedelta(days=1))
+        extract = AsyncMock(return_value=SearchFilters.model_validate(saved["answer"]))
+        container.llm = Mock(structured_output=extract)
+        embed = AsyncMock(return_value=GO)
+        container.embedding = Mock(embed_text=embed)
+        for _ in range(2):
+            response = client.get("/api/v1/events/nl-search", params={"q": saved["phrase"]})
+            response.raise_for_status()
+            assert [x["title"] for x in response.json()["results"]] == ["Ранний", "Поздний"]
+        extract.assert_awaited_once()
+        embed.assert_not_awaited()

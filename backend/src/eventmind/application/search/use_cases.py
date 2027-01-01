@@ -154,22 +154,24 @@ class NlSearch:
         эмбеддинг запроса (без неё — по словам и темам из фильтров)."""
         now = self._clock.now()
         query = _canonicalize(filters)
+        # Отсутствие разбора фразы не означает запрос всего каталога.
+        hard = query.city or query.format or query.event_type or query.date_from or query.date_to
+        if not hard and not query.free_text and not query.topics and query_text:
+            query = dataclasses.replace(query, free_text=query_text.strip()[:_QUERY_MAX_LEN])
         filters_dict = dataclasses.asdict(query)
+        if ((filters.date_from and not query.date_from)
+                or (filters.date_to and not query.date_to)
+                or (query.date_from and query.date_to and query.date_from > query.date_to)):
+            return SearchResult(filters=filters_dict)
 
         found = await self._retrieve(query, limit=limit, now=now, query_text=query_text)
         if found.results:
             found.filters = filters_dict
             return found
 
-        # Ослабляем только условия по словам и темам. Сохраняем хотя бы
-        # одно условие, иначе ближайшая встреча может быть о чём угодно.
-        hard = query.city or query.format or query.event_type or query.date_from or query.date_to
-        alternatives = []
+        # После ослабления слов должна сохраниться хотя бы одна тема.
         if query.free_text and query.topics:
-            alternatives.append(dataclasses.replace(query, free_text=""))
-        if hard and (query.free_text or query.topics):
-            alternatives.append(dataclasses.replace(query, topics=[], free_text=""))
-        for alternative in alternatives:
+            alternative = dataclasses.replace(query, free_text="")
             nearest = await self._repo.search(alternative, limit=1, now=now)
             if nearest:
                 return SearchResult(
@@ -183,7 +185,7 @@ class NlSearch:
     ) -> SearchResult:
         cfg = self._config
         words = _relevance_text(query)
-        if not cfg.hybrid or not (words or query_text):
+        if not cfg.hybrid or not words:
             # только жёсткие фильтры («конференции в Москве в ноябре») — по дате
             return SearchResult(results=await self._repo.search(query, limit=limit, now=now))
 

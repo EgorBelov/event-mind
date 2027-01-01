@@ -106,11 +106,13 @@ class SqlAlchemySearchRepository:
             )
             stmt = stmt.where(EventModel.id.in_(topic_events))
         if query.free_text:
-            pattern = f"%{query.free_text}%"
             stmt = stmt.where(
-                or_(EventModel.title.ilike(pattern), EventModel.description.ilike(pattern))
+                or_(
+                    EventModel.title.icontains(query.free_text, autoescape=True),
+                    EventModel.description.icontains(query.free_text, autoescape=True),
+                )
             )
-        stmt = stmt.order_by(EventModel.start_at.asc().nullslast()).limit(limit)
+        stmt = stmt.order_by(EventModel.start_at.asc().nullslast(), EventModel.id).limit(limit)
         return await self._fetch(stmt)
 
     async def text_search(

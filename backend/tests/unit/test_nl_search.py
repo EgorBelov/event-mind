@@ -162,7 +162,11 @@ async def test_relax_finds_alternative_only_within_requested_limits() -> None:
 
     search = NlSearch(Mock(), World([BASE], now=CLOCK), FixedClock(CLOCK))
     nearby = await search.search_filters(SearchFilters(city="moscow", topics=["rust"]))
-    assert nearby.relaxed and nearby.results == [BASE]
+    assert not nearby.relaxed and not nearby.results
+    topical = await search.search_filters(
+        SearchFilters(city="moscow", topics=["backend"], free_text="детали")
+    )
+    assert topical.relaxed and topical.results == [BASE]
     empty = await search.search_filters(SearchFilters(topics=["rust"]))
     assert not empty.results
 
@@ -261,3 +265,45 @@ async def test_model_switch_does_not_reuse_filters_or_hyde() -> None:
         await search.execute("go")
     assert len(llm.calls) == 4
     assert len(cache.data) == 4
+
+
+async def test_natural_date_only_request_does_not_rerank_by_similarity() -> None:
+    repo = _Repo(hits={"": [_event(1), _event(2)]}, semantic=[_event(2)])
+    llm = _LLM(SearchFilters(date_from="2026-10-28", date_to="2026-10-28"))
+    search = NlSearch(llm, repo, _Clock(), embedding=_Embedding())  # type: ignore[arg-type]
+    result = await search.execute("Что будет завтра?")
+    assert [e.id for e in result.results] == [1, 2]
+    assert result.mode == "strict" and not repo.semantic_calls
+
+
+async def test_empty_extraction_cannot_match_entire_catalog() -> None:
+    from unittest.mock import Mock
+
+    from eval.agent.world import FixedClock, World
+    from eval.audit.scenarios import BASE
+    from eval.audit.scenarios import NOW as CLOCK
+
+    search = NlSearch(Mock(), World([BASE], now=CLOCK), FixedClock(CLOCK))
+    found = await search.search_filters(SearchFilters(), query_text="неизвестный предмет")
+    assert not found.results
+
+
+async def test_never_drop_last_subject_to_fill_empty_result() -> None:
+    from unittest.mock import Mock
+
+    from eval.agent.world import FixedClock, World
+    from eval.audit.scenarios import BASE
+    from eval.audit.scenarios import NOW as CLOCK
+
+    search = NlSearch(Mock(), World([BASE], now=CLOCK), FixedClock(CLOCK))
+    found = await search.search_filters(SearchFilters(city="moscow", free_text="другая дисциплина"))
+    assert not found.results and not found.relaxed
+
+
+async def test_bad_date_cannot_silently_remove_date_condition() -> None:
+    repo = _Repo(hits={"": [_event(1)]})
+    search = NlSearch(_LLM(), repo, _Clock())  # type: ignore[arg-type]
+    for date in ("2030-02-30", "завтра"):
+        result = await search.search_filters(SearchFilters(date_from=date, free_text="митап"))
+        assert not result.results
+    assert not repo.queries

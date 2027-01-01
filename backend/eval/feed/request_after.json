@@ -1,0 +1,2336 @@
+{
+ "search": [
+  {
+   "top": [
+    8,
+    5,
+    10,
+    20,
+    4
+   ],
+   "grades": [
+    2,
+    1,
+    0,
+    1,
+    0
+   ],
+   "n": 5,
+   "precision": 0.2,
+   "recall": 0.2,
+   "ndcg": 0.31619205873667167,
+   "size": 5,
+   "violations": [],
+   "solved": true,
+   "mode": "hybrid",
+   "ms": 23.02,
+   "filters": {
+    "date_from": null,
+    "date_to": null,
+    "city": null,
+    "event_type": null,
+    "format": null,
+    "topics": [
+     "databases"
+    ],
+    "free_text": "ускорить хранение и чтение данных, разобраться в устройстве и эксплуатации баз данных"
+   },
+   "missing": [],
+   "ordered": null
+  },
+  {
+   "top": [
+    40,
+    33,
+    43,
+    47,
+    7
+   ],
+   "grades": [
+    2,
+    3,
+    2,
+    2,
+    2
+   ],
+   "n": 13,
+   "precision": 1.0,
+   "recall": 0.38461538461538464,
+   "ndcg": 0.6545588859738241,
+   "size": 5,
+   "violations": [],
+   "solved": true,
+   "mode": "hybrid",
+   "ms": 16.14,
+   "filters": {
+    "date_from": null,
+    "date_to": null,
+    "city": null,
+    "event_type": null,
+    "format": null,
+    "topics": [
+     "cloud"
+    ],
+    "free_text": "облачная инфраструктура разворачивать экономно эксплуатировать сервисы в облаке"
+   },
+   "missing": [],
+   "ordered": null
+  },
+  {
+   "top": [
+    16,
+    26,
+    40,
+    29,
+    23
+   ],
+   "grades": [
+    1,
+    3,
+    1,
+    1,
+    2
+   ],
+   "n": 11,
+   "precision": 0.4,
+   "recall": 0.18181818181818182,
+   "ndcg": 0.39324433689210286,
+   "size": 5,
+   "violations": [],
+   "solved": true,
+   "mode": "hybrid",
+   "ms": 38.39,
+   "filters": {
+    "date_from": null,
+    "date_to": null,
+    "city": null,
+    "event_type": null,
+    "format": null,
+    "topics": [],
+    "free_text": "повысить отказоустойчивость распределённых сервисов и быстрее устранять сбои под нагрузкой"
+   },
+   "missing": [],
+   "ordered": null
+  },
+  {
+   "top": [
+    3,
+    5,
+    32,
+    41,
+    10
+   ],
+   "grades": [
+    0,
+    0,
+    3,
+    0,
+    0
+   ],
+   "n": 6,
+   "precision": 0.2,
+   "recall": 0.16666666666666666,
+   "ndcg": 0.20150731651526937,
+   "size": 5,
+   "violations": [],
+   "solved": true,
+   "mode": "hybrid",
+   "ms": 18.62,
+   "filters": {
+    "date_from": null,
+    "date_to": null,
+    "city": null,
+    "event_type": null,
+    "format": null,
+    "topics": [
+     "machine-learning",
+     "generative-ai"
+    ],
+    "free_text": "создавать и внедрять модели в продукты, включая генеративные системы"
+   },
+   "missing": [],
+   "ordered": null
+  },
+  {
+   "top": [
+    2,
+    10,
+    13,
+    30,
+    46
+   ],
+   "grades": [
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "n": 5,
+   "precision": 0.2,
+   "recall": 0.2,
+   "ndcg": 0.4554594382818066,
+   "size": 5,
+   "violations": [],
+   "solved": true,
+   "mode": "hybrid",
+   "ms": 22.14,
+   "filters": {
+    "date_from": null,
+    "date_to": null,
+    "city": null,
+    "event_type": null,
+    "format": null,
+    "topics": [
+     "security"
+    ],
+    "free_text": "защита приложений и инфраструктуры от атак, управление доступом"
+   },
+   "missing": [],
+   "ordered": null
+  },
+  {
+   "top": [
+    10,
+    3,
+    41,
+    25,
+    28
+   ],
+   "grades": [
+    2,
+    2,
+    1,
+    2,
+    2
+   ],
+   "n": 23,
+   "precision": 0.8,
+   "recall": 0.17391304347826086,
+   "ndcg": 0.6107549150810956,
+   "size": 5,
+   "violations": [],
+   "solved": true,
+   "mode": "hybrid",
+   "ms": 11.6,
+   "filters": {
+    "date_from": null,
+    "date_to": null,
+    "city": null,
+    "event_type": null,
+    "format": null,
+    "topics": [],
+    "free_text": "серверные приложения, проектирование и реализация серверной логики"
+   },
+   "missing": [],
+   "ordered": null
+  },
+  {
+   "top": [
+    33,
+    0,
+    22,
+    10,
+    9
+   ],
+   "grades": [
+    0,
+    3,
+    0,
+    0,
+    0
+   ],
+   "n": 1,
+   "precision": 0.2,
+   "recall": 1.0,
+   "ndcg": 0.6309297535714575,
+   "size": 5,
+   "violations": [],
+   "solved": true,
+   "mode": "hybrid",
+   "ms": 36.11,
+   "filters": {
+    "date_from": null,
+    "date_to": null,
+    "city": null,
+    "event_type": null,
+    "format": null,
+    "topics": [
+     "autonomous-vehicles",
+     "simulation"
+    ],
+    "free_text": "методы проверки движения беспилотных машин в симуляторе"
+   },
+   "missing": [],
+   "ordered": null
+  },
+  {
+   "top": [
+    28,
+    35,
+    3,
+    4,
+    20
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "n": 0,
+   "precision": 0.0,
+   "recall": null,
+   "ndcg": null,
+   "size": 5,
+   "violations": [],
+   "solved": false,
+   "mode": "hybrid",
+   "ms": 21.83,
+   "filters": {
+    "date_from": null,
+    "date_to": null,
+    "city": null,
+    "event_type": null,
+    "format": null,
+    "topics": [],
+    "free_text": "квантовая память, охлаждение сверхпроводящих кубитов, криостат"
+   },
+   "missing": [],
+   "ordered": null
+  },
+  {
+   "top": [
+    8,
+    29,
+    21,
+    26,
+    20
+   ],
+   "grades": [
+    2,
+    3,
+    1,
+    0,
+    1
+   ],
+   "n": 5,
+   "precision": 0.4,
+   "recall": 0.4,
+   "ndcg": 0.646408497913358,
+   "size": 5,
+   "violations": [],
+   "solved": true,
+   "mode": "hybrid",
+   "ms": 15.36,
+   "filters": {
+    "date_from": null,
+    "date_to": null,
+    "city": null,
+    "event_type": null,
+    "format": null,
+    "topics": [],
+    "free_text": "запись и выборка быстрее, устройство и обслуживание СУБД"
+   },
+   "missing": [],
+   "ordered": null
+  },
+  {
+   "top": [
+    40,
+    47,
+    30,
+    43,
+    26
+   ],
+   "grades": [
+    2,
+    2,
+    3,
+    2,
+    1
+   ],
+   "n": 13,
+   "precision": 0.8,
+   "recall": 0.3076923076923077,
+   "ndcg": 0.5798615844534748,
+   "size": 5,
+   "violations": [],
+   "solved": true,
+   "mode": "hybrid",
+   "ms": 20.41,
+   "filters": {
+    "date_from": null,
+    "date_to": null,
+    "city": null,
+    "event_type": null,
+    "format": null,
+    "topics": [
+     "cloud",
+     "devops",
+     "infrastructure",
+     "cost-optimization"
+    ],
+    "free_text": "практики развёртывания облачных сервисов и сокращения расходов на инфраструктуру"
+   },
+   "missing": [],
+   "ordered": null
+  },
+  {
+   "top": [
+    39,
+    10,
+    16,
+    13,
+    30
+   ],
+   "grades": [
+    3,
+    0,
+    1,
+    3,
+    2
+   ],
+   "n": 11,
+   "precision": 0.6,
+   "recall": 0.2727272727272727,
+   "ndcg": 0.6115344145790463,
+   "size": 5,
+   "violations": [],
+   "solved": true,
+   "mode": "hybrid",
+   "ms": 12.85,
+   "filters": {
+    "date_from": null,
+    "date_to": null,
+    "city": null,
+    "event_type": null,
+    "format": null,
+    "topics": [],
+    "free_text": "распределённая система устойчивость аварии высокая нагрузка"
+   },
+   "missing": [],
+   "ordered": null
+  },
+  {
+   "top": [
+    3,
+    9,
+    0,
+    5,
+    12
+   ],
+   "grades": [
+    0,
+    3,
+    1,
+    0,
+    0
+   ],
+   "n": 6,
+   "precision": 0.2,
+   "recall": 0.16666666666666666,
+   "ndcg": 0.2830606826058305,
+   "size": 5,
+   "violations": [],
+   "solved": true,
+   "mode": "hybrid",
+   "ms": 32.59,
+   "filters": {
+    "date_from": null,
+    "date_to": null,
+    "city": null,
+    "event_type": null,
+    "format": null,
+    "topics": [
+     "machine-learning",
+     "generative-ai"
+    ],
+    "free_text": "Как довести модели машинного обучения, в том числе генеративные, до использования в продукте?"
+   },
+   "missing": [],
+   "ordered": null
+  },
+  {
+   "top": [
+    2,
+    3,
+    9,
+    17,
+    7
+   ],
+   "grades": [
+    3,
+    2,
+    1,
+    0,
+    0
+   ],
+   "n": 5,
+   "precision": 0.4,
+   "recall": 0.4,
+   "ndcg": 0.6111477886549077,
+   "size": 5,
+   "violations": [],
+   "solved": true,
+   "mode": "hybrid",
+   "ms": 15.46,
+   "filters": {
+    "date_from": null,
+    "date_to": null,
+    "city": null,
+    "event_type": null,
+    "format": null,
+    "topics": [
+     "security"
+    ],
+    "free_text": "Как предотвратить атаки на приложения и инфраструктуру и организовать контроль доступа?"
+   },
+   "missing": [],
+   "ordered": null
+  },
+  {
+   "top": [
+    41,
+    30,
+    46,
+    36,
+    15
+   ],
+   "grades": [
+    1,
+    2,
+    2,
+    2,
+    2
+   ],
+   "n": 23,
+   "precision": 0.8,
+   "recall": 0.17391304347826086,
+   "ndcg": 0.5329058980973147,
+   "size": 5,
+   "violations": [],
+   "solved": true,
+   "mode": "hybrid",
+   "ms": 16.15,
+   "filters": {
+    "date_from": null,
+    "date_to": null,
+    "city": null,
+    "event_type": null,
+    "format": null,
+    "topics": [],
+    "free_text": "способы проектировать и реализовывать серверную часть приложений"
+   },
+   "missing": [],
+   "ordered": null
+  },
+  {
+   "top": [
+    4,
+    0,
+    23,
+    32,
+    35
+   ],
+   "grades": [
+    0,
+    3,
+    0,
+    0,
+    0
+   ],
+   "n": 1,
+   "precision": 0.2,
+   "recall": 1.0,
+   "ndcg": 0.6309297535714575,
+   "size": 5,
+   "violations": [],
+   "solved": true,
+   "mode": "hybrid",
+   "ms": 19.71,
+   "filters": {
+    "date_from": null,
+    "date_to": null,
+    "city": null,
+    "event_type": null,
+    "format": null,
+    "topics": [],
+    "free_text": "симуляция движение автомобиля без водителя"
+   },
+   "missing": [],
+   "ordered": null
+  },
+  {
+   "top": [
+    4,
+    28,
+    47,
+    7,
+    0
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "n": 0,
+   "precision": 0.0,
+   "recall": null,
+   "ndcg": null,
+   "size": 5,
+   "violations": [],
+   "solved": false,
+   "mode": "hybrid",
+   "ms": 42.9,
+   "filters": {
+    "date_from": null,
+    "date_to": null,
+    "city": null,
+    "event_type": null,
+    "format": null,
+    "topics": [
+     "quantum"
+    ],
+    "free_text": "криогенное охлаждение сверхпроводящих кубитов для квантовой памяти"
+   },
+   "missing": [],
+   "ordered": null
+  }
+ ],
+ "constraints": [
+  {
+   "top": [
+    20
+   ],
+   "grades": [
+    3
+   ],
+   "n": 13,
+   "precision": 0.2,
+   "recall": 0.07692307692307693,
+   "ndcg": 0.3391602052736161,
+   "size": 1,
+   "violations": [],
+   "solved": true,
+   "mode": "hybrid",
+   "ms": 6.62,
+   "filters": {
+    "date_from": "2030-01-02",
+    "date_to": "2030-01-02",
+    "city": null,
+    "event_type": null,
+    "format": "online",
+    "topics": [],
+    "free_text": "встречи"
+   },
+   "missing": [],
+   "ordered": true
+  },
+  {
+   "top": [
+    25,
+    26,
+    27,
+    28,
+    29
+   ],
+   "grades": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "n": 25,
+   "precision": 1.0,
+   "recall": 0.2,
+   "ndcg": 1.0,
+   "size": 5,
+   "violations": [],
+   "solved": true,
+   "mode": "strict",
+   "ms": 0.1,
+   "filters": {
+    "date_from": "2030-01-03",
+    "date_to": "2030-01-03",
+    "city": null,
+    "event_type": null,
+    "format": null,
+    "topics": [],
+    "free_text": ""
+   },
+   "missing": [],
+   "ordered": true
+  },
+  {
+   "top": [
+    1,
+    3,
+    5,
+    7,
+    9
+   ],
+   "grades": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "n": 12,
+   "precision": 1.0,
+   "recall": 0.4166666666666667,
+   "ndcg": 1.0,
+   "size": 5,
+   "violations": [],
+   "solved": true,
+   "mode": "strict",
+   "ms": 3.85,
+   "filters": {
+    "date_from": "2030-01-02",
+    "date_to": "2030-01-02",
+    "city": "moscow",
+    "event_type": "conference",
+    "format": "offline",
+    "topics": [],
+    "free_text": ""
+   },
+   "missing": [],
+   "ordered": true
+  },
+  {
+   "top": [],
+   "grades": [],
+   "n": 0,
+   "precision": 0.0,
+   "recall": null,
+   "ndcg": null,
+   "size": 0,
+   "violations": [],
+   "solved": true,
+   "mode": "strict",
+   "ms": 0.08,
+   "filters": {
+    "date_from": "2030-01-02",
+    "date_to": "2030-01-02",
+    "city": "kazan",
+    "event_type": "webinar",
+    "format": "offline",
+    "topics": [],
+    "free_text": ""
+   },
+   "missing": [],
+   "ordered": true
+  },
+  {
+   "top": [
+    0,
+    2,
+    4,
+    6,
+    8
+   ],
+   "grades": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "n": 13,
+   "precision": 1.0,
+   "recall": 0.38461538461538464,
+   "ndcg": 1.0,
+   "size": 5,
+   "violations": [],
+   "solved": true,
+   "mode": "strict",
+   "ms": 0.05,
+   "filters": {
+    "date_from": "2030-01-02",
+    "date_to": "2030-01-02",
+    "city": null,
+    "event_type": "webinar",
+    "format": "online",
+    "topics": [],
+    "free_text": ""
+   },
+   "missing": [],
+   "ordered": true
+  },
+  {
+   "top": [],
+   "grades": [],
+   "n": 0,
+   "precision": 0.0,
+   "recall": null,
+   "ndcg": null,
+   "size": 0,
+   "violations": [],
+   "solved": true,
+   "mode": "strict",
+   "ms": 0.05,
+   "filters": {
+    "date_from": "2030-01-03",
+    "date_to": "2030-01-03",
+    "city": "spb",
+    "event_type": "conference",
+    "format": null,
+    "topics": [],
+    "free_text": ""
+   },
+   "missing": [],
+   "ordered": true
+  },
+  {
+   "top": [
+    10,
+    4,
+    0,
+    14,
+    20
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "n": 0,
+   "precision": 0.0,
+   "recall": null,
+   "ndcg": null,
+   "size": 5,
+   "violations": [],
+   "solved": false,
+   "mode": "hybrid",
+   "ms": 8.2,
+   "filters": {
+    "date_from": "2030-01-02",
+    "date_to": "2030-01-02",
+    "city": null,
+    "event_type": null,
+    "format": "online",
+    "topics": [],
+    "free_text": "охлаждение сверхпроводящих кубитов для квантовой памяти"
+   },
+   "missing": [],
+   "ordered": null
+  },
+  {
+   "top": [
+    47,
+    29,
+    3,
+    9,
+    7
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "n": 0,
+   "precision": 0.0,
+   "recall": null,
+   "ndcg": null,
+   "size": 5,
+   "violations": [],
+   "solved": false,
+   "mode": "hybrid",
+   "ms": 22.21,
+   "filters": {
+    "date_from": null,
+    "date_to": null,
+    "city": "moscow",
+    "event_type": "conference",
+    "format": null,
+    "topics": [
+     "quantum"
+    ],
+    "free_text": "охлаждение сверхпроводящих кубитов для квантовой памяти"
+   },
+   "missing": [],
+   "ordered": null
+  }
+ ],
+ "cold": [
+  {
+   "top": [
+    20,
+    28,
+    10,
+    8,
+    5
+   ],
+   "grades": [
+    1,
+    1,
+    0,
+    2,
+    1
+   ],
+   "n": 5,
+   "precision": 0.2,
+   "recall": 0.2,
+   "ndcg": 0.2576656288976788,
+   "size": 20,
+   "violations": [],
+   "solved": true,
+   "ms": 10.05
+  },
+  {
+   "top": [
+    2,
+    40,
+    43,
+    47,
+    33
+   ],
+   "grades": [
+    2,
+    2,
+    2,
+    2,
+    3
+   ],
+   "n": 13,
+   "precision": 1.0,
+   "recall": 0.38461538461538464,
+   "ndcg": 0.5983494111400031,
+   "size": 18,
+   "violations": [],
+   "solved": true,
+   "ms": 7.39
+  },
+  {
+   "top": [
+    25,
+    30,
+    9,
+    16,
+    26
+   ],
+   "grades": [
+    3,
+    2,
+    0,
+    1,
+    3
+   ],
+   "n": 11,
+   "precision": 0.6,
+   "recall": 0.2727272727272727,
+   "ndcg": 0.6301885536676287,
+   "size": 20,
+   "violations": [],
+   "solved": true,
+   "ms": 5.37
+  },
+  {
+   "top": [
+    22,
+    9,
+    28,
+    12,
+    33
+   ],
+   "grades": [
+    2,
+    3,
+    2,
+    0,
+    0
+   ],
+   "n": 6,
+   "precision": 0.6,
+   "recall": 0.5,
+   "ndcg": 0.5133547586232812,
+   "size": 20,
+   "violations": [],
+   "solved": true,
+   "ms": 6.85
+  },
+  {
+   "top": [
+    3,
+    2,
+    10,
+    46,
+    35
+   ],
+   "grades": [
+    2,
+    3,
+    0,
+    0,
+    0
+   ],
+   "n": 5,
+   "precision": 0.4,
+   "recall": 0.4,
+   "ndcg": 0.4825598132777089,
+   "size": 7,
+   "violations": [],
+   "solved": true,
+   "ms": 5.79
+  },
+  {
+   "top": [
+    10,
+    41,
+    28,
+    15,
+    22
+   ],
+   "grades": [
+    2,
+    1,
+    2,
+    2,
+    1
+   ],
+   "n": 23,
+   "precision": 0.6,
+   "recall": 0.13043478260869565,
+   "ndcg": 0.530137188340912,
+   "size": 20,
+   "violations": [],
+   "solved": true,
+   "ms": 5.95
+  },
+  {
+   "top": [
+    0,
+    22,
+    10,
+    9,
+    33
+   ],
+   "grades": [
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "n": 1,
+   "precision": 0.2,
+   "recall": 1.0,
+   "ndcg": 1.0,
+   "size": 11,
+   "violations": [],
+   "solved": true,
+   "ms": 7.1
+  },
+  {
+   "top": [
+    28,
+    35,
+    3,
+    4,
+    20
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "n": 0,
+   "precision": 0.0,
+   "recall": null,
+   "ndcg": null,
+   "size": 6,
+   "violations": [],
+   "solved": false,
+   "ms": 3.59
+  },
+  {
+   "top": [
+    20,
+    28,
+    5,
+    9,
+    8
+   ],
+   "grades": [
+    1,
+    1,
+    1,
+    0,
+    2
+   ],
+   "n": 5,
+   "precision": 0.2,
+   "recall": 0.2,
+   "ndcg": 0.25623911885890394,
+   "size": 20,
+   "violations": [],
+   "solved": true,
+   "ms": 5.34
+  },
+  {
+   "top": [
+    2,
+    40,
+    43,
+    47,
+    16
+   ],
+   "grades": [
+    2,
+    2,
+    2,
+    2,
+    3
+   ],
+   "n": 13,
+   "precision": 1.0,
+   "recall": 0.38461538461538464,
+   "ndcg": 0.5983494111400031,
+   "size": 19,
+   "violations": [],
+   "solved": true,
+   "ms": 9.63
+  },
+  {
+   "top": [
+    16,
+    13,
+    30,
+    39,
+    9
+   ],
+   "grades": [
+    1,
+    3,
+    2,
+    3,
+    0
+   ],
+   "n": 11,
+   "precision": 0.6,
+   "recall": 0.2727272727272727,
+   "ndcg": 0.5201836823852464,
+   "size": 16,
+   "violations": [],
+   "solved": true,
+   "ms": 8.92
+  },
+  {
+   "top": [
+    22,
+    9,
+    32,
+    28,
+    25
+   ],
+   "grades": [
+    2,
+    3,
+    3,
+    2,
+    0
+   ],
+   "n": 6,
+   "precision": 0.8,
+   "recall": 0.6666666666666666,
+   "ndcg": 0.7028884916349226,
+   "size": 19,
+   "violations": [],
+   "solved": true,
+   "ms": 17.94
+  },
+  {
+   "top": [
+    2,
+    3,
+    13,
+    30,
+    46
+   ],
+   "grades": [
+    3,
+    2,
+    0,
+    0,
+    0
+   ],
+   "n": 5,
+   "precision": 0.4,
+   "recall": 0.4,
+   "ndcg": 0.5786149716347786,
+   "size": 17,
+   "violations": [],
+   "solved": true,
+   "ms": 7.89
+  },
+  {
+   "top": [
+    41,
+    15,
+    10,
+    22,
+    17
+   ],
+   "grades": [
+    1,
+    2,
+    2,
+    1,
+    2
+   ],
+   "n": 23,
+   "precision": 0.6,
+   "recall": 0.13043478260869565,
+   "ndcg": 0.46585040472937084,
+   "size": 18,
+   "violations": [],
+   "solved": true,
+   "ms": 11.98
+  },
+  {
+   "top": [
+    0
+   ],
+   "grades": [
+    3
+   ],
+   "n": 1,
+   "precision": 0.2,
+   "recall": 1.0,
+   "ndcg": 1.0,
+   "size": 1,
+   "violations": [],
+   "solved": true,
+   "ms": 7.56
+  },
+  {
+   "top": [
+    28,
+    7
+   ],
+   "grades": [
+    0,
+    0
+   ],
+   "n": 0,
+   "precision": 0.0,
+   "recall": null,
+   "ndcg": null,
+   "size": 2,
+   "violations": [],
+   "solved": false,
+   "ms": 11.4
+  }
+ ],
+ "profile": [
+  {
+   "top": [
+    20,
+    28,
+    10,
+    8,
+    5
+   ],
+   "grades": [
+    1,
+    1,
+    0,
+    2,
+    1
+   ],
+   "n": 5,
+   "precision": 0.2,
+   "recall": 0.2,
+   "ndcg": 0.2576656288976788,
+   "size": 20,
+   "violations": [],
+   "solved": true,
+   "ms": 19.39
+  },
+  {
+   "top": [
+    2,
+    40,
+    43,
+    47,
+    30
+   ],
+   "grades": [
+    2,
+    2,
+    2,
+    2,
+    3
+   ],
+   "n": 13,
+   "precision": 1.0,
+   "recall": 0.38461538461538464,
+   "ndcg": 0.5983494111400031,
+   "size": 18,
+   "violations": [],
+   "solved": true,
+   "ms": 9.0
+  },
+  {
+   "top": [
+    25,
+    30,
+    26,
+    9,
+    28
+   ],
+   "grades": [
+    3,
+    2,
+    3,
+    0,
+    1
+   ],
+   "n": 11,
+   "precision": 0.6,
+   "recall": 0.2727272727272727,
+   "ndcg": 0.6693784936680172,
+   "size": 20,
+   "violations": [],
+   "solved": true,
+   "ms": 8.06
+  },
+  {
+   "top": [
+    22,
+    28,
+    12,
+    3,
+    15
+   ],
+   "grades": [
+    2,
+    2,
+    0,
+    0,
+    0
+   ],
+   "n": 6,
+   "precision": 0.4,
+   "recall": 0.3333333333333333,
+   "ndcg": 0.2816950954860805,
+   "size": 20,
+   "violations": [],
+   "solved": true,
+   "ms": 8.26
+  },
+  {
+   "top": [
+    3,
+    2,
+    10,
+    46,
+    35
+   ],
+   "grades": [
+    2,
+    3,
+    0,
+    0,
+    0
+   ],
+   "n": 5,
+   "precision": 0.4,
+   "recall": 0.4,
+   "ndcg": 0.4825598132777089,
+   "size": 7,
+   "violations": [],
+   "solved": true,
+   "ms": 5.44
+  },
+  {
+   "top": [
+    10,
+    41,
+    28,
+    15,
+    22
+   ],
+   "grades": [
+    2,
+    1,
+    2,
+    2,
+    1
+   ],
+   "n": 23,
+   "precision": 0.6,
+   "recall": 0.13043478260869565,
+   "ndcg": 0.530137188340912,
+   "size": 20,
+   "violations": [],
+   "solved": true,
+   "ms": 9.35
+  },
+  {
+   "top": [
+    0,
+    10,
+    22,
+    30,
+    26
+   ],
+   "grades": [
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "n": 1,
+   "precision": 0.2,
+   "recall": 1.0,
+   "ndcg": 1.0,
+   "size": 11,
+   "violations": [],
+   "solved": true,
+   "ms": 6.92
+  },
+  {
+   "top": [
+    28,
+    35,
+    3,
+    4,
+    20
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "n": 0,
+   "precision": 0.0,
+   "recall": null,
+   "ndcg": null,
+   "size": 6,
+   "violations": [],
+   "solved": false,
+   "ms": 18.52
+  },
+  {
+   "top": [
+    20,
+    28,
+    5,
+    8,
+    4
+   ],
+   "grades": [
+    1,
+    1,
+    1,
+    2,
+    0
+   ],
+   "n": 5,
+   "precision": 0.2,
+   "recall": 0.2,
+   "ndcg": 0.2664740266289441,
+   "size": 20,
+   "violations": [],
+   "solved": true,
+   "ms": 4.74
+  },
+  {
+   "top": [
+    2,
+    40,
+    47,
+    43,
+    26
+   ],
+   "grades": [
+    2,
+    2,
+    2,
+    2,
+    1
+   ],
+   "n": 13,
+   "precision": 0.8,
+   "recall": 0.3076923076923077,
+   "ndcg": 0.46471454644474947,
+   "size": 19,
+   "violations": [],
+   "solved": true,
+   "ms": 6.9
+  },
+  {
+   "top": [
+    30,
+    16,
+    13,
+    8,
+    28
+   ],
+   "grades": [
+    2,
+    1,
+    3,
+    2,
+    1
+   ],
+   "n": 11,
+   "precision": 0.6,
+   "recall": 0.2727272727272727,
+   "ndcg": 0.46144475815717073,
+   "size": 16,
+   "violations": [],
+   "solved": true,
+   "ms": 9.53
+  },
+  {
+   "top": [
+    22,
+    28,
+    9,
+    32,
+    25
+   ],
+   "grades": [
+    2,
+    2,
+    3,
+    3,
+    0
+   ],
+   "n": 6,
+   "precision": 0.8,
+   "recall": 0.6666666666666666,
+   "ndcg": 0.656771367008154,
+   "size": 19,
+   "violations": [],
+   "solved": true,
+   "ms": 7.41
+  },
+  {
+   "top": [
+    3,
+    2,
+    30,
+    46,
+    13
+   ],
+   "grades": [
+    2,
+    3,
+    0,
+    0,
+    0
+   ],
+   "n": 5,
+   "precision": 0.4,
+   "recall": 0.4,
+   "ndcg": 0.4825598132777089,
+   "size": 17,
+   "violations": [],
+   "solved": true,
+   "ms": 6.09
+  },
+  {
+   "top": [
+    41,
+    15,
+    10,
+    17,
+    3
+   ],
+   "grades": [
+    1,
+    2,
+    2,
+    2,
+    2
+   ],
+   "n": 23,
+   "precision": 0.8,
+   "recall": 0.17391304347826086,
+   "ndcg": 0.5329058980973147,
+   "size": 18,
+   "violations": [],
+   "solved": true,
+   "ms": 9.67
+  },
+  {
+   "top": [
+    0
+   ],
+   "grades": [
+    3
+   ],
+   "n": 1,
+   "precision": 0.2,
+   "recall": 1.0,
+   "ndcg": 1.0,
+   "size": 1,
+   "violations": [],
+   "solved": true,
+   "ms": 4.54
+  },
+  {
+   "top": [
+    28,
+    7
+   ],
+   "grades": [
+    0,
+    0
+   ],
+   "n": 0,
+   "precision": 0.0,
+   "recall": null,
+   "ndcg": null,
+   "size": 2,
+   "violations": [],
+   "solved": false,
+   "ms": 6.61
+  }
+ ],
+ "new": [
+  {
+   "top": [
+    20,
+    28,
+    10,
+    8,
+    5
+   ],
+   "grades": [
+    1,
+    1,
+    0,
+    2,
+    1
+   ],
+   "n": 5,
+   "precision": 0.2,
+   "recall": 0.2,
+   "ndcg": 0.2576656288976788,
+   "size": 20,
+   "violations": [],
+   "solved": true,
+   "ms": 8.59
+  },
+  {
+   "top": [
+    2,
+    40,
+    43,
+    47,
+    33
+   ],
+   "grades": [
+    2,
+    2,
+    2,
+    2,
+    3
+   ],
+   "n": 13,
+   "precision": 1.0,
+   "recall": 0.38461538461538464,
+   "ndcg": 0.5983494111400031,
+   "size": 18,
+   "violations": [],
+   "solved": true,
+   "ms": 9.54
+  },
+  {
+   "top": [
+    25,
+    30,
+    9,
+    16,
+    26
+   ],
+   "grades": [
+    3,
+    2,
+    0,
+    1,
+    3
+   ],
+   "n": 11,
+   "precision": 0.6,
+   "recall": 0.2727272727272727,
+   "ndcg": 0.6301885536676287,
+   "size": 20,
+   "violations": [],
+   "solved": true,
+   "ms": 3.55
+  },
+  {
+   "top": [
+    22,
+    9,
+    28,
+    12,
+    33
+   ],
+   "grades": [
+    2,
+    3,
+    2,
+    0,
+    0
+   ],
+   "n": 6,
+   "precision": 0.6,
+   "recall": 0.5,
+   "ndcg": 0.5133547586232812,
+   "size": 20,
+   "violations": [],
+   "solved": true,
+   "ms": 6.06
+  },
+  {
+   "top": [
+    3,
+    2,
+    10,
+    46,
+    35
+   ],
+   "grades": [
+    2,
+    3,
+    0,
+    0,
+    0
+   ],
+   "n": 5,
+   "precision": 0.4,
+   "recall": 0.4,
+   "ndcg": 0.4825598132777089,
+   "size": 7,
+   "violations": [],
+   "solved": true,
+   "ms": 5.87
+  },
+  {
+   "top": [
+    10,
+    41,
+    28,
+    15,
+    22
+   ],
+   "grades": [
+    2,
+    1,
+    2,
+    2,
+    1
+   ],
+   "n": 23,
+   "precision": 0.6,
+   "recall": 0.13043478260869565,
+   "ndcg": 0.530137188340912,
+   "size": 20,
+   "violations": [],
+   "solved": true,
+   "ms": 7.68
+  },
+  {
+   "top": [
+    0,
+    22,
+    10,
+    9,
+    33
+   ],
+   "grades": [
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "n": 1,
+   "precision": 0.2,
+   "recall": 1.0,
+   "ndcg": 1.0,
+   "size": 11,
+   "violations": [],
+   "solved": true,
+   "ms": 6.91
+  },
+  {
+   "top": [
+    28,
+    35,
+    3,
+    4,
+    20
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "n": 0,
+   "precision": 0.0,
+   "recall": null,
+   "ndcg": null,
+   "size": 6,
+   "violations": [],
+   "solved": false,
+   "ms": 5.52
+  },
+  {
+   "top": [
+    20,
+    28,
+    5,
+    9,
+    8
+   ],
+   "grades": [
+    1,
+    1,
+    1,
+    0,
+    2
+   ],
+   "n": 5,
+   "precision": 0.2,
+   "recall": 0.2,
+   "ndcg": 0.25623911885890394,
+   "size": 20,
+   "violations": [],
+   "solved": true,
+   "ms": 10.6
+  },
+  {
+   "top": [
+    2,
+    40,
+    43,
+    47,
+    16
+   ],
+   "grades": [
+    2,
+    2,
+    2,
+    2,
+    3
+   ],
+   "n": 13,
+   "precision": 1.0,
+   "recall": 0.38461538461538464,
+   "ndcg": 0.5983494111400031,
+   "size": 19,
+   "violations": [],
+   "solved": true,
+   "ms": 7.72
+  },
+  {
+   "top": [
+    16,
+    13,
+    30,
+    39,
+    9
+   ],
+   "grades": [
+    1,
+    3,
+    2,
+    3,
+    0
+   ],
+   "n": 11,
+   "precision": 0.6,
+   "recall": 0.2727272727272727,
+   "ndcg": 0.5201836823852464,
+   "size": 16,
+   "violations": [],
+   "solved": true,
+   "ms": 7.98
+  },
+  {
+   "top": [
+    22,
+    9,
+    32,
+    28,
+    25
+   ],
+   "grades": [
+    2,
+    3,
+    3,
+    2,
+    0
+   ],
+   "n": 6,
+   "precision": 0.8,
+   "recall": 0.6666666666666666,
+   "ndcg": 0.7028884916349226,
+   "size": 19,
+   "violations": [],
+   "solved": true,
+   "ms": 11.69
+  },
+  {
+   "top": [
+    2,
+    3,
+    13,
+    30,
+    46
+   ],
+   "grades": [
+    3,
+    2,
+    0,
+    0,
+    0
+   ],
+   "n": 5,
+   "precision": 0.4,
+   "recall": 0.4,
+   "ndcg": 0.5786149716347786,
+   "size": 17,
+   "violations": [],
+   "solved": true,
+   "ms": 6.22
+  },
+  {
+   "top": [
+    41,
+    15,
+    10,
+    22,
+    17
+   ],
+   "grades": [
+    1,
+    2,
+    2,
+    1,
+    2
+   ],
+   "n": 23,
+   "precision": 0.6,
+   "recall": 0.13043478260869565,
+   "ndcg": 0.46585040472937084,
+   "size": 18,
+   "violations": [],
+   "solved": true,
+   "ms": 8.47
+  },
+  {
+   "top": [
+    0
+   ],
+   "grades": [
+    3
+   ],
+   "n": 1,
+   "precision": 0.2,
+   "recall": 1.0,
+   "ndcg": 1.0,
+   "size": 1,
+   "violations": [],
+   "solved": true,
+   "ms": 5.81
+  },
+  {
+   "top": [
+    28,
+    7
+   ],
+   "grades": [
+    0,
+    0
+   ],
+   "n": 0,
+   "precision": 0.0,
+   "recall": null,
+   "ndcg": null,
+   "size": 2,
+   "violations": [],
+   "solved": false,
+   "ms": 7.49
+  }
+ ],
+ "blocked": [
+  {
+   "top": [
+    9,
+    7,
+    16,
+    48,
+    22
+   ],
+   "grades": [
+    0,
+    2,
+    0,
+    0,
+    0
+   ],
+   "n": 1,
+   "precision": 0.2,
+   "recall": 1.0,
+   "ndcg": 0.6309297535714574,
+   "size": 7,
+   "violations": [],
+   "solved": true,
+   "ms": 2.39
+  },
+  {
+   "top": [
+    2,
+    40,
+    43,
+    33,
+    16
+   ],
+   "grades": [
+    2,
+    2,
+    2,
+    3,
+    3
+   ],
+   "n": 7,
+   "precision": 1.0,
+   "recall": 0.7142857142857143,
+   "ndcg": 0.7883023520361672,
+   "size": 7,
+   "violations": [],
+   "solved": true,
+   "ms": 9.2
+  },
+  {
+   "top": [
+    9,
+    16,
+    2,
+    13,
+    7
+   ],
+   "grades": [
+    0,
+    1,
+    1,
+    3,
+    2
+   ],
+   "n": 3,
+   "precision": 0.4,
+   "recall": 0.6666666666666666,
+   "ndcg": 0.3863557258803161,
+   "size": 8,
+   "violations": [],
+   "solved": true,
+   "ms": 1.67
+  },
+  {
+   "top": [
+    22,
+    9,
+    33,
+    32,
+    13
+   ],
+   "grades": [
+    2,
+    3,
+    0,
+    3,
+    0
+   ],
+   "n": 5,
+   "precision": 0.6,
+   "recall": 0.6,
+   "ndcg": 0.6005634351235412,
+   "size": 8,
+   "violations": [],
+   "solved": true,
+   "ms": 2.96
+  },
+  {
+   "top": [
+    2,
+    13
+   ],
+   "grades": [
+    3,
+    0
+   ],
+   "n": 3,
+   "precision": 0.2,
+   "recall": 0.3333333333333333,
+   "ndcg": 0.50968259905271,
+   "size": 2,
+   "violations": [],
+   "solved": true,
+   "ms": 9.16
+  },
+  {
+   "top": [
+    22,
+    40,
+    32,
+    43,
+    33
+   ],
+   "grades": [
+    1,
+    1,
+    0,
+    1,
+    0
+   ],
+   "n": 0,
+   "precision": 0.0,
+   "recall": null,
+   "ndcg": 0.6992148198508501,
+   "size": 8,
+   "violations": [],
+   "solved": false,
+   "ms": 5.84
+  },
+  {
+   "top": [
+    0,
+    22,
+    9,
+    33,
+    13
+   ],
+   "grades": [
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "n": 1,
+   "precision": 0.2,
+   "recall": 1.0,
+   "ndcg": 1.0,
+   "size": 6,
+   "violations": [],
+   "solved": true,
+   "ms": 2.48
+  },
+  {
+   "top": [
+    45
+   ],
+   "grades": [
+    0
+   ],
+   "n": 0,
+   "precision": 0.0,
+   "recall": null,
+   "ndcg": null,
+   "size": 1,
+   "violations": [],
+   "solved": false,
+   "ms": 5.8
+  },
+  {
+   "top": [
+    9,
+    48,
+    13,
+    7,
+    38
+   ],
+   "grades": [
+    0,
+    0,
+    0,
+    2,
+    0
+   ],
+   "n": 1,
+   "precision": 0.2,
+   "recall": 1.0,
+   "ndcg": 0.4306765580733931,
+   "size": 13,
+   "violations": [],
+   "solved": true,
+   "ms": 1.78
+  },
+  {
+   "top": [
+    2,
+    40,
+    43,
+    16,
+    9
+   ],
+   "grades": [
+    2,
+    2,
+    2,
+    3,
+    2
+   ],
+   "n": 7,
+   "precision": 1.0,
+   "recall": 0.7142857142857143,
+   "ndcg": 0.6876190593042905,
+   "size": 9,
+   "violations": [],
+   "solved": true,
+   "ms": 1.72
+  },
+  {
+   "top": [
+    16,
+    13,
+    39,
+    9,
+    0
+   ],
+   "grades": [
+    1,
+    3,
+    3,
+    0,
+    1
+   ],
+   "n": 3,
+   "precision": 0.4,
+   "recall": 0.6666666666666666,
+   "ndcg": 0.6773944651884625,
+   "size": 7,
+   "violations": [],
+   "solved": true,
+   "ms": 4.51
+  },
+  {
+   "top": [
+    22,
+    9,
+    32,
+    33,
+    0
+   ],
+   "grades": [
+    2,
+    3,
+    3,
+    0,
+    1
+   ],
+   "n": 5,
+   "precision": 0.6,
+   "recall": 0.6,
+   "ndcg": 0.6507742740812155,
+   "size": 8,
+   "violations": [],
+   "solved": true,
+   "ms": 1.32
+  },
+  {
+   "top": [
+    2,
+    13,
+    9,
+    39,
+    7
+   ],
+   "grades": [
+    3,
+    0,
+    1,
+    0,
+    0
+   ],
+   "n": 3,
+   "precision": 0.2,
+   "recall": 0.3333333333333333,
+   "ndcg": 0.5460884989850464,
+   "size": 6,
+   "violations": [],
+   "solved": true,
+   "ms": 7.52
+  },
+  {
+   "top": [
+    22,
+    32,
+    40,
+    33,
+    43
+   ],
+   "grades": [
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   "n": 0,
+   "precision": 0.0,
+   "recall": null,
+   "ndcg": 0.639945385422766,
+   "size": 6,
+   "violations": [],
+   "solved": false,
+   "ms": 2.15
+  },
+  {
+   "top": [
+    0
+   ],
+   "grades": [
+    3
+   ],
+   "n": 1,
+   "precision": 0.2,
+   "recall": 1.0,
+   "ndcg": 1.0,
+   "size": 1,
+   "violations": [],
+   "solved": true,
+   "ms": 6.33
+  },
+  {
+   "top": [
+    7
+   ],
+   "grades": [
+    0
+   ],
+   "n": 0,
+   "precision": 0.0,
+   "recall": null,
+   "ndcg": null,
+   "size": 1,
+   "violations": [],
+   "solved": false,
+   "ms": 3.59
+  }
+ ]
+}
