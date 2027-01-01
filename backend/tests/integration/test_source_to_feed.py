@@ -125,6 +125,22 @@ async def test_import_to_saved(settings: Settings, session_factory: async_sessio
             structured_output=AsyncMock(side_effect=LLMUnavailable("down")),
             complete=AsyncMock(side_effect=LLMUnavailable("down")),
         )
+        # Доступность каталога и плана не зависит от текстовой модели.
+        assert client.get(feed).json() == web
+        assert client.post(feed + "/week", json=plan).json() == week
+        bot_feed = ROOT + "/bot/recommendations"
+        assert client.post(
+            bot_feed + "/week", params=chat, headers=key, json=plan
+        ).json() == week
+        for url, params, headers in [(feed, {}, {}), (bot_feed, chat, key)]:
+            response = client.post(url + "/task", json=task, params=params, headers=headers)
+            assert response.is_success and [x["event_id"] for x in response.json()] == [eid]
+            short = client.post(url + "/week", json={**plan, "budget_minutes": 59},
+                                params=params, headers=headers)
+            assert short.json()["steps"] == []
+        assert client.get(feed).json() == web
+        client.app.state.container.llm.structured_output.assert_not_awaited()
+        client.app.state.container.llm.complete.assert_not_awaited()
         for term, expected in [("Практикум", [eid]), ("несуществующийтермин", [])]:
             found = client.get(ROOT + "/events/nl-search", params={"q": term}).json()
             assert [x["id"] for x in found["results"]] == expected
