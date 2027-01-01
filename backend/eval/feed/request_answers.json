@@ -1,0 +1,508 @@
+[
+ {
+  "phrase": "Хочу ускорить хранение и чтение данных, разобраться в устройстве и эксплуатации баз данных",
+  "id": "0",
+  "sig": "4aed05f46289dce09aec87f48223c1f65fc16ec40b62b1c5c7f8f3715dd3b594",
+  "answer": {
+   "date_from": null,
+   "date_to": null,
+   "city": null,
+   "event_type": null,
+   "format": null,
+   "topics": [
+    "databases"
+   ],
+   "free_text": "ускорить хранение и чтение данных, разобраться в устройстве и эксплуатации баз данных"
+  },
+  "tokens": [
+   827,
+   75
+  ],
+  "micro": 2254,
+  "seconds": 1.079
+ },
+ {
+  "phrase": "Отвечаю за облачную инфраструктуру. Хочу научиться разворачивать и экономно эксплуатировать сервисы в облаке",
+  "id": "1",
+  "sig": "ce994be81d4ee02491a8be3bd3675df8c85d687232979fe7b73201b8af767879",
+  "answer": {
+   "date_from": null,
+   "date_to": null,
+   "city": null,
+   "event_type": null,
+   "format": null,
+   "topics": [
+    "cloud"
+   ],
+   "free_text": "облачная инфраструктура разворачивать экономно эксплуатировать сервисы в облаке"
+  },
+  "tokens": [
+   838,
+   75
+  ],
+  "micro": 2276,
+  "seconds": 1.065
+ },
+ {
+  "phrase": "Хочу повысить отказоустойчивость распределённых сервисов и быстрее устранять сбои под нагрузкой",
+  "id": "2",
+  "sig": "9d9b55fbe0b67aa69f479342ac39cb5c041b9045dbe9cf3613fc72a4ea20305e",
+  "answer": {
+   "date_from": null,
+   "date_to": null,
+   "city": null,
+   "event_type": null,
+   "format": null,
+   "topics": [],
+   "free_text": "повысить отказоустойчивость распределённых сервисов и быстрее устранять сбои под нагрузкой"
+  },
+  "tokens": [
+   831,
+   60
+  ],
+  "micro": 2142,
+  "seconds": 1.064
+ },
+ {
+  "phrase": "Занимаюсь машинным обучением. Хочу создавать и внедрять модели в продукты, включая генеративные системы",
+  "id": "3",
+  "sig": "e0b4714e25ca9a9b7e4c08933a64f51ee05e5f5a0de68e0f7f42090b059ec0ad",
+  "answer": {
+   "date_from": null,
+   "date_to": null,
+   "city": null,
+   "event_type": null,
+   "format": null,
+   "topics": [
+    "machine-learning",
+    "generative-ai"
+   ],
+   "free_text": "создавать и внедрять модели в продукты, включая генеративные системы"
+  },
+  "tokens": [
+   830,
+   76
+  ],
+  "micro": 2268,
+  "seconds": 1.181
+ },
+ {
+  "phrase": "Хочу защищать приложения и инфраструктуру от атак и управлять доступом",
+  "id": "4",
+  "sig": "87cfcebb810dd318649877764b056016c4930e025129493450ee1cd48b0a73c5",
+  "answer": {
+   "date_from": null,
+   "date_to": null,
+   "city": null,
+   "event_type": null,
+   "format": null,
+   "topics": [
+    "security"
+   ],
+   "free_text": "защита приложений и инфраструктуры от атак, управление доступом"
+  },
+  "tokens": [
+   821,
+   70
+  ],
+  "micro": 2202,
+  "seconds": 0.752
+ },
+ {
+  "phrase": "Пишу серверные приложения и хочу освоить новые способы проектирования и реализации серверной логики",
+  "id": "5",
+  "sig": "fbcb08e87ac503ae8724ca2e16c4d45458c7c04a7a414f01efb186dbb22e564f",
+  "answer": {
+   "date_from": null,
+   "date_to": null,
+   "city": null,
+   "event_type": null,
+   "format": null,
+   "topics": [],
+   "free_text": "серверные приложения, проектирование и реализация серверной логики"
+  },
+  "tokens": [
+   829,
+   49
+  ],
+  "micro": 2050,
+  "seconds": 0.766
+ },
+ {
+  "phrase": "Разрабатываю автономный транспорт. Нужны методы проверки движения беспилотных машин в симуляторе",
+  "id": "6",
+  "sig": "4e70d2c8acd028c13fec4bddde5898111795cbec842a10d4d3cdd291b77bbd0f",
+  "answer": {
+   "date_from": null,
+   "date_to": null,
+   "city": null,
+   "event_type": null,
+   "format": null,
+   "topics": [
+    "autonomous-vehicles",
+    "simulation"
+   ],
+   "free_text": "методы проверки движения беспилотных машин в симуляторе"
+  },
+  "tokens": [
+   831,
+   76
+  ],
+  "micro": 2270,
+  "seconds": 0.791
+ },
+ {
+  "phrase": "Проектирую квантовую память. Хочу научиться охлаждать сверхпроводящие кубиты в криостате",
+  "id": "7",
+  "sig": "ca1acfba90d81211057af03c2d7d34dd16a7d0d24be5aa22bc5a0a37dd8ca2f6",
+  "answer": {
+   "date_from": null,
+   "date_to": null,
+   "city": null,
+   "event_type": null,
+   "format": null,
+   "topics": [],
+   "free_text": "квантовая память, охлаждение сверхпроводящих кубитов, криостат"
+  },
+  "tokens": [
+   837,
+   57
+  ],
+  "micro": 2130,
+  "seconds": 0.836
+ },
+ {
+  "phrase": "Как сделать запись и выборку быстрее и разобраться, как устроена и обслуживается СУБД?",
+  "id": "8",
+  "sig": "9b9a8b4452185b93eb07a37bcc9b12800f9cd944808832ed1c63dd446bc398ef",
+  "answer": {
+   "date_from": null,
+   "date_to": null,
+   "city": null,
+   "event_type": null,
+   "format": null,
+   "topics": [],
+   "free_text": "запись и выборка быстрее, устройство и обслуживание СУБД"
+  },
+  "tokens": [
+   828,
+   51
+  ],
+  "micro": 2064,
+  "seconds": 0.82
+ },
+ {
+  "phrase": "Ищу практики развёртывания облачных сервисов и сокращения расходов на инфраструктуру.",
+  "id": "9",
+  "sig": "902cd14b2a1335563abeb027ecb023792500c9620d05780570bf7c292d95b73e",
+  "answer": {
+   "date_from": null,
+   "date_to": null,
+   "city": null,
+   "event_type": null,
+   "format": null,
+   "topics": [
+    "cloud",
+    "devops",
+    "infrastructure",
+    "cost-optimization"
+   ],
+   "free_text": "практики развёртывания облачных сервисов и сокращения расходов на инфраструктуру"
+  },
+  "tokens": [
+   826,
+   88
+  ],
+  "micro": 2356,
+  "seconds": 0.852
+ },
+ {
+  "phrase": "Как сделать распределённую систему устойчивее и оперативно справляться с авариями при высокой нагрузке?",
+  "id": "10",
+  "sig": "efa0127749b6869ff1f5985aa0a6a0b0cd09c723c75f771fc58cd1c316b5fe11",
+  "answer": {
+   "date_from": null,
+   "date_to": null,
+   "city": null,
+   "event_type": null,
+   "format": null,
+   "topics": [],
+   "free_text": "распределённая система устойчивость аварии высокая нагрузка"
+  },
+  "tokens": [
+   827,
+   49
+  ],
+  "micro": 2046,
+  "seconds": 0.762
+ },
+ {
+  "phrase": "Как довести модели машинного обучения, в том числе генеративные, до использования в продукте?",
+  "id": "11",
+  "sig": "d66123cbc01081237c5078d813a9debee03fc16dda92b51833bbede84d33dbde",
+  "answer": {
+   "date_from": null,
+   "date_to": null,
+   "city": null,
+   "event_type": null,
+   "format": null,
+   "topics": [
+    "machine-learning",
+    "generative-ai"
+   ],
+   "free_text": "Как довести модели машинного обучения, в том числе генеративные, до использования в продукте?"
+  },
+  "tokens": [
+   822,
+   78
+  ],
+  "micro": 2268,
+  "seconds": 0.877
+ },
+ {
+  "phrase": "Как предотвратить атаки на приложения и инфраструктуру и организовать контроль доступа?",
+  "id": "12",
+  "sig": "abfd9cfa6aa501b7aeb478da80d3120c6cc8f68304ee6235313749b92363a9dd",
+  "answer": {
+   "date_from": null,
+   "date_to": null,
+   "city": null,
+   "event_type": null,
+   "format": null,
+   "topics": [
+    "security"
+   ],
+   "free_text": "Как предотвратить атаки на приложения и инфраструктуру и организовать контроль доступа?"
+  },
+  "tokens": [
+   822,
+   71
+  ],
+  "micro": 2212,
+  "seconds": 0.699
+ },
+ {
+  "phrase": "Какие есть способы проектировать и реализовывать серверную часть приложений?",
+  "id": "13",
+  "sig": "269d92c3e87e42c4651a306687542487f206a244ec858710389bb2d56879836e",
+  "answer": {
+   "date_from": null,
+   "date_to": null,
+   "city": null,
+   "event_type": null,
+   "format": null,
+   "topics": [],
+   "free_text": "способы проектировать и реализовывать серверную часть приложений"
+  },
+  "tokens": [
+   823,
+   50
+  ],
+  "micro": 2046,
+  "seconds": 0.822
+ },
+ {
+  "phrase": "Как в симуляции проверяют движение автомобиля без водителя?",
+  "id": "14",
+  "sig": "783bca185cbc319e869e38c076892836aa4ebee6675ca0729f632c187bdc5ebf",
+  "answer": {
+   "date_from": null,
+   "date_to": null,
+   "city": null,
+   "event_type": null,
+   "format": null,
+   "topics": [],
+   "free_text": "симуляция движение автомобиля без водителя"
+  },
+  "tokens": [
+   817,
+   43
+  ],
+  "micro": 1978,
+  "seconds": 0.639
+ },
+ {
+  "phrase": "Где расскажут про криогенное охлаждение сверхпроводящих кубитов для квантовой памяти?",
+  "id": "15",
+  "sig": "b9c7a70015379aaba52ae30827fc75eb7e46b98945cb62639f30a663068efdd8",
+  "answer": {
+   "date_from": null,
+   "date_to": null,
+   "city": null,
+   "event_type": null,
+   "format": null,
+   "topics": [
+    "quantum"
+   ],
+   "free_text": "криогенное охлаждение сверхпроводящих кубитов для квантовой памяти"
+  },
+  "tokens": [
+   829,
+   75
+  ],
+  "micro": 2258,
+  "seconds": 0.844
+ },
+ {
+  "phrase": "Покажи онлайн-встречи завтра",
+  "id": "16",
+  "sig": "df0db1a369d70ba043741d185f2dc0acc4725f287d6e60db9f207b8017445b7b",
+  "answer": {
+   "date_from": "2030-01-02",
+   "date_to": "2030-01-02",
+   "city": null,
+   "event_type": null,
+   "format": "online",
+   "topics": [],
+   "free_text": "встречи"
+  },
+  "tokens": [
+   813,
+   95
+  ],
+  "micro": 2386,
+  "seconds": 0.858
+ },
+ {
+  "phrase": "Что будет послезавтра?",
+  "id": "17",
+  "sig": "c419ea22865886be34fdde7d5e078add4afe3def2baf43694077478f36469e93",
+  "answer": {
+   "date_from": "2030-01-03",
+   "date_to": "2030-01-03",
+   "city": null,
+   "event_type": null,
+   "format": null,
+   "topics": [],
+   "free_text": ""
+  },
+  "tokens": [
+   808,
+   75
+  ],
+  "micro": 2216,
+  "seconds": 0.769
+ },
+ {
+  "phrase": "Какие конференции пройдут очно в Москве завтра?",
+  "id": "18",
+  "sig": "d25a2aa306e9435caba7ab8d5792035bdbae8ec99140dd19c5d278d90ed5aaae",
+  "answer": {
+   "date_from": "2030-01-02",
+   "date_to": "2030-01-02",
+   "city": "Москва",
+   "event_type": "conference",
+   "format": "offline",
+   "topics": [],
+   "free_text": ""
+  },
+  "tokens": [
+   818,
+   146
+  ],
+  "micro": 2804,
+  "seconds": 1.168
+ },
+ {
+  "phrase": "Ищу очные вебинары в Казани 2 января 2030 года",
+  "id": "19",
+  "sig": "b36bfd1490292916fa02e81326412675a613631a40dc7a57015f4da2e4566dc8",
+  "answer": {
+   "date_from": "2030-01-02",
+   "date_to": "2030-01-02",
+   "city": "Казань",
+   "event_type": "webinar",
+   "format": "offline",
+   "topics": [],
+   "free_text": ""
+  },
+  "tokens": [
+   820,
+   145
+  ],
+  "micro": 2800,
+  "seconds": 0.931
+ },
+ {
+  "phrase": "Вебинары онлайн 2 января 2030 года",
+  "id": "20",
+  "sig": "5cfbf44d382253293dd8ac1ae9ba31ce95c70ea0795d5df795905b9460adbc1d",
+  "answer": {
+   "date_from": "2030-01-02",
+   "date_to": "2030-01-02",
+   "city": null,
+   "event_type": "webinar",
+   "format": "online",
+   "topics": [],
+   "free_text": ""
+  },
+  "tokens": [
+   813,
+   109
+  ],
+  "micro": 2498,
+  "seconds": 0.79
+ },
+ {
+  "phrase": "Покажи конференции в Санкт-Петербурге 3 января 2030 года",
+  "id": "21",
+  "sig": "fb350f44b6c3066ee10e0fc7e2506167616efc3313305c1fe544bfa4bbfa701f",
+  "answer": {
+   "date_from": "2030-01-03",
+   "date_to": "2030-01-03",
+   "city": "Санкт-Петербург",
+   "event_type": "conference",
+   "format": null,
+   "topics": [],
+   "free_text": ""
+  },
+  "tokens": [
+   823,
+   132
+  ],
+  "micro": 2702,
+  "seconds": 0.978
+ },
+ {
+  "phrase": "Онлайн завтра про охлаждение сверхпроводящих кубитов для квантовой памяти",
+  "id": "22",
+  "sig": "df555554c69f851ba3e2f1206d5fd451dfa0f3dc3ddac6917e75c90fc33ba327",
+  "answer": {
+   "date_from": "2030-01-02",
+   "date_to": "2030-01-02",
+   "city": null,
+   "event_type": null,
+   "format": "online",
+   "topics": [],
+   "free_text": "охлаждение сверхпроводящих кубитов для квантовой памяти"
+  },
+  "tokens": [
+   828,
+   111
+  ],
+  "micro": 2544,
+  "seconds": 0.932
+ },
+ {
+  "phrase": "Конференции в Москве про охлаждение сверхпроводящих кубитов для квантовой памяти",
+  "id": "23",
+  "sig": "ec089aa721553fabab11aec77beec1cb37b1867e34f9a9882f2d7692cb0bc79b",
+  "answer": {
+   "date_from": null,
+   "date_to": null,
+   "city": "Москва",
+   "event_type": "conference",
+   "format": null,
+   "topics": [
+    "quantum"
+   ],
+   "free_text": "охлаждение сверхпроводящих кубитов для квантовой памяти"
+  },
+  "tokens": [
+   828,
+   108
+  ],
+  "micro": 2520,
+  "seconds": 0.778
+ }
+]
