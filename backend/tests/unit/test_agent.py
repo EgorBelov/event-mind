@@ -287,7 +287,7 @@ async def test_system_prompt_carries_user_model_date_and_topics() -> None:
     assert system.role == "system"
     assert "2026-10-27, вторник" in system.content
     assert "2026-10-31" in system.content  # ближайшая суббота
-    assert "интересы: golang" in system.content and "перейти в ML" in system.content
+    assert "интересы: Go" in system.content and "перейти в ML" in system.content
     assert "Темы каталога: golang, ai_ml, devops" in system.content
 
 

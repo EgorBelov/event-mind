@@ -9,7 +9,7 @@ from __future__ import annotations
 from datetime import date, datetime, timedelta
 from typing import Any
 
-from eventmind.domain.events.taxonomy import city_label
+from eventmind.domain.events.labels import FORMATS, LEVELS, place, topic
 
 _WEEKDAYS = ("понедельник", "вторник", "среда", "четверг", "пятница", "суббота", "воскресенье")
 
@@ -54,21 +54,25 @@ def _profile_lines(profile: dict[str, Any]) -> list[str]:
     for key, label in (
         ("role", "роль"),
         ("level", "уровень"),
-        ("stack", "стек"),
+        ("stack", "технологии"),
         ("interests", "интересы"),
         ("anti_interests", "не интересно"),
         ("goals", "цели"),
         ("skill_gaps", "не хватает для целей"),
     ):
         value = profile.get(key)
-        if isinstance(value, list):
-            value = ", ".join(value)
+        if key == "role" and value:
+            value = topic(value)
+        elif key == "level":
+            value = LEVELS.get(value or "")
+        elif isinstance(value, list):
+            value = ", ".join(value if key == "goals" else filter(None, map(topic, value)))
         if value and value != "any":
             lines.append(f"- {label}: {value}")
-    if profile.get("city"):
-        lines.append(f"- город: {city_label(profile['city'])} ({profile['city']})")
-    if profile.get("preferred_format"):
-        lines.append(f"- формат: {profile['preferred_format']}")
+    if city := place(profile.get("city")):
+        lines.append(f"- город: {city}")
+    if fmt := FORMATS.get(profile.get("preferred_format") or ""):
+        lines.append(f"- формат: {fmt}")
     return lines
 
 

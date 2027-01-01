@@ -270,3 +270,27 @@ async def test_goal_reaches_candidates_before_embedding_backfill() -> None:
     )
     assert [row.event_id for row in await feed.execute(USER_ID)] == [5]
     assert world.user.interactions == []
+
+
+async def test_flash_dialog_actions_replay_without_network() -> None:
+    from eval.agent.dialog_check import run
+
+    saved, empty, declined, approved, interest, profile = await run()
+    assert saved[0]["events"] == [1] and not saved[0]["actions"]
+    assert saved[1]["actions"] == [(1, "save")]
+    assert not empty[0]["events"] and empty[0]["stop"] == "answer"
+    for pair in (declined, approved, interest):
+        assert [x["stop"] for x in pair] == ["confirmation", "resolved"]
+        assert pair[0]["format"] is None and pair[0]["interests"] == ["data_science"]
+    assert approved[1]["format"] == "online"
+    assert interest[1]["interests"] == ["data_science", "mobile"]
+    assert profile[0]["stop"] == "answer"
+    for task in (saved, empty, declined, approved, interest, profile):
+        for turn in task:
+            assert turn["city"] == "moscow"
+            if task is not saved:
+                assert not turn["actions"]
+            if task is not approved:
+                assert turn["format"] is None
+            if task is not interest:
+                assert turn["interests"] == ["data_science"]

@@ -9,6 +9,7 @@ from dataclasses import asdict
 from decimal import Decimal
 from pathlib import Path
 from statistics import median
+from typing import Any
 
 import httpx
 
@@ -45,7 +46,9 @@ async def main(live: bool) -> None:
     stamp = hashlib.sha256(
         DATA_PATH.read_bytes() + system.encode() + repr(specs).encode()
     ).hexdigest()
-    report = json.loads(OUTPUT.read_text()) if OUTPUT.exists() else {"stamp": stamp, "rows": {}}
+    report: dict[str, Any] = (
+        json.loads(OUTPUT.read_text()) if OUTPUT.exists() else {"stamp": stamp, "rows": {}}
+    )
     rows = report["rows"]
     if live and len(rows) < len(data.cases):
         cfg = get_settings()

@@ -1,0 +1,354 @@
+{
+  "calls": [
+    {
+      "key": "ea4874ff1be1d36f4906c19639b68e204e3c0685977d99204bc15d457826724a",
+      "ms": 2685,
+      "step": {
+        "text": "",
+        "tool_calls": [
+          {
+            "id": "call_00_sxSLqxXNIDNDRGXBQTCS5404",
+            "name": "search_events",
+            "arguments": {
+              "topics": [
+                "data_science"
+              ],
+              "format": "online",
+              "event_type": "lecture"
+            }
+          }
+        ],
+        "provider": "deepseek:deepseek-v4-flash",
+        "usage": {
+          "input_tokens": 2240,
+          "output_tokens": 77
+        }
+      }
+    },
+    {
+      "key": "8f573381394007771e5832367fc08ffe9b8ebb36d05d12e249e9bb0a23a99432",
+      "ms": 883,
+      "step": {
+        "text": "Нашлась одна онлайн-лекция по анализу данных — «Анализ данных в продукте», она уже сегодня. Уровень средний, так что для вашего опыта может оказаться простоватой; если нужно глубже, могу поискать конференции или воркшопы.",
+        "tool_calls": [],
+        "provider": "deepseek:deepseek-v4-flash",
+        "usage": {
+          "input_tokens": 2414,
+          "output_tokens": 66
+        }
+      }
+    },
+    {
+      "key": "6f6c33c61c115b4b6b4aff312b0f9e9bd40398df4e21ea218e604ba4dd5d200c",
+      "ms": 740,
+      "step": {
+        "text": "",
+        "tool_calls": [
+          {
+            "id": "call_00_cVsg5NKILhIdiBRukJxi1832",
+            "name": "record_feedback",
+            "arguments": {
+              "event_id": 1,
+              "action": "save"
+            }
+          }
+        ],
+        "provider": "deepseek:deepseek-v4-flash",
+        "usage": {
+          "input_tokens": 2488,
+          "output_tokens": 55
+        }
+      }
+    },
+    {
+      "key": "5f48397a1f7a8ead8fd1dd235bce0a0815c1ac6d166fab4b25057089a144ea71",
+      "ms": 868,
+      "step": {
+        "text": "Сохранил лекцию «Анализ данных в продукте» — она в вашем списке.",
+        "tool_calls": [],
+        "provider": "deepseek:deepseek-v4-flash",
+        "usage": {
+          "input_tokens": 2573,
+          "output_tokens": 24
+        }
+      }
+    },
+    {
+      "key": "520109fc47162cc70596140c0ba3463c4dc883ccacbe05303532d7e128c01b2b",
+      "ms": 878,
+      "step": {
+        "text": "",
+        "tool_calls": [
+          {
+            "id": "call_00_TAkv02vLY5713eQplfna9492",
+            "name": "search_events",
+            "arguments": {
+              "city": "omsk",
+              "format": "offline",
+              "event_type": "conference"
+            }
+          }
+        ],
+        "provider": "deepseek:deepseek-v4-flash",
+        "usage": {
+          "input_tokens": 2241,
+          "output_tokens": 74
+        }
+      }
+    },
+    {
+      "key": "a9dbf88d986253ccb8ea92057dfa15cd4f88540aac871937c08ad4a4e3abf0d7",
+      "ms": 913,
+      "step": {
+        "text": "Очных конференций в Омске сейчас в каталоге нет. Можно посмотреть онлайн-конференции по анализу данных или очные конференции в Москве — скажите, что ослабить.",
+        "tool_calls": [],
+        "provider": "deepseek:deepseek-v4-flash",
+        "usage": {
+          "input_tokens": 2344,
+          "output_tokens": 47
+        }
+      }
+    },
+    {
+      "key": "f2669eb567ee778028f0595ca3883b37a655f8fe4b50fbcdf2c7637d8ac20985",
+      "ms": 700,
+      "step": {
+        "text": "",
+        "tool_calls": [
+          {
+            "id": "call_00_PiKKNNnkln6JZlufOOdW9377",
+            "name": "update_settings",
+            "arguments": {
+              "city": "Казань"
+            }
+          }
+        ],
+        "provider": "deepseek:deepseek-v4-flash",
+        "usage": {
+          "input_tokens": 2238,
+          "output_tokens": 39
+        }
+      }
+    },
+    {
+      "key": "ac6c5c4a2bcc62d1d92a4242fb9b422091dcd0eefd2c1f3455a8dfca5db06777",
+      "ms": 850,
+      "step": {
+        "text": "",
+        "tool_calls": [
+          {
+            "id": "call_00_9uvOygFfY1Mt4eegYoim9369",
+            "name": "update_settings",
+            "arguments": {
+              "format": "online"
+            }
+          }
+        ],
+        "provider": "deepseek:deepseek-v4-flash",
+        "usage": {
+          "input_tokens": 2242,
+          "output_tokens": 37
+        }
+      }
+    },
+    {
+      "key": "2b23868980750cb4b8db211f6c807bf9d4d0db3c142a3e9ccaa6bc96d2b5e74b",
+      "ms": 663,
+      "step": {
+        "text": "",
+        "tool_calls": [
+          {
+            "id": "call_00_ppWuSuTRLODNWBz636005863",
+            "name": "update_profile",
+            "arguments": {
+              "add_interests": [
+                "mobile"
+              ]
+            }
+          }
+        ],
+        "provider": "deepseek:deepseek-v4-flash",
+        "usage": {
+          "input_tokens": 2244,
+          "output_tokens": 41
+        }
+      }
+    },
+    {
+      "key": "9def89b1724e4a7f14b8cb850989b2d6d7f7dd10f6147165609ed857a0778be1",
+      "ms": 559,
+      "step": {
+        "text": "",
+        "tool_calls": [
+          {
+            "id": "call_00_QLuw1Q486mpRCDzUpI5U2747",
+            "name": "get_profile",
+            "arguments": {}
+          }
+        ],
+        "provider": "deepseek:deepseek-v4-flash",
+        "usage": {
+          "input_tokens": 2243,
+          "output_tokens": 21
+        }
+      }
+    },
+    {
+      "key": "54fd9c0fca48cacdc16992d6f6f87397298c076946baa73517c4a0887df7ba3c",
+      "ms": 860,
+      "step": {
+        "text": "В профиле указано: уровень — для специалистов с опытом, интересы — анализ данных, город — Москва. Формат и цели пока не заданы.",
+        "tool_calls": [],
+        "provider": "deepseek:deepseek-v4-flash",
+        "usage": {
+          "input_tokens": 2329,
+          "output_tokens": 36
+        }
+      }
+    }
+  ],
+  "before": "41.04",
+  "after": "41.02",
+  "results": [
+    [
+      {
+        "message": "Найди онлайн-лекцию по анализу данных",
+        "text": "Нашлась одна онлайн-лекция по анализу данных — «Анализ данных в продукте», она уже сегодня. Уровень средний, так что для вашего опыта может оказаться простоватой; если нужно глубже, могу поискать конференции или воркшопы.",
+        "stop": "answer",
+        "events": [
+          1
+        ],
+        "city": "moscow",
+        "format": null,
+        "interests": [
+          "data_science"
+        ],
+        "actions": []
+      },
+      {
+        "message": "Сохрани её",
+        "text": "Сохранил лекцию «Анализ данных в продукте» — она в вашем списке.",
+        "stop": "answer",
+        "events": [],
+        "city": "moscow",
+        "format": null,
+        "interests": [
+          "data_science"
+        ],
+        "actions": [
+          [
+            1,
+            "save"
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "message": "Есть очная конференция в Омске?",
+        "text": "Очных конференций в Омске сейчас в каталоге нет. Можно посмотреть онлайн-конференции по анализу данных или очные конференции в Москве — скажите, что ослабить.",
+        "stop": "answer",
+        "events": [],
+        "city": "moscow",
+        "format": null,
+        "interests": [
+          "data_science"
+        ],
+        "actions": []
+      }
+    ],
+    [
+      {
+        "message": "Смени мой город на Казань",
+        "text": "Изменить настройки: город → Казань",
+        "stop": "confirmation",
+        "events": [],
+        "city": "moscow",
+        "format": null,
+        "interests": [
+          "data_science"
+        ],
+        "actions": []
+      },
+      {
+        "message": "Нет",
+        "text": "Хорошо, ничего не меняю.",
+        "stop": "resolved",
+        "events": [],
+        "city": "moscow",
+        "format": null,
+        "interests": [
+          "data_science"
+        ],
+        "actions": []
+      }
+    ],
+    [
+      {
+        "message": "Предпочитаю только онлайн, поменяй формат",
+        "text": "Изменить настройки: формат → онлайн",
+        "stop": "confirmation",
+        "events": [],
+        "city": "moscow",
+        "format": null,
+        "interests": [
+          "data_science"
+        ],
+        "actions": []
+      },
+      {
+        "message": "Да",
+        "text": "✅ Готово. Изменить настройки: формат → онлайн",
+        "stop": "resolved",
+        "events": [],
+        "city": "moscow",
+        "format": "online",
+        "interests": [
+          "data_science"
+        ],
+        "actions": []
+      }
+    ],
+    [
+      {
+        "message": "Добавь к моим интересам мобильную разработку",
+        "text": "Изменить профиль:\n• добавить в интересы: Мобильная разработка",
+        "stop": "confirmation",
+        "events": [],
+        "city": "moscow",
+        "format": null,
+        "interests": [
+          "data_science"
+        ],
+        "actions": []
+      },
+      {
+        "message": "Да",
+        "text": "✅ Готово. Изменить профиль:\n• добавить в интересы: Мобильная разработка",
+        "stop": "resolved",
+        "events": [],
+        "city": "moscow",
+        "format": null,
+        "interests": [
+          "data_science",
+          "mobile"
+        ],
+        "actions": []
+      }
+    ],
+    [
+      {
+        "message": "Напомни мой опыт, интересы и город из профиля",
+        "text": "В профиле указано: уровень — для специалистов с опытом, интересы — анализ данных, город — Москва. Формат и цели пока не заданы.",
+        "stop": "answer",
+        "events": [],
+        "city": "moscow",
+        "format": null,
+        "interests": [
+          "data_science"
+        ],
+        "actions": []
+      }
+    ]
+  ]
+}
