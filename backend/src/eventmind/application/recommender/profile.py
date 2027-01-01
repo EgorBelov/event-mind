@@ -83,7 +83,12 @@ class UpdateUserProfile:
             known_topics = await uow.known_topic_codes(limit=_KNOWN_TOPICS_LIMIT)
             previous = await uow.get_profile(user_id)
 
-        extracted = await self._extract(about, known_topics)
+        # Ручная правка списка не должна стирать цели, добавленные через чат.
+        editing_topics = interests is not None or anti_interests is not None
+        if editing_topics and previous is not None and about == previous.about:
+            extracted: UserProfile | ExtractedProfile = previous
+        else:
+            extracted = await self._extract(about, known_topics)
         anti = (
             _manual_topics(anti_interests)
             if anti_interests is not None
@@ -95,10 +100,10 @@ class UpdateUserProfile:
             about=about,
             role=extracted.role,
             level=extracted.level,
-            stack=extracted.stack,
+            stack=list(extracted.stack),
             interests=[t for t in chosen if t not in anti],
-            anti_interests=anti,
-            goals=extracted.goals,
+            anti_interests=list(anti),
+            goals=list(extracted.goals),
             skill_gaps=list(previous.skill_gaps) if previous else [],
             updated_at=self._clock.now(),
         )

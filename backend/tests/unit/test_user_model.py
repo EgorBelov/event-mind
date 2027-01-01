@@ -355,3 +355,28 @@ async def test_apply_empty_changes_is_noop() -> None:
     )
     profile = await use_case.execute(5, ProfileChanges())
     assert profile.is_empty and log == []
+
+
+async def test_manual_topic_edit_does_not_replace_goals_or_other_fields() -> None:
+    from eval.agent.world import USER_ID, World
+
+    for about in ("", "Работаю с данными"):
+        world = World([], now=NOW)
+        previous = UserProfile(
+            USER_ID, about=about, role="Инженер", level="middle", stack=["SQL"],
+            interests=["databases", "backend"], anti_interests=["frontend"],
+            goals=["Повысить надёжность сервиса"], skill_gaps=["testing"],
+        )
+        world.user.profile = previous
+        extractor = _Extractor(fail=True)
+        embedding = _Embedding()
+        uc = UpdateUserProfile(world.uow, extractor, embedding, world.cache, _Clock())
+        edited = await uc.execute(USER_ID, about=about, interests=["databases"])
+        assert edited.goals == previous.goals and edited.skill_gaps == previous.skill_gaps
+        assert (edited.role, edited.level, edited.stack) == ("Инженер", "middle", ["SQL"])
+        assert edited.anti_interests == ["frontend"] and edited.interests == ["databases"]
+        assert not extractor.calls and edited.goals[0] in embedding.texts[-1]
+        assert world.user.profile == edited
+        cleared = await uc.execute(USER_ID, about=about, anti_interests=[])
+        assert not cleared.anti_interests and cleared.interests == ["databases"]
+        assert cleared.goals == previous.goals and not extractor.calls

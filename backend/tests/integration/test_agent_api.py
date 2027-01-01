@@ -100,6 +100,13 @@ def test_web_profile_change_from_chat_is_visible_in_profile(settings: Settings) 
         assert done.status_code == 200 and done.json()["text"].startswith("✅")
         profile = client.get("/api/v1/users/me/profile").json()
         assert profile["interests"] == ["ai_ml"] and profile["goals"] == ["в ML"]
+        edited = client.put(
+            "/api/v1/users/me/profile",
+            json={"about": "", "interests": [], "anti_interests": []},
+        )
+        assert edited.status_code == 200, edited.text
+        saved = client.get("/api/v1/users/me/profile").json()
+        assert saved["interests"] == [] and saved["goals"] == ["в ML"]
 
         history = client.get("/api/v1/agent/session").json()
         assert [m["role"] for m in history["messages"]] == ["user", "assistant"]
