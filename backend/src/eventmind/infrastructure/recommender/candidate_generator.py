@@ -97,10 +97,6 @@ class PgvectorCandidateGenerator:
             windows = (
                 (availability,) if isinstance(availability, Availability) else availability.windows
             )
-            # Эквивалент slugify_code для исходных названий из JSONB.
-            normalized = func.btrim(
-                func.regexp_replace(func.lower(tech), r"[\s_/\\,;:]+", "_", "g"), "_"
-            )
             filters.extend([
                 EventModel.date_only.is_(False),
                 EventModel.end_at > EventModel.start_at,
