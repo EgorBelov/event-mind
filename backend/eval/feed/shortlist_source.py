@@ -86,7 +86,14 @@ async def run(path: Path) -> None:
                 assert not excluded.intersection(row["index"])
                 good = [k for k, r in enumerate(refs) if r["labels"][j] >= 2 and k not in excluded]
                 assert len(good) == saved["scores"]["hybrid"]["n"]
-                rows.append(dict(row, good=good, base=ids(base)))
+                goal = await ENC.embed_text(" ".join(world.user.profile.goals))
+                subjects = {}
+                for k in row["index"]:
+                    vectors = (events[k].meaning or {}).get("subject_vectors", [])
+                    if vectors:
+                        subjects[k] = max(cosine_similarity(goal, v) for v in vectors)
+                by_subject = sorted(subjects, key=subjects.__getitem__, reverse=True)
+                rows.append(dict(row, good=good, base=ids(base), subjects=by_subject))
             name = split + "_" + mode
             similarity = [
                 [cosine_similarity(a.embedding, b.embedding) for b in events] for a in events

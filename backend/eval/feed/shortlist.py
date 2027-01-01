@@ -2,6 +2,7 @@
 
 import json
 import sys
+from itertools import zip_longest
 from pathlib import Path
 from statistics import mean
 from unittest.mock import patch
@@ -12,7 +13,7 @@ from eventmind.domain.recommender.mmr import RankedItem, mmr_rerank
 from eventmind.domain.recommender.weights import ScoringWeights
 
 PARTS = ("rule", "cosine", "bayesian", "skill_gap", "quality", "hype", "freshness")
-METHODS = ("hybrid", "mean", "profile", "no_mmr", *("no_" + k for k in PARTS))
+METHODS = ("hybrid", "stable", "subjects", "mean", "profile", "no_mmr", *("no_" + k for k in PARTS))
 
 
 def components(row: Row, seed: int, method: str) -> dict[int, dict[str, float]]:
@@ -26,6 +27,19 @@ def components(row: Row, seed: int, method: str) -> dict[int, dict[str, float]]:
         if method.startswith("no_") and method[3:] in PARTS:
             parts[method[3:]] = 0.0
         result[k] = parts
+    return result
+
+
+def complete(head: list[int], stable: list[int], subjects: list[int]) -> list[int]:
+    remaining = set(stable).difference(head)
+    left = [i for i in stable if i in remaining]
+    right = [i for i in subjects if i in remaining]
+    result = list(head)
+    for pair in zip_longest(left, right):
+        for i in pair:
+            if i is not None and i in remaining:
+                result.append(i)
+                remaining.remove(i)
     return result
 
 
@@ -48,11 +62,19 @@ def evaluate(row: Row) -> Row:
         for j in sorted(missing)
     }
     constant = [k for k in PARTS if len({v[k] for v in components(row, 0, "hybrid").values()}) == 1]
+    original = [rank(row, s, "hybrid") for s in range(len(row["draws"]))]
+    stable = rank(row, 0, "no_bayesian")
+    assert original[0][:20] == row["base"]
     for method in METHODS:
-        runs = [rank(row, s, method) for s in range(len(row["draws"]))]
         if method == "hybrid":
-            assert runs[0][:20] == row["base"]
-        assert all(set(r) == set(row["index"]) for r in runs)
+            runs = original
+        elif method in ("stable", "subjects"):
+            subjects = row["subjects"] if method == "subjects" else []
+            runs = [complete(order[:5], stable, subjects) for order in original]
+            assert all(a[:5] == b[:5] for a, b in zip(original, runs, strict=True))
+        else:
+            runs = [rank(row, s, method) for s in range(len(row["draws"]))]
+        assert all(len(r) == len(row["index"]) and set(r) == set(row["index"]) for r in runs)
         for k, r in missed.items():
             r["rank"][method] = runs[0].index(int(k)) + 1 if int(k) in runs[0] else None
             r["inside"][method] = sum(int(k) in order[:20] for order in runs)
