@@ -88,3 +88,58 @@ def test_switch_report_pairs_and_blind_votes() -> None:
                 assert len(row["top"]) == 20
                 assert not row["violations"]
                 assert all(not set(ids).intersection(row["excluded"]) for ids in row["top"])
+
+
+def test_pivot_only_on_replacement_of_both_dimensions() -> None:
+    from dataclasses import replace
+
+    from eval.feed.pivot import pivot
+
+    from eventmind.domain.recommender.user_model import UserProfile
+
+    old = UserProfile(1, interests=["backend"], goals=["Быстрый старт"])
+    new = UserProfile(1, interests=["other"], goals=["Новая цель"])
+    assert pivot(old, new)
+    assert not pivot(old, replace(new, interests=["Серверная разработка"]))
+    assert not pivot(old, replace(new, goals=[" быстрый СТАРТ ", "Новая цель"]))
+    assert not pivot(old, replace(new, interests=[]))
+    assert not pivot(old, replace(new, goals=[]))
+
+
+def test_pivot_retains_negative_evidence_and_interactions() -> None:
+    from eval.agent.world import World
+    from eval.feed.compare import NOW
+    from eval.feed.pivot import suppress_previous_topics
+    from eval.feed.switch import profile
+
+    world = World([], now=NOW)
+    world.user.profile = profile(1)
+    world.user.stats = {"one": (3, 1), "two": (4, 3), "three": (1, 2)}
+    world.user.interactions.append((1, "like"))
+    world.user.embedding = [1.0]
+    suppress_previous_topics(world, profile(0))
+    assert world.user.stats == {"two": (1, 3), "three": (1, 2)}
+    assert world.user.interactions == [(1, "like")]
+    assert world.user.embedding == [1.0]
+
+
+def test_pivot_reports_compare_identical_pools_and_keep_stable_profiles() -> None:
+    from eval.feed.collect import ROOT
+
+    votes = json.loads((ROOT / "pivot_votes.json").read_text())
+    assert len({r["hash"] for r in votes}) == len(votes) == 40
+    for row in votes:
+        assert len(row["labels"]) == len(row["votes"]) == 10
+        for grades, label in zip(row["votes"], row["labels"], strict=True):
+            assert len(grades) == (2 if grades[0] == grades[1] else 3)
+            assert label == median(grades)
+    for source in ("devoxx", "highload"):
+        report = json.loads((ROOT / f"pivot_{source}.json").read_text())
+        assert report["stable_current"]["profiles"] == report["stable_candidate"]["profiles"]
+        for arm in report.values():
+            assert arm["violations"] == 0
+        for a, b in zip(report["switch_current"]["profiles"],
+                        report["switch_candidate"]["profiles"], strict=True):
+            assert a["history"] == b["history"] == a["excluded"] == b["excluded"]
+            assert a["n"] == b["n"]
+            assert len(a["top"]) == len(b["top"]) == 20
