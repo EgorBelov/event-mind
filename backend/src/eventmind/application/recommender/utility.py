@@ -20,14 +20,15 @@ SYSTEM = """Оцени каждое мероприятие отдельно по
 Оцени, что именно из программы можно применить. Переносимый метод засчитывай даже при
 разных названиях. Общая область, сходные слова и применение инструмента без разбора
 нужной задачи недостаточны. Не додумывай программу или опыт. Язык описания не важен.
-Верни grades, ровно одно число на событие в исходном порядке. 3 — прямое решение,
+Верни grades, объект со всеми номерами событий как ключами и оценками как значениями. \
+3 — прямое решение,
 2 — самостоятельная польза для существенной части, 1 — только контекст, 0 — связи нет.
 Допустимы все нули."""
 
 
 class Verdict(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    grades: list[Annotated[int, Field(strict=True, ge=0, le=3)]]
+    grades: dict[str, Annotated[int, Field(strict=True, ge=0, le=3)]]
 
 
 def messages(mode: Mode, events: list[Event], profile: UserProfile | None,
@@ -40,11 +41,11 @@ def messages(mode: Mode, events: list[Event], profile: UserProfile | None,
                        "goals": profile.goals, "stack": profile.stack,
                        "previous_positive": sorted(k for k, (a, b) in stats.items() if a > b),
                        "previous_negative": sorted(k for k, (a, b) in stats.items() if a < b)}
-    texts = []
+    texts: dict[str, str] = {}
     for event in events:
         original = (event.meaning or {}).get("original")
         text = original if isinstance(original, str) else event.title + "\n" + event.description
-        texts.append(text.encode()[:1200].decode(errors="ignore"))
+        texts[str(len(texts) + 1)] = text.encode()[:1200].decode(errors="ignore")
     data = json.dumps({"mode": mode, "profile": context, "query": query, "events": texts},
                       ensure_ascii=False)
     if len(data.encode()) > 27000:
@@ -53,5 +54,7 @@ def messages(mode: Mode, events: list[Event], profile: UserProfile | None,
 
 
 def select(events: list[Event], verdict: Verdict) -> list[Event]:
-    pairs = list(zip(events, verdict.grades, strict=True))
+    if set(verdict.grades) != {str(i + 1) for i in range(len(events))}:
+        raise ValueError("Incomplete assessment")
+    pairs = [(e, verdict.grades[str(i + 1)]) for i, e in enumerate(events)]
     return [event for event, grade in sorted(pairs, key=lambda x: -x[1]) if grade >= 2]

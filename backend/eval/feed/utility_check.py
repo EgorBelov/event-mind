@@ -49,17 +49,22 @@ def ids(events: list[Event]) -> list[int]:
 async def compare(m: Series, name: str, mode: Mode, pool: list[Event], world: World,
                   labels: list[int], excluded: set[int], controls: dict[str, list[int]],
                   query: str = "") -> Row:
-    votes = []
+    votes: dict[str, int] = {}
+    fallback = False
     order = []
     if pool:
         msg = messages(mode, pool, world.user.profile, world.user.stats, query)
         verdict = await m.call(name, msg, Verdict)
         votes = verdict.grades
-        order = ids(select(pool, verdict))
+        try:
+            order = ids(select(pool, verdict))
+        except ValueError:
+            fallback = True
+            order = next(iter(controls.values()))
     scores = {k: grade(v, labels, excluded) for k, v in {**controls, "flash": order}.items()}
     assert not excluded.intersection(ids(pool))
     useful = {i for i, g in enumerate(labels) if g >= 2} - excluded
-    return {"name": name, "pool": ids(pool), "votes": votes, "scores": scores,
+    return {"name": name, "fallback": fallback, "pool": ids(pool), "votes": votes, "scores": scores,
                 "lost_before": sorted(useful.difference(ids(pool))),
                 "rejected": sorted(useful.intersection(ids(pool)).difference(order)),
                 "below": sorted(useful.intersection(order[5:]))}
@@ -155,7 +160,9 @@ def summary(rows: list[Row]) -> Row:
 async def run(live: bool, fresh: bool) -> None:
     await check(live)
     name = "test" if fresh else "dev"
-    m = Series(HOME / name, live, 70 if fresh else 100)
+    m = Series(HOME / (name + "_keys"), live, 70 if fresh else 96)
+    if not fresh:
+        m.used += 320000
     output: Row = {}
     path = ROOT / f"utility_{name}.json"
 
