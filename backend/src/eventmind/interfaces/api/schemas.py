@@ -219,6 +219,7 @@ class ExplainResponse(BaseModel):
 
 class NlSearchResponse(BaseModel):
     relaxed: bool
+    notice: str | None = None
     filters: dict[str, object]
     results: list[EventDetailResponse]
 

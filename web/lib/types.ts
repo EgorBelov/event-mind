@@ -74,6 +74,7 @@ export interface EventDetail extends EventTime {
 }
 
 export interface NlSearchResponse {
+  notice?: string | null;
   relaxed: boolean;
   filters: Record<string, unknown>;
   results: EventDetail[];

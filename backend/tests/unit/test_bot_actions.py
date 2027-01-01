@@ -140,3 +140,24 @@ async def test_new_topic_russian_shortcut(monkeypatch: pytest.MonkeyPatch) -> No
     api.task_feed.return_value = []
     await handlers.task_feed(message, api)
     api.task_feed.assert_awaited_once_with("42", "анализ данных", new_topic=True)
+
+
+async def test_search_empty_failure_and_relaxation(monkeypatch: pytest.MonkeyPatch) -> None:
+    sent = AsyncMock()
+    monkeypatch.setattr(handlers, "send", sent)
+    monkeypatch.setattr(handlers, "render_event_card", lambda item: "Карточка")
+    message = MagicMock(spec=Message)
+    api = AsyncMock()
+    await handlers._run_search(message, "я" * 501, api)
+    api.nl_search.assert_not_called()
+    api.nl_search.return_value = None
+    await handlers._run_search(message, "запрос", api)
+    assert "Не удалось" in sent.call_args.args[1]
+    api.nl_search.return_value = {"results": []}
+    await handlers._run_search(message, "запрос", api)
+    assert "Ничего не нашлось" in sent.call_args.args[1]
+    api.nl_search.return_value = {
+        "results": [{"id": 3}], "relaxed": True, "notice": "Тема может отличаться.",
+    }
+    await handlers._run_search(message, "запрос", api)
+    assert sent.call_args_list[-2].args[1] == "Тема может отличаться."

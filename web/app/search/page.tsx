@@ -2,7 +2,7 @@
 
 import { eventTime } from "@/lib/eventTime";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { api, ApiError } from "@/lib/api";
 import type { NlSearchResponse } from "@/lib/types";
 
@@ -10,19 +10,26 @@ export default function SearchPage() {
   const [q, setQ] = useState("");
   const [res, setRes] = useState<NlSearchResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const revision = useRef(0);
   const [busy, setBusy] = useState(false);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!q.trim()) return;
+    const current = ++revision.current;
+    setRes(null);
     setBusy(true);
     setError(null);
     try {
-      setRes(await api.nlSearch(q.trim(), 5));
+      const data = await api.nlSearch(q.trim(), 5);
+      if (!Array.isArray(data?.results)) throw new Error();
+      if (current === revision.current) setRes(data);
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Ошибка поиска");
+      if (current === revision.current) {
+        setError(err instanceof ApiError ? err.message : "Не удалось выполнить поиск. Попробуйте ещё раз.");
+      }
     } finally {
-      setBusy(false);
+      if (current === revision.current) setBusy(false);
     }
   }
 
@@ -36,7 +43,14 @@ export default function SearchPage() {
       <form onSubmit={submit} className="row" style={{ marginBottom: "1rem" }}>
         <input
           value={q}
-          onChange={(e) => setQ(e.target.value)}
+          maxLength={500}
+          onChange={(e) => {
+            revision.current++;
+            setQ(e.target.value);
+            setRes(null);
+            setError(null);
+            setBusy(false);
+          }}
           placeholder="Опишите, что ищете…"
           style={{ flex: 1, minWidth: 220 }}
         />
@@ -49,7 +63,7 @@ export default function SearchPage() {
 
       {res && res.relaxed && res.results.length > 0 && (
         <p className="notice">
-          Точных совпадений нет — показываем ближайшее по смыслу событие.
+          {res.notice || "Точного совпадения нет."}
         </p>
       )}
       {res && res.results.length === 0 && (

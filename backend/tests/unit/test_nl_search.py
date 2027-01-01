@@ -167,6 +167,7 @@ async def test_relax_finds_alternative_only_within_requested_limits() -> None:
         SearchFilters(city="moscow", topics=["backend"], free_text="детали")
     )
     assert topical.relaxed and topical.results == [BASE]
+    assert topical.notice and "указанных тем" in topical.notice
     empty = await search.search_filters(SearchFilters(topics=["rust"]))
     assert not empty.results
 
@@ -302,6 +303,7 @@ async def test_relax_drops_words_but_not_extracted_topics() -> None:
     assert not found.results and not found.relaxed
     generic = await search.search_filters(SearchFilters(city="moscow", free_text="события"))
     assert generic.relaxed and generic.results == [BASE]
+    assert generic.notice and "тема может отличаться" in generic.notice
 
 
 async def test_bad_date_cannot_silently_remove_date_condition() -> None:

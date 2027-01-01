@@ -102,6 +102,7 @@ async def test_nl_search_shape(monkeypatch: pytest.MonkeyPatch) -> None:
         lambda req: httpx.Response(200, json={"relaxed": True, "results": [{"id": 3}]}),
     )
     res = await client.nl_search("AI в июне")
+    assert res is not None
     assert res["relaxed"] is True
     assert res["results"][0]["id"] == 3
 
@@ -213,3 +214,14 @@ async def test_hide_reason_is_scoped_to_one_event(monkeypatch: pytest.MonkeyPatc
     assert json.loads(rec.requests[0].content) == {
         "event_id": 1, "chat_id": "42", "action": "hide", "reason": "time", "scope": "event",
     }
+
+
+async def test_search_distinguishes_failure_from_empty(monkeypatch: pytest.MonkeyPatch) -> None:
+    replies = iter([
+        httpx.Response(503), httpx.Response(200, text="oops"),
+        httpx.Response(200, json={}), httpx.Response(200, json={"results": []}),
+    ])
+    client, _ = _client_with(monkeypatch, lambda req: next(replies))
+    for _ in range(3):
+        assert await client.nl_search("запрос") is None
+    assert await client.nl_search("запрос") == {"results": []}

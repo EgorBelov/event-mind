@@ -35,6 +35,7 @@ async def nl_search(
     result = await use_case.execute(q, limit=limit)
     return NlSearchResponse(
         relaxed=result.relaxed,
+        notice=result.notice,
         filters=result.filters,
         results=[_to_response(e) for e in result.results],
     )

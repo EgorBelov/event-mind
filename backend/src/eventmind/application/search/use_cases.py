@@ -60,6 +60,14 @@ class SearchResult:
     filters: dict[str, object] = field(default_factory=dict)
     mode: str = "strict"  # strict | hybrid | relaxed
 
+    @property
+    def notice(self) -> str | None:
+        if not self.relaxed or not self.results:
+            return None
+        if self.filters.get("topics"):
+            return "Точного совпадения нет. Эта встреча относится к одной из указанных тем."
+        return "Точного совпадения нет. Условия встречи подходят, но тема может отличаться."
+
 
 _HYDE_PROMPT = (
     "Напиши короткое описание (2–3 предложения) IT-мероприятия, которое идеально "

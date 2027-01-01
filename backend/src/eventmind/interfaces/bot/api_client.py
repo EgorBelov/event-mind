@@ -307,16 +307,18 @@ class BotApiClient:
             return False
 
     # ── публичный поиск и карточка ────────────────────────────────────────────
-    async def nl_search(self, query: str, limit: int = 5) -> dict[str, Any]:
+    async def nl_search(self, query: str, limit: int = 5) -> dict[str, Any] | None:
         try:
             r = await self._get(
                 "/api/v1/events/nl-search", {"q": query, "limit": limit}
             )
             r.raise_for_status()
             data = r.json()
-            return dict(data) if isinstance(data, dict) else {}
-        except httpx.HTTPError:
-            return {"relaxed": False, "results": []}
+            if not isinstance(data, dict) or not isinstance(data.get("results"), list):
+                return None
+            return dict(data)
+        except (httpx.HTTPError, ValueError):
+            return None
 
     async def similar(self, event_id: int, limit: int = 3) -> list[dict[str, Any]]:
         """«🔍 Похожие»: при ошибке — пусто."""

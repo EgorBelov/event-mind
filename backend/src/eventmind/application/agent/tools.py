@@ -167,7 +167,7 @@ class SearchEventsTool(AgentTool):
     name = "search_events"
     description = (
         "Поиск предстоящих IT-мероприятий по фильтрам. Если строгих совпадений нет, "
-        "можно ослабить запрос по словам и темам, сохранив город, дату, вид и формат."
+        "можно убрать уточняющие слова, сохранив темы, город, дату, вид и формат."
     )
     args_model = SearchArgs
 
@@ -191,8 +191,8 @@ class SearchEventsTool(AgentTool):
             "count": len(result.results),
             "events": [event_brief(e) for e in result.results],
         }
-        if result.relaxed and result.results:
-            data["note"] = "Точных совпадений нет — показано ближайшее после ослабления фильтров"
+        if result.notice:
+            data["note"] = result.notice
         return ToolOutput(data=data, events=result.results)
 
 

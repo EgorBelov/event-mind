@@ -411,13 +411,19 @@ async def search_cmd(message: Message, command: CommandObject, api: BotApiClient
 async def _run_search(message: Message, query: str, api: BotApiClient) -> None:
     if not query:
         return
+    if len(query) > 500:
+        await send(message, "Сократите запрос до 500 знаков.")
+        return
     result = await api.nl_search(query, limit=5)
+    if result is None:
+        await send(message, "Не удалось выполнить поиск. Попробуйте ещё раз.")
+        return
     events = result.get("results") or []
     if not events:
         await send(message, "🔍 Ничего не нашлось. Попробуйте переформулировать.")
         return
     if result.get("relaxed"):
-        await send(message, "Точных совпадений нет — вот ближайшее по смыслу:")
+        await send(message, result.get("notice") or "Точного совпадения нет.")
     for ev in events:
         await send(
             message,
