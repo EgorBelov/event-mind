@@ -288,7 +288,7 @@ async def test_empty_extraction_cannot_match_entire_catalog() -> None:
     assert not found.results
 
 
-async def test_never_drop_last_subject_to_fill_empty_result() -> None:
+async def test_relax_drops_words_but_not_extracted_topics() -> None:
     from unittest.mock import Mock
 
     from eval.agent.world import FixedClock, World
@@ -296,8 +296,12 @@ async def test_never_drop_last_subject_to_fill_empty_result() -> None:
     from eval.audit.scenarios import NOW as CLOCK
 
     search = NlSearch(Mock(), World([BASE], now=CLOCK), FixedClock(CLOCK))
-    found = await search.search_filters(SearchFilters(city="moscow", free_text="другая дисциплина"))
+    found = await search.search_filters(
+        SearchFilters(city="moscow", free_text="детали", topics=["other"])
+    )
     assert not found.results and not found.relaxed
+    generic = await search.search_filters(SearchFilters(city="moscow", free_text="события"))
+    assert generic.relaxed and generic.results == [BASE]
 
 
 async def test_bad_date_cannot_silently_remove_date_condition() -> None:

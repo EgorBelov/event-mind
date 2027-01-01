@@ -169,8 +169,9 @@ class NlSearch:
             found.filters = filters_dict
             return found
 
-        # После ослабления слов должна сохраниться хотя бы одна тема.
-        if query.free_text and query.topics:
+        # В остатке могут быть общие слова. Снимаем только текст,
+        # сохраняя все распознанные темы и жёсткие условия.
+        if query.free_text and (query.topics or hard):
             alternative = dataclasses.replace(query, free_text="")
             nearest = await self._repo.search(alternative, limit=1, now=now)
             if nearest:
