@@ -1,0 +1,258 @@
+[
+ {
+  "mode": "cold",
+  "question": 0,
+  "event": 4,
+  "cosine": 0.4089523137605237,
+  "raw_position": 7,
+  "position": 7
+ },
+ {
+  "mode": "cold",
+  "question": 0,
+  "event": 9,
+  "cosine": 0.517790903338124,
+  "raw_position": 4,
+  "position": 4
+ },
+ {
+  "mode": "cold",
+  "question": 0,
+  "event": 16,
+  "cosine": 0.6105576036468813,
+  "raw_position": 1,
+  "position": 1
+ },
+ {
+  "mode": "cold",
+  "question": 0,
+  "event": 30,
+  "cosine": 0.5260277149617215,
+  "raw_position": 3,
+  "position": 3
+ },
+ {
+  "mode": "profile",
+  "question": 0,
+  "event": 4,
+  "cosine": 0.4089523137605237,
+  "raw_position": 7,
+  "position": 7
+ },
+ {
+  "mode": "profile",
+  "question": 0,
+  "event": 9,
+  "cosine": 0.517790903338124,
+  "raw_position": 4,
+  "position": 4
+ },
+ {
+  "mode": "profile",
+  "question": 0,
+  "event": 16,
+  "cosine": 0.6105576036468813,
+  "raw_position": 1,
+  "position": 1
+ },
+ {
+  "mode": "profile",
+  "question": 0,
+  "event": 30,
+  "cosine": 0.5260277149617215,
+  "raw_position": 3,
+  "position": 3
+ },
+ {
+  "mode": "cold",
+  "question": 2,
+  "event": 6,
+  "cosine": 0.2678330448069976,
+  "raw_position": 1,
+  "position": null
+ },
+ {
+  "mode": "profile",
+  "question": 2,
+  "event": 6,
+  "cosine": 0.2678330448069976,
+  "raw_position": 1,
+  "position": null
+ },
+ {
+  "mode": "cold",
+  "question": 4,
+  "event": 19,
+  "cosine": 0.6086115105657552,
+  "raw_position": 1,
+  "position": 1
+ },
+ {
+  "mode": "profile",
+  "question": 4,
+  "event": 19,
+  "cosine": 0.6086115105657552,
+  "raw_position": 1,
+  "position": 1
+ },
+ {
+  "mode": "cold",
+  "question": 6,
+  "event": 5,
+  "cosine": 0.6881201272634653,
+  "raw_position": 1,
+  "position": 1
+ },
+ {
+  "mode": "cold",
+  "question": 6,
+  "event": 28,
+  "cosine": 0.5538599329697963,
+  "raw_position": 2,
+  "position": 2
+ },
+ {
+  "mode": "profile",
+  "question": 6,
+  "event": 5,
+  "cosine": 0.6881201272634653,
+  "raw_position": 1,
+  "position": 1
+ },
+ {
+  "mode": "profile",
+  "question": 6,
+  "event": 28,
+  "cosine": 0.5538599329697963,
+  "raw_position": 2,
+  "position": 2
+ },
+ {
+  "mode": "cold",
+  "question": 8,
+  "event": 8,
+  "cosine": 0.6377624368887586,
+  "raw_position": 2,
+  "position": 2
+ },
+ {
+  "mode": "cold",
+  "question": 8,
+  "event": 21,
+  "cosine": 0.6125358066733049,
+  "raw_position": 3,
+  "position": 3
+ },
+ {
+  "mode": "cold",
+  "question": 8,
+  "event": 34,
+  "cosine": 0.6769932717736128,
+  "raw_position": 1,
+  "position": 1
+ },
+ {
+  "mode": "profile",
+  "question": 8,
+  "event": 8,
+  "cosine": 0.6377624368887586,
+  "raw_position": 2,
+  "position": 2
+ },
+ {
+  "mode": "profile",
+  "question": 8,
+  "event": 21,
+  "cosine": 0.6125358066733049,
+  "raw_position": 3,
+  "position": 3
+ },
+ {
+  "mode": "profile",
+  "question": 8,
+  "event": 34,
+  "cosine": 0.6769932717736128,
+  "raw_position": 1,
+  "position": 1
+ },
+ {
+  "mode": "cold",
+  "question": 10,
+  "event": 36,
+  "cosine": 0.4563251101138163,
+  "raw_position": 1,
+  "position": 1
+ },
+ {
+  "mode": "profile",
+  "question": 10,
+  "event": 36,
+  "cosine": 0.4563251101138163,
+  "raw_position": 1,
+  "position": 1
+ },
+ {
+  "mode": "cold",
+  "question": 12,
+  "event": 14,
+  "cosine": 0.3126039686795732,
+  "raw_position": 15,
+  "position": 15
+ },
+ {
+  "mode": "cold",
+  "question": 12,
+  "event": 18,
+  "cosine": 0.649203081830574,
+  "raw_position": 1,
+  "position": 1
+ },
+ {
+  "mode": "profile",
+  "question": 12,
+  "event": 14,
+  "cosine": 0.3126039686795732,
+  "raw_position": 15,
+  "position": 10
+ },
+ {
+  "mode": "profile",
+  "question": 12,
+  "event": 18,
+  "cosine": 0.649203081830574,
+  "raw_position": 1,
+  "position": 1
+ },
+ {
+  "mode": "cold",
+  "question": 14,
+  "event": 9,
+  "cosine": 0.46267694055033876,
+  "raw_position": 3,
+  "position": 3
+ },
+ {
+  "mode": "cold",
+  "question": 14,
+  "event": 28,
+  "cosine": 0.5006202959643685,
+  "raw_position": 1,
+  "position": 1
+ },
+ {
+  "mode": "profile",
+  "question": 14,
+  "event": 9,
+  "cosine": 0.46267694055033876,
+  "raw_position": 3,
+  "position": 3
+ },
+ {
+  "mode": "profile",
+  "question": 14,
+  "event": 28,
+  "cosine": 0.5006202959643685,
+  "raw_position": 1,
+  "position": 1
+ }
+]

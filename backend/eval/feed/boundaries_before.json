@@ -1,0 +1,552 @@
+{
+ "replacement": [
+  {
+   "limit": 1,
+   "reason": "known",
+   "valid": [
+    2
+   ],
+   "found": 2
+  },
+  {
+   "limit": 1,
+   "reason": "known",
+   "valid": [
+    3
+   ],
+   "found": null
+  },
+  {
+   "limit": 1,
+   "reason": "known",
+   "valid": [],
+   "found": null
+  },
+  {
+   "limit": 1,
+   "reason": "hard",
+   "valid": [
+    2
+   ],
+   "found": 2
+  },
+  {
+   "limit": 1,
+   "reason": "hard",
+   "valid": [
+    3
+   ],
+   "found": null
+  },
+  {
+   "limit": 1,
+   "reason": "hard",
+   "valid": [],
+   "found": null
+  },
+  {
+   "limit": 1,
+   "reason": "practice",
+   "valid": [
+    2
+   ],
+   "found": 2
+  },
+  {
+   "limit": 1,
+   "reason": "practice",
+   "valid": [
+    3
+   ],
+   "found": null
+  },
+  {
+   "limit": 1,
+   "reason": "practice",
+   "valid": [],
+   "found": null
+  },
+  {
+   "limit": 1,
+   "reason": "time",
+   "valid": [
+    2
+   ],
+   "found": 2
+  },
+  {
+   "limit": 1,
+   "reason": "time",
+   "valid": [
+    3
+   ],
+   "found": null
+  },
+  {
+   "limit": 1,
+   "reason": "time",
+   "valid": [],
+   "found": null
+  },
+  {
+   "limit": 1,
+   "reason": "topic",
+   "valid": [
+    2
+   ],
+   "found": 2
+  },
+  {
+   "limit": 1,
+   "reason": "topic",
+   "valid": [
+    3
+   ],
+   "found": null
+  },
+  {
+   "limit": 1,
+   "reason": "topic",
+   "valid": [],
+   "found": null
+  },
+  {
+   "limit": 5,
+   "reason": "known",
+   "valid": [
+    6
+   ],
+   "found": 6
+  },
+  {
+   "limit": 5,
+   "reason": "known",
+   "valid": [
+    7
+   ],
+   "found": null
+  },
+  {
+   "limit": 5,
+   "reason": "known",
+   "valid": [],
+   "found": null
+  },
+  {
+   "limit": 5,
+   "reason": "hard",
+   "valid": [
+    6
+   ],
+   "found": 6
+  },
+  {
+   "limit": 5,
+   "reason": "hard",
+   "valid": [
+    7
+   ],
+   "found": null
+  },
+  {
+   "limit": 5,
+   "reason": "hard",
+   "valid": [],
+   "found": null
+  },
+  {
+   "limit": 5,
+   "reason": "practice",
+   "valid": [
+    6
+   ],
+   "found": 6
+  },
+  {
+   "limit": 5,
+   "reason": "practice",
+   "valid": [
+    7
+   ],
+   "found": null
+  },
+  {
+   "limit": 5,
+   "reason": "practice",
+   "valid": [],
+   "found": null
+  },
+  {
+   "limit": 5,
+   "reason": "time",
+   "valid": [
+    6
+   ],
+   "found": 6
+  },
+  {
+   "limit": 5,
+   "reason": "time",
+   "valid": [
+    7
+   ],
+   "found": null
+  },
+  {
+   "limit": 5,
+   "reason": "time",
+   "valid": [],
+   "found": null
+  },
+  {
+   "limit": 5,
+   "reason": "topic",
+   "valid": [
+    6
+   ],
+   "found": 6
+  },
+  {
+   "limit": 5,
+   "reason": "topic",
+   "valid": [
+    7
+   ],
+   "found": null
+  },
+  {
+   "limit": 5,
+   "reason": "topic",
+   "valid": [],
+   "found": null
+  },
+  {
+   "limit": 100,
+   "reason": "known",
+   "valid": [
+    101
+   ],
+   "found": 101
+  },
+  {
+   "limit": 100,
+   "reason": "known",
+   "valid": [
+    102
+   ],
+   "found": null
+  },
+  {
+   "limit": 100,
+   "reason": "known",
+   "valid": [],
+   "found": null
+  },
+  {
+   "limit": 100,
+   "reason": "hard",
+   "valid": [
+    101
+   ],
+   "found": 101
+  },
+  {
+   "limit": 100,
+   "reason": "hard",
+   "valid": [
+    102
+   ],
+   "found": null
+  },
+  {
+   "limit": 100,
+   "reason": "hard",
+   "valid": [],
+   "found": null
+  },
+  {
+   "limit": 100,
+   "reason": "practice",
+   "valid": [
+    101
+   ],
+   "found": 101
+  },
+  {
+   "limit": 100,
+   "reason": "practice",
+   "valid": [
+    102
+   ],
+   "found": null
+  },
+  {
+   "limit": 100,
+   "reason": "practice",
+   "valid": [],
+   "found": null
+  },
+  {
+   "limit": 100,
+   "reason": "time",
+   "valid": [
+    101
+   ],
+   "found": 101
+  },
+  {
+   "limit": 100,
+   "reason": "time",
+   "valid": [
+    102
+   ],
+   "found": null
+  },
+  {
+   "limit": 100,
+   "reason": "time",
+   "valid": [],
+   "found": null
+  },
+  {
+   "limit": 100,
+   "reason": "topic",
+   "valid": [
+    101
+   ],
+   "found": 101
+  },
+  {
+   "limit": 100,
+   "reason": "topic",
+   "valid": [
+    102
+   ],
+   "found": null
+  },
+  {
+   "limit": 100,
+   "reason": "topic",
+   "valid": [],
+   "found": null
+  }
+ ],
+ "week": [
+  {
+   "limit": 1,
+   "budget": 60,
+   "gap": 0,
+   "long": true,
+   "achieved": 0,
+   "optimum": 1,
+   "ratio": 0.0
+  },
+  {
+   "limit": 1,
+   "budget": 60,
+   "gap": 0,
+   "long": false,
+   "achieved": 1,
+   "optimum": 1,
+   "ratio": 1.0
+  },
+  {
+   "limit": 1,
+   "budget": 60,
+   "gap": 15,
+   "long": true,
+   "achieved": 0,
+   "optimum": 1,
+   "ratio": 0.0
+  },
+  {
+   "limit": 1,
+   "budget": 60,
+   "gap": 15,
+   "long": false,
+   "achieved": 1,
+   "optimum": 1,
+   "ratio": 1.0
+  },
+  {
+   "limit": 1,
+   "budget": 120,
+   "gap": 0,
+   "long": true,
+   "achieved": 0,
+   "optimum": 2,
+   "ratio": 0.0
+  },
+  {
+   "limit": 1,
+   "budget": 120,
+   "gap": 0,
+   "long": false,
+   "achieved": 1,
+   "optimum": 2,
+   "ratio": 0.5
+  },
+  {
+   "limit": 1,
+   "budget": 120,
+   "gap": 15,
+   "long": true,
+   "achieved": 0,
+   "optimum": 2,
+   "ratio": 0.0
+  },
+  {
+   "limit": 1,
+   "budget": 120,
+   "gap": 15,
+   "long": false,
+   "achieved": 1,
+   "optimum": 2,
+   "ratio": 0.5
+  },
+  {
+   "limit": 5,
+   "budget": 60,
+   "gap": 0,
+   "long": true,
+   "achieved": 0,
+   "optimum": 1,
+   "ratio": 0.0
+  },
+  {
+   "limit": 5,
+   "budget": 60,
+   "gap": 0,
+   "long": false,
+   "achieved": 1,
+   "optimum": 1,
+   "ratio": 1.0
+  },
+  {
+   "limit": 5,
+   "budget": 60,
+   "gap": 15,
+   "long": true,
+   "achieved": 0,
+   "optimum": 1,
+   "ratio": 0.0
+  },
+  {
+   "limit": 5,
+   "budget": 60,
+   "gap": 15,
+   "long": false,
+   "achieved": 1,
+   "optimum": 1,
+   "ratio": 1.0
+  },
+  {
+   "limit": 5,
+   "budget": 120,
+   "gap": 0,
+   "long": true,
+   "achieved": 0,
+   "optimum": 2,
+   "ratio": 0.0
+  },
+  {
+   "limit": 5,
+   "budget": 120,
+   "gap": 0,
+   "long": false,
+   "achieved": 1,
+   "optimum": 2,
+   "ratio": 0.5
+  },
+  {
+   "limit": 5,
+   "budget": 120,
+   "gap": 15,
+   "long": true,
+   "achieved": 0,
+   "optimum": 2,
+   "ratio": 0.0
+  },
+  {
+   "limit": 5,
+   "budget": 120,
+   "gap": 15,
+   "long": false,
+   "achieved": 1,
+   "optimum": 2,
+   "ratio": 0.5
+  },
+  {
+   "limit": 100,
+   "budget": 60,
+   "gap": 0,
+   "long": true,
+   "achieved": 0,
+   "optimum": 1,
+   "ratio": 0.0
+  },
+  {
+   "limit": 100,
+   "budget": 60,
+   "gap": 0,
+   "long": false,
+   "achieved": 1,
+   "optimum": 1,
+   "ratio": 1.0
+  },
+  {
+   "limit": 100,
+   "budget": 60,
+   "gap": 15,
+   "long": true,
+   "achieved": 0,
+   "optimum": 1,
+   "ratio": 0.0
+  },
+  {
+   "limit": 100,
+   "budget": 60,
+   "gap": 15,
+   "long": false,
+   "achieved": 1,
+   "optimum": 1,
+   "ratio": 1.0
+  },
+  {
+   "limit": 100,
+   "budget": 120,
+   "gap": 0,
+   "long": true,
+   "achieved": 0,
+   "optimum": 2,
+   "ratio": 0.0
+  },
+  {
+   "limit": 100,
+   "budget": 120,
+   "gap": 0,
+   "long": false,
+   "achieved": 1,
+   "optimum": 2,
+   "ratio": 0.5
+  },
+  {
+   "limit": 100,
+   "budget": 120,
+   "gap": 15,
+   "long": true,
+   "achieved": 0,
+   "optimum": 2,
+   "ratio": 0.0
+  },
+  {
+   "limit": 100,
+   "budget": 120,
+   "gap": 15,
+   "long": false,
+   "achieved": 1,
+   "optimum": 2,
+   "ratio": 0.5
+  }
+ ]
+}
