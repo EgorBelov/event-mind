@@ -77,7 +77,8 @@ def profile(case: list[Any]) -> UserProfile:
 
 
 async def feed_pool(events: list[Event], refs: list[Row], cases: list[Any],
-                    index: int, mode: str, regular: bool) -> tuple[World, list[Event], set[int]]:
+                    index: int, mode: str, regular: bool, *,
+                    ranker: HybridRanker | None = None) -> tuple[World, list[Event], set[int]]:
     previous = index ^ 1 if mode == "switch" else index
     old, target = profile(cases[previous]), profile(cases[index])
     history = cases[index][6] if regular else [
@@ -100,7 +101,7 @@ async def feed_pool(events: list[Event], refs: list[Row], cases: list[Any],
     blocked = set(map(skill_code, target.anti_interests))
     excluded = set(history) | {i for i, e in enumerate(events)
                                if blocked.intersection(map(skill_code, e.topics + e.tech_stack))}
-    uc = GetRecommendations(world.uow, world, Repeatable(0), world.cache, CLOCK,
+    uc = GetRecommendations(world.uow, world, ranker or Repeatable(0), world.cache, CLOCK,
                             RecommenderConfig(), WEIGHTS)
     items = await uc.execute(USER_ID)
     pool = [world.events[r.event_id] for r in items]
