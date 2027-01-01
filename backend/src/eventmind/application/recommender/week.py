@@ -79,35 +79,37 @@ class PreviewWeek:
                 max_minutes=budget_minutes,
             )
 
-        events = await collect(wanted)
-        # При заполненном пуле популярная тема может вытеснить все остальные.
-        # Один дополнительный отбор только по ещё не представленным целям.
-        if events and len(events) == self._config.candidate_limit:
-            missing = wanted.difference(
-                skill_code(t) for e in events for t in (*e.topics, *e.tech_stack)
+        options: list[WeekOption] = []
+        by_id: dict[int, Event] = {}
+
+        def select(events: list[Event]) -> tuple[WeekOption, ...]:
+            for event in events:
+                if (event.id is None or event.id in by_id or not event.start_at
+                        or not event.end_at or event.date_only):
+                    continue
+                tags = {skill_code(s) for s in [*event.topics, *event.tech_stack]}
+                matches = wanted & tags
+                if not matches or blocked & tags:
+                    continue
+                parts = self._ranker.explain(context, event_to_features(event), stats, now=now)
+                options.append(WeekOption(
+                    event.id, event.start_at, event.end_at, frozenset(matches), sum(parts.values()),
+                    event_level(event),
+                ))
+                by_id[event.id] = event
+            return choose_week(
+                options, availability, now=now, budget_minutes=budget_minutes,
+                break_minutes=break_minutes,
             )
-            if missing:
-                events.extend(await collect(missing))
-        options = []
-        by_id = {}
-        for event in events:
-            if (event.id is None or event.id in by_id or not event.start_at
-                    or not event.end_at or event.date_only):
-                continue
-            tags = {skill_code(s) for s in [*event.topics, *event.tech_stack]}
-            matches = wanted & tags
-            if not matches or blocked & tags:
-                continue
-            parts = self._ranker.explain(context, event_to_features(event), stats, now=now)
-            options.append(WeekOption(
-                event.id, event.start_at, event.end_at, frozenset(matches), sum(parts.values()),
-                event_level(event),
-            ))
-            by_id[event.id] = event
-        plan = choose_week(
-            options, availability, now=now, budget_minutes=budget_minutes,
-            break_minutes=break_minutes,
-        )
+
+        events = await collect(wanted)
+        plan = select(events)
+        # Даже если в пуле есть все темы, встречи могут быть несовместимы.
+        # Один повтор по незакрытым целям с сохранением исходных вариантов.
+        if events and len(events) == self._config.candidate_limit:
+            missing = wanted.difference(*(item.skills for item in plan))
+            if missing and missing != wanted:
+                plan = select(await collect(missing))
         if not plan:
             return WeekPreview(
                 "На это время не нашлось встреч по выбранным темам с точным расписанием. "

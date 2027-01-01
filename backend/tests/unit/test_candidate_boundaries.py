@@ -14,3 +14,13 @@ async def test_replacements_and_plans_at_candidate_limit() -> None:
     assert json.loads((ROOT / "boundaries_after.json").read_text()) == {
         "replacement": swaps, "week": plans,
     }
+
+
+async def test_week_and_replacements_with_talk_features() -> None:
+    from eval.feed.plan_check import run
+
+    expected = json.loads((ROOT / "plan_final.json").read_text())
+    for limit in (5, 100):
+        report = await run(limit)
+        assert json.loads(json.dumps(report)) == expected[str(limit)]
+        assert report["coverage"] == 1
