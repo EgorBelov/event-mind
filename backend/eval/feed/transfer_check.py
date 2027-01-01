@@ -35,7 +35,7 @@ def cards() -> list[dict[str, str]]:
         return list(json.loads(path.read_text()))
     old = inputs() + switch_labels.cards() + json.loads((HOME / "cards.json").read_text())
     seen = {canonical(t) for card in old for t in (card["title"], card["text"])}
-    result = []
+    result: list[dict[str, str]] = []
     for source in SOURCES:
         url = f"https://pretalx.com/{source}/schedule/export/schedule.json"
         response = httpx.get(url, timeout=45, follow_redirects=True)
