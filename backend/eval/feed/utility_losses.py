@@ -19,7 +19,7 @@ async def diagnostic(fresh: bool) -> dict[str, Any]:
     results = json.loads((ROOT / f"utility_{name}.json").read_text())["output"]
     meter = Meter(False, directory=HOME / "blind") if fresh else Meter(False)
     events, vectors = await catalog(meter, enc, source_cards() if fresh else inputs())
-    out = {}
+    out: dict[str, Any] = {}
     for key, group in results.items():
         rows = group["rows"]
         out[key] = {k: sum(len(r[k]) for r in rows) for k in ("lost_before", "rejected", "below")}
