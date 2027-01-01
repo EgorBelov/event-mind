@@ -192,3 +192,25 @@ async def test_cancelling_waiter_does_not_cancel_owner() -> None:
     release.set()
     assert await owner == {1: 1.0}
     llm.structured_output_result.assert_awaited_once()
+
+
+async def test_cancelled_owner_leaves_bounded_wait_and_unrelated_packets_work() -> None:
+    cache = World([], now=NOW).cache
+    llm = answers(**{"1": 3})
+    started = asyncio.Event()
+
+    async def stalled(*args, **kwargs):
+        started.set()
+        await asyncio.sleep(10)
+
+    llm.structured_output_result.side_effect = stalled
+    owner = asyncio.create_task(QueryUtility(llm, cache).evaluate("task", [BASE], "Цель"))
+    await asyncio.wait_for(started.wait(), 1)
+    owner.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await owner
+    llm.structured_output_result.side_effect = None
+    other = QueryUtility(llm, cache, timeout=0.05)
+    assert await other.evaluate("task", [BASE], "Другая цель") == {1: 1.0}
+    assert await asyncio.wait_for(other.evaluate("task", [BASE], "Цель"), 1) is None
+    assert llm.structured_output_result.await_count == 2
