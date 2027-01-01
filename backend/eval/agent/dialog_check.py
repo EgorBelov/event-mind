@@ -27,7 +27,13 @@ from eventmind.application.ports.llm import (
 from eventmind.config import get_settings
 from eventmind.infrastructure.llm.providers import create_llm_chain
 
-PATH = Path(__file__).with_name("dialogs.json")
+PATH = Path(__file__).with_name("dialogs_v2.json")
+CASES = [
+    ("Анализ данных в продукте", "data_science", "middle", "Разберут отчёты о продажах."),
+    ("Приложения для смартфонов", "mobile", "any", "Обсудят выпуск приложений."),
+    ("Тестирование сервисов", "testing", "beginner",
+     "Вводное занятие. Для практики нужно уметь отправлять запросы к серверу."),
+]
 TASKS = [
     ("Найди онлайн-лекцию по анализу данных", "Сохрани её"),
     ("Есть очная конференция в Омске?",),
@@ -39,15 +45,16 @@ TASKS = [
 
 
 class Tape:
-    def __init__(self, live: bool) -> None:
+    def __init__(self, live: bool, path: Path) -> None:
+        self.path = path
         self.live = live
-        self.data: dict[str, Any] = json.loads(PATH.read_text()) if PATH.exists() else {"calls": []}
+        self.data: dict[str, Any] = json.loads(path.read_text()) if path.exists() else {"calls": []}
         self.index = 0
         self.chain = create_llm_chain(get_settings())
         self.started = False
 
     def save(self) -> None:
-        PATH.write_text(json.dumps(self.data, ensure_ascii=False, indent=2) + "\n")
+        self.path.write_text(json.dumps(self.data, ensure_ascii=False, indent=2) + "\n")
 
     async def complete_with_tools(
         self,
@@ -101,8 +108,10 @@ async def encode(text: str) -> list[float]:
     return [1.0]
 
 
-async def run(live: bool = False) -> list[list[dict[str, Any]]]:
-    tape = Tape(live)
+async def run(
+    live: bool = False, *, levels: bool = False, path: Path | None = None,
+) -> list[list[dict[str, Any]]]:
+    tape = Tape(live, path or (PATH.with_name("levels.json") if levels else PATH))
     gateway = create_llm_chain(get_settings())
     gateway.set_links([])
     event = replace(
@@ -120,8 +129,19 @@ async def run(live: bool = False) -> list[list[dict[str, Any]]]:
         city="perm",
     )
     results = []
-    for task in TASKS:
-        world = World([event, other], now=NOW)
+    tasks = TASKS
+    if levels:
+        tasks = [
+            (f"Почему мне подходит лекция «{title}» (номер 1)? Мне будет сложно?",)
+            for title, *_ in CASES
+        ]
+    for index, task in enumerate(tasks):
+        events = [event, other]
+        if levels:
+            title, topic, level, description = CASES[index]
+            events = [replace(event, title=title, topics=[topic], level=level,
+                              description=description)]
+        world = World(events, now=NOW)
         user = world.user
         user.city = "moscow"
         user.profile.interests = ["data_science"]
@@ -158,4 +178,4 @@ async def run(live: bool = False) -> list[list[dict[str, Any]]]:
 
 
 if __name__ == "__main__":
-    print(json.dumps(asyncio.run(run("--live" in sys.argv)), ensure_ascii=False))
+    print(json.dumps(asyncio.run(run("--live" in sys.argv, levels="--levels" in sys.argv)), ensure_ascii=False))
