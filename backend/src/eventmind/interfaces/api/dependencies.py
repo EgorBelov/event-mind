@@ -76,6 +76,7 @@ from eventmind.application.recommender.use_cases import (
     RefreshUserEmbeddings,
     RemoveSavedEvent,
 )
+from eventmind.application.recommender.utility import QueryUtility
 from eventmind.application.recommender.week import PreviewWeek
 from eventmind.application.search.config import SearchConfig
 from eventmind.application.search.use_cases import GetEvent, NlSearch, SimilarEvents
@@ -213,6 +214,8 @@ def get_recommendations_uc(container: ContainerDep) -> GetRecommendations:
         container.recommender_config,
         container.scoring_weights,
         encoder=container.embedding,
+        utility=QueryUtility(container.llm, container.cache)
+        if container.settings.reco_task_utility else None,
     )
 
 
@@ -288,6 +291,7 @@ def get_nl_search(container: ContainerDep) -> NlSearch:
             min_similarity=settings.search_min_similarity,
         ),
         model_id=container.settings.llm_identity,
+        utility=QueryUtility(container.llm, container.cache) if settings.search_utility else None,
     )
 
 

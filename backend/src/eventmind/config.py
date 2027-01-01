@@ -105,6 +105,8 @@ class Settings(BaseSettings):
     dedup_llm_arbiter: bool = True
 
     # ── рекомендер (M4) ──────────────────────────────────────────────────
+    reco_task_utility: bool = False
+    search_utility: bool = False
     reco_semantic_profile: bool = False
     reco_strategy: RankingStrategy = "hybrid"
     reco_candidate_limit: int = 100

@@ -26,6 +26,7 @@ from eventmind.application.ports.embedding import EmbeddingProvider
 from eventmind.application.ports.llm import LLMGateway, LLMMessage
 from eventmind.application.ports.search import SearchQuery, SearchRepository
 from eventmind.application.ports.security import Clock
+from eventmind.application.recommender.utility import QueryUtility
 from eventmind.application.search.config import SearchConfig
 from eventmind.application.search.schemas import SearchFilters
 from eventmind.domain.events.entities import Event
@@ -141,9 +142,11 @@ class NlSearch:
         config: SearchConfig | None = None,
         *,
         model_id: str = "local",
+        utility: QueryUtility | None = None,
     ) -> None:
         self._llm = llm
         self._model_id = model_id
+        self._utility = utility
         self._repo = repository
         self._clock = clock
         self._cache = cache
@@ -152,7 +155,19 @@ class NlSearch:
 
     async def execute(self, query_text: str, *, limit: int = 5) -> SearchResult:
         filters = await self._extract(query_text)
-        return await self.search_filters(filters, limit=limit, query_text=query_text)
+        # Ranking is applied after retrieval so an empty verdict cannot trigger relaxation.
+        query = _canonicalize(filters)
+        hard = query.city or query.format or query.event_type or query.date_from or query.date_to
+        if self._utility is None or (hard and not _relevance_text(query)):
+            return await self.search_filters(filters, limit=limit, query_text=query_text)
+        result = await self.search_filters(filters, limit=20, query_text=query_text)
+        if result.results:
+            reviewed = await self._utility.evaluate("search", result.results, query_text)
+            if reviewed is not None:
+                by_id = {e.id: e for e in result.results}
+                result.results = [by_id[i] for i in reviewed]
+        result.results = result.results[:limit]
+        return result
 
     async def search_filters(
         self, filters: SearchFilters, *, limit: int = 5, query_text: str | None = None

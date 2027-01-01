@@ -1,12 +1,16 @@
 """Оценка только переданных карточек. Состав допустимого пула определяет приложение."""
 from __future__ import annotations
 
+import asyncio
+import hashlib
 import json
 from typing import Annotated, Literal
 
+import structlog
 from pydantic import BaseModel, ConfigDict, Field
 
-from eventmind.application.ports.llm import LLMMessage
+from eventmind.application.ports.cache import Cache
+from eventmind.application.ports.llm import LLMGateway, LLMMessage
 from eventmind.application.ports.recommender import BayesianStats
 from eventmind.domain.events.entities import Event
 from eventmind.domain.recommender.user_model import UserProfile
@@ -58,3 +62,44 @@ def select(events: list[Event], verdict: Verdict) -> list[Event]:
         raise ValueError("Incomplete assessment")
     pairs = [(e, verdict.grades[str(i + 1)]) for i, e in enumerate(events)]
     return [event for event, grade in sorted(pairs, key=lambda x: -x[1]) if grade >= 2]
+
+
+class QueryUtility:
+    """Optional one-call ranking. None means unavailable, {} means no useful events."""
+
+    def __init__(self, llm: LLMGateway, cache: Cache | None, *, timeout: float = 3.0):
+        self.llm = llm
+        self.cache = cache
+        self.timeout = timeout
+
+    async def evaluate(
+        self, mode: Literal["task", "search"], pool: list[Event], query: str,
+    ) -> dict[int, float] | None:
+        if not pool:
+            return {}
+        try:
+            async with asyncio.timeout(self.timeout):
+                msg = messages(mode, pool, None, {}, query)
+                digest = hashlib.sha256(json.dumps([m.content for m in msg]).encode()).hexdigest()
+                key = f"utility:flash:v1:{digest}"
+                cached = await self.cache.get(key) if self.cache else None
+                if cached:
+                    verdict = Verdict.model_validate_json(cached)
+                else:
+                    response = await self.llm.structured_output_result(
+                        msg, Verdict, temperature=0.0
+                    )
+                    if response.provider != "deepseek:deepseek-v4-flash":
+                        return None
+                    verdict = response.value
+                chosen = select(pool, verdict)
+                if self.cache and not cached:
+                    await self.cache.set(key, verdict.model_dump_json(), ttl_seconds=900)
+                # Reconstruct IDs from the current eligible pool, never from model output.
+                grades = {e.id: verdict.grades[str(i)] / 3 for i, e in enumerate(pool, 1)}
+                return {e.id: grades[e.id] for e in chosen if e.id is not None}
+        except Exception as exc:
+            structlog.get_logger("eventmind.utility").warning(
+                "utility_fallback", mode=mode, error=type(exc).__name__
+            )
+            return None

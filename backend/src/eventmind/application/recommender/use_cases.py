@@ -19,6 +19,7 @@ from eventmind.application.recommender.config import RecommenderConfig
 from eventmind.application.recommender.meaning import relevance
 from eventmind.application.recommender.ranker import HybridRanker, ScoredEvent
 from eventmind.application.recommender.snapshots import Decision, read_feed, save_decisions
+from eventmind.application.recommender.utility import QueryUtility
 from eventmind.domain.events.availability import Availability
 from eventmind.domain.events.entities import Event
 from eventmind.domain.events.schedule import visible_until
@@ -142,7 +143,9 @@ class GetRecommendations:
         weights: ScoringWeights,
         *,
         encoder: QueryEmbeddingProvider | None = None,
+        utility: QueryUtility | None = None,
     ) -> None:
+        self._utility = utility
         self._encoder = encoder
         self._uow_factory = uow_factory
         self._candidates = candidate_generator
@@ -217,6 +220,20 @@ class GetRecommendations:
         similarities = None
         if query:
             matches = rank_intent(context, list(features.values()), query)
+            if self._utility is not None and intent:
+                reviewed = await self._utility.evaluate("task", list(by_id.values())[:20], intent)
+                if reviewed is not None:
+                    # No old topic bonuses, including when a replacement is requested.
+                    new_topic = True
+                    seen: set[str] = set()
+                    matches = {}
+                    for eid, value in reviewed.items():
+                        series = by_id[eid].series_slug
+                        if series and series in seen:
+                            continue
+                        if series:
+                            seen.add(series)
+                        matches[eid] = {"intent": value}
             similarities = {eid: parts["intent"] for eid, parts in matches.items()}
             ranked = [
                 ScoredEvent(eid, sum(parts.values()), parts)
