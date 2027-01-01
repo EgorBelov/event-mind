@@ -160,3 +160,29 @@ async def test_interest_can_be_a_learning_goal() -> None:
     assert await planner.plan(profile, known_topics=["kubernetes"]) == ["kubernetes"]
     assert profile.interests == ["kubernetes"] and profile.stack == ["Python"]
     assert "Нежелательные темы: frontend" in llm.calls[0][0][1].content
+
+
+async def test_failed_plan_does_not_transfer_skills_from_removed_goal() -> None:
+    store = {"profile": _profile(goals=["первая", "вторая"], skill_gaps=["old"])}
+    result = await _apply(store, _LLM(None)).execute(
+        1, ProfileChanges(remove_goals=("первая",), add_goals=("третья",))
+    )
+    assert result.goals == ["вторая", "третья"]
+    assert store["profile"].skill_gaps == []
+
+
+async def test_failed_plan_filters_new_exclusions_from_kept_skills() -> None:
+    store = {"profile": _profile(skill_gaps=["backend", "other"])}
+    result = await _apply(store, _LLM(None)).execute(
+        1, ProfileChanges(add_anti_interests=("Серверная разработка",))
+    )
+    assert result.skill_gaps == ["other"]
+
+
+async def test_remove_goal_without_planner_clears_its_skills() -> None:
+    store = {"profile": _profile(goals=["первая"], skill_gaps=["old"])}
+    apply = ApplyProfileChanges(
+        lambda: _Uow(store), _Embedding(), _Cache(), _Clock()  # type: ignore[arg-type,return-value]
+    )
+    result = await apply.execute(1, ProfileChanges(remove_goals=("первая",)))
+    assert result.goals == result.skill_gaps == []

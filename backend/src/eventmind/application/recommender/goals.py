@@ -6,8 +6,8 @@
 события, которые эти пробелы закрывают (`domain/recommender/scoring.py`).
 
 Профиль — пользовательский ввод: внутри тега `<profile>`, как в извлечении
-профиля. Температура 0. Сбой LLM — пробелы не меняются (не стираем прошлый
-результат из-за временной недоступности).
+профиля. Температура 0. При сбое возвращаем None. Пригодность прежних
+подсказок проверяет сценарий сохранения профиля.
 """
 from __future__ import annotations
 
@@ -17,6 +17,7 @@ import structlog
 from pydantic import BaseModel, Field
 
 from eventmind.application.ports.llm import LLMGateway, LLMMessage
+from eventmind.domain.events.labels import skill_code
 from eventmind.domain.events.taxonomy import SEED_TOPICS, slugify_code
 from eventmind.domain.recommender.user_model import UserProfile
 
@@ -72,11 +73,12 @@ def _profile_block(profile: UserProfile) -> str:
 
 def postprocess_gaps(raw: Sequence[object], profile: UserProfile) -> list[str]:
     """Канонизация: slug'и, без дублей, без уже известного и без анти-интересов."""
-    blocked = {slugify_code(v) for v in [*profile.stack, *profile.anti_interests]}
+    blocked = {skill_code(v) for v in [*profile.stack, *profile.anti_interests]}
     out: list[str] = []
     for value in raw:
         slug = slugify_code(value) if isinstance(value, str) else ""
-        if slug and len(slug) <= _SLUG_MAX_LEN and slug not in blocked and slug not in out:
+        if (slug and len(slug) <= _SLUG_MAX_LEN
+                and skill_code(slug) not in blocked and slug not in out):
             out.append(slug)
     return out[:MAX_GAPS]
 

@@ -21,7 +21,7 @@ from eventmind.application.ports.decisions import PendingAction
 from eventmind.application.ports.embedding import EmbeddingProvider
 from eventmind.application.ports.recommender import RecommendationUnitOfWorkFactory
 from eventmind.application.ports.security import Clock
-from eventmind.application.recommender.goals import GoalPlanner
+from eventmind.application.recommender.goals import GoalPlanner, postprocess_gaps
 from eventmind.application.recommender.profile_extractor import (
     ExtractedProfile,
     ProfileExtractor,
@@ -131,18 +131,24 @@ async def _refresh_gaps(
     previous: UserProfile | None,
     known_topics: Sequence[str],
 ) -> None:
-    """Пересчитать недостающие навыки, если поменялись цели или то, что
-    пользователь уже знает. LLM недоступна — оставить прежние."""
-    if planner is None:
+    """При сбое оставляем только подсказки для сохранившихся целей."""
+    if not profile.goals:
+        profile.skill_gaps = []
         return
     before = previous or UserProfile(user_id=profile.user_id)
-    changed = (profile.goals, profile.stack, profile.interests, profile.anti_interests) != (
-        before.goals,
-        before.stack,
-        before.interests,
-        before.anti_interests,
+    old = {g.strip().casefold() for g in before.goals}
+    current = {g.strip().casefold() for g in profile.goals}
+    # У прежнего списка нет привязки отдельных навыков к конкретным целям.
+    if not old or old - current:
+        profile.skill_gaps = []
+    else:
+        profile.skill_gaps = postprocess_gaps(profile.skill_gaps, profile)
+    changed = (
+        old != current or profile.stack != before.stack or profile.role != before.role
+        or profile.level != before.level or profile.interests != before.interests
+        or profile.anti_interests != before.anti_interests
     )
-    if not changed and profile.skill_gaps:
+    if planner is None or (not changed and profile.skill_gaps):
         return
     gaps = await planner.plan(profile, known_topics=known_topics)
     if gaps is not None:
