@@ -27,7 +27,6 @@ from eventmind.domain.recommender.scoring import (
 # на релевантных парах) — эвристика для формулировки, не для ранжирования.
 VERY_CLOSE = 0.6
 CLOSE = 0.4
-HIGH_QUALITY = 8
 SOON_DAYS = 14
 
 
@@ -58,7 +57,7 @@ def explain_match(
     if _titles(common) and positive(interest):
         reasons.append(f"Темы из ваших интересов: {_titles(common)}")
     disliked = {t for t in event_topics if user.topic_weights.get(t, 0) < 0}
-    if _titles(disliked) and (breakdown is None or breakdown.get(interest, 0) != 0):
+    if _titles(disliked):
         reasons.append(f"Есть тема из «не интересно»: {_titles(disliked)}")
 
     if strategy != "rules" and positive("cosine") and user.embedding and event.embedding:
@@ -70,7 +69,7 @@ def explain_match(
 
     gaps = skill_gap_matches(user, event)
     if (by_task or strategy != "rules") and positive("skill_gap") and _titles(gaps):
-        reasons.append(f"Нужно для ваших целей: {_titles(gaps)}")
+        reasons.append(f"Связано с вашими целями: {_titles(gaps)}")
 
     if positive(preference):
         if user.preferred_format in FORMATS and (
@@ -78,19 +77,16 @@ def explain_match(
         ):
             reasons.append(f"Подходит по формату — {FORMATS[event.format].lower()}")
         if user.city and user.city not in ("any", "unknown"):
-            if user.city == event.city:
+            if user.city == event.city and event.format in {"offline", "hybrid"}:
                 reasons.append(f"В вашем городе — {place(event.city)}")
             elif separate and event.format == "online":
                 reasons.append("Можно участвовать онлайн из вашего города")
-    if strategy == "hybrid":
-        if positive("quality") and (event.quality_score or 0) >= HIGH_QUALITY:
-            reasons.append("Организатор подробно описал встречу")
-        if positive("freshness") and event.start_at is not None:
-            days = (event.start_at - now).days
-            if 0 <= days <= SOON_DAYS:
-                reasons.append("Близкая дата встречи")
+    if strategy == "hybrid" and positive("freshness") and event.start_at is not None:
+        days = (event.start_at - now).days
+        if 0 <= days <= SOON_DAYS:
+            reasons.append("Близкая дата встречи")
     if not reasons:
-        reasons.append("Эта встреча вошла в общую подборку")
+        reasons.append("Явных совпадений с вашим профилем не нашли")
     return reasons
 
 

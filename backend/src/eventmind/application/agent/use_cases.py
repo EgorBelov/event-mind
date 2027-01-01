@@ -49,7 +49,7 @@ from eventmind.application.ports.recommender import RecommendationUnitOfWorkFact
 from eventmind.application.ports.security import Clock
 from eventmind.application.recommender.use_cases import recommendation_cache_key
 from eventmind.domain.events.entities import Event
-from eventmind.domain.events.labels import public_text
+from eventmind.domain.events.labels import LEVELS, public_text
 from eventmind.domain.recommender.user_model import UserProfile
 
 _logger = structlog.get_logger("eventmind.agent")
@@ -73,6 +73,36 @@ _STEP_LIMIT_REPLY = "Не успел довести поиск до конца �
 _TOKEN_LIMIT_REPLY = "Запрос получился слишком длинным — вот что удалось найти."
 _FALLBACK_ANSWER = "Готово."
 _DROPPED_PENDING = "Предложенное изменение не применено: пользователь его не подтвердил."
+
+
+def _card_answer(outputs: list[tuple[str, ToolOutput]]) -> str | None:
+    """Только однозначное чтение одной карточки. Составные действия не заменяем."""
+    if not outputs or any(len(out.events) != 1 for _, out in outputs):
+        return None
+    name, first = outputs[0]
+    event = first.events[0]
+    if any(out.events[0].id != event.id for _, out in outputs):
+        return None
+    level = LEVELS.get(event.seniority or event.level)
+    audience = f"Уровень — {level.lower()}." if level else "Уровень не указан."
+    if len(outputs) == 1 and name == "search_events":
+        if first.data.get("relaxed") or first.data.get("note"):
+            return None
+        if not any((text or "").strip() for text in (
+            event.description, event.summary, event.target_audience,
+        )):
+            return f"Нашлось одно событие. {audience} Подробной программы в карточке нет."
+        return None
+    if any(tool not in {"explain_event", "get_event"} for tool, _ in outputs):
+        return None
+    for tool, result in outputs:
+        if tool == "explain_event":
+            reasons = ". ".join(result.data["reasons"])
+            return (
+                f"По текущему профилю. {reasons}. {audience} "
+                "По этим данным нельзя точно сказать, насколько сложно вам будет."
+            )
+    return None
 
 
 @dataclass(slots=True)
@@ -294,6 +324,7 @@ class AgentTurn(_AgentBase):
         reply = AgentReply(text="")
         cards: list[Event] = []
 
+        outputs: list[tuple[str, ToolOutput]] = []
         receipts: list[str] = []
         for step in range(1, cfg.max_steps + 1):
             try:
@@ -314,12 +345,18 @@ class AgentTurn(_AgentBase):
             reply.steps = step
             reply.tokens += out.usage.total_tokens
             calls = out.tool_calls[: cfg.max_tool_calls_per_step]
-            session.messages.append(
-                LLMMessage(role="assistant", content="" if calls else out.text, tool_calls=calls)
-            )
             if not calls:
-                reply.text = out.text.strip() or _FALLBACK_ANSWER
+                grounded = _card_answer(outputs) if len(outputs) == len(reply.tool_calls) else None
+                reply.text = grounded or out.text.strip() or _FALLBACK_ANSWER
+                session.messages.append(LLMMessage(role="assistant", content=reply.text))
+                # Чужой текст не переносим в историю от лица помощника. Для модели
+                # описание уже есть в сообщении инструмента.
+                if grounded and any(name == "explain_event" for name, _ in outputs):
+                    excerpt = public_text(cards[0].description.strip())
+                    if len(excerpt) <= 300 and any("а" <= c <= "я" for c in excerpt.lower()):
+                        reply.text += f"\nИз описания события: «{excerpt}»"
                 break
+            session.messages.append(LLMMessage(role="assistant", content="", tool_calls=calls))
 
             for call in calls:
                 payload, output, record = await self._invoke(ctx, call, step)
@@ -327,6 +364,8 @@ class AgentTurn(_AgentBase):
                 if record.tool == "record_feedback" and record.status == "ok":
                     receipts.append(_RECEIPTS[payload["action"]])
                 session.messages.append(_tool_message(call, payload, cfg.tool_result_max_chars))
+                if output is not None:
+                    outputs.append((record.tool, output))
                 if output is not None and output.events:
                     cards = output.events
                 if record.status == "pending" and reply.pending is None:

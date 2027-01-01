@@ -39,8 +39,9 @@ def test_explain_match_lists_concrete_reasons() -> None:
     assert reasons[0].startswith("Темы из ваших интересов")
     assert "Тема очень похожа на то, что вам интересно" in reasons
     assert "Подходит по формату — онлайн" in reasons
-    assert any(r.startswith("В вашем городе") for r in reasons)
-    assert "Организатор подробно описал встречу" in reasons
+    assert not any(r.startswith("В вашем городе") for r in reasons)
+    assert "В вашем городе — Пермь" in explain_match(user, _features(format="offline"), now=NOW)
+    assert "Организатор подробно описал встречу" not in reasons
     assert "Близкая дата встречи" in reasons
 
 
@@ -240,3 +241,15 @@ async def test_feed_replays_thompson_after_profile_change_and_rejects_foreign_id
     world.cache.data.clear()
     expired = await explain.execute(1, user_id=USER_ID, feed_id=item.feed_id, with_summary=False)
     assert expired and expired.reason_source == "unavailable" and not expired.reasons
+
+def test_no_claim_of_membership_or_program_detail_from_score_alone() -> None:
+    for score in (None, 10):
+        event = EventFeatures(id=1, quality_score=score)
+        reasons = explain_match(UserContext(), event, now=NOW, breakdown={"quality": 2})
+        assert reasons == ["Явных совпадений с вашим профилем не нашли"]
+
+
+def test_disliked_topic_survives_zero_net_contribution() -> None:
+    user = UserContext(topic_weights={"frontend": -6})
+    reasons = explain_match(user, _features(topics=["frontend"]), now=NOW, breakdown={"rule": 0})
+    assert reasons == ["Есть тема из «не интересно»: Разработка интерфейсов"]

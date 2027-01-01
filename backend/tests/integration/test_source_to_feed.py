@@ -19,6 +19,7 @@ from eventmind.application.ports.sources import RawEventDraft
 from eventmind.config import Settings
 from eventmind.infrastructure.db.models import EventModel, RawEventModel
 from eventmind.interfaces.api.app import create_app
+from eventmind.interfaces.bot.formatting import render_explain
 from tests.integration.test_agent_api import _call, _use_llm
 from tests.integration.test_bot_api import CHAT_ID, _key, _link_account
 from tests.integration.test_ingestion_pipeline import (
@@ -152,3 +153,16 @@ async def test_import_to_saved(settings: Settings, session_factory: async_sessio
             "interests": ["frontend"], "anti_interests": ["backend"], "about": "",
         }).is_success
         assert client.get(ROOT + "/bot/recommendations", params=chat, headers=key).json() == []
+
+        bot_url = ROOT + f"/bot/events/{eid}/explain"
+        old = client.get(bot_url, params={**chat, "feed_id": version}, headers=key).json()
+        assert old == explanation
+        assert old["reasons"] and all(r in render_explain(old) for r in old["reasons"])
+        current = client.get(bot_url, params=chat, headers=key).json()
+        assert current == client.get(ROOT + f"/events/{eid}/explain").json()
+        assert current["reason_source"] == "current"
+        assert "не интересно" in render_explain(current)
+        assert "По текущему профилю" in render_explain(current)
+        missing = client.get(bot_url, params={**chat, "feed_id": "0" * 24}, headers=key).json()
+        assert missing["reason_source"] == "unavailable" and not missing["reasons"]
+        assert "больше не храним" in render_explain(missing)

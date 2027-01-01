@@ -27,7 +27,7 @@ from eventmind.application.ports.llm import (
 from eventmind.config import get_settings
 from eventmind.infrastructure.llm.providers import create_llm_chain
 
-PATH = Path(__file__).with_name("dialogs_v2.json")
+PATH = Path(__file__).with_name("dialogs_v3.json")
 CASES = [
     ("Анализ данных в продукте", "data_science", "middle", "Разберут отчёты о продажах."),
     ("Приложения для смартфонов", "mobile", "any", "Обсудят выпуск приложений."),
@@ -49,6 +49,10 @@ class Tape:
         self.path = path
         self.live = live
         self.data: dict[str, Any] = json.loads(path.read_text()) if path.exists() else {"calls": []}
+        self.reuse = {}
+        if path == PATH:
+            previous = json.loads(PATH.with_name("dialogs_v2.json").read_text())
+            self.reuse = {row["key"]: row for row in previous["calls"]}
         self.index = 0
         self.chain = create_llm_chain(get_settings())
         self.started = False
@@ -66,7 +70,12 @@ class Tape:
     ) -> ToolStep:
         calls = self.data["calls"]
         key = hashlib.sha256(repr((messages, tools, temperature)).encode()).hexdigest()
+        if self.index == len(calls) and self.live and key in self.reuse:
+            calls.append(dict(self.reuse[key], reused=True))
+            self.save()
         if self.index == len(calls):
+            if self.path == PATH and sum(not row.get("reused") for row in calls) >= 3:
+                raise LLMUnavailable("Лимит дополнительных вызовов")
             if not self.live or self.index >= 18 or "after" in self.data:
                 raise LLMUnavailable("Нет записи")
             if not self.started:
@@ -178,4 +187,5 @@ async def run(
 
 
 if __name__ == "__main__":
-    print(json.dumps(asyncio.run(run("--live" in sys.argv, levels="--levels" in sys.argv)), ensure_ascii=False))
+    result = asyncio.run(run("--live" in sys.argv, levels="--levels" in sys.argv))
+    print(json.dumps(result, ensure_ascii=False))

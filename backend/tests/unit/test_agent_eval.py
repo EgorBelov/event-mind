@@ -276,6 +276,7 @@ async def test_flash_dialog_actions_replay_without_network() -> None:
     from eval.agent.dialog_check import run
 
     saved, empty, declined, approved, interest, profile = await run()
+    assert "Подробной программы в карточке нет" in saved[0]["text"]
     assert saved[0]["events"] == [1] and not saved[0]["actions"]
     assert saved[1]["actions"] == [(1, "save")]
     assert not empty[0]["events"] and empty[0]["stop"] == "answer"
@@ -294,3 +295,18 @@ async def test_flash_dialog_actions_replay_without_network() -> None:
                 assert turn["format"] is None
             if task is not interest:
                 assert turn["interests"] == ["data_science"]
+
+async def test_explanation_replay_is_about_current_profile() -> None:
+    from eval.agent.dialog_check import run
+
+    matched, unknown, intro = await run(levels=True)
+    for (turn,) in (matched, unknown, intro):
+        assert turn["events"] == [1] and turn["stop"] == "answer"
+        assert not turn["actions"] and turn["interests"] == ["data_science"]
+        assert "По текущему профилю" in turn["text"]
+        assert "нельзя точно сказать" in turn["text"]
+        assert "попала" not in turn["text"]
+    assert "Анализ данных" in matched[0]["text"]
+    assert "Уровень не указан" in unknown[0]["text"]
+    assert "для начинающих" in intro[0]["text"]
+    assert "отправлять запросы к серверу" in intro[0]["text"]
