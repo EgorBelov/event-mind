@@ -61,15 +61,19 @@ def summary(rows: list[Row]) -> Row:
     }
 
 
-async def search(events: list[Event], encoder: Encoder, refs: list[Row]) -> list[Row]:
+async def search(
+    events: list[Event], encoder: Encoder, refs: list[Row], *,
+    filters: list[Row] | None = None,
+) -> list[Row]:
     world = World(events, now=NOW)
     rows = []
-    answers = json.loads(ANSWERS.read_text())
-    for i, (q, answer) in enumerate(zip(QUERIES, answers, strict=True)):
+    answers = filters if filters is not None else json.loads(ANSWERS.read_text())
+    phrases = [a["phrase"] for a in answers] if filters is not None else QUERIES
+    for i, (q, answer) in enumerate(zip(phrases, answers, strict=True)):
         assert answer["phrase"] == q
         limits: dict[str, str] = {}
-        task = i % len(profiles)
-        if i >= len(PHRASES):
+        task = i if filters is not None else i % len(profiles)
+        if filters is None and i >= len(PHRASES):
             _, limits, task = DATA["constraints"][i - len(PHRASES)]
         forbidden = {j for j, e in enumerate(events)
                      if any(getattr(e, key) != value for key, value in limits.items())}
@@ -90,7 +94,10 @@ async def search(events: list[Event], encoder: Encoder, refs: list[Row]) -> list
     return rows
 
 
-async def intent(events: list[Event], encoder: Encoder, refs: list[Row], mode: str) -> list[Row]:
+async def intent(
+    events: list[Event], encoder: Encoder, refs: list[Row], mode: str, *,
+    phrases: list[str] | None = None,
+) -> list[Row]:
     world = World(events, now=NOW)
     if mode != "cold":
         world.user.profile.interests = ["backend"]
@@ -110,22 +117,21 @@ async def intent(events: list[Event], encoder: Encoder, refs: list[Row], mode: s
     state, cached = deepcopy(world.user), await world.cache.get(key)
     assert cached
     rows = []
-    for i, phrase in enumerate(PHRASES):
+    for i, phrase in enumerate(PHRASES if phrases is None else phrases):
         start = perf_counter()
         items = await feed.execute(USER_ID, intent=phrase, new_topic=mode in ("new", "blocked"))
         elapsed = (perf_counter() - start) * 1000
         assert world.user == state and await world.cache.get(key) == cached
-        labels = [r["labels"][i % len(profiles)] for r in refs]
-        row = grade([x.event_id - 1 for x in items], labels, forbidden)
+        labels = [r["labels"][i if phrases is not None else i % len(profiles)] for r in refs]
+        ids = [x.event_id - 1 for x in items]
+        row = grade(ids, labels, forbidden)
+        if phrases is not None:
+            row["ids"] = ids
         rows.append(dict(row, ms=round(elapsed, 2)))
     return rows
 
 
-async def main(baseline: bool) -> None:
-    data = inputs()
-    refs = json.loads((ROOT / "machine.json").read_text())
-    assert [r["hash"] for r in refs] == [sha256(json.dumps(c).encode()).hexdigest() for c in data]
-    encoder = Encoder()
+async def scheduled(encoder: Encoder, data: list[dict[str, str]]) -> list[Event]:
     events, _ = await catalog(Meter(False), encoder, data)
     for i, e in enumerate(events):
         e.start_at = NOW + timedelta(days=1 + i // 25, minutes=45 * (i % 25))
@@ -133,6 +139,15 @@ async def main(baseline: bool) -> None:
         e.format, e.city, e.event_type = (
             ("offline", "moscow", "conference") if i % 2 else ("online", "any", "webinar")
         )
+    return events
+
+
+async def main(baseline: bool) -> None:
+    data = inputs()
+    refs = json.loads((ROOT / "machine.json").read_text())
+    assert [r["hash"] for r in refs] == [sha256(json.dumps(c).encode()).hexdigest() for c in data]
+    encoder = Encoder()
+    events = await scheduled(encoder, data)
     queries = await search(events, encoder, refs)
     output = {"search": queries[:len(PHRASES)], "constraints": queries[len(PHRASES):]}
     for mode in ("cold", "profile", "new", "blocked"):

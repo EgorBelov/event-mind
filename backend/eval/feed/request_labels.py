@@ -17,16 +17,16 @@ QUERIES = PHRASES + [r[0] for r in DATA["constraints"]]
 ANSWERS = ROOT / "request_answers.json"
 
 
-async def extract(meter: Meter, i: int) -> dict[str, Any]:
+async def extract(meter: Meter, i: int, queries: list[str] = QUERIES) -> dict[str, Any]:
     class Capture:
         async def structured_output(self, messages: Any, schema: Any, **kw: Any) -> Any:
             return await meter.call(str(i), messages, schema)
 
     search = NlSearch(cast(LLMGateway, Capture()), World([], now=NOW), FixedClock(NOW))
-    result = await search._extract(QUERIES[i])
+    result = await search._extract(queries[i])
     row = meter.history[str(i)]
     assert result.model_dump() == row["answer"]
-    return {"phrase": QUERIES[i], **row}
+    return {"phrase": queries[i], **row}
 
 
 async def main(live: bool) -> None:
