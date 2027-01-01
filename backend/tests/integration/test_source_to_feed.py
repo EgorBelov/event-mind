@@ -141,9 +141,18 @@ async def test_import_to_saved(settings: Settings, session_factory: async_sessio
         assert client.get(feed).json() == web
         client.app.state.container.llm.structured_output.assert_not_awaited()
         client.app.state.container.llm.complete.assert_not_awaited()
+        # Два экспериментальных режима также обязаны пережить сбой.
+        client.app.state.container.settings.reco_task_utility = True
+        client.app.state.container.settings.search_utility = True
+        batch = AsyncMock(side_effect=LLMUnavailable("down"))
+        client.app.state.container.llm.structured_output_result = batch
+        fallback_task = client.post(feed + "/task", json=task).json()
+        assert [x["event_id"] for x in fallback_task] == [eid]
         for term, expected in [("Практикум", [eid]), ("несуществующийтермин", [])]:
             found = client.get(ROOT + "/events/nl-search", params={"q": term}).json()
             assert [x["id"] for x in found["results"]] == expected
+        batch.assert_awaited_once()
+        assert client.post(feed + "/week", json=plan).json() == week
         assert client.post(ROOT + "/bot/interactions", headers=key, json={
             **chat, "event_id": eid, "action": "save",
         }).is_success

@@ -1,7 +1,7 @@
 """Общие русские подписи для людей. Коды каталога и поиска остаются прежними."""
 import re
 
-from eventmind.domain.events.taxonomy import city_label, slugify_code
+from eventmind.domain.events.taxonomy import canonicalize_city, city_label, slugify_code
 
 FORMATS = {"online": "Онлайн", "offline": "Очно", "hybrid": "Очно и онлайн"}
 LEVELS = {
@@ -54,11 +54,23 @@ def public_text(value: str, fallback: str = "") -> str:
     return fallback if _INTERNAL.search(value) else value
 
 
+_OTHER_CITIES = {"omsk": "Омск", "barnaul": "Барнаул", "irkutsk": "Иркутск", "minsk": "Минск"}
+
+
+def search_city(value: str | None) -> str:
+    code = canonicalize_city(value)
+    return next((k for k, v in _OTHER_CITIES.items() if slugify_code(v) == code), code)
+
+
+def city_variants(code: str) -> set[str]:
+    canonical = search_city(code)
+    return {canonical, slugify_code(place(canonical))} - {""}
+
+
 def place(code: str | None) -> str:
     if not code or code in {"any", "unknown"}:
         return ""
-    other = {"omsk": "Омск", "barnaul": "Барнаул", "irkutsk": "Иркутск", "minsk": "Минск"}
-    return other.get(code, city_label(code))
+    return _OTHER_CITIES.get(code, city_label(code))
 
 
 def topic(code: str) -> str:

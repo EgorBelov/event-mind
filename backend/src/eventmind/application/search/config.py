@@ -16,3 +16,5 @@ class SearchConfig:
     rrf_k: int = K_DEFAULT
     # нижняя граница cosine для kNN: без неё семантика всегда что-то «находит»
     min_similarity: float = 0.3
+    # Проверка смешанных запросов в eval. В контейнере приложения не включать.
+    review_filtered: bool = False

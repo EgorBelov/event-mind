@@ -20,6 +20,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from eventmind.application.ports.search import SearchQuery
 from eventmind.domain.events.entities import Event
+from eventmind.domain.events.labels import city_variants
 from eventmind.infrastructure.db.models import EventModel, EventTopicModel, TopicModel
 from eventmind.infrastructure.db.schedule import upcoming
 
@@ -82,7 +83,7 @@ def _hard_filters(
     else:
         stmt = stmt.where(upcoming(now))
     if query.city:
-        stmt = stmt.where(EventModel.city == query.city)
+        stmt = stmt.where(EventModel.city.in_(city_variants(query.city)))
     if query.event_type:
         stmt = stmt.where(EventModel.event_type == query.event_type)
     if query.format:

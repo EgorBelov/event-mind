@@ -8,8 +8,8 @@ from eval.agent.world import USER_ID, World
 from eval.feed import absence_labels
 from eval.feed.collect import ROOT, Meter, inputs
 from eval.feed.compare import NOW, catalog
-from eval.feed.request_check import DATA, Replay, scheduled
-from eval.feed.request_labels import ANSWERS, extract
+from eval.feed.request_check import Replay, scheduled
+from eval.feed.request_labels import ANSWERS, DATA, extract
 from eval.feed.utility_check import CLOCK, ENC, WEIGHTS, ids
 from eval.feed.utility_data import HOME, Series, check, source_cards
 from eventmind.application.ports.llm import LLMGateway, StructuredResult
@@ -17,6 +17,7 @@ from eventmind.application.recommender.config import RecommenderConfig
 from eventmind.application.recommender.ranker import HybridRanker
 from eventmind.application.recommender.use_cases import GetRecommendations
 from eventmind.application.recommender.utility import QueryUtility
+from eventmind.application.search.config import SearchConfig
 from eventmind.application.search.use_cases import NlSearch
 
 
@@ -34,8 +35,8 @@ class Recorded:
 
 async def run(live: bool) -> None:
     await check(live)
-    conditions = Series(HOME / "conditions_v2", live, 24)
-    conditions.used += 1080000
+    conditions = Series(HOME / "conditions_v3", live, 32)
+    conditions.used += 440000
     results = []
     for split in ("dev", "test"):
         data = json.loads((ROOT / f"utility_{split}.json").read_text())["output"]
@@ -44,13 +45,18 @@ async def run(live: bool) -> None:
             events = await scheduled(ENC, inputs())
             answers = json.loads(ANSWERS.read_text())
             new_cases = json.loads((ROOT / "utility_queries.json").read_text())
-            queries = [r[0] for r in new_cases]
-            more = [await extract(conditions, i, queries) for i in range(len(queries))]
+            prior = json.loads((ROOT / "utility_conditions_v2.json").read_text())["answers"]
+            more = [{"answer": prior[str(i)]} for i in range(len(new_cases))]
+            transfer = json.loads((ROOT / "utility_transfer.json").read_text())
+            queries = [r[0] for r in transfer]
+            more.extend([await extract(conditions, i, queries) for i in range(len(queries))])
+            new_cases.extend(transfer)
             for i, (q, limits, col) in enumerate(DATA["constraints"] + new_cases):
                 gateway = Recorded(conditions, f"conditions/{i}")
                 world = World(events, now=NOW)
                 model = cast(LLMGateway, Replay((answers + more)[16 + i]["answer"]))
                 search = NlSearch(model, world, CLOCK, world.cache, ENC,
+                                  config=SearchConfig(review_filtered=True),
                                   utility=QueryUtility(cast(LLMGateway, gateway), world.cache))
                 result = await search.execute(q)
                 found = result.results
@@ -91,7 +97,7 @@ async def run(live: bool) -> None:
                 assert gateway.ok or not row["pool"], (split, row["name"])
                 assert top == row["scores"]["flash"]["top"], (split, row["name"], top)
             print(split, key, len(group["rows"]), flush=True)
-    (ROOT / "utility_conditions_v2.json").write_text(json.dumps({
+    (ROOT / "utility_conditions_v3.json").write_text(json.dumps({
         "rows": results, "usage": conditions.usage(),
         "answers": {k: v["answer"] for k, v in conditions.history.items()},
     }, indent=2))

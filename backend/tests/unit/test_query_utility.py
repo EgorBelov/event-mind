@@ -14,6 +14,7 @@ from eventmind.application.recommender.config import RecommenderConfig
 from eventmind.application.recommender.ranker import HybridRanker
 from eventmind.application.recommender.use_cases import GetRecommendations
 from eventmind.application.recommender.utility import QueryUtility, Verdict, messages, select
+from eventmind.application.search.config import SearchConfig
 from eventmind.application.search.schemas import SearchFilters
 from eventmind.application.search.use_cases import NlSearch
 from eventmind.domain.events.availability import Availability
@@ -65,7 +66,8 @@ async def test_search_does_not_relax_a_negative_verdict_or_change_date_only_resu
     world = World([BASE, replace(BASE, id=2, format="offline")], now=NOW)
     llm = answers(**{"1": 0})
     llm.structured_output = AsyncMock(return_value=SearchFilters(format="online", topics=["first"]))
-    search = NlSearch(llm, world, FixedClock(NOW), utility=QueryUtility(llm, world.cache))
+    search = NlSearch(llm, world, FixedClock(NOW), config=SearchConfig(review_filtered=True),
+                      utility=QueryUtility(llm, world.cache))
     result = await search.execute("По теме онлайн")
     assert not result.results and not result.relaxed
     llm.structured_output.return_value = SearchFilters(format="online")
@@ -112,3 +114,25 @@ async def test_timeout_and_incomplete_batches_not_cached() -> None:
     llm.structured_output_result.side_effect = stalled
     assert await utility.evaluate("task", [BASE], "Запрос") is None
     assert not world.cache.data
+
+
+async def test_offline_search_does_not_repeat_the_failure() -> None:
+    world = World([BASE], now=NOW)
+    llm = AsyncMock()
+    llm.structured_output.side_effect = TimeoutError()
+    embedding = Mock(embed_text=AsyncMock(return_value=[1.0]))
+    search = NlSearch(llm, world, FixedClock(NOW), world.cache, embedding, SearchConfig(hyde=True),
+                      utility=QueryUtility(llm, world.cache))
+    assert (await search.execute(BASE.title)).results == [BASE]
+    llm.complete.assert_not_awaited()
+    llm.structured_output_result.assert_not_awaited()
+
+
+async def test_city_labels_work_for_both_persisted_forms() -> None:
+    world = World([replace(BASE, city=city, id=i+1, format="offline")
+                   for i, city in enumerate(("irkutsk", "иркутск", "other"))], now=NOW)
+    llm = AsyncMock()
+    llm.structured_output.return_value = SearchFilters(city="Иркутск")
+    search = NlSearch(llm, world, FixedClock(NOW))
+    found = await search.execute("В Иркутске")
+    assert [e.id for e in found.results] == [1, 2]

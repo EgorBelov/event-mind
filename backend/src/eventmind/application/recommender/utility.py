@@ -35,6 +35,10 @@ class Verdict(BaseModel):
     grades: dict[str, Annotated[int, Field(strict=True, ge=0, le=3)]]
 
 
+class FilteredVerdict(Verdict):
+    has_subject: bool = Field(strict=True)
+
+
 def messages(mode: Mode, events: list[Event], profile: UserProfile | None,
              stats: BayesianStats, query: str = "") -> list[LLMMessage]:
     if not events or len(events) > 20:
@@ -60,7 +64,8 @@ def messages(mode: Mode, events: list[Event], profile: UserProfile | None,
             "\nВсе переданные варианты уже прошли проверку даты, места, формата и типа. "
             "Оцени только предмет запроса. Если предмета нет и запрошены только эти "
             "условия, все варианты подходят одинаково. Если предмет есть, совпадение "
-            "по условиям не даёт пользы по теме."
+            "по условиям не даёт пользы по теме. В has_subject укажи, есть ли "
+            "содержательная тема помимо реквизитов."
         )
     return [LLMMessage("system", system), LLMMessage("user", data)]
 
@@ -82,6 +87,7 @@ class QueryUtility:
 
     async def evaluate(
         self, mode: Literal["task", "search", "filtered"], pool: list[Event], query: str,
+        *, topics_required: bool = False,
     ) -> dict[int, float] | None:
         if not pool:
             return {}
@@ -90,12 +96,13 @@ class QueryUtility:
                 msg = messages(mode, pool, None, {}, query)
                 digest = hashlib.sha256(json.dumps([m.content for m in msg]).encode()).hexdigest()
                 key = f"utility:flash:v1:{digest}"
+                schema = FilteredVerdict if mode == "filtered" else Verdict
                 cached = await self.cache.get(key) if self.cache else None
                 if cached:
-                    verdict = Verdict.model_validate_json(cached)
+                    verdict = schema.model_validate_json(cached)
                 else:
                     response = await self.llm.structured_output_result(
-                        msg, Verdict, temperature=0.0
+                        msg, schema, temperature=0.0
                     )
                     if response.provider != "deepseek:deepseek-v4-flash":
                         return None
@@ -103,6 +110,9 @@ class QueryUtility:
                 chosen = select(pool, verdict)
                 if self.cache and not cached:
                     await self.cache.set(key, verdict.model_dump_json(), ttl_seconds=900)
+                if (isinstance(verdict, FilteredVerdict) and not verdict.has_subject
+                        and not topics_required):
+                    return {e.id: 1.0 for e in pool if e.id is not None}
                 # Reconstruct IDs from the current eligible pool, never from model output.
                 grades = {e.id: verdict.grades[str(i)] / 3 for i, e in enumerate(pool, 1)}
                 return {e.id: grades[e.id] for e in chosen if e.id is not None}

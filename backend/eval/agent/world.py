@@ -56,7 +56,7 @@ from eventmind.application.recommender.use_cases import (
 from eventmind.application.search.use_cases import NlSearch
 from eventmind.domain.events.availability import Availability, WeekAvailability
 from eventmind.domain.events.entities import Event
-from eventmind.domain.events.labels import equivalent_codes
+from eventmind.domain.events.labels import city_variants, equivalent_codes
 from eventmind.domain.events.schedule import visible_until
 from eventmind.domain.events.taxonomy import canonicalize_city, slugify_code
 from eventmind.domain.recommender.bayesian import PRIOR_ALPHA, PRIOR_BETA, feedback_delta
@@ -135,7 +135,7 @@ class World:
                     continue
             elif not self._upcoming(ev, now):
                 continue
-            if query.city and ev.city != query.city:
+            if query.city and ev.city not in city_variants(query.city):
                 continue
             if query.event_type and ev.event_type != query.event_type:
                 continue

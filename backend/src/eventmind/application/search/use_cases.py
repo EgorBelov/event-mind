@@ -30,7 +30,8 @@ from eventmind.application.recommender.utility import QueryUtility
 from eventmind.application.search.config import SearchConfig
 from eventmind.application.search.schemas import SearchFilters
 from eventmind.domain.events.entities import Event
-from eventmind.domain.events.taxonomy import canonicalize_city, slugify_code, topic_title
+from eventmind.domain.events.labels import search_city
+from eventmind.domain.events.taxonomy import slugify_code, topic_title
 from eventmind.domain.events.value_objects import ALLOWED_EVENT_TYPE, ALLOWED_FORMAT
 from eventmind.domain.search.fusion import reciprocal_rank_fusion
 
@@ -92,7 +93,7 @@ def _valid_iso(raw: str | None) -> str | None:
 
 
 def _canonicalize(filters: SearchFilters) -> SearchQuery:
-    city = canonicalize_city(filters.city) or None if filters.city else None
+    city = search_city(filters.city) or None if filters.city else None
     etype = slugify_code(filters.event_type) if filters.event_type else None
     if etype not in ALLOWED_EVENT_TYPE or etype in (None, "unknown"):
         etype = None
@@ -109,6 +110,12 @@ def _canonicalize(filters: SearchFilters) -> SearchQuery:
         topics=topics,
         free_text=filters.free_text.strip(),
     )
+
+
+def _invalid_dates(filters: SearchFilters, query: SearchQuery) -> bool:
+    return bool((filters.date_from and not query.date_from)
+                or (filters.date_to and not query.date_to)
+                or (query.date_from and query.date_to and query.date_from > query.date_to))
 
 
 def _relevance_text(query: SearchQuery) -> str:
@@ -154,25 +161,44 @@ class NlSearch:
         self._config = config or SearchConfig()
 
     async def execute(self, query_text: str, *, limit: int = 5) -> SearchResult:
-        filters = await self._extract(query_text)
+        filters = await self._try_extract(query_text)
+        if filters is None:
+            # One failed extraction must not start another Flash request.
+            return await self.search_filters(
+                self._fallback(query_text), limit=limit, query_text=query_text,
+                allow_hyde=False,
+            )
         # Ranking is applied after retrieval so an empty verdict cannot trigger relaxation.
         query = _canonicalize(filters)
         hard = query.city or query.format or query.event_type or query.date_from or query.date_to
-        if self._utility is None or (hard and not _relevance_text(query)):
+        if self._utility is None or (
+            hard and (not self._config.review_filtered or not _relevance_text(query))
+        ):
             return await self.search_filters(filters, limit=limit, query_text=query_text)
         result = await self.search_filters(filters, limit=20, query_text=query_text)
-        if result.results:
+        pool = result.results
+        if hard and not _invalid_dates(filters, query):
+            # With a small bounded set, no useful event should be lost to a text threshold.
+            eligible = await self._repo.search(
+                dataclasses.replace(query, topics=[], free_text=""), limit=21, now=self._clock.now()
+            )
+            if len(eligible) <= 20:
+                pool = eligible
+        if pool:
             reviewed = await self._utility.evaluate(
-                "filtered" if hard else "search", result.results, query_text
+                "filtered" if hard else "search", pool, query_text,
+                topics_required=bool(query.topics),
             )
             if reviewed is not None:
-                by_id = {e.id: e for e in result.results}
+                result.relaxed = False
+                by_id = {e.id: e for e in pool}
                 result.results = [by_id[i] for i in reviewed]
         result.results = result.results[:limit]
         return result
 
     async def search_filters(
-        self, filters: SearchFilters, *, limit: int = 5, query_text: str | None = None
+        self, filters: SearchFilters, *, limit: int = 5, query_text: str | None = None,
+        allow_hyde: bool = True,
     ) -> SearchResult:
         """Поиск по уже извлечённым фильтрам (агент извлекает их сам — без
         второго вызова LLM). `query_text` — исходная фраза: по ней строится
@@ -184,12 +210,12 @@ class NlSearch:
         if not hard and not query.free_text and not query.topics and query_text:
             query = dataclasses.replace(query, free_text=query_text.strip()[:_QUERY_MAX_LEN])
         filters_dict = dataclasses.asdict(query)
-        if ((filters.date_from and not query.date_from)
-                or (filters.date_to and not query.date_to)
-                or (query.date_from and query.date_to and query.date_from > query.date_to)):
+        if _invalid_dates(filters, query):
             return SearchResult(filters=filters_dict)
 
-        found = await self._retrieve(query, limit=limit, now=now, query_text=query_text)
+        found = await self._retrieve(
+            query, limit=limit, now=now, query_text=query_text, allow_hyde=allow_hyde
+        )
         if found.results:
             found.filters = filters_dict
             return found
@@ -207,7 +233,8 @@ class NlSearch:
         return found
 
     async def _retrieve(
-        self, query: SearchQuery, *, limit: int, now: datetime, query_text: str | None
+        self, query: SearchQuery, *, limit: int, now: datetime, query_text: str | None,
+        allow_hyde: bool,
     ) -> SearchResult:
         cfg = self._config
         words = _relevance_text(query)
@@ -220,7 +247,7 @@ class NlSearch:
         rankings: list[list[Event]] = [await self._repo.search(query, limit=depth, now=now)]
         if words:
             rankings.append(await self._repo.text_search(hard, words, limit=depth, now=now))
-        vector = await self._query_vector(query_text or words)
+        vector = await self._query_vector(query_text or words, allow_hyde=allow_hyde)
         if vector is not None:
             rankings.append(
                 await self._repo.semantic_search(
@@ -233,11 +260,11 @@ class NlSearch:
         )
         return SearchResult(results=[by_id[i] for i, _ in fused[:limit]], mode="hybrid")
 
-    async def _query_vector(self, text: str) -> list[float] | None:
+    async def _query_vector(self, text: str, *, allow_hyde: bool) -> list[float] | None:
         if self._embedding is None or not text.strip():
             return None
         try:
-            source = await self._hyde(text) if self._config.hyde else text
+            source = await self._hyde(text) if allow_hyde and self._config.hyde else text
             return await self._embedding.embed_text(source)
         except Exception as exc:  # без вектора — гибрид из двух ретриверов
             _logger.warning("search_query_embedding_failed", error=str(exc))
@@ -269,7 +296,16 @@ class NlSearch:
             await self._cache.set(key, document, ttl_seconds=_HYDE_TTL_SECONDS)
         return f"{text}\n{document}"
 
+    @staticmethod
+    def _fallback(text: str) -> SearchFilters:
+        return SearchFilters(free_text=text.replace("</query>", "").replace("<query>", "")[
+            :_QUERY_MAX_LEN
+        ])
+
     async def _extract(self, query_text: str) -> SearchFilters:
+        return await self._try_extract(query_text) or self._fallback(query_text)
+
+    async def _try_extract(self, query_text: str) -> SearchFilters | None:
         now = self._clock.now()
         key = _filters_key(query_text, now.date(), self._model_id)
         if self._cache is not None:
@@ -288,7 +324,7 @@ class NlSearch:
             filters = await self._llm.structured_output(messages, SearchFilters, temperature=0.0)
         except Exception as exc:
             _logger.warning("nl_search_extract_failed", error=str(exc))
-            return SearchFilters(free_text=query)
+            return None
         if self._cache is not None:
             await self._cache.set(key, filters.model_dump_json(), ttl_seconds=_FILTERS_TTL_SECONDS)
         return filters
