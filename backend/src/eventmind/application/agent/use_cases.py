@@ -13,7 +13,6 @@
 from __future__ import annotations
 
 import json
-import re
 import time
 from dataclasses import dataclass, field
 from typing import Any
@@ -61,7 +60,12 @@ _TOPICS_LIMIT = 60
 
 _YES = {"да", "ага", "ок", "окей", "давай", "подтверждаю", "yes", "y", "+", "конечно"}
 _NO = {"нет", "не", "не надо", "отмена", "отменить", "no", "n", "-"}
-_PUNCT_RE = re.compile(r"[^\w\s+-]")
+_RECEIPTS = {
+    "save": "Событие сохранено.",
+    "hide": "Событие скрыто.",
+    "like": "Отметка «Нравится» сохранена.",
+    "dislike": "Отметка «Не интересно» сохранена.",
+}
 
 _EMPTY_REPLY = "Напишите, что ищете: тему, город, даты — или расскажите о своих интересах."
 _UNAVAILABLE_REPLY = "Помощник сейчас недоступен. Лента и поиск работают как обычно."
@@ -88,7 +92,8 @@ class AgentReply:
 
 def confirmation_intent(text: str) -> bool | None:
     """«да» / «нет» текстом вместо кнопки; None — это новый запрос."""
-    normalized = _PUNCT_RE.sub("", text.casefold()).strip()
+    # Вопросы, цитаты и оговорки не дают согласия. Не склеиваем части сообщения.
+    normalized = text.casefold().strip().removesuffix(".").rstrip("!")
     if normalized in _YES:
         return True
     if normalized in _NO:
@@ -289,6 +294,7 @@ class AgentTurn(_AgentBase):
         reply = AgentReply(text="")
         cards: list[Event] = []
 
+        receipts: list[str] = []
         for step in range(1, cfg.max_steps + 1):
             try:
                 out = await self._llm.complete_with_tools(
@@ -296,6 +302,12 @@ class AgentTurn(_AgentBase):
                 )
             except Exception as exc:
                 _logger.warning("agent_llm_failed", step=step, error=str(exc))
+                if receipts:
+                    # Запись уже выполнена. Клиенту нельзя повторять запрос как поиск.
+                    reply.stop_reason = "resolved"
+                    reply.text = " ".join([*receipts, "Помощник временно недоступен."])
+                    session.messages.append(LLMMessage(role="assistant", content=reply.text))
+                    break
                 reply.stop_reason = "llm_unavailable"
                 reply.text = _UNAVAILABLE_REPLY
                 break
@@ -303,7 +315,7 @@ class AgentTurn(_AgentBase):
             reply.tokens += out.usage.total_tokens
             calls = out.tool_calls[: cfg.max_tool_calls_per_step]
             session.messages.append(
-                LLMMessage(role="assistant", content=out.text, tool_calls=calls)
+                LLMMessage(role="assistant", content="" if calls else out.text, tool_calls=calls)
             )
             if not calls:
                 reply.text = out.text.strip() or _FALLBACK_ANSWER
@@ -312,6 +324,8 @@ class AgentTurn(_AgentBase):
             for call in calls:
                 payload, output, record = await self._invoke(ctx, call, step)
                 reply.tool_calls.append(record)
+                if record.tool == "record_feedback" and record.status == "ok":
+                    receipts.append(_RECEIPTS[payload["action"]])
                 session.messages.append(_tool_message(call, payload, cfg.tool_result_max_chars))
                 if output is not None and output.events:
                     cards = output.events
@@ -320,10 +334,7 @@ class AgentTurn(_AgentBase):
 
             if reply.pending is not None:
                 reply.stop_reason = "confirmation"
-                lead = out.text.strip()
-                reply.text = f"{lead}\n\n{reply.pending.description}" if lead else (
-                    reply.pending.description
-                )
+                reply.text = "\n".join([*receipts, reply.pending.description])
                 break
             if 0 < cfg.max_tokens_per_turn <= reply.tokens:
                 reply.stop_reason = "token_limit"

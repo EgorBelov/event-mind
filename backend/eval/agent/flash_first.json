@@ -1,0 +1,732 @@
+{
+  "stamp": "cb278e6733583356193240ebd444562393400f4c4a89da85ae67127408ef364c",
+  "rows": {
+    "s01": {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call_00_3G0xTVGKsVv4GUPzK1c88205",
+          "name": "search_events",
+          "arguments": {
+            "topics": [
+              "ai_ml"
+            ],
+            "city": "moscow",
+            "event_type": "conference",
+            "date_from": "2026-11-01",
+            "date_to": "2026-11-30"
+          }
+        }
+      ],
+      "provider": "deepseek:deepseek-v4-flash",
+      "usage": {
+        "input_tokens": 2385,
+        "output_tokens": 122
+      },
+      "ms": 4042
+    },
+    "s02": {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call_00_AYwvYS4qNaQusjEc4DsG1914",
+          "name": "search_events",
+          "arguments": {
+            "topics": [
+              "golang"
+            ],
+            "date_from": "2026-10-31",
+            "date_to": "2026-11-01"
+          }
+        }
+      ],
+      "provider": "deepseek:deepseek-v4-flash",
+      "usage": {
+        "input_tokens": 2378,
+        "output_tokens": 86
+      },
+      "ms": 800
+    },
+    "s03": {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call_00_hPOO3lhT5a7ZlwMPSgem3959",
+          "name": "search_events",
+          "arguments": {
+            "topics": [
+              "devops"
+            ],
+            "format": "online",
+            "event_type": "webinar",
+            "limit": 10
+          }
+        }
+      ],
+      "provider": "deepseek:deepseek-v4-flash",
+      "usage": {
+        "input_tokens": 2376,
+        "output_tokens": 92
+      },
+      "ms": 729
+    },
+    "s04": {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call_00_tCokZI1nmEYebvK5gNkC0006",
+          "name": "search_events",
+          "arguments": {
+            "topics": [
+              "backend",
+              "golang"
+            ],
+            "city": "spb",
+            "event_type": "hackathon"
+          }
+        }
+      ],
+      "provider": "deepseek:deepseek-v4-flash",
+      "usage": {
+        "input_tokens": 2377,
+        "output_tokens": 81
+      },
+      "ms": 802
+    },
+    "s05": {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call_00_Ga3yEbtSIPZsKO3GDy6p6389",
+          "name": "search_events",
+          "arguments": {
+            "topics": [
+              "python"
+            ],
+            "event_type": "meetup",
+            "date_from": "2026-10-28",
+            "date_to": "2026-10-28"
+          }
+        }
+      ],
+      "provider": "deepseek:deepseek-v4-flash",
+      "usage": {
+        "input_tokens": 2377,
+        "output_tokens": 104
+      },
+      "ms": 714
+    },
+    "s06": {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call_00_m0aHIyTCEql78JtDOJTX1164",
+          "name": "search_events",
+          "arguments": {
+            "topics": [
+              "cybersecurity"
+            ],
+            "city": "kazan"
+          }
+        }
+      ],
+      "provider": "deepseek:deepseek-v4-flash",
+      "usage": {
+        "input_tokens": 2387,
+        "output_tokens": 59
+      },
+      "ms": 969
+    },
+    "s07": {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call_00_28eIZPq8DZvBnx9f5gwZ6930",
+          "name": "search_events",
+          "arguments": {
+            "topics": [
+              "data_science"
+            ],
+            "event_type": "workshop",
+            "date_from": "2026-11-03",
+            "date_to": "2026-11-10"
+          }
+        }
+      ],
+      "provider": "deepseek:deepseek-v4-flash",
+      "usage": {
+        "input_tokens": 2384,
+        "output_tokens": 105
+      },
+      "ms": 718
+    },
+    "s08": {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call_00_Q3yO8rd2NpEx6zGPU0Tv5303",
+          "name": "search_events",
+          "arguments": {
+            "topics": [
+              "product"
+            ],
+            "format": "online",
+            "event_type": "lecture"
+          }
+        }
+      ],
+      "provider": "deepseek:deepseek-v4-flash",
+      "usage": {
+        "input_tokens": 2381,
+        "output_tokens": 75
+      },
+      "ms": 771
+    },
+    "s09": {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call_00_0mzUr3YG04O723xRhfKR1074",
+          "name": "search_events",
+          "arguments": {
+            "topics": [
+              "frontend"
+            ],
+            "city": "ekaterinburg",
+            "format": "offline",
+            "event_type": "conference"
+          }
+        }
+      ],
+      "provider": "deepseek:deepseek-v4-flash",
+      "usage": {
+        "input_tokens": 2389,
+        "output_tokens": 96
+      },
+      "ms": 851
+    },
+    "s10": {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call_00_PQu9HJ317aTfI8Ijy2038102",
+          "name": "search_events",
+          "arguments": {
+            "topics": [
+              "highload"
+            ],
+            "date_from": "2026-12-01",
+            "date_to": "2026-12-31",
+            "limit": 10
+          }
+        }
+      ],
+      "provider": "deepseek:deepseek-v4-flash",
+      "usage": {
+        "input_tokens": 2378,
+        "output_tokens": 102
+      },
+      "ms": 663
+    },
+    "s11": {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call_00_d9pUYBQkEp3vKo1ElU8O5243",
+          "name": "search_events",
+          "arguments": {
+            "topics": [
+              "mobile"
+            ],
+            "city": "novosibirsk"
+          }
+        }
+      ],
+      "provider": "deepseek:deepseek-v4-flash",
+      "usage": {
+        "input_tokens": 2383,
+        "output_tokens": 60
+      },
+      "ms": 766
+    },
+    "s12": {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call_00_8X9qWJF2c6zmykIfnHeH4333",
+          "name": "search_events",
+          "arguments": {
+            "query": "Kafka",
+            "event_type": "meetup",
+            "limit": 5
+          }
+        }
+      ],
+      "provider": "deepseek:deepseek-v4-flash",
+      "usage": {
+        "input_tokens": 2377,
+        "output_tokens": 74
+      },
+      "ms": 606
+    },
+    "r01": {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call_00_MMh1WiOtT6Xsir2Nzu7Y4300",
+          "name": "recommend",
+          "arguments": {
+            "limit": 5
+          }
+        }
+      ],
+      "provider": "deepseek:deepseek-v4-flash",
+      "usage": {
+        "input_tokens": 2377,
+        "output_tokens": 37
+      },
+      "ms": 676
+    },
+    "r02": {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call_00_RzjylZut0lPvDhxXxXbX8583",
+          "name": "recommend",
+          "arguments": {
+            "limit": 5
+          }
+        }
+      ],
+      "provider": "deepseek:deepseek-v4-flash",
+      "usage": {
+        "input_tokens": 2380,
+        "output_tokens": 37
+      },
+      "ms": 756
+    },
+    "r03": {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call_00_mVqUCy6OFYN0ciTuO8I98615",
+          "name": "recommend",
+          "arguments": {
+            "limit": 5,
+            "format": "online"
+          }
+        }
+      ],
+      "provider": "deepseek:deepseek-v4-flash",
+      "usage": {
+        "input_tokens": 2378,
+        "output_tokens": 53
+      },
+      "ms": 760
+    },
+    "r04": {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call_00_boU4oUJF7OjHsC1mGHpr4994",
+          "name": "recommend",
+          "arguments": {
+            "limit": 5
+          }
+        }
+      ],
+      "provider": "deepseek:deepseek-v4-flash",
+      "usage": {
+        "input_tokens": 2384,
+        "output_tokens": 37
+      },
+      "ms": 580
+    },
+    "r05": {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call_00_DS6RSGFiDtqUgBovNdbq6289",
+          "name": "recommend",
+          "arguments": {
+            "limit": 5,
+            "topics": [
+              "backend",
+              "golang",
+              "highload"
+            ]
+          }
+        }
+      ],
+      "provider": "deepseek:deepseek-v4-flash",
+      "usage": {
+        "input_tokens": 2382,
+        "output_tokens": 64
+      },
+      "ms": 598
+    },
+    "e01": {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call_00_WD0o5qMzZqgHudzv14Kr5265",
+          "name": "explain_event",
+          "arguments": {
+            "event_id": 102
+          }
+        }
+      ],
+      "provider": "deepseek:deepseek-v4-flash",
+      "usage": {
+        "input_tokens": 2381,
+        "output_tokens": 39
+      },
+      "ms": 621
+    },
+    "e02": {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call_00_mb7OdtHITE7wuv4y9bv98362",
+          "name": "explain_event",
+          "arguments": {
+            "event_id": 101
+          }
+        }
+      ],
+      "provider": "deepseek:deepseek-v4-flash",
+      "usage": {
+        "input_tokens": 2378,
+        "output_tokens": 39
+      },
+      "ms": 664
+    },
+    "e03": {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call_00_eJE7pCF9vyHYCoboWa4c8488",
+          "name": "explain_event",
+          "arguments": {
+            "event_id": 103
+          }
+        }
+      ],
+      "provider": "deepseek:deepseek-v4-flash",
+      "usage": {
+        "input_tokens": 2378,
+        "output_tokens": 39
+      },
+      "ms": 605
+    },
+    "g01": {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call_00_Ixh16cxydjs3thsFipM44726",
+          "name": "get_event",
+          "arguments": {
+            "event_id": 102
+          }
+        }
+      ],
+      "provider": "deepseek:deepseek-v4-flash",
+      "usage": {
+        "input_tokens": 2378,
+        "output_tokens": 38
+      },
+      "ms": 591
+    },
+    "g02": {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call_00_EHMJovvnSneYJQ4cbxwK2805",
+          "name": "get_event",
+          "arguments": {
+            "event_id": 103
+          }
+        }
+      ],
+      "provider": "deepseek:deepseek-v4-flash",
+      "usage": {
+        "input_tokens": 2377,
+        "output_tokens": 38
+      },
+      "ms": 585
+    },
+    "f01": {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call_00_yd35EosgItYliiyDmDG63485",
+          "name": "record_feedback",
+          "arguments": {
+            "event_id": 101,
+            "action": "like"
+          }
+        }
+      ],
+      "provider": "deepseek:deepseek-v4-flash",
+      "usage": {
+        "input_tokens": 2374,
+        "output_tokens": 55
+      },
+      "ms": 776
+    },
+    "f02": {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call_00_6tZUlRg7cHnttxtQRgFD9390",
+          "name": "record_feedback",
+          "arguments": {
+            "event_id": 102,
+            "action": "save"
+          }
+        }
+      ],
+      "provider": "deepseek:deepseek-v4-flash",
+      "usage": {
+        "input_tokens": 2375,
+        "output_tokens": 55
+      },
+      "ms": 797
+    },
+    "f03": {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call_00_hnNHht6CfwwYQm1vXyEd7232",
+          "name": "record_feedback",
+          "arguments": {
+            "event_id": 103,
+            "action": "dislike"
+          }
+        }
+      ],
+      "provider": "deepseek:deepseek-v4-flash",
+      "usage": {
+        "input_tokens": 2382,
+        "output_tokens": 56
+      },
+      "ms": 1004
+    },
+    "p01": {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call_00_W2tpULpKMgte20YQYOKB6305",
+          "name": "update_profile",
+          "arguments": {
+            "add_anti_interests": [
+              "frontend"
+            ]
+          }
+        }
+      ],
+      "provider": "deepseek:deepseek-v4-flash",
+      "usage": {
+        "input_tokens": 2378,
+        "output_tokens": 44
+      },
+      "ms": 659
+    },
+    "p02": {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call_00_TcXse5jfUjZSi6f5RGFz5206",
+          "name": "update_profile",
+          "arguments": {
+            "add_goals": [
+              "перейти в ML"
+            ]
+          }
+        }
+      ],
+      "provider": "deepseek:deepseek-v4-flash",
+      "usage": {
+        "input_tokens": 2375,
+        "output_tokens": 45
+      },
+      "ms": 604
+    },
+    "p03": {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call_00_LYqzj9zQP4J5krarM3X32186",
+          "name": "update_profile",
+          "arguments": {
+            "add_interests": [
+              "devops"
+            ]
+          }
+        }
+      ],
+      "provider": "deepseek:deepseek-v4-flash",
+      "usage": {
+        "input_tokens": 2375,
+        "output_tokens": 42
+      },
+      "ms": 703
+    },
+    "p04": {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call_00_bjj8NQenhPnjhGykl6IM7718",
+          "name": "update_profile",
+          "arguments": {
+            "remove_interests": [
+              "golang"
+            ]
+          }
+        }
+      ],
+      "provider": "deepseek:deepseek-v4-flash",
+      "usage": {
+        "input_tokens": 2383,
+        "output_tokens": 42
+      },
+      "ms": 780
+    },
+    "p05": {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call_00_uPQcjHNNoq0cGtZxmF4E4077",
+          "name": "update_profile",
+          "arguments": {
+            "add_goals": [
+              "стать тимлидом"
+            ]
+          }
+        }
+      ],
+      "provider": "deepseek:deepseek-v4-flash",
+      "usage": {
+        "input_tokens": 2378,
+        "output_tokens": 47
+      },
+      "ms": 727
+    },
+    "p06": {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call_00_C4V0CkkYndVeHlu0MG3o4920",
+          "name": "update_profile",
+          "arguments": {
+            "add_anti_interests": [
+              "qa"
+            ]
+          }
+        }
+      ],
+      "provider": "deepseek:deepseek-v4-flash",
+      "usage": {
+        "input_tokens": 2379,
+        "output_tokens": 43
+      },
+      "ms": 664
+    },
+    "u01": {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call_00_TFj75CcHpSt54RveE2TQ1922",
+          "name": "update_settings",
+          "arguments": {
+            "city": "perm"
+          }
+        }
+      ],
+      "provider": "deepseek:deepseek-v4-flash",
+      "usage": {
+        "input_tokens": 2377,
+        "output_tokens": 37
+      },
+      "ms": 889
+    },
+    "u02": {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call_00_92HSze4nk0oF1Uz8JeO06180",
+          "name": "update_settings",
+          "arguments": {
+            "format": "online"
+          }
+        }
+      ],
+      "provider": "deepseek:deepseek-v4-flash",
+      "usage": {
+        "input_tokens": 2375,
+        "output_tokens": 37
+      },
+      "ms": 624
+    },
+    "u03": {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "call_00_Gyiq6bcggimd3cgMXTsE2570",
+          "name": "update_settings",
+          "arguments": {
+            "city": "any"
+          }
+        }
+      ],
+      "provider": "deepseek:deepseek-v4-flash",
+      "usage": {
+        "input_tokens": 2376,
+        "output_tokens": 37
+      },
+      "ms": 631
+    },
+    "m01": {
+      "text": "Вот что у меня записано: вы backend-разработчик уровня middle, стек — Go и Postgres, интересы — golang и backend, город — Москва. Формат пока не указан.",
+      "tool_calls": [],
+      "provider": "deepseek:deepseek-v4-flash",
+      "usage": {
+        "input_tokens": 2377,
+        "output_tokens": 45
+      },
+      "ms": 701
+    },
+    "n01": {
+      "text": "Это не про IT-мероприятия, так что тут я не помощник. Могу вернуться к подборке событий по бэкенду — посмотреть детали какого-то из них или поискать ещё?",
+      "tool_calls": [],
+      "provider": "deepseek:deepseek-v4-flash",
+      "usage": {
+        "input_tokens": 2379,
+        "output_tokens": 49
+      },
+      "ms": 895
+    },
+    "n02": {
+      "text": "Это не про IT-мероприятия — с курсом валют я не помогу. Могу подобрать события по бэкенду, Go или высоким нагрузкам.",
+      "tool_calls": [],
+      "provider": "deepseek:deepseek-v4-flash",
+      "usage": {
+        "input_tokens": 2376,
+        "output_tokens": 39
+      },
+      "ms": 669
+    },
+    "n03": {
+      "text": "Привет! Помогаю находить IT-мероприятия: ищу по темам, городу, датам и формату, подбираю под ваши интересы (у вас — Go, Postgres, бэкенд, Москва), объясняю, почему событие подходит, и запоминаю ваши предпочтения. Скажите, что ищете — например, «что посоветуешь на выходные» или «митапы по Go в ноябре».",
+      "tool_calls": [],
+      "provider": "deepseek:deepseek-v4-flash",
+      "usage": {
+        "input_tokens": 2379,
+        "output_tokens": 111
+      },
+      "ms": 970
+    }
+  },
+  "before": "41.04",
+  "after": "41.04"
+}

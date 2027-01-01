@@ -281,3 +281,27 @@ def test_repeated_confirmation_from_other_channel(settings: Settings) -> None:
         assert first.json()["text"] == second.json()["text"]
         assert asyncio.run(_journal_statuses(settings)).count(("update_settings", "confirmed")) == 1
         assert client.get("/api/v1/users/me").json()["city"] == "perm"
+
+
+@pytest.mark.parametrize("decision", ["нет", "Да?", "«да»"])
+def test_bot_reply_cannot_authorize_stale_web_action(settings: Settings, decision: str) -> None:
+    from tests.integration.test_bot_api import CHAT_ID as linked_chat
+    from tests.integration.test_bot_api import _key, _link_account
+
+    with TestClient(create_app(settings)) as client:
+        _link_account(client, settings, "decline@example.com")
+        action = _proposal(client)
+        _use_llm(client, [LLMUnavailable("down")])
+        response = client.post(
+            "/api/v1/bot/agent/messages",
+            json={"chat_id": linked_chat, "message": decision},
+            headers=_key(settings),
+        )
+        assert response.status_code == 200
+        assert response.json()["stop_reason"] == (
+            "resolved" if decision == "нет" else "llm_unavailable"
+        )
+        assert client.get("/api/v1/agent/session").json()["pending"] is None
+        retry = client.post("/api/v1/agent/confirm", json=action)
+        assert "неактуально" in retry.json()["text"]
+        assert client.get("/api/v1/users/me").json()["city"] is None

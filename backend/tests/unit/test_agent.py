@@ -599,3 +599,35 @@ async def test_unreadable_profile_change_never_reaches_confirmation() -> None:
     reply = await h.turn.execute(1, "хочу добавить тему")
     assert reply.pending is None and reply.tool_calls[0].status == "rejected"
     assert h.apply.calls == []
+
+
+@pytest.mark.parametrize("message", ["Да?", "«да»", "да👎", "д/а", "да…", "да?!"])
+async def test_uncertain_reply_does_not_confirm(message: str) -> None:
+    h = Harness([_call("update_profile", add_interests=["backend"]), LLMUnavailable("down")])
+    proposal = await h.turn.execute(1, "Добавь интерес")
+    assert proposal.pending
+    await h.turn.execute(1, message)
+    await h.confirm.execute(1, proposal.pending.id, approve=True)
+    assert not h.apply.calls
+    assert (await h.sessions.load(1)).pending is None
+
+
+async def test_model_cannot_claim_success_before_confirmation() -> None:
+    step = _call("update_settings", city="perm")
+    h = Harness([ToolStep("Уже изменил город", step.tool_calls, "fake")])
+    reply = await h.turn.execute(1, "Я в Перми")
+    assert reply.pending and reply.text == reply.pending.description
+    history, _ = await GetAgentHistory(h.sessions).execute(1)
+    assert all("Уже изменил" not in item.text for item in history)
+    assert not h.update_settings.calls
+
+
+async def test_saved_event_receipt_survives_model_outage() -> None:
+    h = Harness([_call("search_events"), _answer("Вот встречи"),
+                 _call("record_feedback", event_id=2, action="save"), LLMUnavailable("down")])
+    await h.turn.execute(1, "Что есть?")
+    reply = await h.turn.execute(1, "Сохрани второе")
+    assert h.record.calls == [(1, 2, "save")]
+    assert not reply.degraded and "сохранено" in reply.text
+    history, _ = await GetAgentHistory(h.sessions).execute(1)
+    assert history[-1].text == reply.text
