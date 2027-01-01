@@ -9,7 +9,7 @@ from eval.feed import absence_labels
 from eval.feed.collect import ROOT, Meter, inputs
 from eval.feed.compare import NOW, catalog
 from eval.feed.request_check import DATA, Replay, scheduled
-from eval.feed.request_labels import ANSWERS
+from eval.feed.request_labels import ANSWERS, extract
 from eval.feed.utility_check import CLOCK, ENC, WEIGHTS, ids
 from eval.feed.utility_data import HOME, Series, check, source_cards
 from eventmind.application.ports.llm import LLMGateway, StructuredResult
@@ -34,7 +34,8 @@ class Recorded:
 
 async def run(live: bool) -> None:
     await check(live)
-    conditions = Series(HOME / "conditions", live, 3)
+    conditions = Series(HOME / "conditions_v2", live, 24)
+    conditions.used += 1080000
     results = []
     for split in ("dev", "test"):
         data = json.loads((ROOT / f"utility_{split}.json").read_text())["output"]
@@ -42,19 +43,28 @@ async def run(live: bool) -> None:
         if split == "dev":
             events = await scheduled(ENC, inputs())
             answers = json.loads(ANSWERS.read_text())
-            for i, (q, limits, col) in enumerate(DATA["constraints"]):
-                gateway = Recorded(conditions, str(i))
+            new_cases = json.loads((ROOT / "utility_queries.json").read_text())
+            queries = [r[0] for r in new_cases]
+            more = [await extract(conditions, i, queries) for i in range(len(queries))]
+            for i, (q, limits, col) in enumerate(DATA["constraints"] + new_cases):
+                gateway = Recorded(conditions, f"conditions/{i}")
                 world = World(events, now=NOW)
-                model = cast(LLMGateway, Replay(answers[16 + i]["answer"]))
+                model = cast(LLMGateway, Replay((answers + more)[16 + i]["answer"]))
                 search = NlSearch(model, world, CLOCK, world.cache, ENC,
                                   utility=QueryUtility(cast(LLMGateway, gateway), world.cache))
-                found = (await search.execute(q)).results
+                result = await search.execute(q)
+                found = result.results
+                expected = dict(limits)
+                if "date" in expected:
+                    expected["date_from"] = expected["date_to"] = expected.pop("date")
+                missing = [k for k, v in expected.items() if result.filters.get(k) != v]
                 assert all(getattr(e, k) == v for e in found for k, v in limits.items())
                 allowed = [e for e in events if all(getattr(e, k) == v for k, v in limits.items())]
                 labels = json.loads((ROOT / "machine.json").read_text())
                 useful = {j for j in ids(allowed) if col is None or labels[j]["labels"][col] >= 2}
                 solved = bool(useful.intersection(ids(found))) if useful else not found
-                results.append({"ids": ids(found), "solved": solved, "reviewed": gateway.ok})
+                results.append({"ids": ids(found), "solved": solved and not missing,
+                                "missing": missing, "reviewed": gateway.ok})
         else:
             events, _ = await catalog(Meter(False, directory=HOME / "blind"), ENC, source_cards())
             answers = json.loads((ROOT / "utility_blind.json").read_text())["filters"]
@@ -81,7 +91,7 @@ async def run(live: bool) -> None:
                 assert gateway.ok or not row["pool"], (split, row["name"])
                 assert top == row["scores"]["flash"]["top"], (split, row["name"], top)
             print(split, key, len(group["rows"]), flush=True)
-    (ROOT / "utility_conditions.json").write_text(json.dumps({
+    (ROOT / "utility_conditions_v2.json").write_text(json.dumps({
         "rows": results, "usage": conditions.usage(),
         "answers": {k: v["answer"] for k, v in conditions.history.items()},
     }, indent=2))

@@ -1,0 +1,427 @@
+{
+  "rows": [
+    {
+      "ids": [],
+      "solved": false,
+      "missing": [],
+      "reviewed": true
+    },
+    {
+      "ids": [
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "solved": true,
+      "missing": [],
+      "reviewed": false
+    },
+    {
+      "ids": [
+        1,
+        3,
+        5,
+        7,
+        9
+      ],
+      "solved": true,
+      "missing": [],
+      "reviewed": false
+    },
+    {
+      "ids": [],
+      "solved": true,
+      "missing": [],
+      "reviewed": false
+    },
+    {
+      "ids": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "solved": true,
+      "missing": [],
+      "reviewed": false
+    },
+    {
+      "ids": [],
+      "solved": true,
+      "missing": [],
+      "reviewed": false
+    },
+    {
+      "ids": [],
+      "solved": true,
+      "missing": [],
+      "reviewed": true
+    },
+    {
+      "ids": [],
+      "solved": true,
+      "missing": [],
+      "reviewed": true
+    },
+    {
+      "ids": [
+        26,
+        28,
+        30,
+        32,
+        34
+      ],
+      "solved": true,
+      "missing": [],
+      "reviewed": false
+    },
+    {
+      "ids": [
+        1,
+        3,
+        5,
+        7,
+        9
+      ],
+      "solved": true,
+      "missing": [],
+      "reviewed": false
+    },
+    {
+      "ids": [],
+      "solved": false,
+      "missing": [
+        "city"
+      ],
+      "reviewed": false
+    },
+    {
+      "ids": [
+        26,
+        28,
+        30,
+        32,
+        34
+      ],
+      "solved": true,
+      "missing": [],
+      "reviewed": false
+    },
+    {
+      "ids": [],
+      "solved": false,
+      "missing": [],
+      "reviewed": true
+    },
+    {
+      "ids": [
+        29,
+        39,
+        43,
+        47
+      ],
+      "solved": true,
+      "missing": [],
+      "reviewed": true
+    },
+    {
+      "ids": [],
+      "solved": true,
+      "missing": [],
+      "reviewed": true
+    },
+    {
+      "ids": [],
+      "solved": true,
+      "missing": [],
+      "reviewed": true
+    }
+  ],
+  "usage": [
+    {
+      "id": "0",
+      "sig": "324b05bb46219ebdbafc7e898ba06dc139d30c53c401c5220ed7a50bfd17b6e1",
+      "tokens": [
+        813,
+        91
+      ],
+      "seconds": 1.136,
+      "micro": 2354
+    },
+    {
+      "id": "1",
+      "sig": "11c9e23b86fc64134164953ea5ed568bafa7de004c2a0502e7a1ffa9a3cab693",
+      "tokens": [
+        815,
+        94
+      ],
+      "seconds": 0.798,
+      "micro": 2382
+    },
+    {
+      "id": "2",
+      "sig": "8a64b34695465c2ee2f051f1e8b94bea66738cfc67ee540fc0a078e042df1cfa",
+      "tokens": [
+        817,
+        145
+      ],
+      "seconds": 0.87,
+      "micro": 2794
+    },
+    {
+      "id": "3",
+      "sig": "9822946cbe57aba2199827346f026d1f4d68ceaa0d8f96c2359fd08bebe1f828",
+      "tokens": [
+        811,
+        93
+      ],
+      "seconds": 1.211,
+      "micro": 2366
+    },
+    {
+      "id": "4",
+      "sig": "a30a92fe14b952e46c5c344b4661b97f2053d3260aad55eee672f1cd4aed82fb",
+      "tokens": [
+        820,
+        103
+      ],
+      "seconds": 0.758,
+      "micro": 2464
+    },
+    {
+      "id": "5",
+      "sig": "4f7d6e5aff7a9ad722c5247116d46605ade0ee33630d62f3c136af2bb7105355",
+      "tokens": [
+        821,
+        122
+      ],
+      "seconds": 1.13,
+      "micro": 2618
+    },
+    {
+      "id": "6",
+      "sig": "357e9bac18bef3dde2e74b39557443d377195f90e717634bea14c7cb4d81e824",
+      "tokens": [
+        826,
+        106
+      ],
+      "seconds": 1.08,
+      "micro": 2500
+    },
+    {
+      "id": "7",
+      "sig": "e3c7ada627f26a1868d1df2b9bc7f7b280808217444f7ab2d7ee293312c37083",
+      "tokens": [
+        824,
+        104
+      ],
+      "seconds": 0.97,
+      "micro": 2480
+    },
+    {
+      "id": "conditions/0",
+      "sig": "c418e7aeb4bd7b903e42fd6169004eca4bb0f86666f99a93ec8b896b42ef557a",
+      "tokens": [
+        762,
+        37
+      ],
+      "seconds": 0.744,
+      "micro": 1820
+    },
+    {
+      "id": "conditions/6",
+      "sig": "ca2d3e9f0af17767e56f7d9896f93d73b5987bd43482daaca3b570dbbc5a8df6",
+      "tokens": [
+        1666,
+        67
+      ],
+      "seconds": 0.733,
+      "micro": 3868
+    },
+    {
+      "id": "conditions/7",
+      "sig": "1e10c20810a7c3161836740164187566e7618962eff2199310c217e876fb6879",
+      "tokens": [
+        2446,
+        91
+      ],
+      "seconds": 0.933,
+      "micro": 5620
+    },
+    {
+      "id": "conditions/12",
+      "sig": "adbfb055d516a069b7c6507fa7553f0f7299d48b340f3c2a1a76b47c853ca95e",
+      "tokens": [
+        1901,
+        73
+      ],
+      "seconds": 0.934,
+      "micro": 4386
+    },
+    {
+      "id": "conditions/13",
+      "sig": "3436de063a460160ae8effc7efd5404d86562b660f9fa21524641bd19734b238",
+      "tokens": [
+        1393,
+        55
+      ],
+      "seconds": 1.11,
+      "micro": 3226
+    },
+    {
+      "id": "conditions/14",
+      "sig": "f65d66ff1d489dd6d4883574059908ba0a44d1cb52a5a185b9096583b1b6f3c9",
+      "tokens": [
+        729,
+        37
+      ],
+      "seconds": 0.697,
+      "micro": 1754
+    },
+    {
+      "id": "conditions/15",
+      "sig": "14306220e104c13893087cc93d24e81b1aee72a2ad44377b5bd69194d82a973e",
+      "tokens": [
+        868,
+        37
+      ],
+      "seconds": 0.854,
+      "micro": 2032
+    }
+  ],
+  "answers": {
+    "0": {
+      "date_from": "2030-01-03",
+      "date_to": "2030-01-03",
+      "city": null,
+      "event_type": null,
+      "format": "online",
+      "topics": [],
+      "free_text": ""
+    },
+    "1": {
+      "date_from": "2030-01-02",
+      "date_to": "2030-01-02",
+      "city": "\u041c\u043e\u0441\u043a\u0432\u0430",
+      "event_type": null,
+      "format": null,
+      "topics": [],
+      "free_text": ""
+    },
+    "2": {
+      "date_from": "2030-01-02",
+      "date_to": "2030-01-02",
+      "city": "\u041e\u043c\u0441\u043a",
+      "event_type": "conference",
+      "format": "offline",
+      "topics": [],
+      "free_text": ""
+    },
+    "3": {
+      "date_from": "2030-01-03",
+      "date_to": "2030-01-03",
+      "city": null,
+      "event_type": "webinar",
+      "format": null,
+      "topics": [],
+      "free_text": ""
+    },
+    "4": {
+      "date_from": "2030-01-02",
+      "date_to": "2030-01-02",
+      "city": null,
+      "event_type": null,
+      "format": "online",
+      "topics": [],
+      "free_text": "\u0443\u0441\u043a\u043e\u0440\u0435\u043d\u0438\u0435 \u0437\u0430\u043f\u0440\u043e\u0441\u043e\u0432 \u043a \u0431\u0430\u0437\u0430\u043c \u0434\u0430\u043d\u043d\u044b\u0445"
+    },
+    "5": {
+      "date_from": "2030-01-03",
+      "date_to": "2030-01-03",
+      "city": "\u041c\u043e\u0441\u043a\u0432\u0430",
+      "event_type": null,
+      "format": "offline",
+      "topics": [],
+      "free_text": "\u044d\u043a\u0441\u043f\u043b\u0443\u0430\u0442\u0430\u0446\u0438\u044f \u0441\u0435\u0440\u0432\u0438\u0441\u043e\u0432 \u0432 \u043e\u0431\u043b\u0430\u043a\u0435"
+    },
+    "6": {
+      "date_from": "2030-01-02",
+      "date_to": "2030-01-02",
+      "city": null,
+      "event_type": null,
+      "format": "offline",
+      "topics": [],
+      "free_text": "\u0434\u043e\u043a\u043b\u0430\u0434\u044b \u043a\u0440\u0438\u043e\u0433\u0435\u043d\u043d\u043e\u0435 \u043e\u0445\u043b\u0430\u0436\u0434\u0435\u043d\u0438\u0435 \u043a\u0443\u0431\u0438\u0442\u043e\u0432"
+    },
+    "7": {
+      "date_from": "2030-01-03",
+      "date_to": "2030-01-03",
+      "city": null,
+      "event_type": "webinar",
+      "format": null,
+      "topics": [],
+      "free_text": "\u043a\u0440\u0438\u043e\u0433\u0435\u043d\u043d\u043e\u0435 \u043e\u0445\u043b\u0430\u0436\u0434\u0435\u043d\u0438\u0435 \u043a\u0443\u0431\u0438\u0442\u043e\u0432"
+    },
+    "conditions/0": {
+      "grades": {
+        "1": 0
+      }
+    },
+    "conditions/6": {
+      "grades": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      }
+    },
+    "conditions/7": {
+      "grades": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0
+      }
+    },
+    "conditions/12": {
+      "grades": {
+        "1": 1,
+        "2": 0,
+        "3": 1,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0
+      }
+    },
+    "conditions/13": {
+      "grades": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2
+      }
+    },
+    "conditions/14": {
+      "grades": {
+        "1": 0
+      }
+    },
+    "conditions/15": {
+      "grades": {
+        "1": 0
+      }
+    }
+  }
+}

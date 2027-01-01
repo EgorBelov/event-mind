@@ -162,7 +162,9 @@ class NlSearch:
             return await self.search_filters(filters, limit=limit, query_text=query_text)
         result = await self.search_filters(filters, limit=20, query_text=query_text)
         if result.results:
-            reviewed = await self._utility.evaluate("search", result.results, query_text)
+            reviewed = await self._utility.evaluate(
+                "filtered" if hard else "search", result.results, query_text
+            )
             if reviewed is not None:
                 by_id = {e.id: e for e in result.results}
                 result.results = [by_id[i] for i in reviewed]
