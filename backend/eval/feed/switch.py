@@ -1,4 +1,5 @@
 """Проверка обычной ленты и последствий смены интересов без сети."""
+import argparse
 import asyncio
 import json
 from hashlib import sha256
@@ -97,10 +98,12 @@ async def evaluate(events: list[Event], encoder: Local, refs: list[Row], mode: s
     }
 
 
-async def main() -> None:
+async def main(devoxx: bool) -> None:
     data = cards()
     refs = json.loads(LABELS.read_text())
     assert [r["hash"] for r in refs] == [sha256(json.dumps(c).encode()).hexdigest() for c in data]
+    if devoxx:
+        data, refs = data[:30], refs[:30]
     encoder = Cached()
     events, _ = await catalog(Meter(False, directory=PATH), encoder, data)
     output = {}
@@ -108,8 +111,11 @@ async def main() -> None:
         result = await evaluate(events, encoder, refs, mode)
         print(mode, result["eligible"], result["mean"], result["violations"], flush=True)
         output[mode] = result
-    (ROOT / "switch_report.json").write_text(json.dumps(output, separators=(",", ":")) + "\n")
+    name = "switch_devoxx.json" if devoxx else "switch_report.json"
+    (ROOT / name).write_text(json.dumps(output, separators=(",", ":")) + "\n")
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--devoxx", action="store_true")
+    asyncio.run(main(parser.parse_args().devoxx))

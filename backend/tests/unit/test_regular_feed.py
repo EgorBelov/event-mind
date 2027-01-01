@@ -60,3 +60,31 @@ async def test_exclusion_uses_profile_codes_before_candidate_limit() -> None:
         excluded_topics=("multi_word", "серверная_разработка"),
     )
     assert [e.id for e in chosen] == [3]
+
+
+def test_switch_report_pairs_and_blind_votes() -> None:
+    from eval.feed.collect import ROOT
+    from eval.feed.switch_labels import CASES, LABELS
+
+    votes = json.loads(LABELS.read_text())
+    assert len({v["hash"] for v in votes}) == len(votes) == 48
+    for v in votes:
+        assert len(v["votes"]) == len(CASES)
+        for grades, label in zip(v["votes"], v["labels"], strict=True):
+            assert len(grades) == (2 if grades[0] == grades[1] else 3)
+            assert set(grades) <= set(range(4)) and label == median(grades)
+    for name in ("switch_report.json", "switch_devoxx.json"):
+        results = json.loads((ROOT / name).read_text())
+        for j, case in enumerate(CASES):
+            assert case[:3] == CASES[j ^ 1][:3]
+            paired = results["paired"]["profiles"][j]
+            changed = results["switch"]["profiles"][j]
+            assert paired["excluded"] == changed["excluded"] == changed["history"]
+            assert paired["n"] == changed["n"]
+            if not changed["history"]:
+                assert paired["top"] == changed["top"]
+            for result in results.values():
+                row = result["profiles"][j]
+                assert len(row["top"]) == 20
+                assert not row["violations"]
+                assert all(not set(ids).intersection(row["excluded"]) for ids in row["top"])
