@@ -1,0 +1,714 @@
+[
+ {
+  "topics": [
+   "ai_ml",
+   "devops",
+   "data_science"
+  ],
+  "tech_stack": [
+   "ROS",
+   "YTsaurus"
+  ],
+  "level": "middle",
+  "event_type": "lecture",
+  "seniority": "middle",
+  "quality_score": 7
+ },
+ {
+  "topics": [
+   "backend",
+   "frontend"
+  ],
+  "tech_stack": [],
+  "level": "any",
+  "event_type": "lecture",
+  "seniority": "any",
+  "quality_score": 4
+ },
+ {
+  "topics": [
+   "cybersecurity",
+   "devops"
+  ],
+  "tech_stack": [
+   "Yandex Cloud"
+  ],
+  "level": "unknown",
+  "event_type": "unknown",
+  "seniority": "any",
+  "quality_score": 6
+ },
+ {
+  "topics": [
+   "cybersecurity",
+   "backend"
+  ],
+  "tech_stack": [],
+  "level": "unknown",
+  "event_type": "lecture",
+  "seniority": "any",
+  "quality_score": 6
+ },
+ {
+  "topics": [
+   "backend",
+   "devops"
+  ],
+  "tech_stack": [
+   "Java",
+   "Docker",
+   "JVM",
+   "GC"
+  ],
+  "level": "middle",
+  "event_type": "unknown",
+  "seniority": "middle",
+  "quality_score": 7
+ },
+ {
+  "topics": [
+   "data_science",
+   "backend",
+   "business_analytics"
+  ],
+  "tech_stack": [
+   "MapReduce"
+  ],
+  "level": "middle",
+  "event_type": "lecture",
+  "seniority": "middle",
+  "quality_score": 7
+ },
+ {
+  "topics": [
+   "ai_ml",
+   "cybersecurity"
+  ],
+  "tech_stack": [
+   "Face Liveness",
+   "VisionLabs",
+   "дипфейк-детекция"
+  ],
+  "level": "middle",
+  "event_type": "lecture",
+  "seniority": "middle",
+  "quality_score": 7
+ },
+ {
+  "topics": [
+   "devops"
+  ],
+  "tech_stack": [
+   "Kubernetes",
+   "etcd",
+   "VK Cloud"
+  ],
+  "level": "middle",
+  "event_type": "lecture",
+  "seniority": "middle",
+  "quality_score": 7
+ },
+ {
+  "topics": [
+   "backend",
+   "data_science"
+  ],
+  "tech_stack": [
+   "Picodata",
+   "Tarantool",
+   "SQL",
+   "Raft",
+   "Rust"
+  ],
+  "level": "middle",
+  "event_type": "lecture",
+  "seniority": "middle",
+  "quality_score": 7
+ },
+ {
+  "topics": [
+   "ai_ml",
+   "mlops",
+   "devops"
+  ],
+  "tech_stack": [
+   "KubeFlow",
+   "Kubernetes",
+   "Яндекс.Облако",
+   "Vault",
+   "Jenkins",
+   "Artifactory",
+   "GPU"
+  ],
+  "level": "middle",
+  "event_type": "unknown",
+  "seniority": "middle",
+  "quality_score": 7
+ },
+ {
+  "topics": [
+   "backend",
+   "iot"
+  ],
+  "tech_stack": [
+   "PHP",
+   "MQTT"
+  ],
+  "level": "unknown",
+  "event_type": "unknown",
+  "seniority": "any",
+  "quality_score": 6
+ },
+ {
+  "topics": [
+   "data_science",
+   "backend"
+  ],
+  "tech_stack": [
+   "Apache Spark",
+   "PySpark",
+   "Scala",
+   "Python"
+  ],
+  "level": "middle",
+  "event_type": "unknown",
+  "seniority": "middle",
+  "quality_score": 6
+ },
+ {
+  "topics": [
+   "backend"
+  ],
+  "tech_stack": [],
+  "level": "unknown",
+  "event_type": "unknown",
+  "seniority": "any",
+  "quality_score": 4
+ },
+ {
+  "topics": [
+   "devops"
+  ],
+  "tech_stack": [],
+  "level": "unknown",
+  "event_type": "lecture",
+  "seniority": "any",
+  "quality_score": 6
+ },
+ {
+  "topics": [
+   "backend",
+   "devops",
+   "product"
+  ],
+  "tech_stack": [
+   "микросервисы",
+   "SaaS",
+   "мультитенантность"
+  ],
+  "level": "middle",
+  "event_type": "lecture",
+  "seniority": "middle",
+  "quality_score": 7
+ },
+ {
+  "topics": [
+   "backend"
+  ],
+  "tech_stack": [
+   "WordPress",
+   "Gutenberg",
+   "PHP"
+  ],
+  "level": "unknown",
+  "event_type": "unknown",
+  "seniority": "any",
+  "quality_score": 7
+ },
+ {
+  "topics": [
+   "devops",
+   "finops"
+  ],
+  "tech_stack": [
+   "Kubernetes"
+  ],
+  "level": "unknown",
+  "event_type": "unknown",
+  "seniority": "any",
+  "quality_score": 6
+ },
+ {
+  "topics": [
+   "backend",
+   "devops"
+  ],
+  "tech_stack": [
+   "AppHost"
+  ],
+  "level": "unknown",
+  "event_type": "lecture",
+  "seniority": "any",
+  "quality_score": 7
+ },
+ {
+  "topics": [
+   "backend",
+   "devops",
+   "product"
+  ],
+  "tech_stack": [
+   "Unleash"
+  ],
+  "level": "unknown",
+  "event_type": "lecture",
+  "seniority": "any",
+  "quality_score": 6
+ },
+ {
+  "topics": [
+   "cybersecurity",
+   "devops"
+  ],
+  "tech_stack": [
+   "SSH",
+   "Linux",
+   "*nix"
+  ],
+  "level": "middle",
+  "event_type": "lecture",
+  "seniority": "middle",
+  "quality_score": 6
+ },
+ {
+  "topics": [
+   "backend",
+   "data_science"
+  ],
+  "tech_stack": [],
+  "level": "any",
+  "event_type": "meetup",
+  "seniority": "any",
+  "quality_score": 4
+ },
+ {
+  "topics": [
+   "backend"
+  ],
+  "tech_stack": [
+   "Rust",
+   "Picodata"
+  ],
+  "level": "middle",
+  "event_type": "lecture",
+  "seniority": "middle",
+  "quality_score": 6
+ },
+ {
+  "topics": [
+   "ai_ml"
+  ],
+  "tech_stack": [
+   "GigaCode"
+  ],
+  "level": "any",
+  "event_type": "lecture",
+  "seniority": "any",
+  "quality_score": 6
+ },
+ {
+  "topics": [
+   "devops",
+   "backend",
+   "ai_ml"
+  ],
+  "tech_stack": [
+   "Docker"
+  ],
+  "level": "middle",
+  "event_type": "lecture",
+  "seniority": "middle",
+  "quality_score": 7
+ },
+ {
+  "topics": [
+   "backend",
+   "devops"
+  ],
+  "tech_stack": [
+   "Go",
+   "WebAssembly",
+   "WASI"
+  ],
+  "level": "middle",
+  "event_type": "lecture",
+  "seniority": "middle",
+  "quality_score": 7
+ },
+ {
+  "topics": [
+   "backend",
+   "devops"
+  ],
+  "tech_stack": [],
+  "level": "middle",
+  "event_type": "lecture",
+  "seniority": "middle",
+  "quality_score": 7
+ },
+ {
+  "topics": [
+   "devops",
+   "backend"
+  ],
+  "tech_stack": [
+   "Istio",
+   "Service Mesh",
+   "mTLS"
+  ],
+  "level": "advanced",
+  "event_type": "unknown",
+  "seniority": "senior",
+  "quality_score": 7
+ },
+ {
+  "topics": [
+   "cybersecurity"
+  ],
+  "tech_stack": [
+   "MAC",
+   "zero-knowledge proofs",
+   "post-quantum cryptography"
+  ],
+  "level": "unknown",
+  "event_type": "lecture",
+  "seniority": "any",
+  "quality_score": 7
+ },
+ {
+  "topics": [
+   "data_science",
+   "ai_ml",
+   "backend"
+  ],
+  "tech_stack": [],
+  "level": "unknown",
+  "event_type": "unknown",
+  "seniority": "any",
+  "quality_score": 6
+ },
+ {
+  "topics": [
+   "backend",
+   "devops",
+   "data_science"
+  ],
+  "tech_stack": [
+   "PostgreSQL"
+  ],
+  "level": "advanced",
+  "event_type": "lecture",
+  "seniority": "senior",
+  "quality_score": 7
+ },
+ {
+  "topics": [
+   "devops",
+   "backend"
+  ],
+  "tech_stack": [
+   "Kubernetes",
+   "Drupal 8",
+   "PHP",
+   "HPA",
+   "CI/CD"
+  ],
+  "level": "middle",
+  "event_type": "lecture",
+  "seniority": "middle",
+  "quality_score": 7
+ },
+ {
+  "topics": [
+   "backend"
+  ],
+  "tech_stack": [
+   "PHP",
+   "Rust",
+   "Go",
+   "Kotlin"
+  ],
+  "level": "unknown",
+  "event_type": "unknown",
+  "seniority": "any",
+  "quality_score": 4
+ },
+ {
+  "topics": [
+   "ai_ml",
+   "data_science",
+   "product"
+  ],
+  "tech_stack": [],
+  "level": "middle",
+  "event_type": "unknown",
+  "seniority": "middle",
+  "quality_score": 6
+ },
+ {
+  "topics": [
+   "devops"
+  ],
+  "tech_stack": [],
+  "level": "unknown",
+  "event_type": "unknown",
+  "seniority": "any",
+  "quality_score": 6
+ },
+ {
+  "topics": [
+   "backend"
+  ],
+  "tech_stack": [
+   "Rust",
+   "Picodata",
+   "FFI"
+  ],
+  "level": "unknown",
+  "event_type": "lecture",
+  "seniority": "any",
+  "quality_score": 7
+ },
+ {
+  "topics": [
+   "backend",
+   "devops"
+  ],
+  "tech_stack": [
+   "PHP",
+   "Go",
+   "Docker",
+   "Cobra",
+   "GitLab",
+   "Kubernetes",
+   "Terraform"
+  ],
+  "level": "unknown",
+  "event_type": "unknown",
+  "seniority": "any",
+  "quality_score": 6
+ },
+ {
+  "topics": [
+   "backend"
+  ],
+  "tech_stack": [
+   "C",
+   "C++",
+   "GDB",
+   "Odyssey",
+   "PostgreSQL"
+  ],
+  "level": "middle",
+  "event_type": "lecture",
+  "seniority": "middle",
+  "quality_score": 6
+ },
+ {
+  "topics": [
+   "backend"
+  ],
+  "tech_stack": [
+   "Valkey",
+   "Redis"
+  ],
+  "level": "middle",
+  "event_type": "lecture",
+  "seniority": "middle",
+  "quality_score": 6
+ },
+ {
+  "topics": [
+   "ai_ml"
+  ],
+  "tech_stack": [
+   "LLM",
+   "GPU"
+  ],
+  "level": "middle",
+  "event_type": "lecture",
+  "seniority": "middle",
+  "quality_score": 7
+ },
+ {
+  "topics": [
+   "devops"
+  ],
+  "tech_stack": [
+   "GitOps"
+  ],
+  "level": "unknown",
+  "event_type": "lecture",
+  "seniority": "any",
+  "quality_score": 6
+ },
+ {
+  "topics": [
+   "devops"
+  ],
+  "tech_stack": [
+   "PaaS",
+   "Cloud"
+  ],
+  "level": "any",
+  "event_type": "lecture",
+  "seniority": "any",
+  "quality_score": 5
+ },
+ {
+  "topics": [
+   "backend",
+   "devops"
+  ],
+  "tech_stack": [
+   "Java",
+   "Amazon Web Services",
+   "AWS Elastic Beanstalk",
+   "AWS Java SDK",
+   "Eclipse"
+  ],
+  "level": "unknown",
+  "event_type": "lecture",
+  "seniority": "any",
+  "quality_score": 6
+ },
+ {
+  "topics": [
+   "frontend"
+  ],
+  "tech_stack": [
+   "JavaScript"
+  ],
+  "level": "any",
+  "event_type": "meetup",
+  "seniority": "any",
+  "quality_score": 4
+ },
+ {
+  "topics": [
+   "devops"
+  ],
+  "tech_stack": [
+   "jclouds",
+   "OVH Public Cloud",
+   "Whirr"
+  ],
+  "level": "unknown",
+  "event_type": "unknown",
+  "seniority": "any",
+  "quality_score": 5
+ },
+ {
+  "topics": [
+   "backend",
+   "frontend"
+  ],
+  "tech_stack": [
+   "Java",
+   "Java EE",
+   "Spring MVC",
+   "REST",
+   "jQuery",
+   "jQuery Mobile",
+   "HTML5",
+   "Android",
+   "iOS"
+  ],
+  "level": "middle",
+  "event_type": "conference",
+  "seniority": "middle",
+  "quality_score": 6
+ },
+ {
+  "topics": [
+   "product"
+  ],
+  "tech_stack": [],
+  "level": "beginner",
+  "event_type": "lecture",
+  "seniority": "junior",
+  "quality_score": 5
+ },
+ {
+  "topics": [
+   "backend"
+  ],
+  "tech_stack": [
+   "Google App Engine",
+   "Java",
+   "Eclipse",
+   "NetBeans",
+   "IntelliJ IDEA",
+   "NoSQL",
+   "MySQL",
+   "JPA 2.0",
+   "Hibernate",
+   "JAX-RS",
+   "Beans Validation",
+   "Play Framework",
+   "Struts",
+   "Spring",
+   "MapReduce",
+   "Datastore",
+   "memcache",
+   "XMPP",
+   "AppScale"
+  ],
+  "level": "middle",
+  "event_type": "unknown",
+  "seniority": "middle",
+  "quality_score": 5
+ },
+ {
+  "topics": [
+   "backend",
+   "devops"
+  ],
+  "tech_stack": [
+   "Java",
+   "JVM",
+   "VMware vSphere",
+   "VMware vCloud"
+  ],
+  "level": "unknown",
+  "event_type": "lecture",
+  "seniority": "any",
+  "quality_score": 7
+ },
+ {
+  "topics": [
+   "devops"
+  ],
+  "tech_stack": [
+   "Sonar"
+  ],
+  "level": "unknown",
+  "event_type": "unknown",
+  "seniority": "any",
+  "quality_score": 4
+ },
+ {
+  "topics": [
+   "backend",
+   "iot"
+  ],
+  "tech_stack": [
+   "Arduino",
+   "Java"
+  ],
+  "level": "beginner",
+  "event_type": "lecture",
+  "seniority": "any",
+  "quality_score": 6
+ }
+]
