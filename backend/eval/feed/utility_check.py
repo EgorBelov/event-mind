@@ -204,12 +204,12 @@ async def run(live: bool, fresh: bool) -> None:
         events = await scheduled(ENC, data)
         refs = json.loads((ROOT / "machine.json").read_text())
     for mode in ("task", "search"):
-        await group(mode, [request(m, events, refs, answers, i, cast(Mode, mode), "",
+        await group(mode, [request(m, events, refs, answers, i, mode, "",
                                     i % 8 + (8 if fresh else 0)) for i in range(len(answers))])
         if not fresh:
             rare = json.loads(absence_labels.LABELS.read_text())
             await group(mode + "_rare", [
-                request(m, events, rare["votes"], rare["filters"], i, cast(Mode, mode), "_rare", i)
+                request(m, events, rare["votes"], rare["filters"], i, mode, "_rare", i)
                 for i in range(len(rare["filters"]))])
 
 

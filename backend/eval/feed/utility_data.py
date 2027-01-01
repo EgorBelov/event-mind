@@ -26,8 +26,8 @@ def source_cards() -> list[dict[str, str]]:
     path = HOME / "cards.json"
     if path.exists():
         return list(json.loads(path.read_text()))
-    cards = []
-    seen = set()
+    cards: list[dict[str, str]] = []
+    seen: set[str] = set()
     for source in SOURCES:
         url = f"https://pretalx.com/{source}/schedule/export/schedule.json"
         response = httpx.get(url, timeout=30, follow_redirects=True)
