@@ -4,12 +4,13 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import json
+import math
 from typing import Annotated, Literal
 
 import structlog
 from pydantic import BaseModel, ConfigDict, Field
 
-from eventmind.application.ports.cache import Cache
+from eventmind.application.ports.cache import AssessmentCache
 from eventmind.application.ports.llm import LLMGateway, LLMMessage
 from eventmind.application.ports.recommender import BayesianStats
 from eventmind.domain.events.entities import Event
@@ -80,10 +81,43 @@ def select(events: list[Event], verdict: Verdict) -> list[Event]:
 class QueryUtility:
     """Optional one-call ranking. None means unavailable, {} means no useful events."""
 
-    def __init__(self, llm: LLMGateway, cache: Cache | None, *, timeout: float = 3.0):
+    def __init__(self, llm: LLMGateway, cache: AssessmentCache | None, *, timeout: float = 3.0):
         self.llm = llm
         self.cache = cache
         self.timeout = timeout
+
+    async def _assessment(
+        self, key: str, msg: list[LLMMessage], schema: type[Verdict], pool: list[Event],
+    ) -> Verdict | None:
+        if self.cache is not None:
+            cached = await self.cache.get(key)
+            if cached is None and not await self.cache.reserve(
+                key, "pending", ttl_seconds=math.ceil(self.timeout) + 2
+            ):
+                cached = "pending"
+            if cached is not None:
+                # Только владелец выполняет запрос. Ожидание ограничено общим тайм-аутом.
+                delay = 0.025
+                while cached == "pending":
+                    await asyncio.sleep(delay)
+                    cached = await self.cache.get(key)
+                    delay = min(delay * 2, 0.2)
+                if cached is None or cached == "failed":
+                    return None
+                return schema.model_validate_json(cached)
+        try:
+            response = await self.llm.structured_output_result(msg, schema, temperature=0.0)
+            if response.provider != "deepseek:deepseek-v4-flash":
+                raise ValueError("Unexpected provider")
+            verdict = response.value
+            select(pool, verdict)
+        except Exception:
+            if self.cache is not None:
+                await self.cache.set(key, "failed", ttl_seconds=1)
+            raise
+        if self.cache is not None:
+            await self.cache.set(key, verdict.model_dump_json(), ttl_seconds=900)
+        return verdict
 
     async def evaluate(
         self, mode: Literal["task", "search", "filtered"], pool: list[Event], query: str,
@@ -95,21 +129,12 @@ class QueryUtility:
             async with asyncio.timeout(self.timeout):
                 msg = messages(mode, pool, None, {}, query)
                 digest = hashlib.sha256(json.dumps([m.content for m in msg]).encode()).hexdigest()
-                key = f"utility:flash:v1:{digest}"
+                key = f"utility:flash:v2:{digest}"
                 schema = FilteredVerdict if mode == "filtered" else Verdict
-                cached = await self.cache.get(key) if self.cache else None
-                if cached:
-                    verdict = schema.model_validate_json(cached)
-                else:
-                    response = await self.llm.structured_output_result(
-                        msg, schema, temperature=0.0
-                    )
-                    if response.provider != "deepseek:deepseek-v4-flash":
-                        return None
-                    verdict = response.value
+                verdict = await self._assessment(key, msg, schema, pool)
+                if verdict is None:
+                    return None
                 chosen = select(pool, verdict)
-                if self.cache and not cached:
-                    await self.cache.set(key, verdict.model_dump_json(), ttl_seconds=900)
                 if (isinstance(verdict, FilteredVerdict) and not verdict.has_subject
                         and not topics_required):
                     return {e.id: 1.0 for e in pool if e.id is not None}

@@ -20,6 +20,9 @@ class RedisCache:
     async def set(self, key: str, value: str, *, ttl_seconds: int | None = None) -> None:
         await self._client.set(key, value, ex=ttl_seconds)
 
+    async def reserve(self, key: str, value: str, *, ttl_seconds: int) -> bool:
+        return bool(await self._client.set(key, value, nx=True, ex=ttl_seconds))
+
     async def delete(self, key: str) -> None:
         await self._client.delete(key)
 

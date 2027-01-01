@@ -20,3 +20,9 @@ class SessionBusy(Exception):
 
 class SessionCache(Cache, Protocol):
     def exclusive(self, key: str) -> AbstractAsyncContextManager[None]: ...
+
+
+class AssessmentCache(Cache, Protocol):
+    async def reserve(self, key: str, value: str, *, ttl_seconds: int) -> bool:
+        """Атомарно занять отсутствующий ключ до записи результата или истечения срока."""
+        ...

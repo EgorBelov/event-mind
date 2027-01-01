@@ -112,8 +112,9 @@ async def test_timeout_and_incomplete_batches_not_cached() -> None:
         await asyncio.sleep(10)
 
     llm.structured_output_result.side_effect = stalled
-    assert await utility.evaluate("task", [BASE], "Запрос") is None
-    assert not world.cache.data
+    assert await utility.evaluate("task", [BASE], "Зависание") is None
+    assert set(world.cache.data.values()) == {"failed", "pending"}
+    assert llm.structured_output_result.await_count == 2
 
 
 async def test_offline_search_does_not_repeat_the_failure() -> None:
@@ -136,3 +137,58 @@ async def test_city_labels_work_for_both_persisted_forms() -> None:
     search = NlSearch(llm, world, FixedClock(NOW))
     found = await search.execute("В Иркутске")
     assert [e.id for e in found.results] == [1, 2]
+
+
+@pytest.mark.parametrize("grade", [0, 3])
+async def test_concurrent_misses_share_only_grades(grade: int) -> None:
+    cache = World([], now=NOW).cache
+    llm = answers(**{"1": grade})
+
+    async def delayed(*args, **kwargs):
+        await asyncio.sleep(0.03)
+        return llm.structured_output_result.return_value
+
+    llm.structured_output_result.side_effect = delayed
+    results = await asyncio.gather(*(
+        QueryUtility(llm, cache).evaluate("task", [replace(BASE, id=i)], "Задача")
+        for i in range(1, 13)
+    ))
+    assert results == [{i: 1.0} if grade else {} for i in range(1, 13)]
+    assert llm.structured_output_result.await_count == 1
+
+
+async def test_failure_does_not_trigger_paid_retries_or_cache_empty_results() -> None:
+    cache = World([], now=NOW).cache
+    llm = answers()
+    llm.structured_output_result.side_effect = RuntimeError("offline")
+    results = await asyncio.gather(*(
+        QueryUtility(llm, cache).evaluate("search", [BASE], "Запрос") for _ in range(12)
+    ))
+    assert results == [None] * 12
+    llm.structured_output_result.assert_awaited_once()
+    broken = Mock(get=AsyncMock(side_effect=ConnectionError()))
+    assert await QueryUtility(llm, broken).evaluate("task", [BASE], "Запрос") is None
+    llm.structured_output_result.assert_awaited_once()
+
+
+async def test_cancelling_waiter_does_not_cancel_owner() -> None:
+    cache = World([], now=NOW).cache
+    llm = answers(**{"1": 3})
+    started, release = asyncio.Event(), asyncio.Event()
+
+    async def delayed(*args, **kwargs):
+        started.set()
+        await release.wait()
+        return llm.structured_output_result.return_value
+
+    llm.structured_output_result.side_effect = delayed
+    owner = asyncio.create_task(QueryUtility(llm, cache).evaluate("task", [BASE], "Цель"))
+    await asyncio.wait_for(started.wait(), 1)
+    waiter = asyncio.create_task(QueryUtility(llm, cache).evaluate("task", [BASE], "Цель"))
+    await asyncio.sleep(0)
+    waiter.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await waiter
+    release.set()
+    assert await owner == {1: 1.0}
+    llm.structured_output_result.assert_awaited_once()

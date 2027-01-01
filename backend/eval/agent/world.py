@@ -396,6 +396,12 @@ class MemoryCache:
         self.data: dict[str, str] = {}
         self.locks: dict[str, asyncio.Lock] = {}
 
+    async def reserve(self, key: str, value: str, *, ttl_seconds: int) -> bool:
+        if key in self.data:
+            return False
+        self.data[key] = value
+        return True
+
     def exclusive(self, key: str) -> asyncio.Lock:
         return self.locks.setdefault(key, asyncio.Lock())
 
