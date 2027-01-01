@@ -76,8 +76,8 @@ def profile(case: list[Any]) -> UserProfile:
                        anti_interests=anti, goals=[goal])
 
 
-async def feed(m: Series, events: list[Event], refs: list[Row], cases: list[Any],
-               index: int, mode: str, regular: bool) -> Row:
+async def feed_pool(events: list[Event], refs: list[Row], cases: list[Any],
+                    index: int, mode: str, regular: bool) -> tuple[World, list[Event], set[int]]:
     previous = index ^ 1 if mode == "switch" else index
     old, target = profile(cases[previous]), profile(cases[index])
     history = cases[index][6] if regular else [
@@ -104,6 +104,12 @@ async def feed(m: Series, events: list[Event], refs: list[Row], cases: list[Any]
                             RecommenderConfig(), WEIGHTS)
     items = await uc.execute(USER_ID)
     pool = [world.events[r.event_id] for r in items]
+    return world, pool, excluded
+
+
+async def feed(m: Series, events: list[Event], refs: list[Row], cases: list[Any],
+               index: int, mode: str, regular: bool) -> Row:
+    world, pool, excluded = await feed_pool(events, refs, cases, index, mode, regular)
     async with world.uow() as uow:
         prefs = await uow.get_user_prefs(USER_ID)
     context = build_user_context(prefs, world.user.stats)
